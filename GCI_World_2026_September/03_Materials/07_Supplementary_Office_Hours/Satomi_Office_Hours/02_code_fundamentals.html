@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Programming Basics — Code Fundamentals | Satomi's Office Hours</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#0c1220;color:#f3f7ff}button{font:inherit;cursor:pointer}header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;border-bottom:1px solid #28354d}.brand{font-weight:800;font-size:clamp(13px,1.4vw,19px);line-height:1.4}.brand span{color:#61ddbb}.tag{color:#aabbd2;font-size:13px}main{max-width:1480px;margin:auto;padding:18px 2.5vw}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}.top h1{font-size:clamp(19px,2vw,27px);margin:0}.nav{display:flex;align-items:center;gap:9px}.nav button,.controls button{border:1px solid #3b506d;background:#17243a;color:white;border-radius:9px;padding:9px 14px}.nav button:disabled,.controls button:disabled{opacity:.35;cursor:default}#counter{color:#9fb2cd;font-size:13px;white-space:nowrap}.stage{display:grid;grid-template-columns:44% 56%;height:min(63vh,590px);min-height:370px;border:1px solid #2d3b53;border-radius:16px;overflow:hidden}.pane{min-width:0;padding:22px}.codepane{background:#101a2c;border-right:1px solid #2d3b53}.visualpane{background:#111b2a;display:flex;flex-direction:column}.label{font-size:12px;font-weight:800;letter-spacing:.13em;color:#93a8c5;margin-bottom:17px}.code{font:clamp(15px,1.5vw,22px)/2.15 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto}.line{padding:0 12px;border-left:3px solid transparent;border-radius:4px}.comment{color:#9bafc7;font-size:.82em;font-style:italic}.line.active{background:#214469;border-left-color:#67e2bd}.visual{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}.visual-inner{width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,25px);flex-wrap:wrap;animation:appear .45s ease}.box{min-width:92px;min-height:90px;border:2px solid #68c9e6;background:#19344a;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px;gap:8px}.box.active{border-color:#65e1a8;background:#1a4b46;box-shadow:0 0 24px #3bd3a326}.box .value{font-size:clamp(22px,3vw,40px);font-weight:800}.box .small,.small{font-size:13px;color:#bed0e3}.arrow{font-size:35px;color:#79d4e8}.math{font-size:clamp(20px,2.5vw,32px);font-weight:750}.cells{display:flex;gap:5px;max-width:100%}.cell{width:clamp(47px,5vw,76px);height:72px;border:2px solid #5d7897;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:clamp(13px,1.6vw,21px);position:relative}.cell.active{background:#205c52;border-color:#6ce6b7}.cell:after{content:attr(data-i);position:absolute;top:78px;font-size:12px;color:#a8bad1}.caption{min-height:65px;border-top:1px solid #2d3b53;padding:15px 5px;text-align:center;font-size:clamp(15px,1.5vw,19px);font-weight:650}.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}.controls #play{background:#55d5aa;color:#0c1b24;border-color:#55d5aa;font-weight:800;min-width:110px}.controls #progress{color:#b7c9dd;font-size:13px;min-width:68px;text-align:center}.note{text-align:center;color:#94a9c3;font-size:12px;margin-top:10px}@keyframes appear{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:760px){header{height:56px}.stage{grid-template-columns:1fr;height:auto}.codepane{border-right:0;border-bottom:1px solid #2d3b53}.pane{padding:15px}.code{font-size:16px;line-height:1.8}.visual{min-height:250px}.top h1{font-size:19px}.tag{display:none}}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0 10px;margin-bottom:8px}.tab{flex:0 0 auto;background:#17243a;border:1px solid #354961;border-radius:9px;padding:10px 13px;color:#c6d5e7;font-weight:650;font-size:13px;white-space:nowrap}.tab.active{background:#245b59;border-color:#65e1a8;color:#fff;box-shadow:inset 0 -2px #65e1a8}.tab:focus-visible{outline:3px solid #65e1a8;outline-offset:2px}@media(max-width:1100px){.tab{padding:9px 11px;font-size:12px}.stage{height:min(59vh,530px)}}
+
+/* Portrait instructor layout: code above animation, optimized for tall screens. */
+body{min-height:100vh}
+header{max-width:850px;margin:auto;min-height:54px;height:auto;padding:9px 16px;gap:8px}
+main{max-width:850px;margin:0 auto;padding:10px 14px 24px}
+.tabs{gap:6px;flex-wrap:wrap;overflow-x:visible;margin-bottom:6px;padding-bottom:4px}
+.tab{font-size:12px;padding:8px 10px}
+.top{margin:7px 0 10px}.top h1{font-size:clamp(19px,2.8vw,25px)}
+.stage{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible;gap:10px;border:0;background:transparent}
+.pane{border:1px solid #2d3b53;border-radius:14px;min-width:0;padding:14px 20px}
+.codepane{border-right:1px solid #2d3b53;flex:none}
+.visualpane{flex:none;min-height:310px}
+.label{margin-bottom:9px;font-size:11px}
+.code{font-size:clamp(15px,2vw,20px);line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.line{padding:1px 9px}
+.visual{min-height:215px;overflow:visible;padding:10px 0}
+.visual-inner{gap:clamp(8px,2.5vw,23px)}
+.box{min-width:85px;min-height:74px}
+.box .value{font-size:clamp(22px,4vw,36px)}
+.caption{min-height:46px;padding:12px 7px;font-size:clamp(14px,2vw,18px)}
+.controls{position:sticky;bottom:0;background:#0c1220f2;padding:9px 4px;margin-top:6px;border-top:1px solid #2d3b53;z-index:5;flex-wrap:wrap}
+@media(max-width:760px){.stage{display:flex;height:auto}.pane{padding:14px}.visualpane{min-height:290px}.visual{min-height:190px}.codepane{border:1px solid #2d3b53}.tab{padding:7px 9px;font-size:12px}}
+@media(max-width:440px){main{padding:9px}.tag{display:none}.cells{gap:2px}.cell{width:44px;height:60px;font-size:13px}.cell:after{top:63px}.arrow{font-size:22px}.box{min-width:68px;min-height:65px;padding:8px}.code{font-size:14px}.controls{gap:7px}.controls button{padding:8px 10px}}
+@media(min-width:900px){main{max-width:760px}.visualpane{min-height:370px}.visual{min-height:270px}}
+
+header{position:sticky;top:0;max-width:none;z-index:20;background:#0c1220f2;backdrop-filter:blur(10px);padding:0 max(16px,calc((100vw - 1000px)/2))}main{max-width:1020px!important;margin:auto;padding:20px 22px 70px}.intro{padding:8px 0 18px}.intro h1{font-size:clamp(26px,3.5vw,40px);margin:5px 0}.intro p{color:#aec5dc;font-size:16px;margin:0}.toc{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 36px}.toc a{padding:8px 12px;border:1px solid #354961;border-radius:30px;color:#dceeff;font-size:13px;text-decoration:none}.toc a:hover{background:#204668}.chapter{scroll-margin-top:75px;border-bottom:1px solid #33435b;margin-bottom:45px;padding-bottom:35px}.chapter h2{font-size:clamp(22px,2.7vw,31px);margin:0 0 12px}.chapter .stage{max-width:100%;display:grid;grid-template-columns:1fr 1.08fr;gap:12px;align-items:stretch}.chapter .pane{min-height:310px;padding:16px}.chapter .visualpane{min-height:310px;display:flex;flex-direction:column}.chapter .visual{min-height:190px;flex:1}.chapter .code{font-size:clamp(14px,1.4vw,18px);line-height:1.65}.chapter .controls{position:static;justify-content:flex-end}.chapter .controls .progress{margin-right:auto}.chapter .caption{font-size:15px}.chapter .pane .label{font-size:11px}.chapter .visual-inner{flex-wrap:wrap}.chapter a.back{display:block;color:#7fd7b7;text-decoration:none;margin-top:12px;font-size:13px}html{scroll-behavior:smooth}@media(max-width:740px){main{padding:14px 10px}.chapter .stage{display:flex;flex-direction:column}.chapter .pane{min-height:0}.chapter .codepane{min-height:120px}.chapter .visualpane{min-height:240px}.chapter .code{font-size:15px}.chapter .controls{flex-wrap:wrap}}@media print{header,.toc,.controls{display:none}.chapter{break-inside:avoid}}
+
+:root{--accent:#32e3cb}
+body{background:radial-gradient(ellipse 75% 10% at 50% 0%,#123c60,transparent),linear-gradient(#081322,#070f1b);color:#eef5ff;font-size:18px;line-height:1.6}
+header{border-bottom:2px solid #32e3cb;background:#0b1f35ee}
+.brand{font-weight:450;font-size:17px}.brand span{font-weight:500}
+.nav-top{color:#9be8e2;text-decoration:none;border:1px solid #3a6579;border-radius:9px;padding:7px 13px;font-size:15px;white-space:nowrap}
+.nav-top:hover,.next-learning a:hover,.intro-note a:hover{text-decoration:underline}
+main{max-width:1160px!important}
+.intro{padding:20px 0 15px}.intro h1{font-size:clamp(34px,4vw,48px);font-weight:620}.intro p{font-size:21px;line-height:1.5;max-width:850px}
+.intro-note{margin-top:16px;color:#c4d8eb;font-size:16px}.intro-note a{color:#69e7d3}
+.toc a{font-size:15px;background:#122a40;border-color:#385a72}
+.chapter{scroll-margin-top:85px;padding-top:6px;margin-bottom:52px}
+.chapter h2{font-weight:590;font-size:clamp(27px,3vw,36px)}.chapter-desc{color:#c7d7e9;font-size:20px;margin:0 0 19px}
+.chapter .pane{padding:22px;min-height:330px;background:#11253c;border-color:#375674}
+.chapter .visualpane{background:#0e2134}
+.chapter .code{font-size:clamp(16px,1.65vw,20px);line-height:1.9}
+.label{color:#64ded1;font-size:13px;letter-spacing:.11em;font-weight:520}
+.chapter .caption{font-size:19px;line-height:1.45;font-weight:430;color:#e3f4ff;padding:19px 9px}
+.chapter .controls{margin-top:17px}
+.chapter .controls button{font-size:16px;padding:11px 17px;font-weight:500}
+.chapter .play{background:#38dcc0;color:#061e28;border-color:#38dcc0;font-weight:610}
+.next-learning{border:1px solid #3d877e;background:#103139;padding:25px;border-radius:16px;margin:25px 0 36px}.next-learning h2{font-size:28px;font-weight:580}.next-learning p{font-size:19px;color:#c6d9e9}.next-learning a{color:#87e9d7}
+footer{padding:25px;text-align:center;font-size:14px;color:#b6c9dc;border-top:1px solid #29445d}
+@media(max-width:740px){header{gap:8px;flex-wrap:wrap;padding:12px 4vw}.nav-top{font-size:13px}.chapter .stage{display:flex}.chapter .pane{padding:15px}.intro p{font-size:18px}}
+
+/* Stable playback area: the loop's data row must not shift the navigation controls. */
+.loop-chapter .stage{height:420px;min-height:420px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.loop-chapter .stage .pane{height:100%;min-height:0}
+.loop-chapter .visualpane{min-height:0;overflow:hidden}
+.loop-chapter .visual{height:250px;min-height:0;flex:1;overflow:hidden;padding:10px 2px 23px}
+.loop-chapter .visual-inner{flex-wrap:nowrap;gap:clamp(5px,1vw,11px);max-width:100%;min-width:0}
+.loop-chapter .cells{flex:0 1 auto;min-width:0;gap:3px}
+.loop-chapter .cell{width:clamp(31px,3.55vw,54px);height:64px;min-width:0;flex-shrink:1;font-size:clamp(13px,1.5vw,19px)}
+.loop-chapter .cell:after{top:68px}
+.loop-chapter .box{min-width:90px;min-height:75px;flex-shrink:0;padding:9px}
+.loop-chapter .arrow{font-size:27px;flex-shrink:0}
+.loop-chapter .caption{height:100px;min-height:100px;overflow:auto;display:flex;align-items:center;justify-content:center;margin:0}
+.loop-chapter .controls{position:relative;bottom:auto}
+@media(max-width:740px){
+  .loop-chapter .stage{height:auto;min-height:0;display:flex;flex-direction:column}
+  .loop-chapter .stage .codepane{height:auto;min-height:0}
+  .loop-chapter .stage .visualpane{height:345px;min-height:345px}
+  .loop-chapter .visual{height:auto;min-height:0;flex:1}
+  .loop-chapter .caption{height:102px;min-height:102px}
+  .loop-chapter .cell{width:clamp(28px,7vw,50px);height:60px}
+  .loop-chapter .cell:after{top:63px}
+}
+@media(max-width:440px){
+  .loop-chapter .visual-inner{gap:3px}
+  .loop-chapter .cells{gap:2px}
+  .loop-chapter .cell{width:clamp(24px,6.5vw,34px);font-size:12px}
+  .loop-chapter .box{min-width:67px;min-height:63px;padding:6px}
+  .loop-chapter .box .value{font-size:22px}
+  .loop-chapter .arrow{font-size:19px}
+}
+
+/* Topic 08: stable layout when switching between direct calculation, function, and input examples. */
+.function-chapter .codepane{min-height:350px}
+.function-chapter .visualpane{min-height:350px}
+.function-chapter .code{min-height:265px}
+.function-chapter .visual{min-height:225px}
+.function-practice{margin-top:20px;border:1px solid #387e83;background:#102b3a;border-radius:14px;padding:22px}
+.function-practice h3{font-size:25px;font-weight:580;margin:0 0 4px}
+.function-practice p{color:#cbddea;font-size:17px;margin:5px 0 15px}
+.practice-fields{display:flex;gap:18px;flex-wrap:wrap;align-items:end}
+.practice-fields label{font-size:16px;color:#cce8ed;display:flex;flex-direction:column;gap:6px}
+.practice-fields input{font:inherit;color:#f5ffff;background:#09192a;border:1px solid #6089a4;border-radius:8px;width:150px;padding:10px}
+.practice-fields button{font:inherit;color:#071b24;background:#53e3bf;border:0;border-radius:8px;padding:11px 20px;cursor:pointer}
+.practice-output{min-height:62px;margin-top:16px;padding:12px 16px;border-radius:9px;background:#0a1c2c;font:18px ui-monospace,monospace;display:flex;align-items:center;color:#b2f4df}
+.practice-output.error{color:#ffd7aa}
+@media(max-width:740px){.function-chapter .codepane{min-height:0}.function-chapter .code{min-height:0}.function-chapter .visualpane{min-height:270px}.function-practice{padding:15px}.practice-fields input{width:130px}}
+
+/* Topic 06: supplementary example stays outside the animated playback region. */
+.if-extra{margin-top:21px;border:1px solid #397b86;background:#102839;border-radius:15px;padding:22px}
+.if-extra h3{font-size:24px;font-weight:550;margin:0 0 7px;color:#f2fbff}
+.if-extra p{font-size:18px;line-height:1.5;color:#c2d8e6;margin:0 0 15px}
+.if-extra pre{margin:0;border:1px solid #365d77;border-radius:10px;background:#081a2b;padding:19px 22px;font:clamp(16px,1.9vw,20px)/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;color:#eef9ff;overflow-x:auto;white-space:pre}
+.if-extra .comment{color:#9cafc2;font-size:inherit}
+.if-extra .tip{margin:14px 0 0;color:#7fe0d5;font-size:17px}
+@media(max-width:740px){.if-extra{padding:16px}.if-extra pre{padding:12px;font-size:15px}}
+
+/* Topic 08: show all three examples as independent code blocks, not a changing pane. */
+.function-chapter .function-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.function-chapter .function-example{min-width:0;background:#11253c;border:1px solid #375674;border-radius:14px;padding:17px 13px;transition:border-color .22s,background .22s}
+.function-chapter .function-example.selected{border-color:#32e3cb;background:#123349;box-shadow:0 0 0 1px #32e3cb33}
+.function-example h3{margin:0 0 3px;font-size:19px;font-weight:560;color:#eef6ff}
+.function-example .example-note{font-size:14px;color:#b6cbdd;margin:0 0 12px;line-height:1.4}
+.function-chapter .function-example .code{min-height:0;font-size:clamp(12px,1.14vw,15px);line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.function-chapter .function-example .line{padding:2px 5px;border-left-width:2px}
+.function-chapter .function-stage{display:block;height:auto;min-height:0;margin-top:12px}
+.function-chapter .function-stage .visualpane{min-height:225px;height:250px}
+.function-chapter .function-stage .visual{min-height:135px;height:154px;flex:1}
+.function-chapter .function-stage .caption{min-height:56px;font-size:17px}
+@media(max-width:900px){.function-chapter .function-examples{grid-template-columns:1fr}.function-chapter .function-example .code{font-size:16px}}
+</style><style>
+.concept-comparison .concept-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.concept-comparison .concept-card{background:#10263b;border:1px solid #376079;border-radius:16px;padding:24px;min-width:0}
+.concept-comparison h3{font-size:clamp(20px,2vw,24px);font-weight:560;margin:5px 0 9px;color:#ecf6ff}
+.concept-comparison .concept-number{color:#4ae3ca;font:600 14px ui-monospace,monospace;letter-spacing:.12em}
+.concept-comparison p{color:#d0deec;font-size:18px;line-height:1.55}
+.concept-comparison pre{background:#081827;border:1px solid #31546b;border-radius:11px;padding:16px;overflow-x:auto;margin-top:17px;color:#f2f7ff;font:16px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}
+.concept-comparison .code-note{color:#9caec3}
+.concept-summary{padding:26px;background:#102b3b;border:1px solid #3a837f;border-radius:16px}
+.concept-summary h3{margin:0 0 16px}
+.structure-diagram{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.structure-outer{min-width:280px;max-width:420px;flex:1;border:2px solid #48d6c4;background:#103d48;border-radius:13px;padding:17px 18px;color:#ecffff;font-size:18px}
+.structure-module{border:1px solid #6aaad2;background:#17364e;border-radius:10px;margin-top:12px;padding:15px 18px}
+.structure-function{border:1px solid #d9ba76;background:#3b3840;border-radius:8px;margin-top:10px;padding:11px 14px;color:#fff}
+.structure-function span{font-family:ui-monospace,monospace;color:#fce2aa;margin-left:10px}
+.concept-summary .concept-tip{border-left:3px solid #4ae3ca;padding-left:16px;margin-top:22px;font-size:17px}
+.concept-summary code{color:#9bf3e6}
+@media(max-width:700px){.concept-comparison .concept-cards{grid-template-columns:1fr}.concept-comparison .concept-card{padding:18px}.concept-comparison pre{font-size:14px}.concept-summary{padding:18px}}
+</style><style>
+.concept-comparison .ufunc-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,0.85fr);column-gap:28px;align-items:start}
+.concept-comparison .ufunc-card .concept-number,.concept-comparison .ufunc-card h3,.concept-comparison .ufunc-card p{grid-column:1/-1}
+.concept-comparison .ufunc-card pre{grid-column:1;grid-row:4;margin-top:14px;align-self:start}
+.ufunc-flow{grid-column:2;grid-row:4;min-width:0;padding:18px 12px;background:#091c2c;border:1px solid #346c79;border-radius:12px;text-align:center}
+.ufunc-label{color:#c7e8ee;font-size:15px;margin-bottom:15px}
+.ufunc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:340px;margin:0 auto}
+.ufunc-row span{background:#204c65;border:1px solid #67bfd1;border-radius:8px;padding:8px 1px;color:#fff;font-size:18px}
+.ufunc-row.ufunc-arrows span{background:none;border:0;color:#48d6c4;font-size:24px;padding:0}
+.ufunc-row.ufunc-operator span{background:#244464;font-size:14px}
+.ufunc-row.ufunc-results span{background:#165a53;border-color:#56d8bc}
+@media(max-width:900px){.concept-comparison .ufunc-card{display:block}.concept-comparison .ufunc-card pre{margin-bottom:18px}}
+
+/* Topic 09: separate the file hierarchy from the function category. */
+.project-tree{border:1px solid #428a95;background:#0b2032;border-radius:14px;padding:22px;margin:19px 0}
+.tree-package{border:2px solid #48d6c4;background:#123846;border-radius:12px;padding:18px}
+.tree-module{border:1px solid #83bce2;background:#162f48;border-radius:10px;padding:14px;margin:14px 0 0 24px}
+.tree-functions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0 20px}
+.tree-function{border:1px solid #e0bf79;background:#37383e;border-radius:8px;padding:9px 12px;font-family:ui-monospace,monospace;font-size:16px}
+.tree-meta{font-size:14px;color:#abd2dd;font-weight:400;margin-left:8px}
+.function-contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.function-contrast>div{border:1px solid #3a6b82;background:#0c2134;border-radius:12px;padding:18px;min-width:0}
+.function-contrast h4{margin:0 0 8px;font-size:20px;font-weight:550}
+.function-contrast p{margin:0;font-size:16px}
+.function-contrast pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.concept-summary .tree-note{font-size:16px;color:#c7deeb}
+@media(max-width:700px){.function-contrast{grid-template-columns:1fr}.tree-module{margin-left:10px}.tree-functions{margin-left:0}.project-tree{padding:12px}}
+</style></head><body id="top"><header><div class="brand">GCI World <span style="color:#aabbd2">/ Satomi's Office Hours / </span><span>Programming Basics · Code Fundamentals</span></div><a class="nav-top" href="01_programming_concepts.html">← Programming Concepts</a></header><main><section class="intro"><div class="label">PROGRAMMING BASICS · HANDS-ON</div><h1>Code Fundamentals</h1><p>Start with a line of code. Follow the animation. Learn what changes and why.</p><div class="intro-note">New to Python? <a href="01_programming_concepts.html">Start with Programming Concepts ↗</a></div></section><nav aria-label="Jump to topic" class="toc" id="toc"></nav><div id="chapters"></div><section aria-labelledby="building-blocks-title" class="chapter concept-comparison" id="python-building-blocks">
+<div class="label">TOPIC 09 · THE BIG PICTURE</div>
+<h2 id="building-blocks-title">Built-ins, Functions, Modules &amp; Packages</h2>
+<p class="chapter-desc">Start with familiar functions, then see how Python organizes and extends them.</p>
+<div class="concept-cards">
+<article class="concept-card"><span class="concept-number">01</span><h3>Built-in Function</h3><p>A function Python already provides. No import needed.</p><pre><code><span class="code-note"># Use functions available immediately</span>
+print("Hello")
+length = len([10, 20, 30])
+print(length)</code></pre></article>
+<article class="concept-card"><span class="concept-number">02</span><h3>User-defined Function</h3><p>A reusable task you define yourself with <code>def</code>.</p><pre><code><span class="code-note"># Define your own function</span>
+def remainder(x, y):
+    return x % y
+
+print(remainder(7, 3))</code></pre></article>
+<article class="concept-card"><span class="concept-number">03</span><h3>Module</h3><p>A unit of reusable Python code, often one Python file. Import it to access its functions.</p><pre><code><span class="code-note"># Import a standard-library module</span>
+import math
+result = math.sqrt(16)
+print(result)</code></pre></article>
+<article class="concept-card"><span class="concept-number">04</span><h3>Package</h3><p>A way to organize related modules. NumPy is a package.</p><pre><code><span class="code-note"># Import a third-party package</span>
+import numpy as np
+numbers = np.array([4, 9, 16])
+print(numbers)</code></pre></article>
+<article class="concept-card ufunc-card"><span class="concept-number">05</span><h3>Universal Function (ufunc)</h3><p>A special NumPy function that operates element by element on arrays. <code>np.sqrt()</code> is a ufunc.</p><pre><code><span class="code-note"># Apply square root to every array element</span>
+import numpy as np
+numbers = np.array([4, 9, 16])
+results = np.sqrt(numbers)
+print(results)  <span class="code-note"># [2. 3. 4.]</span></code></pre>
+<div aria-label="Visual explanation of element-wise square root" class="ufunc-flow">
+<div class="ufunc-label">Each element passes through sqrt()</div>
+<div class="ufunc-row"><span>4</span><span>9</span><span>16</span></div>
+<div aria-hidden="true" class="ufunc-row ufunc-arrows"><span>↓</span><span>↓</span><span>↓</span></div>
+<div class="ufunc-row ufunc-operator"><span>sqrt()</span><span>sqrt()</span><span>sqrt()</span></div>
+<div aria-hidden="true" class="ufunc-row ufunc-arrows"><span>↓</span><span>↓</span><span>↓</span></div>
+<div class="ufunc-row ufunc-results"><span>2</span><span>3</span><span>4</span></div>
+</div>
+</article>
+</div>
+<div aria-label="How packages, modules, and functions fit together" class="concept-summary">
+<h3>How do packages, modules, and functions fit together?</h3>
+<p>Think of a package as a folder, a module as a Python file, and a function as a reusable task defined inside a module.</p>
+<div aria-label="my_package folder contains calculator.py and statistics.py modules. calculator.py defines add and subtract; statistics.py defines average and maximum. These are ordinary user-defined functions, not NumPy universal functions." class="project-tree" role="img">
+<div class="tree-package">📁 my_package/ <span class="tree-meta">PACKAGE · folder</span>
+<div class="tree-module">📄 calculator.py <span class="tree-meta">MODULE · Python file</span>
+<div class="tree-functions"><span class="tree-function">add()</span><span class="tree-function">subtract()</span></div>
+</div>
+<div class="tree-module">📄 statistics.py <span class="tree-meta">MODULE · Python file</span>
+<div class="tree-functions"><span class="tree-function">average()</span><span class="tree-function">maximum()</span></div>
+</div>
+</div>
+</div>
+<p class="tree-note">A package can contain modules, and each module can define functions. Some packages also contain subpackages. The functions shown above are ordinary user-defined functions.</p>
+<h3>Is add() a ufunc?</h3>
+<p>No. A function's name does not make it a ufunc. <code>calculator.add()</code> is an ordinary function you wrote; <code>np.add()</code> is a NumPy universal function built for element-wise array operations.</p>
+<div class="function-contrast">
+<div><h4>Your own function</h4><p>User-defined function in <code>calculator.py</code></p><pre><code>def add(x, y):
+    return x + y
+
+print(add(2, 3))  <span class="code-note"># 5</span></code></pre></div>
+<div><h4>NumPy ufunc</h4><p>NumPy's <code>np.add()</code> applies addition element by element.</p><pre><code>import numpy as np
+x = np.array([1, 2, 3])
+y = np.array([4, 5, 6])
+print(np.add(x, y))
+<span class="code-note"># [5 7 9]</span></code></pre></div>
+</div>
+<p class="tree-note">Your own <code>add()</code> could also accept NumPy arrays, but that would not turn it into a ufunc. A ufunc is a special NumPy function, not another level in the package → module → function hierarchy.</p>
+<p class="concept-tip">Built-in functions such as <code>print()</code> and <code>len()</code> need no import. Standard-library functions such as <code>math.sqrt()</code> usually require an import. NumPy's <code>np.add()</code> is a ufunc.</p>
+</div>
+<a class="back" href="#toc">↑ Back to topics</a>
+</section><section class="next-learning"><div class="label">WHAT COMES NEXT</div><h2>From Python to Data Science</h2><p>You have seen the core Python building blocks. Next, use them to work with data in the scheduled Python for Data Science and NumPy sessions.</p><a href="01_programming_concepts.html">← Review Programming Concepts</a><a href="03_numpy_basics.html" style="display:inline-block;margin-left:14px;margin-top:10px">Next: NumPy Basics →</a></section></main><footer>© 2026 Satomi Sugiyama. All rights reserved.</footer><script>const b=(name,value,active=false)=>`<div class="box ${active?'active':''}"><span class="small">${name}</span><span class="value">${value}</span></div>`;
+const cells=(arr,sel=-1,indices=true)=>`<div class="cells">${arr.map((v,i)=>`<div class="cell ${i===sel||Array.isArray(sel)&&sel.includes(i)?'active':''}" ${indices?`data-i="${i}"`:''}>${v}</div>`).join('')}</div>`;
+const row=(...x)=>`<div class="visual-inner">${x.join('')}</div>`;
+const functionPractice=`<div class="function-practice"><h3>Try it: Find the remainder</h3><p>Change the numbers without rewriting the function. The % operator returns the remainder after division.</p><div class="practice-fields"><label>Number<input id="practice-number" type="number" min="0" step="1" value="7" aria-label="Number"></label><label>Divisor<input id="practice-divisor" type="number" min="1" step="1" value="3" aria-label="Divisor"></label><button id="practice-run" type="button">Calculate →</button></div><div id="practice-output" class="practice-output" aria-live="polite">7 % 3 = 1</div><p style="font-size:14px">This browser demo simulates the Python example. Use non-negative whole numbers and a positive divisor.</p></div>`;
+
+const ifExtra=`<aside class="if-extra" aria-label="Additional if statement example">
+<h3>Another example: Check for equality</h3>
+<p>The <code>==</code> operator checks whether two values are equal. It is different from <code>=</code>, which assigns a value.</p>
+<pre><code>x = 10  <span class="comment"># Assign a value to x</span>
+if x == 10:  <span class="comment"># Check if x equals 10</span>
+    print("Equal")
+else:
+    print("Not equal")</code></pre>
+<p class="tip">Try changing x to 5. Which branch will run?</p>
+</aside>`;
+const descriptions=['Give information a name, then update it.', 'Explore numbers, text, and true/false values.', 'Calculate with Python: arithmetic, remainders, and powers.', 'Keep multiple values in one ordered collection.', 'Select a section of a list using indices.', 'Run different code depending on a condition.', 'Repeat a task and keep a running total.', 'Use a function to reuse the % remainder calculation with new inputs.'];
+const scenes=[
+{title:'Variables',code:['x = 1  # Store the value 1','x = x + 2  # Add 2 to x','print(x)  # Show the result'],steps:[{line:0,txt:'Put 1 into the box named x.',v:()=>row(b('x','1',true))},{line:1,txt:'Calculate 1 + 2.',v:()=>row(b('x','1'),'<span class="arrow">→</span>','<span class="math">1 + 2 = 3</span>')},{line:1,txt:'Replace the value of x with 3.',v:()=>row(b('x','3',true))},{line:2,txt:'Print the current value: 3.',v:()=>row(b('x','3'),'<span class="arrow">→</span>',b('OUTPUT','3',true))}]},
+{title:'Data Types',code:['num = 1  # Integer: whole number','num = 1.0  # Float: decimal number','string = "Python"  # Text','yes = True  # Boolean: True or False'],steps:[{line:0,txt:'An integer is a whole number.',v:()=>row(b('int','1',true))},{line:1,txt:'A float can have a decimal point.',v:()=>row(b('float','1.0',true))},{line:2,txt:'A string stores text.',v:()=>row(b('str','"Python"',true))},{line:3,txt:'A boolean is True or False.',v:()=>row(b('bool','True',true))}]},
+{title:'Python Arithmetic',code:['print(7 + 3)  # Addition','print(7 - 3)  # Subtraction','print(7 * 3)  # Multiplication','print(7 / 2)  # Division','print(7 // 2)  # Floor division','print(7 % 2)  # Remainder','print(2 ** 3)  # Exponentiation'],steps:[
+{line:0,txt:'Addition: 7 plus 3 equals 10.',v:()=>row(b('7 + 3','10',true))},
+{line:1,txt:'Subtraction: 7 minus 3 equals 4.',v:()=>row(b('7 − 3','4',true))},
+{line:2,txt:'Multiplication uses * (an asterisk).',v:()=>row(b('7 × 3','21',true))},
+{line:3,txt:'Regular division uses / and returns 3.5.',v:()=>row(b('7 ÷ 2','3.5',true))},
+{line:4,txt:'Floor division // rounds down to 3 for positive values.',v:()=>row(b('7 ÷ 2','3'),'<span class="small">floor division</span>')},
+{line:5,txt:'The % operator gives the remainder: 1.',v:()=>row(b('7 = 2 × 3 + 1','remainder 1',true))},
+{line:6,txt:'Exponentiation uses **: 2 cubed equals 8.',v:()=>row(b('2 × 2 × 2','8',true))}
+]},
+{title:'Lists',code:["menu = ['Salad', 'Soup', 'Steak', 'Cake']  # Create a list",'print(menu[1])  # Access an item by index','print(menu[4 - 2])  # Use an expression as an index','print(menu[-1])  # Access the last item'],steps:[{line:0,txt:'A list holds multiple values in order. Its indices start at 0.',v:()=>row(cells(['Salad','Soup','Steak','Cake']))},{line:1,txt:'Index 1 selects the second item: Soup.',v:()=>row(cells(['Salad','Soup','Steak','Cake'],1))},{line:2,txt:'Python calculates the expression inside [ ] first: 4 - 2 = 2.',v:()=>row(b('INDEX','4 − 2 = 2',true))},{line:2,txt:'menu[2] selects the third item: Steak.',v:()=>row(cells(['Salad','Soup','Steak','Cake'],2))},{line:3,txt:'Index -1 selects the last item: Cake.',v:()=>row(cells(['Salad','Soup','Steak','Cake'],3))}]},
+{title:'Slicing',code:['numbers = [10, 20, 30, 40, 50]  # Create a list','print(numbers[0:2])  # Get first two items'],steps:[{line:0,txt:'Python starts counting from index 0.',v:()=>row(cells([10,20,30,40,50]))},{line:1,txt:'Select index 0 up to, but not including, index 2.',v:()=>row(cells([10,20,30,40,50],[0,1]))},{line:1,txt:'The result contains 10 and 20.',v:()=>row(cells([10,20],-1,false))}]},
+{title:'If Statements',code:['x = 10  # Set the value','if x < 0:  # Check the condition','    print("Negative")  # If True','else:  # If False','    print("Not negative")  # Show result'],steps:[{line:0,txt:'Start with x = 10.',v:()=>row(b('x','10',true))},{line:1,txt:'Is 10 less than 0? No.',v:()=>row(b('10 < 0','False',true))},{line:3,txt:'Follow the else branch.',v:()=>row(b('PATH','else',true))},{line:4,txt:'Print “Not negative”.',v:()=>row(b('OUTPUT','Not negative',true))}]},
+{title:'For Loops',code:['numbers = [1, 2, 3, 4, 5]  # Values to add','total = 0  # Start at zero','for n in numbers:  # Visit each number','    total = total + n  # Update total','print(total)  # Show final total'],steps:[{line:1,txt:'Begin with a total of 0.',v:()=>row(b('TOTAL','0',true))},...[1,2,3,4,5].map((n,i)=>({line:3,txt:`Take ${n} from the list. New total: ${n*(n+1)/2}.`,v:()=>row(cells([1,2,3,4,5],i),'<span class="arrow">→</span>',b('TOTAL',n*(n+1)/2,true))})),{line:4,txt:'Print the final total: 15.',v:()=>row(b('OUTPUT','15',true))}]},
+{title:'Functions',
+codeVariants:[
+ ['print(7 % 3)  # Directly print the remainder'],
+ ['def remainder(x, y):  # Define a reusable function','    return x % y  # Return the remainder','','result = remainder(7, 3)  # Save the returned value','print(result)  # Display the result'],
+ ['def remainder(x, y):  # Reuse the same function','    return x % y  # Calculate the remainder','','number = int(input("Enter a number: "))  # Read a whole number','divisor = int(input("Enter a divisor: "))  # Divisor must not be zero','result = remainder(number, divisor)  # Call the function','print(result)  # Display the remainder']
+],
+steps:[
+ {phase:0,line:0,txt:'Without a function, 7 % 3 directly prints the remainder: 1.',v:()=>row(b('7 ÷ 3','2 remainder 1',true))},
+ {phase:1,line:0,txt:'Define remainder(x, y) so the same operation can be reused.',v:()=>row(b('FUNCTION','remainder(x, y)',true))},
+ {phase:1,line:3,txt:'Pass 7 and 3 into the function as x and y.',v:()=>row(b('x','7'),b('y','3'))},
+ {phase:1,line:1,txt:'Inside the function, calculate 7 % 3. Three fits into seven twice, with one left over.',v:()=>row(b('7 = 3 × 2 + 1','remainder 1',true))},
+ {phase:1,line:3,txt:'Return 1 and store it in the variable result.',v:()=>row(b('RETURN','1'),'<span class="arrow">→</span>',b('result','1',true))},
+ {phase:1,line:4,txt:'Print the saved result. Both approaches output 1.',v:()=>row(b('result','1'),'<span class="arrow">→</span>',b('OUTPUT','1',true))},
+ {phase:2,line:3,txt:'input() reads keyboard input as text; int() converts it to a whole number.',v:()=>row(b('KEYBOARD','7',true),'<span class="arrow">→</span>',b('number','7'))},
+ {phase:2,line:4,txt:'Enter a divisor such as 3. Do not enter zero.',v:()=>row(b('KEYBOARD','3',true),'<span class="arrow">→</span>',b('divisor','3'))},
+ {phase:2,line:5,txt:'Call the same function with the numbers supplied by the user.',v:()=>row(b('number','7'),b('divisor','3'),'<span class="arrow">→</span>',b('remainder()','1',true))},
+ {phase:2,line:6,txt:'Print the remainder. Try different numbers in the interactive example below!',v:()=>row(b('OUTPUT','1',true))}
+]}
+
+];
+
+const $=id=>document.getElementById(id);const stepIndex=scenes.map(()=>0);const timers=scenes.map(()=>null);
+function formatCode(line){const i=line.indexOf('  #');return i<0?escapeHTML(line):escapeHTML(line.slice(0,i))+'<span class="comment">'+escapeHTML(line.slice(i))+'</span>'}
+function escapeHTML(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function stop(i){if(timers[i])clearInterval(timers[i]);timers[i]=null;document.querySelector(`#chapter-${i} .play`).textContent='▶ Play'}
+function render(i){const s=scenes[i],a=s.steps[stepIndex[i]],w=$('chapter-'+i);if(s.codeVariants){w.querySelectorAll('.function-example').forEach((block,phase)=>{block.classList.toggle('selected',phase===a.phase);block.querySelector('.code').innerHTML=s.codeVariants[phase].map((l,k)=>`<div class="line ${phase===a.phase&&k===a.line?'active':''}">${formatCode(l)}</div>`).join('')})}else{w.querySelector('.code').innerHTML=s.code.map((l,k)=>`<div class="line ${k===a.line?'active':''}">${formatCode(l)}</div>`).join('')}w.querySelector('.visual').innerHTML=a.v();w.querySelector('.caption').textContent=a.txt;w.querySelector('.progress').textContent='Step '+(stepIndex[i]+1)+' / '+s.steps.length;w.querySelector('.backstep').disabled=stepIndex[i]===0;w.querySelector('.nextstep').disabled=stepIndex[i]===s.steps.length-1}
+scenes.forEach((s,i)=>{$('toc').insertAdjacentHTML('beforeend',`<a href="#chapter-${i}">${String(i+1).padStart(2,'0')} ${s.title}</a>`);$('chapters').insertAdjacentHTML('beforeend',`<section class="chapter ${s.title==='For Loops'?'loop-chapter':s.title==='Functions'?'function-chapter':''}" id="chapter-${i}"><div class="label">TOPIC ${String(i+1).padStart(2,'0')}</div><h2>${s.title}</h2><p class="chapter-desc">${descriptions[i]}</p>${s.codeVariants?`<div class="label">THREE WAYS TO CALCULATE A REMAINDER</div><div class="function-examples">${["01 · Direct calculation","02 · Reusable function","03 · Keyboard input"].map((title,j)=>`<div class="function-example" data-phase="${j}"><h3>${title}</h3><p class="example-note">${["Calculate directly with %.","Save a function result in a variable.","Reuse the function with user input."][j]}</p><div class="code"></div></div>`).join('')}</div><div class="stage function-stage"><div class="pane visualpane"><div class="label">VISUAL EXECUTION</div><div class="visual"></div><div class="caption" aria-live="polite"></div></div></div>`:`<div class="stage"><div class="pane codepane"><div class="label">PYTHON CODE</div><div class="code"></div></div><div class="pane visualpane"><div class="label">VISUAL EXECUTION</div><div class="visual"></div><div class="caption" aria-live="polite"></div></div></div>`}<div class="controls"><span class="progress"></span><button class="backstep" type="button">← Back</button><button class="play" type="button">▶ Play</button><button class="nextstep" type="button">Next →</button></div>${s.title==='If Statements'?ifExtra:''}${s.title==='Functions'?functionPractice:''}<a class="back" href="#top">↑ Back to top</a></section>`);const w=$('chapter-'+i);w.querySelector('.backstep').onclick=()=>{stop(i);stepIndex[i]=Math.max(0,stepIndex[i]-1);render(i)};w.querySelector('.nextstep').onclick=()=>{stop(i);stepIndex[i]=Math.min(s.steps.length-1,stepIndex[i]+1);render(i)};w.querySelector('.play').onclick=()=>{if(timers[i]){stop(i);return}if(stepIndex[i]===s.steps.length-1)stepIndex[i]=0;render(i);w.querySelector('.play').textContent='Ⅱ Pause';timers[i]=setInterval(()=>{if(stepIndex[i]<s.steps.length-1){stepIndex[i]++;render(i)}else stop(i)},2400)};render(i)});
+$('toc').insertAdjacentHTML('beforeend','<a href="#python-building-blocks">09 Python Building Blocks</a>');
+$('practice-run').onclick=()=>{const a=$('practice-number').value.trim(),d=$('practice-divisor').value.trim(),out=$('practice-output');out.classList.remove('error');if(a===''||d===''||!Number.isSafeInteger(Number(a))||!Number.isSafeInteger(Number(d))||Number(a)<0||Number(d)<=0){out.textContent='Enter a non-negative whole number and a positive whole-number divisor (not zero).';out.classList.add('error');return}out.textContent=`${a} % ${d} = ${Number(a)%Number(d)}`};
+</script></body></html>

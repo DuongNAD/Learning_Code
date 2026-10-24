@@ -1,0 +1,148 @@
+/* Deep Tech Palette & Glassmorphism Design Tokens */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+:root {
+  --slidev-theme-bg: #0b0f19;
+  --slidev-theme-surface: #111827;
+  --slidev-theme-card: #1f2937;
+  --slidev-theme-indigo: #6366f1;
+  --slidev-theme-cyan: #06b6d4;
+  --slidev-theme-emerald: #10b981;
+  --slidev-theme-amber: #f59e0b;
+}
+
+/* Scoped slide styling to prevent presenter console bleeding */
+.slidev-layout {
+  background-color: #0b0f19;
+  color: #e2e8f0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  padding: 1.75rem 2.5rem;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.slidev-layout h1, 
+.slidev-layout h2, 
+.slidev-layout h3, 
+.slidev-layout h4 {
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.slidev-layout h1 {
+  margin-bottom: 0.35rem;
+}
+
+.slidev-layout code, 
+.slidev-layout pre,
+.slidev-layout kbd {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.slidev-layout pre {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.slidev-layout .katex .text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+}
+
+/* Glassmorphism card utilities */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card {
+  background: rgba(31, 41, 55, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
+  transition: all 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.12);
+}
+
+.gradient-text-indigo-cyan {
+  background: linear-gradient(135deg, #6366f1 0%, #38bdf8 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-cyan-emerald {
+  background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-emerald-teal {
+  background: linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-amber-rose {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-indigo-pink {
+  background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom scrollbar for code blocks & pre */
+.slidev-layout pre::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.slidev-layout pre::-webkit-scrollbar-track {
+  background: rgba(17, 24, 39, 0.5);
+}
+.slidev-layout pre::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 3px;
+}
+.slidev-layout pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+/* Responsive KaTeX display equation overflow handling */
+.slidev-layout .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  margin: 0.35rem 0 !important;
+}
+
+/* Custom scrollbar utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(17, 24, 39, 0.5);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 2px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+

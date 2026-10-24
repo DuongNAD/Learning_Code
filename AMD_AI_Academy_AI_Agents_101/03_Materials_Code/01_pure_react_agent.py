@@ -135,8 +135,9 @@ class ReActParser:
         ans_match = re.search(r"Final Answer:\s*(.+)", text, re.DOTALL | re.IGNORECASE)
         if ans_match:
             final_ans = ans_match.group(1).strip()
-            thought_match = re.search(r"Thought:\s*(.+?)(?=\nFinal Answer:|$)", text, re.DOTALL | re.IGNORECASE)
-            thought = thought_match.group(1).strip() if thought_match else "Conclusion reached."
+            pat = r"Thought:\s*(.+?)(?=\nFinal Answer:|$)"
+            tm = re.search(pat, text, re.DOTALL | re.IGNORECASE)
+            thought = tm.group(1).strip() if tm else "Conclusion reached."
             return thought, None, None, final_ans
             
         # Extract Thought
@@ -144,7 +145,8 @@ class ReActParser:
         thought = thought_match.group(1).strip() if thought_match else ""
 
         # Extract Action: tool_name[argument] or tool_name(argument)
-        action_bracket = re.search(r"Action:\s*([a-zA-Z0-9_]+)\s*[\[\(](.*?)[\]\)]", text, re.DOTALL | re.IGNORECASE)
+        action_pat = r"Action:\s*([a-zA-Z0-9_]+)\s*[\[\(](.*?)[\]\)]"
+        action_bracket = re.search(action_pat, text, re.DOTALL | re.IGNORECASE)
         if action_bracket:
             tool_name = action_bracket.group(1).strip()
             tool_arg = action_bracket.group(2).strip()
@@ -154,7 +156,8 @@ class ReActParser:
         action_line = re.search(r"Action:\s*([a-zA-Z0-9_]+)", text, re.IGNORECASE)
         if action_line:
             tool_name = action_line.group(1).strip()
-            input_line = re.search(r"Action Input:\s*(.+?)(?=\nObservation:|\nThought:|$)", text, re.DOTALL | re.IGNORECASE)
+            input_pat = r"Action Input:\s*(.+?)(?=\nObservation:|\nThought:|$)"
+            input_line = re.search(input_pat, text, re.DOTALL | re.IGNORECASE)
             tool_arg = input_line.group(1).strip() if input_line else ""
             return thought, tool_name, tool_arg, None
 

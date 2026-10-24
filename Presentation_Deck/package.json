@@ -1,0 +1,30 @@
+{
+  "name": "presentation-deck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified interactive slide presentation system for GCI World 2026 and AI/ML Mastery",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build slides.md --base ./",
+    "build:gci-b0": "slidev build slides-gci-b0.md --base ./ -o dist-gci-b0",
+    "build:gci-b1": "slidev build slides-gci-b1.md --base ./ -o dist-gci-b1",
+    "build:aiml": "slidev build slides-aiml.md --base ./ -o dist-aiml",
+    "test": "node tests/verify_components_unit.mjs && node tests/verify_presentation_deck.mjs",
+    "test:components": "node tests/verify_components_unit.mjs",
+    "test:overflow": "node tests/verify_anti_overflow.mjs",
+    "test:tier1": "node tests/verify_presentation_deck.mjs --tier 1",
+    "test:tier2": "node tests/verify_presentation_deck.mjs --tier 2",
+    "test:tier3": "node tests/verify_presentation_deck.mjs --tier 3",
+    "test:tier4": "node tests/verify_presentation_deck.mjs --tier 4",
+    "test:all": "node tests/verify_presentation_deck.mjs --all-builds"
+  },
+  "devDependencies": {
+    "@iconify-json/carbon": "^1.2.6",
+    "@slidev/cli": "^53.0.0",
+    "@slidev/theme-default": "^0.25.0",
+    "@vueuse/motion": "^2.2.6",
+    "katex": "^0.16.21",
+    "vue": "^3.5.13"
+  }
+}

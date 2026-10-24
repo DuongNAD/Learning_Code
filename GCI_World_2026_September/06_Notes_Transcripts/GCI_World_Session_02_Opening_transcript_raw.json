@@ -1,0 +1,1538 @@
+[
+  {
+    "text": "[music]",
+    "start": 30.785,
+    "duration": 2.02,
+    "timestamp": "00:30"
+  },
+  {
+    "text": "Heat. Heat.",
+    "start": 36.88,
+    "duration": 3.0,
+    "timestamp": "00:36"
+  },
+  {
+    "text": "[music]",
+    "start": 56.33,
+    "duration": 2.02,
+    "timestamp": "00:56"
+  },
+  {
+    "text": ">> [music]",
+    "start": 60.915,
+    "duration": 2.02,
+    "timestamp": "01:00"
+  },
+  {
+    "text": "[music]",
+    "start": 70.085,
+    "duration": 2.02,
+    "timestamp": "01:10"
+  },
+  {
+    "text": ">> Hakiaki, it's time for the GC World",
+    "start": 92.479,
+    "duration": 4.96,
+    "timestamp": "01:32"
+  },
+  {
+    "text": "session 2. Can you do a quick recap?",
+    "start": 94.72,
+    "duration": 5.496,
+    "timestamp": "01:34"
+  },
+  {
+    "text": ">> Oh, it's is it that time already? Good",
+    "start": 97.439,
+    "duration": 4.801,
+    "timestamp": "01:37"
+  },
+  {
+    "text": "[clears throat] morning, good evening,",
+    "start": 100.216,
+    "duration": 3.624,
+    "timestamp": "01:40"
+  },
+  {
+    "text": "uh, good afternoon, wherever you are in",
+    "start": 102.24,
+    "duration": 3.919,
+    "timestamp": "01:42"
+  },
+  {
+    "text": "the world. Welcome back to GCI World.",
+    "start": 103.84,
+    "duration": 4.48,
+    "timestamp": "01:43"
+  },
+  {
+    "text": "I'm Mati, one of your instructors. So,",
+    "start": 106.159,
+    "duration": 4.481,
+    "timestamp": "01:46"
+  },
+  {
+    "text": "session one in one minute. Here we go.",
+    "start": 108.32,
+    "duration": 4.64,
+    "timestamp": "01:48"
+  },
+  {
+    "text": "So, last week we asked one big question.",
+    "start": 110.64,
+    "duration": 4.56,
+    "timestamp": "01:50"
+  },
+  {
+    "text": "Why study data science? Here's the key",
+    "start": 112.96,
+    "duration": 4.64,
+    "timestamp": "01:52"
+  },
+  {
+    "text": "idea. More data doesn't guarantee better",
+    "start": 115.2,
+    "duration": 4.08,
+    "timestamp": "01:55"
+  },
+  {
+    "text": "knowledge. Remember that food truck",
+    "start": 117.6,
+    "duration": 3.68,
+    "timestamp": "01:57"
+  },
+  {
+    "text": "example that we used in the lecture? Um,",
+    "start": 119.28,
+    "duration": 3.68,
+    "timestamp": "01:59"
+  },
+  {
+    "text": "if it sold out all the sandwiches by",
+    "start": 121.28,
+    "duration": 3.519,
+    "timestamp": "02:01"
+  },
+  {
+    "text": "noon, then we it may have missed",
+    "start": 122.96,
+    "duration": 3.839,
+    "timestamp": "02:02"
+  },
+  {
+    "text": "customers. If the last one sold just",
+    "start": 124.799,
+    "duration": 3.68,
+    "timestamp": "02:04"
+  },
+  {
+    "text": "before closing, then the number was just",
+    "start": 126.799,
+    "duration": 4.001,
+    "timestamp": "02:06"
+  },
+  {
+    "text": "about right. So, same number, different",
+    "start": 128.479,
+    "duration": 4.641,
+    "timestamp": "02:08"
+  },
+  {
+    "text": "decision. Data matters when it leads to",
+    "start": 130.8,
+    "duration": 5.36,
+    "timestamp": "02:10"
+  },
+  {
+    "text": "action. So, how do we get from data to",
+    "start": 133.12,
+    "duration": 5.36,
+    "timestamp": "02:13"
+  },
+  {
+    "text": "action? We use the same loop science",
+    "start": 136.16,
+    "duration": 5.52,
+    "timestamp": "02:16"
+  },
+  {
+    "text": "uses. Hypothesize, experiment, analyze,",
+    "start": 138.48,
+    "duration": 5.2,
+    "timestamp": "02:18"
+  },
+  {
+    "text": "revise. I think this is quite important",
+    "start": 141.68,
+    "duration": 3.76,
+    "timestamp": "02:21"
+  },
+  {
+    "text": "because regardless of your major or",
+    "start": 143.68,
+    "duration": 3.52,
+    "timestamp": "02:23"
+  },
+  {
+    "text": "level of understanding, this is",
+    "start": 145.44,
+    "duration": 3.92,
+    "timestamp": "02:25"
+  },
+  {
+    "text": "something that you can use from day one.",
+    "start": 147.2,
+    "duration": 3.679,
+    "timestamp": "02:27"
+  },
+  {
+    "text": "Three keys make it work.",
+    "start": 149.36,
+    "duration": 4.0,
+    "timestamp": "02:29"
+  },
+  {
+    "text": "Hypothesis-driven objectives, actionable",
+    "start": 150.879,
+    "duration": 3.761,
+    "timestamp": "02:30"
+  },
+  {
+    "text": "insights, and methods [music]",
+    "start": 153.36,
+    "duration": 3.599,
+    "timestamp": "02:33"
+  },
+  {
+    "text": "comparison. And AI is going to is going",
+    "start": 154.64,
+    "duration": 4.239,
+    "timestamp": "02:34"
+  },
+  {
+    "text": "to speed up the loop with the importance",
+    "start": 156.959,
+    "duration": 3.92,
+    "timestamp": "02:36"
+  },
+  {
+    "text": "of you asking the right question getting",
+    "start": 158.879,
+    "duration": 4.64,
+    "timestamp": "02:38"
+  },
+  {
+    "text": "more and more important. Then I went",
+    "start": 160.879,
+    "duration": 4.161,
+    "timestamp": "02:40"
+  },
+  {
+    "text": "through the course logistics. I",
+    "start": 163.519,
+    "duration": 3.201,
+    "timestamp": "02:43"
+  },
+  {
+    "text": "explained about the the tools you will",
+    "start": 165.04,
+    "duration": 3.36,
+    "timestamp": "02:45"
+  },
+  {
+    "text": "use throughout throughout the course,",
+    "start": 166.72,
+    "duration": 3.599,
+    "timestamp": "02:46"
+  },
+  {
+    "text": "how to complete this this course and",
+    "start": 168.4,
+    "duration": 3.839,
+    "timestamp": "02:48"
+  },
+  {
+    "text": "also about the assignments. And I hope",
+    "start": 170.319,
+    "duration": 4.481,
+    "timestamp": "02:50"
+  },
+  {
+    "text": "everyone is all clear by now. Has",
+    "start": 172.239,
+    "duration": 4.0,
+    "timestamp": "02:52"
+  },
+  {
+    "text": "everyone completed the checklist and",
+    "start": 174.8,
+    "duration": 3.68,
+    "timestamp": "02:54"
+  },
+  {
+    "text": "also submitted the attendance survey? If",
+    "start": 176.239,
+    "duration": 3.601,
+    "timestamp": "02:56"
+  },
+  {
+    "text": "you haven't, the attendance survey",
+    "start": 178.48,
+    "duration": 4.32,
+    "timestamp": "02:58"
+  },
+  {
+    "text": "closes at October 8th, 11:00 a.m. UTC",
+    "start": 179.84,
+    "duration": 4.8,
+    "timestamp": "02:59"
+  },
+  {
+    "text": "and there's no late submissions, so make",
+    "start": 182.8,
+    "duration": 4.56,
+    "timestamp": "03:02"
+  },
+  {
+    "text": "sure to submit um as soon as possible.",
+    "start": 184.64,
+    "duration": 5.36,
+    "timestamp": "03:04"
+  },
+  {
+    "text": "Now, session two. Today's lectures is",
+    "start": 187.36,
+    "duration": 5.28,
+    "timestamp": "03:07"
+  },
+  {
+    "text": "Shun, one of our TAs of the GCI World",
+    "start": 190.0,
+    "duration": 4.48,
+    "timestamp": "03:10"
+  },
+  {
+    "text": "team. Perhaps some of you remember from",
+    "start": 192.64,
+    "duration": 3.84,
+    "timestamp": "03:12"
+  },
+  {
+    "text": "the information session or orientation",
+    "start": 194.48,
+    "duration": 4.24,
+    "timestamp": "03:14"
+  },
+  {
+    "text": "in August. He also has regular office",
+    "start": 196.48,
+    "duration": 4.96,
+    "timestamp": "03:16"
+  },
+  {
+    "text": "hours on Fridays, 8:00 a.m. UTC. So make",
+    "start": 198.72,
+    "duration": 4.799,
+    "timestamp": "03:18"
+  },
+  {
+    "text": "sure to check the calendar as well. And",
+    "start": 201.44,
+    "duration": 4.24,
+    "timestamp": "03:21"
+  },
+  {
+    "text": "the topic of today is efficient data",
+    "start": 203.519,
+    "duration": 4.881,
+    "timestamp": "03:23"
+  },
+  {
+    "text": "manipulation using NumPy. Why does this",
+    "start": 205.68,
+    "duration": 4.4,
+    "timestamp": "03:25"
+  },
+  {
+    "text": "matter? So let's go back to the food",
+    "start": 208.4,
+    "duration": 3.919,
+    "timestamp": "03:28"
+  },
+  {
+    "text": "truck example again. If it's one truck,",
+    "start": 210.08,
+    "duration": 4.719,
+    "timestamp": "03:30"
+  },
+  {
+    "text": "then the analysis is very simple. Now",
+    "start": 212.319,
+    "duration": 4.48,
+    "timestamp": "03:32"
+  },
+  {
+    "text": "imagine food trucks are running around",
+    "start": 214.799,
+    "duration": 4.08,
+    "timestamp": "03:34"
+  },
+  {
+    "text": "the town recording every sale minuteby",
+    "start": 216.799,
+    "duration": 4.0,
+    "timestamp": "03:36"
+  },
+  {
+    "text": "minute for a whole year. Then the",
+    "start": 218.879,
+    "duration": 4.161,
+    "timestamp": "03:38"
+  },
+  {
+    "text": "numbers is like millions of data, right?",
+    "start": 220.799,
+    "duration": 4.961,
+    "timestamp": "03:40"
+  },
+  {
+    "text": "and just writing a plain Python loop is",
+    "start": 223.04,
+    "duration": 4.8,
+    "timestamp": "03:43"
+  },
+  {
+    "text": "going to take forever to run and also",
+    "start": 225.76,
+    "duration": 4.08,
+    "timestamp": "03:45"
+  },
+  {
+    "text": "it's going to take forever to to for you",
+    "start": 227.84,
+    "duration": 5.039,
+    "timestamp": "03:47"
+  },
+  {
+    "text": "to code as well. Num five which is short",
+    "start": 229.84,
+    "duration": 5.039,
+    "timestamp": "03:49"
+  },
+  {
+    "text": "for numerical Python. It stores numbers",
+    "start": 232.879,
+    "duration": 4.08,
+    "timestamp": "03:52"
+  },
+  {
+    "text": "in arrays and this allows you to write",
+    "start": 234.879,
+    "duration": 4.56,
+    "timestamp": "03:54"
+  },
+  {
+    "text": "the code quicker and also the code takes",
+    "start": 236.959,
+    "duration": 4.241,
+    "timestamp": "03:56"
+  },
+  {
+    "text": "less time to run and when your [music]",
+    "start": 239.439,
+    "duration": 3.681,
+    "timestamp": "03:59"
+  },
+  {
+    "text": "analysis runs faster you can go around",
+    "start": 241.2,
+    "duration": 4.319,
+    "timestamp": "04:01"
+  },
+  {
+    "text": "that hypothesized then test anal test",
+    "start": 243.12,
+    "duration": 4.64,
+    "timestamp": "04:03"
+  },
+  {
+    "text": "loop much more faster. Sh will guide you",
+    "start": 245.519,
+    "duration": 4.08,
+    "timestamp": "04:05"
+  },
+  {
+    "text": "through numpy using lecture videos with",
+    "start": 247.76,
+    "duration": 3.759,
+    "timestamp": "04:07"
+  },
+  {
+    "text": "interactive hands-on exercises in",
+    "start": 249.599,
+    "duration": 4.0,
+    "timestamp": "04:09"
+  },
+  {
+    "text": "between. Don't worry, the exercises is",
+    "start": 251.519,
+    "duration": 4.08,
+    "timestamp": "04:11"
+  },
+  {
+    "text": "going to use Google Collab right in your",
+    "start": 253.599,
+    "duration": 3.521,
+    "timestamp": "04:13"
+  },
+  {
+    "text": "browser. So, no need to install",
+    "start": 255.599,
+    "duration": 3.6,
+    "timestamp": "04:15"
+  },
+  {
+    "text": "anything. We'll also take questions in",
+    "start": 257.12,
+    "duration": 3.76,
+    "timestamp": "04:17"
+  },
+  {
+    "text": "between. So, make sure to ask question",
+    "start": 259.199,
+    "duration": 4.0,
+    "timestamp": "04:19"
+  },
+  {
+    "text": "if you have. We also have the homework",
+    "start": 260.88,
+    "duration": 4.319,
+    "timestamp": "04:20"
+  },
+  {
+    "text": "from this week. So, if you if you want",
+    "start": 263.199,
+    "duration": 3.521,
+    "timestamp": "04:23"
+  },
+  {
+    "text": "to know how to do the homework, make",
+    "start": 265.199,
+    "duration": 3.761,
+    "timestamp": "04:25"
+  },
+  {
+    "text": "sure to listen until the end. Right. So",
+    "start": 266.72,
+    "duration": 6.12,
+    "timestamp": "04:26"
+  },
+  {
+    "text": "Shin over to you.",
+    "start": 268.96,
+    "duration": 3.88,
+    "timestamp": "04:28"
+  },
+  {
+    "text": "Hi everyone. Um, welcome back to the ZCI",
+    "start": 282.479,
+    "duration": 6.961,
+    "timestamp": "04:42"
+  },
+  {
+    "text": "world. So today is session two. I'm",
+    "start": 286.4,
+    "duration": 7.84,
+    "timestamp": "04:46"
+  },
+  {
+    "text": "really glad that we have around",
+    "start": 289.44,
+    "duration": 7.36,
+    "timestamp": "04:49"
+  },
+  {
+    "text": "5.6,000",
+    "start": 294.24,
+    "duration": 5.36,
+    "timestamp": "04:54"
+  },
+  {
+    "text": "people. Um yeah so my name is Hun",
+    "start": 296.8,
+    "duration": 7.04,
+    "timestamp": "04:56"
+  },
+  {
+    "text": "Takazawa and as Zaki introduced me I am",
+    "start": 299.6,
+    "duration": 10.0,
+    "timestamp": "04:59"
+  },
+  {
+    "text": "today's instructor and yeah so",
+    "start": 303.84,
+    "duration": 8.799,
+    "timestamp": "05:03"
+  },
+  {
+    "text": "let's get on to the lecture. Um before",
+    "start": 309.6,
+    "duration": 5.92,
+    "timestamp": "05:09"
+  },
+  {
+    "text": "we get into the",
+    "start": 312.639,
+    "duration": 5.921,
+    "timestamp": "05:12"
+  },
+  {
+    "text": "lecture about numpai um I'm going I'm",
+    "start": 315.52,
+    "duration": 6.72,
+    "timestamp": "05:15"
+  },
+  {
+    "text": "going to do a few announcements",
+    "start": 318.56,
+    "duration": 7.04,
+    "timestamp": "05:18"
+  },
+  {
+    "text": "and this is a recap from um last session",
+    "start": 322.24,
+    "duration": 8.0,
+    "timestamp": "05:22"
+  },
+  {
+    "text": "which was session one and here are the",
+    "start": 325.6,
+    "duration": 7.36,
+    "timestamp": "05:25"
+  },
+  {
+    "text": "course tools we using for this course.",
+    "start": 330.24,
+    "duration": 7.84,
+    "timestamp": "05:30"
+  },
+  {
+    "text": "Um so please bookmark these since we",
+    "start": 332.96,
+    "duration": 9.28,
+    "timestamp": "05:32"
+  },
+  {
+    "text": "using um so many times since moment",
+    "start": 338.08,
+    "duration": 8.0,
+    "timestamp": "05:38"
+  },
+  {
+    "text": "campus is for um submitting your all the",
+    "start": 342.24,
+    "duration": 6.959,
+    "timestamp": "05:42"
+  },
+  {
+    "text": "assignments and slack is all the",
+    "start": 346.08,
+    "duration": 6.24,
+    "timestamp": "05:46"
+  },
+  {
+    "text": "announcements is going to be posted and",
+    "start": 349.199,
+    "duration": 6.0,
+    "timestamp": "05:49"
+  },
+  {
+    "text": "student guide and Google drive and so",
+    "start": 352.32,
+    "duration": 4.8,
+    "timestamp": "05:52"
+  },
+  {
+    "text": "on. Yeah.",
+    "start": 355.199,
+    "duration": 6.041,
+    "timestamp": "05:55"
+  },
+  {
+    "text": "So please bookmark it.",
+    "start": 357.12,
+    "duration": 4.12,
+    "timestamp": "05:57"
+  },
+  {
+    "text": "And um in this like community we",
+    "start": 361.919,
+    "duration": 10.961,
+    "timestamp": "06:01"
+  },
+  {
+    "text": "are um seeing quite lots of um post that",
+    "start": 367.68,
+    "duration": 10.48,
+    "timestamp": "06:07"
+  },
+  {
+    "text": "says um let's join the WhatsApp WhatsApp",
+    "start": 372.88,
+    "duration": 9.759,
+    "timestamp": "06:12"
+  },
+  {
+    "text": "um group. Um so we just um please just",
+    "start": 378.16,
+    "duration": 7.599,
+    "timestamp": "06:18"
+  },
+  {
+    "text": "note that we do not have an official",
+    "start": 382.639,
+    "duration": 7.761,
+    "timestamp": "06:22"
+  },
+  {
+    "text": "WhatsApp group and any WhatsApp um group",
+    "start": 385.759,
+    "duration": 9.521,
+    "timestamp": "06:25"
+  },
+  {
+    "text": "seen suck is not our official group.",
+    "start": 390.4,
+    "duration": 7.68,
+    "timestamp": "06:30"
+  },
+  {
+    "text": "Therefore we are not responsible for any",
+    "start": 395.28,
+    "duration": 5.6,
+    "timestamp": "06:35"
+  },
+  {
+    "text": "problems that occurs outside of our",
+    "start": 398.08,
+    "duration": 6.0,
+    "timestamp": "06:38"
+  },
+  {
+    "text": "community. So yeah which is like",
+    "start": 400.88,
+    "duration": 6.319,
+    "timestamp": "06:40"
+  },
+  {
+    "text": "WhatsApp groups. So yeah please be",
+    "start": 404.08,
+    "duration": 5.92,
+    "timestamp": "06:44"
+  },
+  {
+    "text": "careful about it.",
+    "start": 407.199,
+    "duration": 5.521,
+    "timestamp": "06:47"
+  },
+  {
+    "text": "And please change your slack display",
+    "start": 410.0,
+    "duration": 6.96,
+    "timestamp": "06:50"
+  },
+  {
+    "text": "name. Um please make sure to your Slack",
+    "start": 412.72,
+    "duration": 8.16,
+    "timestamp": "06:52"
+  },
+  {
+    "text": "name Slack display name matches to your",
+    "start": 416.96,
+    "duration": 8.239,
+    "timestamp": "06:56"
+  },
+  {
+    "text": "Omen campus account name. Um since we",
+    "start": 420.88,
+    "duration": 7.039,
+    "timestamp": "07:00"
+  },
+  {
+    "text": "cannot um",
+    "start": 425.199,
+    "duration": 6.72,
+    "timestamp": "07:05"
+  },
+  {
+    "text": "pick whether if it's you or not. Um if",
+    "start": 427.919,
+    "duration": 7.041,
+    "timestamp": "07:07"
+  },
+  {
+    "text": "your name doesn't match, you may",
+    "start": 431.919,
+    "duration": 8.241,
+    "timestamp": "07:11"
+  },
+  {
+    "text": "actually lose your results. So um please",
+    "start": 434.96,
+    "duration": 8.519,
+    "timestamp": "07:14"
+  },
+  {
+    "text": "change it.",
+    "start": 440.16,
+    "duration": 3.319,
+    "timestamp": "07:20"
+  },
+  {
+    "text": "Move on.",
+    "start": 444.24,
+    "duration": 7.679,
+    "timestamp": "07:24"
+  },
+  {
+    "text": "And the office hours we are hosting um",
+    "start": 446.8,
+    "duration": 9.839,
+    "timestamp": "07:26"
+  },
+  {
+    "text": "office hours which are aimed",
+    "start": 451.919,
+    "duration": 9.12,
+    "timestamp": "07:31"
+  },
+  {
+    "text": "to help and ask any questions regarding",
+    "start": 456.639,
+    "duration": 7.68,
+    "timestamp": "07:36"
+  },
+  {
+    "text": "the courses or",
+    "start": 461.039,
+    "duration": 8.921,
+    "timestamp": "07:41"
+  },
+  {
+    "text": "etc. And yeah, we are hosting",
+    "start": 464.319,
+    "duration": 5.641,
+    "timestamp": "07:44"
+  },
+  {
+    "text": "from sorry this is not next week.",
+    "start": 470.24,
+    "duration": 4.76,
+    "timestamp": "07:50"
+  },
+  {
+    "text": "Yeah.",
+    "start": 475.36,
+    "duration": 5.2,
+    "timestamp": "07:55"
+  },
+  {
+    "text": "And this is not mandatory just so just",
+    "start": 477.68,
+    "duration": 6.0,
+    "timestamp": "07:57"
+  },
+  {
+    "text": "if you if you have any questions or have",
+    "start": 480.56,
+    "duration": 7.359,
+    "timestamp": "08:00"
+  },
+  {
+    "text": "any if you want any help from our TAs",
+    "start": 483.68,
+    "duration": 8.72,
+    "timestamp": "08:03"
+  },
+  {
+    "text": "you can join anytime. And so yeah",
+    "start": 487.919,
+    "duration": 8.161,
+    "timestamp": "08:07"
+  },
+  {
+    "text": "also um there is an office hours by past",
+    "start": 492.4,
+    "duration": 10.16,
+    "timestamp": "08:12"
+  },
+  {
+    "text": "outstanding student and I believe that",
+    "start": 496.08,
+    "duration": 12.88,
+    "timestamp": "08:16"
+  },
+  {
+    "text": "there are already by few office hours by",
+    "start": 502.56,
+    "duration": 11.8,
+    "timestamp": "08:22"
+  },
+  {
+    "text": "outstanding students. So um the",
+    "start": 508.96,
+    "duration": 5.4,
+    "timestamp": "08:28"
+  },
+  {
+    "text": "in the student guide um you can check",
+    "start": 514.479,
+    "duration": 8.641,
+    "timestamp": "08:34"
+  },
+  {
+    "text": "the schedule for his hours and the",
+    "start": 520.399,
+    "duration": 7.921,
+    "timestamp": "08:40"
+  },
+  {
+    "text": "lecture too. So um please keep your eye",
+    "start": 523.12,
+    "duration": 7.76,
+    "timestamp": "08:43"
+  },
+  {
+    "text": "in it.",
+    "start": 528.32,
+    "duration": 6.16,
+    "timestamp": "08:48"
+  },
+  {
+    "text": "And one more things that um we have",
+    "start": 530.88,
+    "duration": 8.399,
+    "timestamp": "08:50"
+  },
+  {
+    "text": "uploaded a our TA's self- introduction",
+    "start": 534.48,
+    "duration": 8.479,
+    "timestamp": "08:54"
+  },
+  {
+    "text": "slides in the",
+    "start": 539.279,
+    "duration": 5.281,
+    "timestamp": "08:59"
+  },
+  {
+    "text": "oops",
+    "start": 542.959,
+    "duration": 6.32,
+    "timestamp": "09:02"
+  },
+  {
+    "text": "Google drive and this student guide.",
+    "start": 544.56,
+    "duration": 6.48,
+    "timestamp": "09:04"
+  },
+  {
+    "text": "So",
+    "start": 549.279,
+    "duration": 6.801,
+    "timestamp": "09:09"
+  },
+  {
+    "text": "if you are curious about who we are and",
+    "start": 551.04,
+    "duration": 10.08,
+    "timestamp": "09:11"
+  },
+  {
+    "text": "we brought some comments. So yeah,",
+    "start": 556.08,
+    "duration": 8.48,
+    "timestamp": "09:16"
+  },
+  {
+    "text": "please check it out.",
+    "start": 561.12,
+    "duration": 7.56,
+    "timestamp": "09:21"
+  },
+  {
+    "text": "Let's go back to the slides.",
+    "start": 564.56,
+    "duration": 4.12,
+    "timestamp": "09:24"
+  },
+  {
+    "text": "So um what we've learned what we've",
+    "start": 569.2,
+    "duration": 8.8,
+    "timestamp": "09:29"
+  },
+  {
+    "text": "covered last session session one was um",
+    "start": 572.8,
+    "duration": 10.24,
+    "timestamp": "09:32"
+  },
+  {
+    "text": "starting with uh what is muscle labs and",
+    "start": 578.0,
+    "duration": 9.12,
+    "timestamp": "09:38"
+  },
+  {
+    "text": "what we doing what our program is and we",
+    "start": 583.04,
+    "duration": 8.56,
+    "timestamp": "09:43"
+  },
+  {
+    "text": "had message from professor Matso to",
+    "start": 587.12,
+    "duration": 8.96,
+    "timestamp": "09:47"
+  },
+  {
+    "text": "your um to to everyone and we watched a",
+    "start": 591.6,
+    "duration": 7.44,
+    "timestamp": "09:51"
+  },
+  {
+    "text": "lecture video why we learned data",
+    "start": 596.08,
+    "duration": 5.84,
+    "timestamp": "09:56"
+  },
+  {
+    "text": "science and",
+    "start": 599.04,
+    "duration": 5.6,
+    "timestamp": "09:59"
+  },
+  {
+    "text": "course logistics and so on. So if you",
+    "start": 601.92,
+    "duration": 7.2,
+    "timestamp": "10:01"
+  },
+  {
+    "text": "haven't watched the recordings or or if",
+    "start": 604.64,
+    "duration": 6.72,
+    "timestamp": "10:04"
+  },
+  {
+    "text": "you haven't submitted your attendance",
+    "start": 609.12,
+    "duration": 6.48,
+    "timestamp": "10:09"
+  },
+  {
+    "text": "survey, I recommend you to do so.",
+    "start": 611.36,
+    "duration": 7.919,
+    "timestamp": "10:11"
+  },
+  {
+    "text": "So let's kick off today's session. Um",
+    "start": 615.6,
+    "duration": 6.56,
+    "timestamp": "10:15"
+  },
+  {
+    "text": "again my name is Shun Takazawa and I am",
+    "start": 619.279,
+    "duration": 6.081,
+    "timestamp": "10:19"
+  },
+  {
+    "text": "a student in New Zealand living living",
+    "start": 622.16,
+    "duration": 5.679,
+    "timestamp": "10:22"
+  },
+  {
+    "text": "in New Zealand and I joined Matsol lab",
+    "start": 625.36,
+    "duration": 7.52,
+    "timestamp": "10:25"
+  },
+  {
+    "text": "in the end of 2024 and I also um took",
+    "start": 627.839,
+    "duration": 8.0,
+    "timestamp": "10:27"
+  },
+  {
+    "text": "the GCI course in Japan",
+    "start": 632.88,
+    "duration": 7.6,
+    "timestamp": "10:32"
+  },
+  {
+    "text": "nearly 2024 and got a certification like",
+    "start": 635.839,
+    "duration": 7.921,
+    "timestamp": "10:35"
+  },
+  {
+    "text": "this which is in a Japanese version but",
+    "start": 640.48,
+    "duration": 7.919,
+    "timestamp": "10:40"
+  },
+  {
+    "text": "yeah and my hobby is playing cello And",
+    "start": 643.76,
+    "duration": 7.639,
+    "timestamp": "10:43"
+  },
+  {
+    "text": "yeah,",
+    "start": 648.399,
+    "duration": 3.0,
+    "timestamp": "10:48"
+  },
+  {
+    "text": "so today's lecture is about efficient",
+    "start": 652.56,
+    "duration": 6.32,
+    "timestamp": "10:52"
+  },
+  {
+    "text": "data manipulation using numpy",
+    "start": 655.2,
+    "duration": 6.879,
+    "timestamp": "10:55"
+  },
+  {
+    "text": "and our schedule is",
+    "start": 658.88,
+    "duration": 7.68,
+    "timestamp": "10:58"
+  },
+  {
+    "text": "done in here. But um yeah, so next we",
+    "start": 662.079,
+    "duration": 7.841,
+    "timestamp": "11:02"
+  },
+  {
+    "text": "are going to watch a lecture video. But",
+    "start": 666.56,
+    "duration": 6.959,
+    "timestamp": "11:06"
+  },
+  {
+    "text": "um I'm planning to",
+    "start": 669.92,
+    "duration": 6.72,
+    "timestamp": "11:09"
+  },
+  {
+    "text": "be coming back in every like 5 minutes",
+    "start": 673.519,
+    "duration": 7.681,
+    "timestamp": "11:13"
+  },
+  {
+    "text": "to do a quick hands-on exercise. So um",
+    "start": 676.64,
+    "duration": 8.639,
+    "timestamp": "11:16"
+  },
+  {
+    "text": "please stay tuned and stay m from your",
+    "start": 681.2,
+    "duration": 5.68,
+    "timestamp": "11:21"
+  },
+  {
+    "text": "desk.",
+    "start": 685.279,
+    "duration": 4.321,
+    "timestamp": "11:25"
+  },
+  {
+    "text": "So yeah,",
+    "start": 686.88,
+    "duration": 6.8,
+    "timestamp": "11:26"
+  },
+  {
+    "text": "this is the course road maps and we are",
+    "start": 689.6,
+    "duration": 7.56,
+    "timestamp": "11:29"
+  },
+  {
+    "text": "in the second.",
+    "start": 693.68,
+    "duration": 3.48,
+    "timestamp": "11:33"
+  },
+  {
+    "text": "Yeah. So um today's overview is firstly",
+    "start": 699.12,
+    "duration": 8.88,
+    "timestamp": "11:39"
+  },
+  {
+    "text": "what is numpy and what is a python",
+    "start": 703.839,
+    "duration": 8.081,
+    "timestamp": "11:43"
+  },
+  {
+    "text": "library and what is numpy going to cover",
+    "start": 708.0,
+    "duration": 6.64,
+    "timestamp": "11:48"
+  },
+  {
+    "text": "and numpy functions such as data",
+    "start": 711.92,
+    "duration": 5.84,
+    "timestamp": "11:51"
+  },
+  {
+    "text": "manipulation using 1D arrays and 2D",
+    "start": 714.64,
+    "duration": 8.319,
+    "timestamp": "11:54"
+  },
+  {
+    "text": "arrays. So there is keywords universal",
+    "start": 717.76,
+    "duration": 8.56,
+    "timestamp": "11:57"
+  },
+  {
+    "text": "function broadcasting indexing slicing",
+    "start": 722.959,
+    "duration": 5.281,
+    "timestamp": "12:02"
+  },
+  {
+    "text": "access",
+    "start": 726.32,
+    "duration": 4.639,
+    "timestamp": "12:06"
+  },
+  {
+    "text": "and so on.",
+    "start": 728.24,
+    "duration": 6.56,
+    "timestamp": "12:08"
+  },
+  {
+    "text": "So um today's materials",
+    "start": 730.959,
+    "duration": 9.0,
+    "timestamp": "12:10"
+  },
+  {
+    "text": "is in the Google drive.",
+    "start": 734.8,
+    "duration": 5.159,
+    "timestamp": "12:14"
+  },
+  {
+    "text": "You can",
+    "start": 740.16,
+    "duration": 5.28,
+    "timestamp": "12:20"
+  },
+  {
+    "text": "go to the number three",
+    "start": 742.16,
+    "duration": 6.679,
+    "timestamp": "12:22"
+  },
+  {
+    "text": "picture materials",
+    "start": 745.44,
+    "duration": 3.399,
+    "timestamp": "12:25"
+  },
+  {
+    "text": "session two.",
+    "start": 749.12,
+    "duration": 3.719,
+    "timestamp": "12:29"
+  },
+  {
+    "text": "Yeah. And please",
+    "start": 753.839,
+    "duration": 6.161,
+    "timestamp": "12:33"
+  },
+  {
+    "text": "I recommend you to open the notebook.",
+    "start": 756.88,
+    "duration": 6.68,
+    "timestamp": "12:36"
+  },
+  {
+    "text": "The second one",
+    "start": 760.0,
+    "duration": 3.56,
+    "timestamp": "12:40"
+  },
+  {
+    "text": "we will be using this notebook for the",
+    "start": 764.48,
+    "duration": 5.52,
+    "timestamp": "12:44"
+  },
+  {
+    "text": "exercise. So um recommend you to open",
+    "start": 767.04,
+    "duration": 5.96,
+    "timestamp": "12:47"
+  },
+  {
+    "text": "this",
+    "start": 770.0,
+    "duration": 3.0,
+    "timestamp": "12:50"
+  },
+  {
+    "text": "and for those who are new to Google",
+    "start": 773.44,
+    "duration": 8.639,
+    "timestamp": "12:53"
+  },
+  {
+    "text": "Collab I believe that a lot of you",
+    "start": 777.76,
+    "duration": 7.6,
+    "timestamp": "12:57"
+  },
+  {
+    "text": "may and [snorts]",
+    "start": 782.079,
+    "duration": 8.0,
+    "timestamp": "13:02"
+  },
+  {
+    "text": "it's keeping long time but um",
+    "start": 785.36,
+    "duration": 7.36,
+    "timestamp": "13:05"
+  },
+  {
+    "text": "you I think you need to do a little",
+    "start": 790.079,
+    "duration": 7.121,
+    "timestamp": "13:10"
+  },
+  {
+    "text": "little a little um process there. Um so",
+    "start": 792.72,
+    "duration": 8.0,
+    "timestamp": "13:12"
+  },
+  {
+    "text": "if you're first time using collab if you",
+    "start": 797.2,
+    "duration": 6.24,
+    "timestamp": "13:17"
+  },
+  {
+    "text": "doubleclick that",
+    "start": 800.72,
+    "duration": 6.96,
+    "timestamp": "13:20"
+  },
+  {
+    "text": "link in the Google drive um you need to",
+    "start": 803.44,
+    "duration": 6.0,
+    "timestamp": "13:23"
+  },
+  {
+    "text": "um",
+    "start": 807.68,
+    "duration": 5.279,
+    "timestamp": "13:27"
+  },
+  {
+    "text": "click like a connect more apps open with",
+    "start": 809.44,
+    "duration": 7.519,
+    "timestamp": "13:29"
+  },
+  {
+    "text": "and connect more apps and",
+    "start": 812.959,
+    "duration": 7.041,
+    "timestamp": "13:32"
+  },
+  {
+    "text": "you need to search up collaboratory",
+    "start": 816.959,
+    "duration": 7.12,
+    "timestamp": "13:36"
+  },
+  {
+    "text": "and to click and install the Google",
+    "start": 820.0,
+    "duration": 5.68,
+    "timestamp": "13:40"
+  },
+  {
+    "text": "collab",
+    "start": 824.079,
+    "duration": 7.0,
+    "timestamp": "13:44"
+  },
+  {
+    "text": "to Open the notebook. Oops.",
+    "start": 825.68,
+    "duration": 5.399,
+    "timestamp": "13:45"
+  },
+  {
+    "text": "It's be taking a moment.",
+    "start": 835.2,
+    "duration": 7.36,
+    "timestamp": "13:55"
+  },
+  {
+    "text": "And if you can if you open,",
+    "start": 838.32,
+    "duration": 9.04,
+    "timestamp": "13:58"
+  },
+  {
+    "text": "you should be seeing screen like this.",
+    "start": 842.56,
+    "duration": 9.68,
+    "timestamp": "14:02"
+  },
+  {
+    "text": "And sorry, I'll try to open",
+    "start": 847.36,
+    "duration": 8.44,
+    "timestamp": "14:07"
+  },
+  {
+    "text": "my notebook.",
+    "start": 852.24,
+    "duration": 3.56,
+    "timestamp": "14:12"
+  },
+  {
+    "text": "Um,",
+    "start": 861.6,
+    "duration": 3.0,
+    "timestamp": "14:21"
+  },
+  {
+    "text": "yep.",
+    "start": 866.72,
+    "duration": 3.0,
+    "timestamp": "14:26"
+  },
+  {
+    "text": "just forget about this. Um",
+    "start": 879.519,
+    "duration": 6.88,
+    "timestamp": "14:39"
+  },
+  {
+    "text": "yeah, so this is the notebook",
+    "start": 882.56,
+    "duration": 9.04,
+    "timestamp": "14:42"
+  },
+  {
+    "text": "and just make it bigger. And if you um",
+    "start": 886.399,
+    "duration": 8.481,
+    "timestamp": "14:46"
+  },
+  {
+    "text": "open this notebook um you might actually",
+    "start": 891.6,
+    "duration": 6.72,
+    "timestamp": "14:51"
+  },
+  {
+    "text": "want to copy in your own drive since",
+    "start": 894.88,
+    "duration": 6.319,
+    "timestamp": "14:54"
+  },
+  {
+    "text": "it's I I don't I'm not sure if you you",
+    "start": 898.32,
+    "duration": 5.84,
+    "timestamp": "14:58"
+  },
+  {
+    "text": "need to do this but um you can just um I",
+    "start": 901.199,
+    "duration": 7.2,
+    "timestamp": "15:01"
+  },
+  {
+    "text": "recommend you to click file and save a",
+    "start": 904.16,
+    "duration": 7.119,
+    "timestamp": "15:04"
+  },
+  {
+    "text": "copy in drive so that you can make your",
+    "start": 908.399,
+    "duration": 7.841,
+    "timestamp": "15:08"
+  },
+  {
+    "text": "copy in your own drive and yeah",
+    "start": 911.279,
+    "duration": 7.12,
+    "timestamp": "15:11"
+  },
+  {
+    "text": "so",
+    "start": 916.24,
+    "duration": 5.36,
+    "timestamp": "15:16"
+  },
+  {
+    "text": "without further ado",
+    "start": 918.399,
+    "duration": 3.201,
+    "timestamp": "15:18"
+  },
+  {
+    "text": "I'll move on to the next video. So,",
+    "start": 922.32,
+    "duration": 6.0,
+    "timestamp": "15:22"
+  },
+  {
+    "text": "yeah, I'll come back in around like five",
+    "start": 925.92,
+    "duration": 7.719,
+    "timestamp": "15:25"
+  },
+  {
+    "text": "to six minutes. Yeah.",
+    "start": 928.32,
+    "duration": 5.319,
+    "timestamp": "15:28"
+  }
+]

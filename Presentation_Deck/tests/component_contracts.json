@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Presentation Deck Interactive Component Contracts",
+  "version": "1.0.0",
+  "description": "Authoritative contract specification defining required props, event emissions, reactive features, and interface constraints for custom Vue 3 slide widgets.",
+  "components": {
+    "BroadcastVisualizer": {
+      "name": "BroadcastVisualizer",
+      "description": "Interactive NumPy array broadcasting simulator illustrating virtual dimension expansion and zero-copy RAM strides.",
+      "targetFile": "components/BroadcastVisualizer.vue",
+      "milestone": "M2",
+      "props": {
+        "initialShapeA": {
+          "type": "Array",
+          "required": false,
+          "default": [3, 1],
+          "description": "Initial shape dimensions of operand array A"
+        },
+        "initialShapeB": {
+          "type": "Array",
+          "required": false,
+          "default": [1, 4],
+          "description": "Initial shape dimensions of operand array B"
+        }
+      },
+      "events": [
+        "update:shape",
+        "step",
+        "reset"
+      ],
+      "features": [
+        "virtual-stride-0",
+        "dimension-alignment",
+        "memory-savings-calculator",
+        "step-by-step-trace"
+      ]
+    },
+    "LossCurveExplorer": {
+      "name": "LossCurveExplorer",
+      "description": "Real-time parameter tuner and loss landscape / gradient descent curve explorer.",
+      "targetFile": "components/LossCurveExplorer.vue",
+      "milestone": "M2",
+      "props": {
+        "initialLr": {
+          "type": "Number",
+          "required": false,
+          "default": 0.1,
+          "description": "Initial learning rate hyperparameter"
+        },
+        "steps": {
+          "type": "Number",
+          "required": false,
+          "default": 20,
+          "description": "Number of gradient descent optimization steps"
+        }
+      },
+      "events": [
+        "change:lr",
+        "step",
+        "reset"
+      ],
+      "features": [
+        "interactive-slider",
+        "realtime-graph",
+        "gradient-step-trace",
+        "divergence-warning"
+      ]
+    },
+    "InteractiveQuiz": {
+      "name": "InteractiveQuiz",
+      "description": "Pedagogical knowledge check widget with immediate visual feedback, option selection, and explanation reveal.",
+      "targetFile": "components/InteractiveQuiz.vue",
+      "milestone": "M2",
+      "props": {
+        "question": {
+          "type": "String",
+          "required": true,
+          "description": "The pedagogical question text"
+        },
+        "options": {
+          "type": "Array",
+          "required": true,
+          "description": "List of answer choices"
+        },
+        "answer": {
+          "type": "Number",
+          "required": true,
+          "description": "0-based index of the correct option"
+        },
+        "explanation": {
+          "type": "String",
+          "required": true,
+          "description": "Detailed theoretical explanation revealed upon answering"
+        }
+      },
+      "events": [
+        "select",
+        "complete"
+      ],
+      "features": [
+        "instant-visual-feedback",
+        "score-tracking",
+        "reveal-explanation",
+        "keyboard-accessible"
+      ]
+    },
+    "FoodTruckSimulator": {
+      "name": "FoodTruckSimulator",
+      "description": "Interactive Dark Data and stockout economics simulator calculating opportunity costs and revenue optimization.",
+      "targetFile": "components/FoodTruckSimulator.vue",
+      "milestone": "M2",
+      "props": {
+        "unitPrice": {
+          "type": "Number",
+          "required": false,
+          "default": 5.0,
+          "description": "Retail price per item sold"
+        },
+        "unitCost": {
+          "type": "Number",
+          "required": false,
+          "default": 2.5,
+          "description": "Production or wholesale cost per item"
+        }
+      },
+      "events": [
+        "change:stock",
+        "simulate"
+      ],
+      "features": [
+        "dark-data-stockout",
+        "opportunity-cost-calculator",
+        "demand-slider"
+      ]
+    },
+    "DataFlywheel": {
+      "name": "DataFlywheel",
+      "description": "Interactive AI Moat and Data Flywheel node ring with glowing pulse animations and state transitions.",
+      "targetFile": "components/DataFlywheel.vue",
+      "milestone": "M2",
+      "props": {
+        "activeNode": {
+          "type": "Number",
+          "required": false,
+          "default": 0,
+          "description": "Initially active node in the flywheel ring"
+        },
+        "speed": {
+          "type": "Number",
+          "required": false,
+          "default": 1.0,
+          "description": "Animation cycle speed multiplier"
+        }
+      },
+      "events": [
+        "node-click",
+        "cycle-complete"
+      ],
+      "features": [
+        "interactive-node-ring",
+        "pulsing-animation",
+        "speed-control"
+      ]
+    },
+    "DeepDiveAccordion": {
+      "name": "DeepDiveAccordion",
+      "description": "Smooth expandable mathematical proof accordion for Z-Score standardizations and OLS Normal Equations.",
+      "targetFile": "components/DeepDiveAccordion.vue",
+      "milestone": "M2",
+      "props": {
+        "title": {
+          "type": "String",
+          "required": true,
+          "description": "Title of the collapsible proof or deep-dive section"
+        },
+        "badge": {
+          "type": "String",
+          "required": false,
+          "default": "Deep Dive",
+          "description": "Category badge label displayed on the accordion header"
+        }
+      },
+      "events": [
+        "toggle"
+      ],
+      "features": [
+        "collapsible-proof",
+        "math-rendering",
+        "keyboard-accessible"
+      ]
+    }
+  }
+}

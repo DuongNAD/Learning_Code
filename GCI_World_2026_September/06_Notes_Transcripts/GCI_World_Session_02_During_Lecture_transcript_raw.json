@@ -1,0 +1,7124 @@
+[
+  {
+    "text": "We will begin lecture two on a",
+    "start": 0.32,
+    "duration": 4.6,
+    "timestamp": "00:00"
+  },
+  {
+    "text": "manage your data in Python. Then we will",
+    "start": 25.519,
+    "duration": 5.92,
+    "timestamp": "00:25"
+  },
+  {
+    "text": "look at onedimensional.",
+    "start": 28.8,
+    "duration": 4.48,
+    "timestamp": "00:28"
+  },
+  {
+    "text": ">> Just realized",
+    "start": 31.439,
+    "duration": 3.921,
+    "timestamp": "00:31"
+  },
+  {
+    "text": "that you might",
+    "start": 33.28,
+    "duration": 6.2,
+    "timestamp": "00:33"
+  },
+  {
+    "text": "not hearing the audio.",
+    "start": 35.36,
+    "duration": 4.12,
+    "timestamp": "00:35"
+  },
+  {
+    "text": "Hold on a second. Sorry.",
+    "start": 39.84,
+    "duration": 4.44,
+    "timestamp": "00:39"
+  },
+  {
+    "text": "How about this now?",
+    "start": 49.52,
+    "duration": 4.84,
+    "timestamp": "00:49"
+  },
+  {
+    "text": "I think you can.",
+    "start": 57.199,
+    "duration": 2.961,
+    "timestamp": "00:57"
+  },
+  {
+    "text": ">> We will begin lecture two on efficient",
+    "start": 58.16,
+    "duration": 5.76,
+    "timestamp": "00:58"
+  },
+  {
+    "text": "data manipulation using non-fi.",
+    "start": 60.16,
+    "duration": 5.92,
+    "timestamp": "01:00"
+  },
+  {
+    "text": "Throughout the next three lectures, we",
+    "start": 63.92,
+    "duration": 4.16,
+    "timestamp": "01:03"
+  },
+  {
+    "text": "will look at different types of Python",
+    "start": 66.08,
+    "duration": 4.399,
+    "timestamp": "01:06"
+  },
+  {
+    "text": "libraries that are often used for data",
+    "start": 68.08,
+    "duration": 5.2,
+    "timestamp": "01:08"
+  },
+  {
+    "text": "science. This lecture will specifically",
+    "start": 70.479,
+    "duration": 6.161,
+    "timestamp": "01:10"
+  },
+  {
+    "text": "focus on the NumPy library.",
+    "start": 73.28,
+    "duration": 5.68,
+    "timestamp": "01:13"
+  },
+  {
+    "text": "First, I will introduce how to use NumPy",
+    "start": 76.64,
+    "duration": 5.04,
+    "timestamp": "01:16"
+  },
+  {
+    "text": "to create ND array, a convenient and",
+    "start": 78.96,
+    "duration": 5.12,
+    "timestamp": "01:18"
+  },
+  {
+    "text": "useful way to store and manage your data",
+    "start": 81.68,
+    "duration": 5.2,
+    "timestamp": "01:21"
+  },
+  {
+    "text": "in Python. Then we will look at",
+    "start": 84.08,
+    "duration": 4.719,
+    "timestamp": "01:24"
+  },
+  {
+    "text": "one-dimensional arrays to learn how",
+    "start": 86.88,
+    "duration": 4.559,
+    "timestamp": "01:26"
+  },
+  {
+    "text": "numpy behaves such as universal",
+    "start": 88.799,
+    "duration": 4.64,
+    "timestamp": "01:28"
+  },
+  {
+    "text": "functions that enable elementwise",
+    "start": 91.439,
+    "duration": 4.881,
+    "timestamp": "01:31"
+  },
+  {
+    "text": "calculations without loops, broadcasting",
+    "start": 93.439,
+    "duration": 5.201,
+    "timestamp": "01:33"
+  },
+  {
+    "text": "that allows operations on arrays of",
+    "start": 96.32,
+    "duration": 4.96,
+    "timestamp": "01:36"
+  },
+  {
+    "text": "different shapes, aggregation functions",
+    "start": 98.64,
+    "duration": 5.519,
+    "timestamp": "01:38"
+  },
+  {
+    "text": "to compute core statistics, and indexing",
+    "start": 101.28,
+    "duration": 5.519,
+    "timestamp": "01:41"
+  },
+  {
+    "text": "that helps extracting individual values",
+    "start": 104.159,
+    "duration": 5.121,
+    "timestamp": "01:44"
+  },
+  {
+    "text": "or entire subarrays for quick data",
+    "start": 106.799,
+    "duration": 5.6,
+    "timestamp": "01:46"
+  },
+  {
+    "text": "reorganization or analysis. We will then",
+    "start": 109.28,
+    "duration": 5.92,
+    "timestamp": "01:49"
+  },
+  {
+    "text": "look at the case of 2D arrays. When we",
+    "start": 112.399,
+    "duration": 5.76,
+    "timestamp": "01:52"
+  },
+  {
+    "text": "extend to 2D, we will see how concepts",
+    "start": 115.2,
+    "duration": 6.16,
+    "timestamp": "01:55"
+  },
+  {
+    "text": "such as axis and index specification",
+    "start": 118.159,
+    "duration": 5.441,
+    "timestamp": "01:58"
+  },
+  {
+    "text": "become important.",
+    "start": 121.36,
+    "duration": 5.119,
+    "timestamp": "02:01"
+  },
+  {
+    "text": "This class will focus on working with 1D",
+    "start": 123.6,
+    "duration": 6.879,
+    "timestamp": "02:03"
+  },
+  {
+    "text": "and 2D arrays. We will not explore 3D or",
+    "start": 126.479,
+    "duration": 6.48,
+    "timestamp": "02:06"
+  },
+  {
+    "text": "higher dimensional arrays this time and",
+    "start": 130.479,
+    "duration": 4.641,
+    "timestamp": "02:10"
+  },
+  {
+    "text": "we'll skip more advanced topics like",
+    "start": 132.959,
+    "duration": 4.401,
+    "timestamp": "02:12"
+  },
+  {
+    "text": "defining machine learning models or",
+    "start": 135.12,
+    "duration": 4.479,
+    "timestamp": "02:15"
+  },
+  {
+    "text": "diving deep into linear algebra",
+    "start": 137.36,
+    "duration": 3.84,
+    "timestamp": "02:17"
+  },
+  {
+    "text": "concepts.",
+    "start": 139.599,
+    "duration": 4.401,
+    "timestamp": "02:19"
+  },
+  {
+    "text": "Before we get into Numpy, let's review",
+    "start": 141.2,
+    "duration": 6.24,
+    "timestamp": "02:21"
+  },
+  {
+    "text": "some of the basics of Python grammar.",
+    "start": 144.0,
+    "duration": 6.16,
+    "timestamp": "02:24"
+  },
+  {
+    "text": "First, variables were names that act as",
+    "start": 147.44,
+    "duration": 5.2,
+    "timestamp": "02:27"
+  },
+  {
+    "text": "references to objects or values stored",
+    "start": 150.16,
+    "duration": 4.96,
+    "timestamp": "02:30"
+  },
+  {
+    "text": "in memory. Whatever on the right side of",
+    "start": 152.64,
+    "duration": 4.8,
+    "timestamp": "02:32"
+  },
+  {
+    "text": "the equals sign was stored into whatever",
+    "start": 155.12,
+    "duration": 4.08,
+    "timestamp": "02:35"
+  },
+  {
+    "text": "was written on the left side of the",
+    "start": 157.44,
+    "duration": 4.32,
+    "timestamp": "02:37"
+  },
+  {
+    "text": "sign, which can then be evaluated or",
+    "start": 159.2,
+    "duration": 4.319,
+    "timestamp": "02:39"
+  },
+  {
+    "text": "referenced.",
+    "start": 161.76,
+    "duration": 4.08,
+    "timestamp": "02:41"
+  },
+  {
+    "text": "Operators are symbols to indicate some",
+    "start": 163.519,
+    "duration": 4.241,
+    "timestamp": "02:43"
+  },
+  {
+    "text": "kind of calculation between two",
+    "start": 165.84,
+    "duration": 4.32,
+    "timestamp": "02:45"
+  },
+  {
+    "text": "variables. There are several types of",
+    "start": 167.76,
+    "duration": 4.96,
+    "timestamp": "02:47"
+  },
+  {
+    "text": "operators such as arithmetic operators",
+    "start": 170.16,
+    "duration": 5.52,
+    "timestamp": "02:50"
+  },
+  {
+    "text": "and comparison operators.",
+    "start": 172.72,
+    "duration": 5.12,
+    "timestamp": "02:52"
+  },
+  {
+    "text": "Collections are a type of data structure",
+    "start": 175.68,
+    "duration": 4.559,
+    "timestamp": "02:55"
+  },
+  {
+    "text": "that stores multiple values in some",
+    "start": 177.84,
+    "duration": 4.88,
+    "timestamp": "02:57"
+  },
+  {
+    "text": "organized structure. Depending on the",
+    "start": 180.239,
+    "duration": 5.121,
+    "timestamp": "03:00"
+  },
+  {
+    "text": "structure, it can be categorized into",
+    "start": 182.72,
+    "duration": 5.12,
+    "timestamp": "03:02"
+  },
+  {
+    "text": "ordered management where order of the",
+    "start": 185.36,
+    "duration": 5.36,
+    "timestamp": "03:05"
+  },
+  {
+    "text": "values matter such as lists and tpples",
+    "start": 187.84,
+    "duration": 5.84,
+    "timestamp": "03:07"
+  },
+  {
+    "text": "and keyword management where order does",
+    "start": 190.72,
+    "duration": 4.879,
+    "timestamp": "03:10"
+  },
+  {
+    "text": "not matter.",
+    "start": 193.68,
+    "duration": 4.559,
+    "timestamp": "03:13"
+  },
+  {
+    "text": "In particular, a list is a type of data",
+    "start": 195.599,
+    "duration": 5.441,
+    "timestamp": "03:15"
+  },
+  {
+    "text": "structure that stores multiple values in",
+    "start": 198.239,
+    "duration": 5.761,
+    "timestamp": "03:18"
+  },
+  {
+    "text": "sequential order. Each value is assigned",
+    "start": 201.04,
+    "duration": 5.36,
+    "timestamp": "03:21"
+  },
+  {
+    "text": "an index which indicates where the value",
+    "start": 204.0,
+    "duration": 4.879,
+    "timestamp": "03:24"
+  },
+  {
+    "text": "is stored in that list.",
+    "start": 206.4,
+    "duration": 4.479,
+    "timestamp": "03:26"
+  },
+  {
+    "text": "Two-dimensional lists can also be",
+    "start": 208.879,
+    "duration": 5.121,
+    "timestamp": "03:28"
+  },
+  {
+    "text": "created as lists of lists. Similarly to",
+    "start": 210.879,
+    "duration": 6.241,
+    "timestamp": "03:30"
+  },
+  {
+    "text": "lists, we can access specific values or",
+    "start": 214.0,
+    "duration": 5.84,
+    "timestamp": "03:34"
+  },
+  {
+    "text": "elements by specifying the location",
+    "start": 217.12,
+    "duration": 5.28,
+    "timestamp": "03:37"
+  },
+  {
+    "text": "using a process called indexing or",
+    "start": 219.84,
+    "duration": 4.319,
+    "timestamp": "03:39"
+  },
+  {
+    "text": "slicing.",
+    "start": 222.4,
+    "duration": 4.0,
+    "timestamp": "03:42"
+  },
+  {
+    "text": "Finally, for statements are a type of",
+    "start": 224.159,
+    "duration": 4.561,
+    "timestamp": "03:44"
+  },
+  {
+    "text": "operation used to repeat the same",
+    "start": 226.4,
+    "duration": 5.199,
+    "timestamp": "03:46"
+  },
+  {
+    "text": "process over multiple cases. What we",
+    "start": 228.72,
+    "duration": 5.36,
+    "timestamp": "03:48"
+  },
+  {
+    "text": "loop over can be arbitrary. It can be",
+    "start": 231.599,
+    "duration": 5.041,
+    "timestamp": "03:51"
+  },
+  {
+    "text": "some range, some list-like structure,",
+    "start": 234.08,
+    "duration": 4.64,
+    "timestamp": "03:54"
+  },
+  {
+    "text": "and so on.",
+    "start": 236.64,
+    "duration": 3.76,
+    "timestamp": "03:56"
+  },
+  {
+    "text": "Now, let's start by looking at what",
+    "start": 238.72,
+    "duration": 4.4,
+    "timestamp": "03:58"
+  },
+  {
+    "text": "numpy is for and how to get started with",
+    "start": 240.4,
+    "duration": 6.479,
+    "timestamp": "04:00"
+  },
+  {
+    "text": "it. Data mining is often described as a",
+    "start": 243.12,
+    "duration": 6.72,
+    "timestamp": "04:03"
+  },
+  {
+    "text": "process to discover and extract valuable",
+    "start": 246.879,
+    "duration": 6.401,
+    "timestamp": "04:06"
+  },
+  {
+    "text": "insights from large data sets. Christm",
+    "start": 249.84,
+    "duration": 5.92,
+    "timestamp": "04:09"
+  },
+  {
+    "text": "is a framework which is used for smooth",
+    "start": 253.28,
+    "duration": 4.4,
+    "timestamp": "04:13"
+  },
+  {
+    "text": "transition from understanding the",
+    "start": 255.76,
+    "duration": 4.719,
+    "timestamp": "04:15"
+  },
+  {
+    "text": "business problem and the data itself",
+    "start": 257.68,
+    "duration": 5.6,
+    "timestamp": "04:17"
+  },
+  {
+    "text": "through data preparation and modeling",
+    "start": 260.479,
+    "duration": 5.681,
+    "timestamp": "04:20"
+  },
+  {
+    "text": "all the way to evaluation and expansion",
+    "start": 263.28,
+    "duration": 5.04,
+    "timestamp": "04:23"
+  },
+  {
+    "text": "of our findings.",
+    "start": 266.16,
+    "duration": 4.64,
+    "timestamp": "04:26"
+  },
+  {
+    "text": "The main goal here is to learn basic",
+    "start": 268.32,
+    "duration": 5.599,
+    "timestamp": "04:28"
+  },
+  {
+    "text": "data manipulation using numpy so raw",
+    "start": 270.8,
+    "duration": 5.6,
+    "timestamp": "04:30"
+  },
+  {
+    "text": "data can be transformed into a form that",
+    "start": 273.919,
+    "duration": 4.641,
+    "timestamp": "04:33"
+  },
+  {
+    "text": "is ready for more advanced analyses",
+    "start": 276.4,
+    "duration": 3.92,
+    "timestamp": "04:36"
+  },
+  {
+    "text": "later on.",
+    "start": 278.56,
+    "duration": 4.56,
+    "timestamp": "04:38"
+  },
+  {
+    "text": "NumPy is a Python library suited for",
+    "start": 280.32,
+    "duration": 5.76,
+    "timestamp": "04:40"
+  },
+  {
+    "text": "complex scientific computations. In",
+    "start": 283.12,
+    "duration": 5.12,
+    "timestamp": "04:43"
+  },
+  {
+    "text": "Python, there are many kinds of",
+    "start": 286.08,
+    "duration": 4.96,
+    "timestamp": "04:46"
+  },
+  {
+    "text": "libraries or collections of tools and",
+    "start": 288.24,
+    "duration": 5.12,
+    "timestamp": "04:48"
+  },
+  {
+    "text": "functions that people can use to perform",
+    "start": 291.04,
+    "duration": 4.719,
+    "timestamp": "04:51"
+  },
+  {
+    "text": "common tasks without having to write the",
+    "start": 293.36,
+    "duration": 4.96,
+    "timestamp": "04:53"
+  },
+  {
+    "text": "code from scratch themselves. You can",
+    "start": 295.759,
+    "duration": 4.481,
+    "timestamp": "04:55"
+  },
+  {
+    "text": "choose to use whichever library you want",
+    "start": 298.32,
+    "duration": 4.96,
+    "timestamp": "04:58"
+  },
+  {
+    "text": "to use that best suits the task. Numpy",
+    "start": 300.24,
+    "duration": 5.36,
+    "timestamp": "05:00"
+  },
+  {
+    "text": "is a library for handling large",
+    "start": 303.28,
+    "duration": 5.12,
+    "timestamp": "05:03"
+  },
+  {
+    "text": "multi-dimensional arrays using a data",
+    "start": 305.6,
+    "duration": 6.159,
+    "timestamp": "05:05"
+  },
+  {
+    "text": "structure named numpy.nd array using",
+    "start": 308.4,
+    "duration": 5.76,
+    "timestamp": "05:08"
+  },
+  {
+    "text": "universal functions. It can handle",
+    "start": 311.759,
+    "duration": 5.121,
+    "timestamp": "05:11"
+  },
+  {
+    "text": "intricate calculations without loops.",
+    "start": 314.16,
+    "duration": 5.759,
+    "timestamp": "05:14"
+  },
+  {
+    "text": "Numpy is primarily written in C which",
+    "start": 316.88,
+    "duration": 5.759,
+    "timestamp": "05:16"
+  },
+  {
+    "text": "makes its operations very fast.",
+    "start": 319.919,
+    "duration": 5.681,
+    "timestamp": "05:19"
+  },
+  {
+    "text": "Additionally, NumPy also offers a broad",
+    "start": 322.639,
+    "duration": 4.721,
+    "timestamp": "05:22"
+  },
+  {
+    "text": "range of functions for scientific",
+    "start": 325.6,
+    "duration": 4.56,
+    "timestamp": "05:25"
+  },
+  {
+    "text": "computing. So plenty of tools are at our",
+    "start": 327.36,
+    "duration": 5.2,
+    "timestamp": "05:27"
+  },
+  {
+    "text": "disposal for exploring and analyzing",
+    "start": 330.16,
+    "duration": 5.36,
+    "timestamp": "05:30"
+  },
+  {
+    "text": "data. For example, we can simply write",
+    "start": 332.56,
+    "duration": 6.72,
+    "timestamp": "05:32"
+  },
+  {
+    "text": "some equals a + b to add two arrays,",
+    "start": 335.52,
+    "duration": 5.84,
+    "timestamp": "05:35"
+  },
+  {
+    "text": "which is much quicker than creating a",
+    "start": 339.28,
+    "duration": 5.359,
+    "timestamp": "05:39"
+  },
+  {
+    "text": "new list, looping over every index, and",
+    "start": 341.36,
+    "duration": 6.08,
+    "timestamp": "05:41"
+  },
+  {
+    "text": "appending the results. This simplicity",
+    "start": 344.639,
+    "duration": 4.721,
+    "timestamp": "05:44"
+  },
+  {
+    "text": "means there will be less time to spend",
+    "start": 347.44,
+    "duration": 4.479,
+    "timestamp": "05:47"
+  },
+  {
+    "text": "on repetitive tasks, and more time",
+    "start": 349.36,
+    "duration": 4.8,
+    "timestamp": "05:49"
+  },
+  {
+    "text": "exploring the data.",
+    "start": 351.919,
+    "duration": 4.801,
+    "timestamp": "05:51"
+  },
+  {
+    "text": "Now that we understand what numpy is,",
+    "start": 354.16,
+    "duration": 5.52,
+    "timestamp": "05:54"
+  },
+  {
+    "text": "let's begin using it. As a convention,",
+    "start": 356.72,
+    "duration": 6.16,
+    "timestamp": "05:56"
+  },
+  {
+    "text": "numpy is abbreviated as np, which makes",
+    "start": 359.68,
+    "duration": 6.32,
+    "timestamp": "05:59"
+  },
+  {
+    "text": "the code shorter and easier to read. To",
+    "start": 362.88,
+    "duration": 6.08,
+    "timestamp": "06:02"
+  },
+  {
+    "text": "import numpy into Python script, write",
+    "start": 366.0,
+    "duration": 5.84,
+    "timestamp": "06:06"
+  },
+  {
+    "text": "import numpy as np. Using this",
+    "start": 368.96,
+    "duration": 5.359,
+    "timestamp": "06:08"
+  },
+  {
+    "text": "abbreviation not only saves time when",
+    "start": 371.84,
+    "duration": 4.96,
+    "timestamp": "06:11"
+  },
+  {
+    "text": "typing, but also helps keep the code",
+    "start": 374.319,
+    "duration": 5.041,
+    "timestamp": "06:14"
+  },
+  {
+    "text": "clean and consistent.",
+    "start": 376.8,
+    "duration": 5.6,
+    "timestamp": "06:16"
+  },
+  {
+    "text": "We can use NPI's functions by typing np",
+    "start": 379.36,
+    "duration": 5.76,
+    "timestamp": "06:19"
+  },
+  {
+    "text": "followed by a dot and the function name",
+    "start": 382.4,
+    "duration": 4.639,
+    "timestamp": "06:22"
+  },
+  {
+    "text": "then passing the object we want to",
+    "start": 385.12,
+    "duration": 4.639,
+    "timestamp": "06:25"
+  },
+  {
+    "text": "process inside the parenthesis. For",
+    "start": 387.039,
+    "duration": 5.681,
+    "timestamp": "06:27"
+  },
+  {
+    "text": "example, if we want to create an array,",
+    "start": 389.759,
+    "duration": 8.72,
+    "timestamp": "06:29"
+  },
+  {
+    "text": "simply write array equals np.ray of 568.",
+    "start": 392.72,
+    "duration": 8.319,
+    "timestamp": "06:32"
+  },
+  {
+    "text": "Here array is the function being used",
+    "start": 398.479,
+    "duration": 5.84,
+    "timestamp": "06:38"
+  },
+  {
+    "text": "and 568 is the list converted into a",
+    "start": 401.039,
+    "duration": 6.561,
+    "timestamp": "06:41"
+  },
+  {
+    "text": "numpy array. This straightforward syntax",
+    "start": 404.319,
+    "duration": 5.6,
+    "timestamp": "06:44"
+  },
+  {
+    "text": "allows us to perform a wide range of",
+    "start": 407.6,
+    "duration": 4.879,
+    "timestamp": "06:47"
+  },
+  {
+    "text": "operations on the data easily while",
+    "start": 409.919,
+    "duration": 4.641,
+    "timestamp": "06:49"
+  },
+  {
+    "text": "making the code cleaner and more",
+    "start": 412.479,
+    "duration": 3.761,
+    "timestamp": "06:52"
+  },
+  {
+    "text": "efficient.",
+    "start": 414.56,
+    "duration": 3.199,
+    "timestamp": "06:54"
+  },
+  {
+    "text": "It's important to remember that",
+    "start": 416.24,
+    "duration": 3.359,
+    "timestamp": "06:56"
+  },
+  {
+    "text": "functions are not something you need to",
+    "start": 417.759,
+    "duration": 4.0,
+    "timestamp": "06:57"
+  },
+  {
+    "text": "memorize, but rather something you",
+    "start": 419.599,
+    "duration": 4.641,
+    "timestamp": "06:59"
+  },
+  {
+    "text": "should look up when needed. Any library",
+    "start": 421.759,
+    "duration": 4.72,
+    "timestamp": "07:01"
+  },
+  {
+    "text": "offers a vast array of functions to",
+    "start": 424.24,
+    "duration": 4.88,
+    "timestamp": "07:04"
+  },
+  {
+    "text": "handle various tasks, and trying to",
+    "start": 426.479,
+    "duration": 4.16,
+    "timestamp": "07:06"
+  },
+  {
+    "text": "remember all of them can be",
+    "start": 429.12,
+    "duration": 4.799,
+    "timestamp": "07:09"
+  },
+  {
+    "text": "overwhelming. Instead, focus on",
+    "start": 430.639,
+    "duration": 5.68,
+    "timestamp": "07:10"
+  },
+  {
+    "text": "understanding the core concepts and know",
+    "start": 433.919,
+    "duration": 4.241,
+    "timestamp": "07:13"
+  },
+  {
+    "text": "how to efficiently find the functions",
+    "start": 436.319,
+    "duration": 4.32,
+    "timestamp": "07:16"
+  },
+  {
+    "text": "you require. If there's a particular",
+    "start": 438.16,
+    "duration": 4.8,
+    "timestamp": "07:18"
+  },
+  {
+    "text": "operation you'd like to try, don't",
+    "start": 440.639,
+    "duration": 4.0,
+    "timestamp": "07:20"
+  },
+  {
+    "text": "hesitate to search for it in the",
+    "start": 442.96,
+    "duration": 4.56,
+    "timestamp": "07:22"
+  },
+  {
+    "text": "official documentation or other reliable",
+    "start": 444.639,
+    "duration": 4.801,
+    "timestamp": "07:24"
+  },
+  {
+    "text": "resources.",
+    "start": 447.52,
+    "duration": 4.399,
+    "timestamp": "07:27"
+  },
+  {
+    "text": "Now, let's get into using numpy for 1D",
+    "start": 449.44,
+    "duration": 5.479,
+    "timestamp": "07:29"
+  },
+  {
+    "text": "array.",
+    "start": 451.919,
+    "duration": 3.0,
+    "timestamp": "07:31"
+  },
+  {
+    "text": "I'll just stop",
+    "start": 457.199,
+    "duration": 7.041,
+    "timestamp": "07:37"
+  },
+  {
+    "text": ">> here moment and I think",
+    "start": 459.68,
+    "duration": 8.799,
+    "timestamp": "07:39"
+  },
+  {
+    "text": "lot of you are facing that you cannot",
+    "start": 464.24,
+    "duration": 8.64,
+    "timestamp": "07:44"
+  },
+  {
+    "text": "open this n book right I think yeah I",
+    "start": 468.479,
+    "duration": 7.921,
+    "timestamp": "07:48"
+  },
+  {
+    "text": "wasn't able to open this book too so",
+    "start": 472.88,
+    "duration": 8.56,
+    "timestamp": "07:52"
+  },
+  {
+    "text": "we're just figuring out um this issue at",
+    "start": 476.4,
+    "duration": 7.68,
+    "timestamp": "07:56"
+  },
+  {
+    "text": "the moment so um",
+    "start": 481.44,
+    "duration": 4.8,
+    "timestamp": "08:01"
+  },
+  {
+    "text": "out.",
+    "start": 484.08,
+    "duration": 3.76,
+    "timestamp": "08:04"
+  },
+  {
+    "text": "Yeah. So, I'll just go back to the",
+    "start": 486.24,
+    "duration": 5.76,
+    "timestamp": "08:06"
+  },
+  {
+    "text": "video, but um once that issue",
+    "start": 487.84,
+    "duration": 8.88,
+    "timestamp": "08:07"
+  },
+  {
+    "text": "solves resolved, um I'll move on to the",
+    "start": 492.0,
+    "duration": 8.8,
+    "timestamp": "08:12"
+  },
+  {
+    "text": "hands-on exercise.",
+    "start": 496.72,
+    "duration": 6.64,
+    "timestamp": "08:16"
+  },
+  {
+    "text": "Before we dive into not by arrays, let's",
+    "start": 500.8,
+    "duration": 4.72,
+    "timestamp": "08:20"
+  },
+  {
+    "text": "review Python's built-in data type",
+    "start": 503.36,
+    "duration": 4.88,
+    "timestamp": "08:23"
+  },
+  {
+    "text": "called a list. A list is simply a",
+    "start": 505.52,
+    "duration": 5.119,
+    "timestamp": "08:25"
+  },
+  {
+    "text": "collection of values enclosed in square",
+    "start": 508.24,
+    "duration": 5.52,
+    "timestamp": "08:28"
+  },
+  {
+    "text": "brackets and separated by commas. For",
+    "start": 510.639,
+    "duration": 5.441,
+    "timestamp": "08:30"
+  },
+  {
+    "text": "example, you can create a list like",
+    "start": 513.76,
+    "duration": 7.279,
+    "timestamp": "08:33"
+  },
+  {
+    "text": "this. List A equals 0 1 2 3 4.",
+    "start": 516.08,
+    "duration": 7.28,
+    "timestamp": "08:36"
+  },
+  {
+    "text": "While lists are versatile and easy to",
+    "start": 521.039,
+    "duration": 4.48,
+    "timestamp": "08:41"
+  },
+  {
+    "text": "use, they aren't always the most",
+    "start": 523.36,
+    "duration": 3.76,
+    "timestamp": "08:43"
+  },
+  {
+    "text": "efficient choice for numerical",
+    "start": 525.519,
+    "duration": 4.161,
+    "timestamp": "08:45"
+  },
+  {
+    "text": "computations, especially when dealing",
+    "start": 527.12,
+    "duration": 5.12,
+    "timestamp": "08:47"
+  },
+  {
+    "text": "with large data sets. This is where",
+    "start": 529.68,
+    "duration": 6.48,
+    "timestamp": "08:49"
+  },
+  {
+    "text": "numpy arrays come into play. In numpy,",
+    "start": 532.24,
+    "duration": 5.92,
+    "timestamp": "08:52"
+  },
+  {
+    "text": "arrays are handled using a data",
+    "start": 536.16,
+    "duration": 5.04,
+    "timestamp": "08:56"
+  },
+  {
+    "text": "structure called numpy. Nd array. This",
+    "start": 538.16,
+    "duration": 5.92,
+    "timestamp": "08:58"
+  },
+  {
+    "text": "ND array is similar to a list but is",
+    "start": 541.2,
+    "duration": 6.0,
+    "timestamp": "09:01"
+  },
+  {
+    "text": "optimized for numerical computations and",
+    "start": 544.08,
+    "duration": 5.92,
+    "timestamp": "09:04"
+  },
+  {
+    "text": "offers a lot more functions. To create",
+    "start": 547.2,
+    "duration": 6.319,
+    "timestamp": "09:07"
+  },
+  {
+    "text": "an ND array, use the np.array function",
+    "start": 550.0,
+    "duration": 7.12,
+    "timestamp": "09:10"
+  },
+  {
+    "text": "and pass in a list. For example, we can",
+    "start": 553.519,
+    "duration": 5.921,
+    "timestamp": "09:13"
+  },
+  {
+    "text": "pass the list of from the previous slide",
+    "start": 557.12,
+    "duration": 5.44,
+    "timestamp": "09:17"
+  },
+  {
+    "text": "to define it as an ND array. With this",
+    "start": 559.44,
+    "duration": 6.16,
+    "timestamp": "09:19"
+  },
+  {
+    "text": "ND array, various nonby functions can be",
+    "start": 562.56,
+    "duration": 4.64,
+    "timestamp": "09:22"
+  },
+  {
+    "text": "applied to perform efficient",
+    "start": 565.6,
+    "duration": 4.88,
+    "timestamp": "09:25"
+  },
+  {
+    "text": "computations on the data. Let's take a",
+    "start": 567.2,
+    "duration": 4.96,
+    "timestamp": "09:27"
+  },
+  {
+    "text": "closer look at how lists compare to",
+    "start": 570.48,
+    "duration": 5.039,
+    "timestamp": "09:30"
+  },
+  {
+    "text": "nonpi.nd array. While a list in Python",
+    "start": 572.16,
+    "duration": 5.44,
+    "timestamp": "09:32"
+  },
+  {
+    "text": "is versatile and can store different",
+    "start": 575.519,
+    "duration": 4.88,
+    "timestamp": "09:35"
+  },
+  {
+    "text": "types of values, this flexibility can",
+    "start": 577.6,
+    "duration": 4.799,
+    "timestamp": "09:37"
+  },
+  {
+    "text": "cause a drawback when performing",
+    "start": 580.399,
+    "duration": 5.041,
+    "timestamp": "09:40"
+  },
+  {
+    "text": "numerical computations as operations",
+    "start": 582.399,
+    "duration": 5.681,
+    "timestamp": "09:42"
+  },
+  {
+    "text": "between lists are often cumbersome and",
+    "start": 585.44,
+    "duration": 6.64,
+    "timestamp": "09:45"
+  },
+  {
+    "text": "inefficient. In contrast, a numpy.nd ND",
+    "start": 588.08,
+    "duration": 6.319,
+    "timestamp": "09:48"
+  },
+  {
+    "text": "array is designed to store elements of",
+    "start": 592.08,
+    "duration": 5.28,
+    "timestamp": "09:52"
+  },
+  {
+    "text": "the same type which not only assists",
+    "start": 594.399,
+    "duration": 6.0,
+    "timestamp": "09:54"
+  },
+  {
+    "text": "smooth arithmetic operations but also",
+    "start": 597.36,
+    "duration": 5.599,
+    "timestamp": "09:57"
+  },
+  {
+    "text": "significantly enhance performance.",
+    "start": 600.399,
+    "duration": 5.12,
+    "timestamp": "10:00"
+  },
+  {
+    "text": "Moreover, handling multi-dimensional",
+    "start": 602.959,
+    "duration": 4.88,
+    "timestamp": "10:02"
+  },
+  {
+    "text": "data with lists requires nested",
+    "start": 605.519,
+    "duration": 4.401,
+    "timestamp": "10:05"
+  },
+  {
+    "text": "structures that can quickly become",
+    "start": 607.839,
+    "duration": 5.44,
+    "timestamp": "10:07"
+  },
+  {
+    "text": "complex and hard to manage. Numpy",
+    "start": 609.92,
+    "duration": 5.84,
+    "timestamp": "10:09"
+  },
+  {
+    "text": "simplifies this process by efficiently",
+    "start": 613.279,
+    "duration": 4.56,
+    "timestamp": "10:13"
+  },
+  {
+    "text": "managing multi-dimensional arrays",
+    "start": 615.76,
+    "duration": 4.88,
+    "timestamp": "10:15"
+  },
+  {
+    "text": "through the concept of axes, allowing us",
+    "start": 617.839,
+    "duration": 5.44,
+    "timestamp": "10:17"
+  },
+  {
+    "text": "to perform complex data manipulations",
+    "start": 620.64,
+    "duration": 5.96,
+    "timestamp": "10:20"
+  },
+  {
+    "text": "with ease.",
+    "start": 623.279,
+    "duration": 3.321,
+    "timestamp": "10:23"
+  },
+  {
+    "text": "Let's look at an example. Please open",
+    "start": 627.6,
+    "duration": 5.52,
+    "timestamp": "10:27"
+  },
+  {
+    "text": "the notebook.",
+    "start": 630.079,
+    "duration": 6.32,
+    "timestamp": "10:30"
+  },
+  {
+    "text": "Um, so I think",
+    "start": 633.12,
+    "duration": 6.719,
+    "timestamp": "10:33"
+  },
+  {
+    "text": "that's not the best way, but I think I",
+    "start": 636.399,
+    "duration": 8.0,
+    "timestamp": "10:36"
+  },
+  {
+    "text": "found a way to open the notebook. Um,",
+    "start": 639.839,
+    "duration": 8.56,
+    "timestamp": "10:39"
+  },
+  {
+    "text": "which is if you um right click this",
+    "start": 644.399,
+    "duration": 7.761,
+    "timestamp": "10:44"
+  },
+  {
+    "text": "notebook and open um click click open",
+    "start": 648.399,
+    "duration": 7.44,
+    "timestamp": "10:48"
+  },
+  {
+    "text": "with and open in the new tab. I think",
+    "start": 652.16,
+    "duration": 7.119,
+    "timestamp": "10:52"
+  },
+  {
+    "text": "you're able to",
+    "start": 655.839,
+    "duration": 6.721,
+    "timestamp": "10:55"
+  },
+  {
+    "text": "open the notebook.",
+    "start": 659.279,
+    "duration": 6.56,
+    "timestamp": "10:59"
+  },
+  {
+    "text": "Yeah. Yeah. I think that works. I'm not",
+    "start": 662.56,
+    "duration": 5.6,
+    "timestamp": "11:02"
+  },
+  {
+    "text": "sure why you cannot",
+    "start": 665.839,
+    "duration": 7.921,
+    "timestamp": "11:05"
+  },
+  {
+    "text": "um that ways. But um well now please um",
+    "start": 668.16,
+    "duration": 9.679,
+    "timestamp": "11:08"
+  },
+  {
+    "text": "use that way to um open the notic.",
+    "start": 673.76,
+    "duration": 8.0,
+    "timestamp": "11:13"
+  },
+  {
+    "text": "So, um I'll just",
+    "start": 677.839,
+    "duration": 9.761,
+    "timestamp": "11:17"
+  },
+  {
+    "text": "um do a little bit of hands on for now.",
+    "start": 681.76,
+    "duration": 8.84,
+    "timestamp": "11:21"
+  },
+  {
+    "text": "And",
+    "start": 687.6,
+    "duration": 3.0,
+    "timestamp": "11:27"
+  },
+  {
+    "text": "so, um at the start, um you need to",
+    "start": 692.399,
+    "duration": 7.041,
+    "timestamp": "11:32"
+  },
+  {
+    "text": "import the library we're using which is",
+    "start": 696.56,
+    "duration": 8.24,
+    "timestamp": "11:36"
+  },
+  {
+    "text": "numpy. So um please click this um you",
+    "start": 699.44,
+    "duration": 7.76,
+    "timestamp": "11:39"
+  },
+  {
+    "text": "need to run the cell",
+    "start": 704.8,
+    "duration": 6.52,
+    "timestamp": "11:44"
+  },
+  {
+    "text": "do numpy",
+    "start": 707.2,
+    "duration": 4.12,
+    "timestamp": "11:47"
+  },
+  {
+    "text": "and I think it should be working.",
+    "start": 713.36,
+    "duration": 6.44,
+    "timestamp": "11:53"
+  },
+  {
+    "text": "Yeah.",
+    "start": 721.44,
+    "duration": 5.6,
+    "timestamp": "12:01"
+  },
+  {
+    "text": "If you see this um green check mark,",
+    "start": 724.24,
+    "duration": 5.76,
+    "timestamp": "12:04"
+  },
+  {
+    "text": "that means",
+    "start": 727.04,
+    "duration": 8.12,
+    "timestamp": "12:07"
+  },
+  {
+    "text": "you're all good to go. And",
+    "start": 730.0,
+    "duration": 5.16,
+    "timestamp": "12:10"
+  },
+  {
+    "text": "yeah, I",
+    "start": 736.32,
+    "duration": 3.519,
+    "timestamp": "12:16"
+  },
+  {
+    "text": "And",
+    "start": 738.32,
+    "duration": 4.92,
+    "timestamp": "12:18"
+  },
+  {
+    "text": "did we go?",
+    "start": 739.839,
+    "duration": 3.401,
+    "timestamp": "12:19"
+  },
+  {
+    "text": "We are running a little bit out of time.",
+    "start": 746.399,
+    "duration": 5.12,
+    "timestamp": "12:26"
+  },
+  {
+    "text": "So I'll",
+    "start": 749.12,
+    "duration": 5.36,
+    "timestamp": "12:29"
+  },
+  {
+    "text": "go back to the lecture video for now.",
+    "start": 751.519,
+    "duration": 7.56,
+    "timestamp": "12:31"
+  },
+  {
+    "text": "I'll coming back and",
+    "start": 754.48,
+    "duration": 4.599,
+    "timestamp": "12:34"
+  },
+  {
+    "text": "like",
+    "start": 760.079,
+    "duration": 4.841,
+    "timestamp": "12:40"
+  },
+  {
+    "text": "few minutes.",
+    "start": 761.68,
+    "duration": 3.24,
+    "timestamp": "12:41"
+  },
+  {
+    "text": "First to handle numpy we need to import",
+    "start": 766.72,
+    "duration": 5.84,
+    "timestamp": "12:46"
+  },
+  {
+    "text": "the library.",
+    "start": 770.0,
+    "duration": 4.48,
+    "timestamp": "12:50"
+  },
+  {
+    "text": "There are two methods to import a",
+    "start": 772.56,
+    "duration": 4.16,
+    "timestamp": "12:52"
+  },
+  {
+    "text": "library.",
+    "start": 774.48,
+    "duration": 4.4,
+    "timestamp": "12:54"
+  },
+  {
+    "text": "You can import the entire library with",
+    "start": 776.72,
+    "duration": 5.119,
+    "timestamp": "12:56"
+  },
+  {
+    "text": "an alias such as import library name as",
+    "start": 778.88,
+    "duration": 5.68,
+    "timestamp": "12:58"
+  },
+  {
+    "text": "alias or you can import specific",
+    "start": 781.839,
+    "duration": 4.881,
+    "timestamp": "13:01"
+  },
+  {
+    "text": "features from the library with from",
+    "start": 784.56,
+    "duration": 6.16,
+    "timestamp": "13:04"
+  },
+  {
+    "text": "library name import feature name.",
+    "start": 786.72,
+    "duration": 6.32,
+    "timestamp": "13:06"
+  },
+  {
+    "text": "Starting with the first method, it is",
+    "start": 790.72,
+    "duration": 5.28,
+    "timestamp": "13:10"
+  },
+  {
+    "text": "common to import numpy with the alias.",
+    "start": 793.04,
+    "duration": 7.32,
+    "timestamp": "13:13"
+  },
+  {
+    "text": "So we will import it this way.",
+    "start": 796.0,
+    "duration": 4.36,
+    "timestamp": "13:16"
+  },
+  {
+    "text": "You can also import specific modules or",
+    "start": 801.279,
+    "duration": 5.521,
+    "timestamp": "13:21"
+  },
+  {
+    "text": "functions from a certain library. To do",
+    "start": 803.92,
+    "duration": 5.28,
+    "timestamp": "13:23"
+  },
+  {
+    "text": "so you can write from library name",
+    "start": 806.8,
+    "duration": 6.279,
+    "timestamp": "13:26"
+  },
+  {
+    "text": "import module name.",
+    "start": 809.2,
+    "duration": 3.879,
+    "timestamp": "13:29"
+  },
+  {
+    "text": "Here we will import random module and",
+    "start": 814.0,
+    "duration": 6.399,
+    "timestamp": "13:34"
+  },
+  {
+    "text": "linel module. Here linel stands for",
+    "start": 816.72,
+    "duration": 7.16,
+    "timestamp": "13:36"
+  },
+  {
+    "text": "linear algebra.",
+    "start": 820.399,
+    "duration": 3.481,
+    "timestamp": "13:40"
+  },
+  {
+    "text": "Now let's take a look at the code.",
+    "start": 825.36,
+    "duration": 4.44,
+    "timestamp": "13:45"
+  },
+  {
+    "text": "First let's look at how to create a",
+    "start": 830.72,
+    "duration": 4.64,
+    "timestamp": "13:50"
+  },
+  {
+    "text": "numpy and d array. Any list-like",
+    "start": 832.72,
+    "duration": 4.88,
+    "timestamp": "13:52"
+  },
+  {
+    "text": "structure such as Python lists and",
+    "start": 835.36,
+    "duration": 5.279,
+    "timestamp": "13:55"
+  },
+  {
+    "text": "tpples can be converted into nonpendd",
+    "start": 837.6,
+    "duration": 6.16,
+    "timestamp": "13:57"
+  },
+  {
+    "text": "array using ep.array function. Take a",
+    "start": 840.639,
+    "duration": 5.841,
+    "timestamp": "14:00"
+  },
+  {
+    "text": "look at the example. We first define a",
+    "start": 843.76,
+    "duration": 5.439,
+    "timestamp": "14:03"
+  },
+  {
+    "text": "Python list and then convert it to array",
+    "start": 846.48,
+    "duration": 6.2,
+    "timestamp": "14:06"
+  },
+  {
+    "text": "using np.ray.",
+    "start": 849.199,
+    "duration": 3.481,
+    "timestamp": "14:09"
+  },
+  {
+    "text": "To convert the nd array back to list, we",
+    "start": 854.24,
+    "duration": 6.32,
+    "timestamp": "14:14"
+  },
+  {
+    "text": "can use the to list method. If a is a nd",
+    "start": 857.12,
+    "duration": 6.0,
+    "timestamp": "14:17"
+  },
+  {
+    "text": "array, we write a do.to to list to",
+    "start": 860.56,
+    "duration": 7.079,
+    "timestamp": "14:20"
+  },
+  {
+    "text": "convert it back to Python list.",
+    "start": 863.12,
+    "duration": 4.519,
+    "timestamp": "14:23"
+  },
+  {
+    "text": "Before we dive further, let me explain",
+    "start": 868.24,
+    "duration": 6.599,
+    "timestamp": "14:28"
+  },
+  {
+    "text": "some key aspects of numpy.",
+    "start": 870.639,
+    "duration": 4.2,
+    "timestamp": "14:30"
+  },
+  {
+    "text": "Why is numpy so good at dealing with",
+    "start": 876.079,
+    "duration": 4.56,
+    "timestamp": "14:36"
+  },
+  {
+    "text": "arrays? This is because numpai's",
+    "start": 877.92,
+    "duration": 5.359,
+    "timestamp": "14:37"
+  },
+  {
+    "text": "functions are universal.",
+    "start": 880.639,
+    "duration": 6.481,
+    "timestamp": "14:40"
+  },
+  {
+    "text": "Universal functions or efk in numpy are",
+    "start": 883.279,
+    "duration": 6.0,
+    "timestamp": "14:43"
+  },
+  {
+    "text": "essential for performing elementwise",
+    "start": 887.12,
+    "duration": 5.76,
+    "timestamp": "14:47"
+  },
+  {
+    "text": "operations on arrays. A EUK operates on",
+    "start": 889.279,
+    "duration": 6.8,
+    "timestamp": "14:49"
+  },
+  {
+    "text": "each element of a ND array, allowing you",
+    "start": 892.88,
+    "duration": 5.6,
+    "timestamp": "14:52"
+  },
+  {
+    "text": "to execute calculations efficiently",
+    "start": 896.079,
+    "duration": 5.12,
+    "timestamp": "14:56"
+  },
+  {
+    "text": "without writing explicit loops. For",
+    "start": 898.48,
+    "duration": 6.56,
+    "timestamp": "14:58"
+  },
+  {
+    "text": "example, if you have two arrays A and B,",
+    "start": 901.199,
+    "duration": 7.2,
+    "timestamp": "15:01"
+  },
+  {
+    "text": "adding them together using A + B will",
+    "start": 905.04,
+    "duration": 5.599,
+    "timestamp": "15:05"
+  },
+  {
+    "text": "produce a new array where each element",
+    "start": 908.399,
+    "duration": 4.56,
+    "timestamp": "15:08"
+  },
+  {
+    "text": "is the sum of the corresponding elements",
+    "start": 910.639,
+    "duration": 8.88,
+    "timestamp": "15:10"
+  },
+  {
+    "text": "in A and B. So if a is 24 and b is 21,",
+    "start": 912.959,
+    "duration": 9.921,
+    "timestamp": "15:12"
+  },
+  {
+    "text": "the result will be 45.",
+    "start": 919.519,
+    "duration": 6.481,
+    "timestamp": "15:19"
+  },
+  {
+    "text": "This operation is not only concise but",
+    "start": 922.88,
+    "duration": 5.44,
+    "timestamp": "15:22"
+  },
+  {
+    "text": "also leverages namp's optimized",
+    "start": 926.0,
+    "duration": 4.8,
+    "timestamp": "15:26"
+  },
+  {
+    "text": "performance because the plus operator",
+    "start": 928.32,
+    "duration": 4.8,
+    "timestamp": "15:28"
+  },
+  {
+    "text": "automatically invokes the euunk and",
+    "start": 930.8,
+    "duration": 3.92,
+    "timestamp": "15:30"
+  },
+  {
+    "text": "p.ab.",
+    "start": 933.12,
+    "duration": 3.6,
+    "timestamp": "15:33"
+  },
+  {
+    "text": "The same principle applies to other",
+    "start": 934.72,
+    "duration": 4.32,
+    "timestamp": "15:34"
+  },
+  {
+    "text": "arithmetic operations such as",
+    "start": 936.72,
+    "duration": 5.679,
+    "timestamp": "15:36"
+  },
+  {
+    "text": "subtraction and multiplication.",
+    "start": 939.04,
+    "duration": 6.0,
+    "timestamp": "15:39"
+  },
+  {
+    "text": "For other arithmetic operations, it",
+    "start": 942.399,
+    "duration": 4.641,
+    "timestamp": "15:42"
+  },
+  {
+    "text": "would look something like this where",
+    "start": 945.04,
+    "duration": 4.159,
+    "timestamp": "15:45"
+  },
+  {
+    "text": "different eupk are called for each",
+    "start": 947.04,
+    "duration": 4.0,
+    "timestamp": "15:47"
+  },
+  {
+    "text": "operation.",
+    "start": 949.199,
+    "duration": 3.521,
+    "timestamp": "15:49"
+  },
+  {
+    "text": "Implementing the code would look like",
+    "start": 951.04,
+    "duration": 3.28,
+    "timestamp": "15:51"
+  },
+  {
+    "text": "this.",
+    "start": 952.72,
+    "duration": 4.08,
+    "timestamp": "15:52"
+  },
+  {
+    "text": "Numpai offers a wide range of functions",
+    "start": 954.32,
+    "duration": 4.319,
+    "timestamp": "15:54"
+  },
+  {
+    "text": "from exponential functions to",
+    "start": 956.8,
+    "duration": 5.12,
+    "timestamp": "15:56"
+  },
+  {
+    "text": "trigonometric functions and much more.",
+    "start": 958.639,
+    "duration": 5.681,
+    "timestamp": "15:58"
+  },
+  {
+    "text": "By leveraging these functions, we can",
+    "start": 961.92,
+    "duration": 4.8,
+    "timestamp": "16:01"
+  },
+  {
+    "text": "handle a wide range of mathematical",
+    "start": 964.32,
+    "duration": 5.199,
+    "timestamp": "16:04"
+  },
+  {
+    "text": "operations seamlessly, making the data",
+    "start": 966.72,
+    "duration": 5.44,
+    "timestamp": "16:06"
+  },
+  {
+    "text": "processing tasks more streamlined and",
+    "start": 969.519,
+    "duration": 4.401,
+    "timestamp": "16:09"
+  },
+  {
+    "text": "effective.",
+    "start": 972.16,
+    "duration": 4.16,
+    "timestamp": "16:12"
+  },
+  {
+    "text": "Compare this with elementwise addition",
+    "start": 973.92,
+    "duration": 5.12,
+    "timestamp": "16:13"
+  },
+  {
+    "text": "using Python lists. When you use the",
+    "start": 976.32,
+    "duration": 5.28,
+    "timestamp": "16:16"
+  },
+  {
+    "text": "plus operator between two lists, it",
+    "start": 979.04,
+    "duration": 4.479,
+    "timestamp": "16:19"
+  },
+  {
+    "text": "doesn't add the corresponding elements",
+    "start": 981.6,
+    "duration": 5.2,
+    "timestamp": "16:21"
+  },
+  {
+    "text": "together. Instead, it concatenates the",
+    "start": 983.519,
+    "duration": 5.76,
+    "timestamp": "16:23"
+  },
+  {
+    "text": "lists, combining them into a single",
+    "start": 986.8,
+    "duration": 5.279,
+    "timestamp": "16:26"
+  },
+  {
+    "text": "list. That means that for addition you",
+    "start": 989.279,
+    "duration": 4.961,
+    "timestamp": "16:29"
+  },
+  {
+    "text": "need to use a for loop instead making",
+    "start": 992.079,
+    "duration": 4.961,
+    "timestamp": "16:32"
+  },
+  {
+    "text": "the code cumbersome. Moreover, trying to",
+    "start": 994.24,
+    "duration": 5.12,
+    "timestamp": "16:34"
+  },
+  {
+    "text": "use other arithmetic operators like",
+    "start": 997.04,
+    "duration": 6.32,
+    "timestamp": "16:37"
+  },
+  {
+    "text": "minus times or divide with lists will",
+    "start": 999.36,
+    "duration": 7.36,
+    "timestamp": "16:39"
+  },
+  {
+    "text": "lead to errors. In contrast, with numpy",
+    "start": 1003.36,
+    "duration": 5.839,
+    "timestamp": "16:43"
+  },
+  {
+    "text": "arrays, these operations are",
+    "start": 1006.72,
+    "duration": 5.119,
+    "timestamp": "16:46"
+  },
+  {
+    "text": "straightforward and efficient thanks to",
+    "start": 1009.199,
+    "duration": 6.281,
+    "timestamp": "16:49"
+  },
+  {
+    "text": "universal functions.",
+    "start": 1011.839,
+    "duration": 3.641,
+    "timestamp": "16:51"
+  },
+  {
+    "text": "Let's go back to the notebook.",
+    "start": 1016.639,
+    "duration": 4.041,
+    "timestamp": "16:56"
+  },
+  {
+    "text": "To get ourselves more familiarized with",
+    "start": 1021.68,
+    "duration": 5.119,
+    "timestamp": "17:01"
+  },
+  {
+    "text": "NumPy, we will actually look at a",
+    "start": 1024.16,
+    "duration": 5.2,
+    "timestamp": "17:04"
+  },
+  {
+    "text": "publicly available data set and do",
+    "start": 1026.799,
+    "duration": 6.321,
+    "timestamp": "17:06"
+  },
+  {
+    "text": "simple analysis using NumPy.",
+    "start": 1029.36,
+    "duration": 6.559,
+    "timestamp": "17:09"
+  },
+  {
+    "text": "We will use a sample data set from Noah",
+    "start": 1033.12,
+    "duration": 5.439,
+    "timestamp": "17:13"
+  },
+  {
+    "text": "which contains data of daily temperature",
+    "start": 1035.919,
+    "duration": 5.361,
+    "timestamp": "17:15"
+  },
+  {
+    "text": "and precipitation recorded at one of the",
+    "start": 1038.559,
+    "duration": 5.52,
+    "timestamp": "17:18"
+  },
+  {
+    "text": "weather observing stations. The data is",
+    "start": 1041.28,
+    "duration": 6.08,
+    "timestamp": "17:21"
+  },
+  {
+    "text": "structured in 2D table format. Each row",
+    "start": 1044.079,
+    "duration": 5.921,
+    "timestamp": "17:24"
+  },
+  {
+    "text": "represents one entry of data and each",
+    "start": 1047.36,
+    "duration": 4.88,
+    "timestamp": "17:27"
+  },
+  {
+    "text": "column represents an attribute of that",
+    "start": 1050.0,
+    "duration": 5.919,
+    "timestamp": "17:30"
+  },
+  {
+    "text": "data such as station name, elevation,",
+    "start": 1052.24,
+    "duration": 6.799,
+    "timestamp": "17:32"
+  },
+  {
+    "text": "latitude and longitude, recorded date",
+    "start": 1055.919,
+    "duration": 6.481,
+    "timestamp": "17:35"
+  },
+  {
+    "text": "and recorded data. In this data set,",
+    "start": 1059.039,
+    "duration": 6.161,
+    "timestamp": "17:39"
+  },
+  {
+    "text": "three data are recorded. Maximum",
+    "start": 1062.4,
+    "duration": 5.44,
+    "timestamp": "17:42"
+  },
+  {
+    "text": "temperature, minimum temperature, and",
+    "start": 1065.2,
+    "duration": 5.839,
+    "timestamp": "17:45"
+  },
+  {
+    "text": "precipitation per day.",
+    "start": 1067.84,
+    "duration": 5.52,
+    "timestamp": "17:47"
+  },
+  {
+    "text": "We will load the data set using a nonby",
+    "start": 1071.039,
+    "duration": 5.601,
+    "timestamp": "17:51"
+  },
+  {
+    "text": "function enthy.load load txt function.",
+    "start": 1073.36,
+    "duration": 5.679,
+    "timestamp": "17:53"
+  },
+  {
+    "text": "Running the cell will download data and",
+    "start": 1076.64,
+    "duration": 6.84,
+    "timestamp": "17:56"
+  },
+  {
+    "text": "store it as variable raw.",
+    "start": 1079.039,
+    "duration": 4.441,
+    "timestamp": "17:59"
+  },
+  {
+    "text": "In the first half of this lecture, we",
+    "start": 1084.4,
+    "duration": 4.32,
+    "timestamp": "18:04"
+  },
+  {
+    "text": "will only use the data from the first",
+    "start": 1086.72,
+    "duration": 4.959,
+    "timestamp": "18:06"
+  },
+  {
+    "text": "week. Run the cell to select only the",
+    "start": 1088.72,
+    "duration": 5.6,
+    "timestamp": "18:08"
+  },
+  {
+    "text": "data from the first week. We will store",
+    "start": 1091.679,
+    "duration": 6.161,
+    "timestamp": "18:11"
+  },
+  {
+    "text": "the data as week 1 t-max, week 1 t-min",
+    "start": 1094.32,
+    "duration": 7.4,
+    "timestamp": "18:14"
+  },
+  {
+    "text": "and week 1 PRCP.",
+    "start": 1097.84,
+    "duration": 3.88,
+    "timestamp": "18:17"
+  },
+  {
+    "text": "Like Python lists, the length of an",
+    "start": 1103.12,
+    "duration": 4.799,
+    "timestamp": "18:23"
+  },
+  {
+    "text": "onedimensional array can be obtained",
+    "start": 1105.679,
+    "duration": 5.201,
+    "timestamp": "18:25"
+  },
+  {
+    "text": "using len function. A more common way in",
+    "start": 1107.919,
+    "duration": 6.321,
+    "timestamp": "18:27"
+  },
+  {
+    "text": "numpy is to access the shape attribute",
+    "start": 1110.88,
+    "duration": 5.36,
+    "timestamp": "18:30"
+  },
+  {
+    "text": "which returns the length per dimension",
+    "start": 1114.24,
+    "duration": 6.6,
+    "timestamp": "18:34"
+  },
+  {
+    "text": "of the array in array format.",
+    "start": 1116.24,
+    "duration": 4.6,
+    "timestamp": "18:36"
+  },
+  {
+    "text": "Now let's look at some numpy functions",
+    "start": 1122.0,
+    "duration": 5.84,
+    "timestamp": "18:42"
+  },
+  {
+    "text": "using the data set. For example, the",
+    "start": 1124.24,
+    "duration": 5.679,
+    "timestamp": "18:44"
+  },
+  {
+    "text": "temperature and precipitation are",
+    "start": 1127.84,
+    "duration": 5.52,
+    "timestamp": "18:47"
+  },
+  {
+    "text": "measured in t of degrees and t of",
+    "start": 1129.919,
+    "duration": 6.801,
+    "timestamp": "18:49"
+  },
+  {
+    "text": "millime respectively. However, it is",
+    "start": 1133.36,
+    "duration": 5.679,
+    "timestamp": "18:53"
+  },
+  {
+    "text": "more common to convert them to celsius",
+    "start": 1136.72,
+    "duration": 5.44,
+    "timestamp": "18:56"
+  },
+  {
+    "text": "and millime respectively. We can do so",
+    "start": 1139.039,
+    "duration": 5.52,
+    "timestamp": "18:59"
+  },
+  {
+    "text": "by dividing the array by 10. For",
+    "start": 1142.16,
+    "duration": 6.24,
+    "timestamp": "19:02"
+  },
+  {
+    "text": "example, running week 1 tmax /10 will",
+    "start": 1144.559,
+    "duration": 6.801,
+    "timestamp": "19:04"
+  },
+  {
+    "text": "divide each value in the array. Run the",
+    "start": 1148.4,
+    "duration": 5.04,
+    "timestamp": "19:08"
+  },
+  {
+    "text": "code and you will see how the operation",
+    "start": 1151.36,
+    "duration": 5.319,
+    "timestamp": "19:11"
+  },
+  {
+    "text": "is universal.",
+    "start": 1153.44,
+    "duration": 3.239,
+    "timestamp": "19:13"
+  },
+  {
+    "text": "We can then calculate the temperature",
+    "start": 1158.0,
+    "duration": 5.36,
+    "timestamp": "19:18"
+  },
+  {
+    "text": "range. Week one t-max minus week 1 t",
+    "start": 1159.84,
+    "duration": 6.52,
+    "timestamp": "19:19"
+  },
+  {
+    "text": "min.",
+    "start": 1163.36,
+    "duration": 3.0,
+    "timestamp": "19:23"
+  },
+  {
+    "text": "Other functions such as max, sum, mean,",
+    "start": 1167.36,
+    "duration": 6.16,
+    "timestamp": "19:27"
+  },
+  {
+    "text": "and standard deviation are also",
+    "start": 1170.72,
+    "duration": 6.52,
+    "timestamp": "19:30"
+  },
+  {
+    "text": "implemented in numpy.",
+    "start": 1173.52,
+    "duration": 3.72,
+    "timestamp": "19:33"
+  },
+  {
+    "text": "One point to note is that numpy treats",
+    "start": 1178.48,
+    "duration": 5.199,
+    "timestamp": "19:38"
+  },
+  {
+    "text": "division by zero slightly differently.",
+    "start": 1180.799,
+    "duration": 5.681,
+    "timestamp": "19:40"
+  },
+  {
+    "text": "In standard Python, trying to divide a",
+    "start": 1183.679,
+    "duration": 5.281,
+    "timestamp": "19:43"
+  },
+  {
+    "text": "number by zero led to zero division",
+    "start": 1186.48,
+    "duration": 5.48,
+    "timestamp": "19:46"
+  },
+  {
+    "text": "error.",
+    "start": 1188.96,
+    "duration": 3.0,
+    "timestamp": "19:48"
+  },
+  {
+    "text": "However, in numpy, this will result with",
+    "start": 1192.88,
+    "duration": 7.44,
+    "timestamp": "19:52"
+  },
+  {
+    "text": "an nd array of insf or epi. INF to be",
+    "start": 1195.679,
+    "duration": 7.921,
+    "timestamp": "19:55"
+  },
+  {
+    "text": "precise represents infinity. This means",
+    "start": 1200.32,
+    "duration": 4.88,
+    "timestamp": "20:00"
+  },
+  {
+    "text": "that although the code will not",
+    "start": 1203.6,
+    "duration": 3.92,
+    "timestamp": "20:03"
+  },
+  {
+    "text": "terminate, you may experience issues",
+    "start": 1205.2,
+    "duration": 4.719,
+    "timestamp": "20:05"
+  },
+  {
+    "text": "when trying to do further analysis using",
+    "start": 1207.52,
+    "duration": 6.12,
+    "timestamp": "20:07"
+  },
+  {
+    "text": "the returned array.",
+    "start": 1209.919,
+    "duration": 3.721,
+    "timestamp": "20:09"
+  },
+  {
+    "text": "Other math functions are also computed",
+    "start": 1214.72,
+    "duration": 5.52,
+    "timestamp": "20:14"
+  },
+  {
+    "text": "universally. For example, one can",
+    "start": 1217.12,
+    "duration": 5.12,
+    "timestamp": "20:17"
+  },
+  {
+    "text": "convert skewed data using a log",
+    "start": 1220.24,
+    "duration": 4.48,
+    "timestamp": "20:20"
+  },
+  {
+    "text": "function. Converting back is also",
+    "start": 1222.24,
+    "duration": 5.48,
+    "timestamp": "20:22"
+  },
+  {
+    "text": "universal.",
+    "start": 1224.72,
+    "duration": 3.0,
+    "timestamp": "20:24"
+  },
+  {
+    "text": "Now let's look at how NPI handles",
+    "start": 1229.2,
+    "duration": 8.44,
+    "timestamp": "20:29"
+  },
+  {
+    "text": "conditional operations with NDR. This is",
+    "start": 1231.44,
+    "duration": 6.2,
+    "timestamp": "20:31"
+  },
+  {
+    "text": ">> um so I want to look at",
+    "start": 1239.84,
+    "duration": 9.6,
+    "timestamp": "20:39"
+  },
+  {
+    "text": "the practice question in the notebook",
+    "start": 1244.559,
+    "duration": 6.961,
+    "timestamp": "20:44"
+  },
+  {
+    "text": "is",
+    "start": 1249.44,
+    "duration": 7.44,
+    "timestamp": "20:49"
+  },
+  {
+    "text": "practice question 2.1. So please open",
+    "start": 1251.52,
+    "duration": 7.12,
+    "timestamp": "20:51"
+  },
+  {
+    "text": "this section.",
+    "start": 1256.88,
+    "duration": 4.96,
+    "timestamp": "20:56"
+  },
+  {
+    "text": "Um in this question oh um what it's",
+    "start": 1258.64,
+    "duration": 7.12,
+    "timestamp": "20:58"
+  },
+  {
+    "text": "asking me is to create two",
+    "start": 1261.84,
+    "duration": 6.959,
+    "timestamp": "21:01"
+  },
+  {
+    "text": "one-dimensional np dot in the array",
+    "start": 1265.76,
+    "duration": 8.24,
+    "timestamp": "21:05"
+  },
+  {
+    "text": "arrays with a length of three with one",
+    "start": 1268.799,
+    "duration": 7.76,
+    "timestamp": "21:08"
+  },
+  {
+    "text": "with one with even numbers as elements",
+    "start": 1274.0,
+    "duration": 6.88,
+    "timestamp": "21:14"
+  },
+  {
+    "text": "and one with odd numbers elements then",
+    "start": 1276.559,
+    "duration": 6.721,
+    "timestamp": "21:16"
+  },
+  {
+    "text": "use the type function to confirm that",
+    "start": 1280.88,
+    "duration": 7.44,
+    "timestamp": "21:20"
+  },
+  {
+    "text": "they are type of mp in the array. So um",
+    "start": 1283.28,
+    "duration": 8.16,
+    "timestamp": "21:23"
+  },
+  {
+    "text": "here I don't know why",
+    "start": 1288.32,
+    "duration": 9.04,
+    "timestamp": "21:28"
+  },
+  {
+    "text": "done but um yeah so we want two arrays",
+    "start": 1291.44,
+    "duration": 10.08,
+    "timestamp": "21:31"
+  },
+  {
+    "text": "with even numbers and odd numbers so",
+    "start": 1297.36,
+    "duration": 10.0,
+    "timestamp": "21:37"
+  },
+  {
+    "text": "we're just going to call it a even",
+    "start": 1301.52,
+    "duration": 9.519,
+    "timestamp": "21:41"
+  },
+  {
+    "text": "this suggestion generative AI is um she",
+    "start": 1307.36,
+    "duration": 9.439,
+    "timestamp": "21:47"
+  },
+  {
+    "text": "sent me as but um yeah Um",
+    "start": 1311.039,
+    "duration": 9.681,
+    "timestamp": "21:51"
+  },
+  {
+    "text": "going to make it red.",
+    "start": 1316.799,
+    "duration": 5.921,
+    "timestamp": "21:56"
+  },
+  {
+    "text": "Yeah. So we're just going to call it",
+    "start": 1320.72,
+    "duration": 7.839,
+    "timestamp": "22:00"
+  },
+  {
+    "text": "even and odd and two four and six.",
+    "start": 1322.72,
+    "duration": 9.04,
+    "timestamp": "22:02"
+  },
+  {
+    "text": "One, three, and five.",
+    "start": 1328.559,
+    "duration": 8.48,
+    "timestamp": "22:08"
+  },
+  {
+    "text": "Then we can just try print it",
+    "start": 1331.76,
+    "duration": 9.279,
+    "timestamp": "22:11"
+  },
+  {
+    "text": "even and print",
+    "start": 1337.039,
+    "duration": 5.52,
+    "timestamp": "22:17"
+  },
+  {
+    "text": "print",
+    "start": 1341.039,
+    "duration": 4.52,
+    "timestamp": "22:21"
+  },
+  {
+    "text": "odd.",
+    "start": 1342.559,
+    "duration": 3.0,
+    "timestamp": "22:22"
+  },
+  {
+    "text": "So there it um it works fine and what",
+    "start": 1345.84,
+    "duration": 9.199,
+    "timestamp": "22:25"
+  },
+  {
+    "text": "it's also asking me is use the type",
+    "start": 1352.24,
+    "duration": 5.679,
+    "timestamp": "22:32"
+  },
+  {
+    "text": "function to confirm that they are type",
+    "start": 1355.039,
+    "duration": 10.401,
+    "timestamp": "22:35"
+  },
+  {
+    "text": "of um npd array. So want to print",
+    "start": 1357.919,
+    "duration": 9.681,
+    "timestamp": "22:37"
+  },
+  {
+    "text": "type",
+    "start": 1365.44,
+    "duration": 5.68,
+    "timestamp": "22:45"
+  },
+  {
+    "text": "even. So basically yeah",
+    "start": 1367.6,
+    "duration": 7.04,
+    "timestamp": "22:47"
+  },
+  {
+    "text": "let's see how it goes.",
+    "start": 1371.12,
+    "duration": 5.52,
+    "timestamp": "22:51"
+  },
+  {
+    "text": "Yeah, it's",
+    "start": 1374.64,
+    "duration": 6.88,
+    "timestamp": "22:54"
+  },
+  {
+    "text": "a numpy in the array type. So yeah, it",
+    "start": 1376.64,
+    "duration": 6.399,
+    "timestamp": "22:56"
+  },
+  {
+    "text": "works.",
+    "start": 1381.52,
+    "duration": 4.88,
+    "timestamp": "23:01"
+  },
+  {
+    "text": "It's just um",
+    "start": 1383.039,
+    "duration": 8.241,
+    "timestamp": "23:03"
+  },
+  {
+    "text": "just the basic and yeah.",
+    "start": 1386.4,
+    "duration": 9.24,
+    "timestamp": "23:06"
+  },
+  {
+    "text": "And the second question",
+    "start": 1391.28,
+    "duration": 4.36,
+    "timestamp": "23:11"
+  },
+  {
+    "text": "is add the two arrays that you created",
+    "start": 1396.159,
+    "duration": 6.321,
+    "timestamp": "23:16"
+  },
+  {
+    "text": "in number one and confirm that it",
+    "start": 1399.919,
+    "duration": 6.88,
+    "timestamp": "23:19"
+  },
+  {
+    "text": "results in element wise addition of the",
+    "start": 1402.48,
+    "duration": 6.72,
+    "timestamp": "23:22"
+  },
+  {
+    "text": "two arrays.",
+    "start": 1406.799,
+    "duration": 7.201,
+    "timestamp": "23:26"
+  },
+  {
+    "text": "So just we just need to add these.",
+    "start": 1409.2,
+    "duration": 7.359,
+    "timestamp": "23:29"
+  },
+  {
+    "text": "Yeah. Print",
+    "start": 1414.0,
+    "duration": 10.559,
+    "timestamp": "23:34"
+  },
+  {
+    "text": "try even plus odd and see how it goes.",
+    "start": 1416.559,
+    "duration": 13.521,
+    "timestamp": "23:36"
+  },
+  {
+    "text": "So yeah, it seems like it's working as a",
+    "start": 1424.559,
+    "duration": 7.921,
+    "timestamp": "23:44"
+  },
+  {
+    "text": "element wise edition.",
+    "start": 1430.08,
+    "duration": 7.92,
+    "timestamp": "23:50"
+  },
+  {
+    "text": "If we um try a Python list",
+    "start": 1432.48,
+    "duration": 8.52,
+    "timestamp": "23:52"
+  },
+  {
+    "text": "even",
+    "start": 1438.0,
+    "duration": 3.0,
+    "timestamp": "23:58"
+  },
+  {
+    "text": "2 4 six",
+    "start": 1443.52,
+    "duration": 4.519,
+    "timestamp": "24:03"
+  },
+  {
+    "text": "I think they are talking about an N too",
+    "start": 1448.799,
+    "duration": 7.401,
+    "timestamp": "24:08"
+  },
+  {
+    "text": "right?",
+    "start": 1453.2,
+    "duration": 3.0,
+    "timestamp": "24:13"
+  },
+  {
+    "text": "Uh yeah.",
+    "start": 1457.84,
+    "duration": 6.0,
+    "timestamp": "24:17"
+  },
+  {
+    "text": "Um if you're curious, just try every",
+    "start": 1460.799,
+    "duration": 7.24,
+    "timestamp": "24:20"
+  },
+  {
+    "text": "time even and odd.",
+    "start": 1463.84,
+    "duration": 4.199,
+    "timestamp": "24:23"
+  },
+  {
+    "text": "I'm going to see how it goes in Python",
+    "start": 1468.159,
+    "duration": 5.681,
+    "timestamp": "24:28"
+  },
+  {
+    "text": "list",
+    "start": 1472.159,
+    "duration": 4.161,
+    "timestamp": "24:32"
+  },
+  {
+    "text": "that",
+    "start": 1473.84,
+    "duration": 7.4,
+    "timestamp": "24:33"
+  },
+  {
+    "text": "even plus odd.",
+    "start": 1476.32,
+    "duration": 4.92,
+    "timestamp": "24:36"
+  },
+  {
+    "text": "Yeah. So it works differently. Um you",
+    "start": 1481.76,
+    "duration": 5.84,
+    "timestamp": "24:41"
+  },
+  {
+    "text": "can see easily see the difference that",
+    "start": 1484.48,
+    "duration": 7.76,
+    "timestamp": "24:44"
+  },
+  {
+    "text": "for Python list which is above",
+    "start": 1487.6,
+    "duration": 6.559,
+    "timestamp": "24:47"
+  },
+  {
+    "text": "that one",
+    "start": 1492.24,
+    "duration": 5.6,
+    "timestamp": "24:52"
+  },
+  {
+    "text": "it's just adding the entire list.",
+    "start": 1494.159,
+    "duration": 8.64,
+    "timestamp": "24:54"
+  },
+  {
+    "text": "However, for numpy arrays, um it is",
+    "start": 1497.84,
+    "duration": 11.6,
+    "timestamp": "24:57"
+  },
+  {
+    "text": "adding the elements by elements 1 + 2 3",
+    "start": 1502.799,
+    "duration": 11.521,
+    "timestamp": "25:02"
+  },
+  {
+    "text": "and 4 + 3 7 and 6 + 5",
+    "start": 1509.44,
+    "duration": 8.839,
+    "timestamp": "25:09"
+  },
+  {
+    "text": "11. So yeah.",
+    "start": 1514.32,
+    "duration": 3.959,
+    "timestamp": "25:14"
+  },
+  {
+    "text": "And for number three,",
+    "start": 1519.2,
+    "duration": 9.28,
+    "timestamp": "25:19"
+  },
+  {
+    "text": "it is about um asking me to normalize",
+    "start": 1522.0,
+    "duration": 9.48,
+    "timestamp": "25:22"
+  },
+  {
+    "text": "um",
+    "start": 1528.48,
+    "duration": 3.0,
+    "timestamp": "25:28"
+  },
+  {
+    "text": "and",
+    "start": 1532.0,
+    "duration": 5.279,
+    "timestamp": "25:32"
+  },
+  {
+    "text": "output a one mention array that inputs",
+    "start": 1533.679,
+    "duration": 6.48,
+    "timestamp": "25:33"
+  },
+  {
+    "text": "normalized. And this question is a",
+    "start": 1537.279,
+    "duration": 5.921,
+    "timestamp": "25:37"
+  },
+  {
+    "text": "little bit um more complicated and I",
+    "start": 1540.159,
+    "duration": 6.721,
+    "timestamp": "25:40"
+  },
+  {
+    "text": "don't think I have a time to talk about",
+    "start": 1543.2,
+    "duration": 7.92,
+    "timestamp": "25:43"
+  },
+  {
+    "text": "in deeps but um",
+    "start": 1546.88,
+    "duration": 8.08,
+    "timestamp": "25:46"
+  },
+  {
+    "text": "what I can tell is um yeah you can give",
+    "start": 1551.12,
+    "duration": 8.32,
+    "timestamp": "25:51"
+  },
+  {
+    "text": "it a go if you curious always and",
+    "start": 1554.96,
+    "duration": 10.079,
+    "timestamp": "25:54"
+  },
+  {
+    "text": "it what it's asking me us is",
+    "start": 1559.44,
+    "duration": 9.839,
+    "timestamp": "25:59"
+  },
+  {
+    "text": "it's about a vector and",
+    "start": 1565.039,
+    "duration": 8.161,
+    "timestamp": "26:05"
+  },
+  {
+    "text": "you want to um",
+    "start": 1569.279,
+    "duration": 7.121,
+    "timestamp": "26:09"
+  },
+  {
+    "text": "you want to change the length of the",
+    "start": 1573.2,
+    "duration": 6.88,
+    "timestamp": "26:13"
+  },
+  {
+    "text": "vector, but you don't want to change its",
+    "start": 1576.4,
+    "duration": 7.44,
+    "timestamp": "26:16"
+  },
+  {
+    "text": "direction. So yeah,",
+    "start": 1580.08,
+    "duration": 8.959,
+    "timestamp": "26:20"
+  },
+  {
+    "text": "that's basically what it's um doing.",
+    "start": 1583.84,
+    "duration": 9.319,
+    "timestamp": "26:23"
+  },
+  {
+    "text": "Yeah. Oopsie.",
+    "start": 1589.039,
+    "duration": 4.12,
+    "timestamp": "26:29"
+  },
+  {
+    "text": "And then",
+    "start": 1595.2,
+    "duration": 4.8,
+    "timestamp": "26:35"
+  },
+  {
+    "text": "next section is about indexing. So I'm",
+    "start": 1597.76,
+    "duration": 7.72,
+    "timestamp": "26:37"
+  },
+  {
+    "text": "going to go back to texture video again.",
+    "start": 1600.0,
+    "duration": 5.48,
+    "timestamp": "26:40"
+  },
+  {
+    "text": "Also universal. For example, computing A",
+    "start": 1606.4,
+    "duration": 6.0,
+    "timestamp": "26:46"
+  },
+  {
+    "text": "equals to A will compare each element of",
+    "start": 1609.76,
+    "duration": 6.159,
+    "timestamp": "26:49"
+  },
+  {
+    "text": "A with itself resulting in true true.",
+    "start": 1612.4,
+    "duration": 6.48,
+    "timestamp": "26:52"
+  },
+  {
+    "text": "Similarly, A equals to B compares each",
+    "start": 1615.919,
+    "duration": 5.201,
+    "timestamp": "26:55"
+  },
+  {
+    "text": "corresponding pair of elements from A",
+    "start": 1618.88,
+    "duration": 6.08,
+    "timestamp": "26:58"
+  },
+  {
+    "text": "and B giving true false. A greater than",
+    "start": 1621.12,
+    "duration": 6.4,
+    "timestamp": "27:01"
+  },
+  {
+    "text": "B will return false true. These",
+    "start": 1624.96,
+    "duration": 4.88,
+    "timestamp": "27:04"
+  },
+  {
+    "text": "conditional operations are not only",
+    "start": 1627.52,
+    "duration": 5.2,
+    "timestamp": "27:07"
+  },
+  {
+    "text": "intuitive but also highly efficient,",
+    "start": 1629.84,
+    "duration": 5.12,
+    "timestamp": "27:09"
+  },
+  {
+    "text": "especially for quick filtering and",
+    "start": 1632.72,
+    "duration": 4.559,
+    "timestamp": "27:12"
+  },
+  {
+    "text": "analyzing data based on specific",
+    "start": 1634.96,
+    "duration": 4.16,
+    "timestamp": "27:14"
+  },
+  {
+    "text": "criteria.",
+    "start": 1637.279,
+    "duration": 4.241,
+    "timestamp": "27:17"
+  },
+  {
+    "text": "Again, compare this with conditional",
+    "start": 1639.12,
+    "duration": 5.76,
+    "timestamp": "27:19"
+  },
+  {
+    "text": "operation using Python lists. When using",
+    "start": 1641.52,
+    "duration": 6.08,
+    "timestamp": "27:21"
+  },
+  {
+    "text": "Python lists, the operation will",
+    "start": 1644.88,
+    "duration": 5.679,
+    "timestamp": "27:24"
+  },
+  {
+    "text": "evaluate the entire list and return a",
+    "start": 1647.6,
+    "duration": 5.6,
+    "timestamp": "27:27"
+  },
+  {
+    "text": "single boolean value.",
+    "start": 1650.559,
+    "duration": 5.36,
+    "timestamp": "27:30"
+  },
+  {
+    "text": "Next, I will explain broadcasting.",
+    "start": 1653.2,
+    "duration": 5.12,
+    "timestamp": "27:33"
+  },
+  {
+    "text": "Broadcasting is a powerful feature in",
+    "start": 1655.919,
+    "duration": 5.201,
+    "timestamp": "27:35"
+  },
+  {
+    "text": "NumPy to perform operations on arrays of",
+    "start": 1658.32,
+    "duration": 4.8,
+    "timestamp": "27:38"
+  },
+  {
+    "text": "different shapes by automatically",
+    "start": 1661.12,
+    "duration": 3.679,
+    "timestamp": "27:41"
+  },
+  {
+    "text": "adjusting their dimensions to be",
+    "start": 1663.12,
+    "duration": 4.159,
+    "timestamp": "27:43"
+  },
+  {
+    "text": "compatible. This means that when you add",
+    "start": 1664.799,
+    "duration": 5.201,
+    "timestamp": "27:44"
+  },
+  {
+    "text": "a scaler to an array, the scaler is",
+    "start": 1667.279,
+    "duration": 5.201,
+    "timestamp": "27:47"
+  },
+  {
+    "text": "extended to match the array's shape,",
+    "start": 1670.0,
+    "duration": 5.039,
+    "timestamp": "27:50"
+  },
+  {
+    "text": "enabling element-wise operations without",
+    "start": 1672.48,
+    "duration": 5.199,
+    "timestamp": "27:52"
+  },
+  {
+    "text": "the need for explicit loops. For",
+    "start": 1675.039,
+    "duration": 5.041,
+    "timestamp": "27:55"
+  },
+  {
+    "text": "instance, if you have an array A equals",
+    "start": 1677.679,
+    "duration": 6.081,
+    "timestamp": "27:57"
+  },
+  {
+    "text": "24 and you add a scalar 3, the result is",
+    "start": 1680.08,
+    "duration": 7.839,
+    "timestamp": "28:00"
+  },
+  {
+    "text": "57. This is because scalar 3 is extended",
+    "start": 1683.76,
+    "duration": 7.6,
+    "timestamp": "28:03"
+  },
+  {
+    "text": "into array 33. The same concept applies",
+    "start": 1687.919,
+    "duration": 5.921,
+    "timestamp": "28:07"
+  },
+  {
+    "text": "to multiplication as well as other",
+    "start": 1691.36,
+    "duration": 4.319,
+    "timestamp": "28:11"
+  },
+  {
+    "text": "operations.",
+    "start": 1693.84,
+    "duration": 4.16,
+    "timestamp": "28:13"
+  },
+  {
+    "text": "Aggregate functions are essential tools",
+    "start": 1695.679,
+    "duration": 5.041,
+    "timestamp": "28:15"
+  },
+  {
+    "text": "in NumPy to summarize the data within an",
+    "start": 1698.0,
+    "duration": 6.0,
+    "timestamp": "28:18"
+  },
+  {
+    "text": "array and to a single meaningful value.",
+    "start": 1700.72,
+    "duration": 6.48,
+    "timestamp": "28:20"
+  },
+  {
+    "text": "For example, if you have an array 1 2 3",
+    "start": 1704.0,
+    "duration": 5.919,
+    "timestamp": "28:24"
+  },
+  {
+    "text": "using npm max will return the maximum",
+    "start": 1707.2,
+    "duration": 4.88,
+    "timestamp": "28:27"
+  },
+  {
+    "text": "value of three. If you're looking to",
+    "start": 1709.919,
+    "duration": 4.64,
+    "timestamp": "28:29"
+  },
+  {
+    "text": "find the sum of all elements and pome",
+    "start": 1712.08,
+    "duration": 4.88,
+    "timestamp": "28:32"
+  },
+  {
+    "text": "will give you six. These aggregate",
+    "start": 1714.559,
+    "duration": 4.48,
+    "timestamp": "28:34"
+  },
+  {
+    "text": "functions enable you to quickly gain",
+    "start": 1716.96,
+    "duration": 6.04,
+    "timestamp": "28:36"
+  },
+  {
+    "text": "insights into your data.",
+    "start": 1719.039,
+    "duration": 3.961,
+    "timestamp": "28:39"
+  },
+  {
+    "text": "Now let's look at broadcasting in",
+    "start": 1724.08,
+    "duration": 4.56,
+    "timestamp": "28:44"
+  },
+  {
+    "text": "practice. If you try multiplying a",
+    "start": 1726.08,
+    "duration": 5.12,
+    "timestamp": "28:46"
+  },
+  {
+    "text": "scaler with a Python list, it will",
+    "start": 1728.64,
+    "duration": 6.32,
+    "timestamp": "28:48"
+  },
+  {
+    "text": "return an error. However, in numpy, the",
+    "start": 1731.2,
+    "duration": 6.079,
+    "timestamp": "28:51"
+  },
+  {
+    "text": "multiplication will be applied to each",
+    "start": 1734.96,
+    "duration": 6.16,
+    "timestamp": "28:54"
+  },
+  {
+    "text": "element. For example, if you do 2 * a,",
+    "start": 1737.279,
+    "duration": 8.12,
+    "timestamp": "28:57"
+  },
+  {
+    "text": "you will get the following result.",
+    "start": 1741.12,
+    "duration": 4.279,
+    "timestamp": "29:01"
+  },
+  {
+    "text": "This is equivalent to multiplying an",
+    "start": 1746.64,
+    "duration": 5.56,
+    "timestamp": "29:06"
+  },
+  {
+    "text": "array of twos.",
+    "start": 1748.72,
+    "duration": 3.48,
+    "timestamp": "29:08"
+  },
+  {
+    "text": "Note that broadcasting doesn't apply for",
+    "start": 1753.44,
+    "duration": 5.2,
+    "timestamp": "29:13"
+  },
+  {
+    "text": "all arrays. If you try multiplication",
+    "start": 1755.76,
+    "duration": 5.519,
+    "timestamp": "29:15"
+  },
+  {
+    "text": "between arrays with size five and size",
+    "start": 1758.64,
+    "duration": 5.519,
+    "timestamp": "29:18"
+  },
+  {
+    "text": "two, it will return an error. The length",
+    "start": 1761.279,
+    "duration": 4.88,
+    "timestamp": "29:21"
+  },
+  {
+    "text": "of either array must be one for",
+    "start": 1764.159,
+    "duration": 5.0,
+    "timestamp": "29:24"
+  },
+  {
+    "text": "broadcasting.",
+    "start": 1766.159,
+    "duration": 3.0,
+    "timestamp": "29:26"
+  },
+  {
+    "text": "Next, let's move on to another aspect of",
+    "start": 1770.72,
+    "duration": 5.36,
+    "timestamp": "29:30"
+  },
+  {
+    "text": "using numpy arrays, indexing, which is",
+    "start": 1773.2,
+    "duration": 5.359,
+    "timestamp": "29:33"
+  },
+  {
+    "text": "used to extract specific values from a",
+    "start": 1776.08,
+    "duration": 5.52,
+    "timestamp": "29:36"
+  },
+  {
+    "text": "numpy array. Suppose there is an array",
+    "start": 1778.559,
+    "duration": 5.761,
+    "timestamp": "29:38"
+  },
+  {
+    "text": "containing wind speed at some location",
+    "start": 1781.6,
+    "duration": 5.76,
+    "timestamp": "29:41"
+  },
+  {
+    "text": "measured every 30 minutes. We can ask",
+    "start": 1784.32,
+    "duration": 4.959,
+    "timestamp": "29:44"
+  },
+  {
+    "text": "some questions such as how can we",
+    "start": 1787.36,
+    "duration": 4.64,
+    "timestamp": "29:47"
+  },
+  {
+    "text": "extract data at a certain time? How can",
+    "start": 1789.279,
+    "duration": 5.681,
+    "timestamp": "29:49"
+  },
+  {
+    "text": "we extract data within a range? And how",
+    "start": 1792.0,
+    "duration": 6.0,
+    "timestamp": "29:52"
+  },
+  {
+    "text": "can we extract data every 60 minutes?",
+    "start": 1794.96,
+    "duration": 4.88,
+    "timestamp": "29:54"
+  },
+  {
+    "text": "All these questions can be answered",
+    "start": 1798.0,
+    "duration": 4.0,
+    "timestamp": "29:58"
+  },
+  {
+    "text": "using indexing.",
+    "start": 1799.84,
+    "duration": 4.959,
+    "timestamp": "29:59"
+  },
+  {
+    "text": "Just like in Python lists, each element",
+    "start": 1802.0,
+    "duration": 5.279,
+    "timestamp": "30:02"
+  },
+  {
+    "text": "in an ND array is assigned an index",
+    "start": 1804.799,
+    "duration": 5.12,
+    "timestamp": "30:04"
+  },
+  {
+    "text": "starting from zero on the left. To",
+    "start": 1807.279,
+    "duration": 5.361,
+    "timestamp": "30:07"
+  },
+  {
+    "text": "retrieve a particular value, simply",
+    "start": 1809.919,
+    "duration": 5.12,
+    "timestamp": "30:09"
+  },
+  {
+    "text": "specify its index within square",
+    "start": 1812.64,
+    "duration": 5.44,
+    "timestamp": "30:12"
+  },
+  {
+    "text": "brackets. For example, consider this",
+    "start": 1815.039,
+    "duration": 4.64,
+    "timestamp": "30:15"
+  },
+  {
+    "text": "array.",
+    "start": 1818.08,
+    "duration": 4.88,
+    "timestamp": "30:18"
+  },
+  {
+    "text": "Here the element three is at index one.",
+    "start": 1819.679,
+    "duration": 6.0,
+    "timestamp": "30:19"
+  },
+  {
+    "text": "By accessing A1, you obtain the value",
+    "start": 1822.96,
+    "duration": 6.959,
+    "timestamp": "30:22"
+  },
+  {
+    "text": "three. Like Python lists, NumPy supports",
+    "start": 1825.679,
+    "duration": 6.88,
+    "timestamp": "30:25"
+  },
+  {
+    "text": "negative indexing. Starting from the",
+    "start": 1829.919,
+    "duration": 4.801,
+    "timestamp": "30:29"
+  },
+  {
+    "text": "right end of the array, we can count",
+    "start": 1832.559,
+    "duration": 6.48,
+    "timestamp": "30:32"
+  },
+  {
+    "text": "minus1, minus2, and so on. This feature",
+    "start": 1834.72,
+    "duration": 6.72,
+    "timestamp": "30:34"
+  },
+  {
+    "text": "is particularly useful when you need to",
+    "start": 1839.039,
+    "duration": 4.481,
+    "timestamp": "30:39"
+  },
+  {
+    "text": "access elements relative to the end of",
+    "start": 1841.44,
+    "duration": 5.52,
+    "timestamp": "30:41"
+  },
+  {
+    "text": "the array which length may vary.",
+    "start": 1843.52,
+    "duration": 5.759,
+    "timestamp": "30:43"
+  },
+  {
+    "text": "You can also pass a list to specify",
+    "start": 1846.96,
+    "duration": 4.48,
+    "timestamp": "30:46"
+  },
+  {
+    "text": "multiple elements to retrieve from the",
+    "start": 1849.279,
+    "duration": 3.76,
+    "timestamp": "30:49"
+  },
+  {
+    "text": "array.",
+    "start": 1851.44,
+    "duration": 3.839,
+    "timestamp": "30:51"
+  },
+  {
+    "text": "Slicing is a type of indexing using",
+    "start": 1853.039,
+    "duration": 5.201,
+    "timestamp": "30:53"
+  },
+  {
+    "text": "colons. By specifying a slice in the",
+    "start": 1855.279,
+    "duration": 6.0,
+    "timestamp": "30:55"
+  },
+  {
+    "text": "format start colon end colon step, you",
+    "start": 1858.24,
+    "duration": 4.88,
+    "timestamp": "30:58"
+  },
+  {
+    "text": "can retrieve elements at regular",
+    "start": 1861.279,
+    "duration": 5.12,
+    "timestamp": "31:01"
+  },
+  {
+    "text": "intervals from the array. Here the start",
+    "start": 1863.12,
+    "duration": 5.76,
+    "timestamp": "31:03"
+  },
+  {
+    "text": "indicates the beginning index. The end",
+    "start": 1866.399,
+    "duration": 5.041,
+    "timestamp": "31:06"
+  },
+  {
+    "text": "marks the position where the slice stops",
+    "start": 1868.88,
+    "duration": 4.799,
+    "timestamp": "31:08"
+  },
+  {
+    "text": "and the step shows the interval between",
+    "start": 1871.44,
+    "duration": 4.959,
+    "timestamp": "31:11"
+  },
+  {
+    "text": "elements to extract. Note that the end",
+    "start": 1873.679,
+    "duration": 5.921,
+    "timestamp": "31:13"
+  },
+  {
+    "text": "index is exclusive. So that index is not",
+    "start": 1876.399,
+    "duration": 5.921,
+    "timestamp": "31:16"
+  },
+  {
+    "text": "included. In the example here, if you",
+    "start": 1879.6,
+    "duration": 4.559,
+    "timestamp": "31:19"
+  },
+  {
+    "text": "want to extract elements starting from",
+    "start": 1882.32,
+    "duration": 4.88,
+    "timestamp": "31:22"
+  },
+  {
+    "text": "index one up to index 7, taking every",
+    "start": 1884.159,
+    "duration": 5.841,
+    "timestamp": "31:24"
+  },
+  {
+    "text": "other element, you would use the slice 1",
+    "start": 1887.2,
+    "duration": 6.64,
+    "timestamp": "31:27"
+  },
+  {
+    "text": "col 7 2. This slice retrieves the",
+    "start": 1890.0,
+    "duration": 7.76,
+    "timestamp": "31:30"
+  },
+  {
+    "text": "elements three, 9, and 15.",
+    "start": 1893.84,
+    "duration": 6.559,
+    "timestamp": "31:33"
+  },
+  {
+    "text": "You can abbreviate the start, end, and",
+    "start": 1897.76,
+    "duration": 6.24,
+    "timestamp": "31:37"
+  },
+  {
+    "text": "step. For example, abbreviating the step",
+    "start": 1900.399,
+    "duration": 7.361,
+    "timestamp": "31:40"
+  },
+  {
+    "text": "will default to a step equal to one.",
+    "start": 1904.0,
+    "duration": 6.399,
+    "timestamp": "31:44"
+  },
+  {
+    "text": "If you abbreviate the end as well, it",
+    "start": 1907.76,
+    "duration": 4.88,
+    "timestamp": "31:47"
+  },
+  {
+    "text": "will continue slicing up to the last",
+    "start": 1910.399,
+    "duration": 3.841,
+    "timestamp": "31:50"
+  },
+  {
+    "text": "element.",
+    "start": 1912.64,
+    "duration": 3.919,
+    "timestamp": "31:52"
+  },
+  {
+    "text": "If you abbreviate the start, it will",
+    "start": 1914.24,
+    "duration": 5.6,
+    "timestamp": "31:54"
+  },
+  {
+    "text": "start slicing from the first element.",
+    "start": 1916.559,
+    "duration": 5.761,
+    "timestamp": "31:56"
+  },
+  {
+    "text": "If you only specify the step, it will",
+    "start": 1919.84,
+    "duration": 5.12,
+    "timestamp": "31:59"
+  },
+  {
+    "text": "slice the entire array at the specified",
+    "start": 1922.32,
+    "duration": 6.0,
+    "timestamp": "32:02"
+  },
+  {
+    "text": "step. Going back to the first quiz, if",
+    "start": 1924.96,
+    "duration": 5.839,
+    "timestamp": "32:04"
+  },
+  {
+    "text": "you want to extract the data at 1 p.m.,",
+    "start": 1928.32,
+    "duration": 5.199,
+    "timestamp": "32:08"
+  },
+  {
+    "text": "you can index as A2.",
+    "start": 1930.799,
+    "duration": 5.521,
+    "timestamp": "32:10"
+  },
+  {
+    "text": "If you want data between 1 p.m. and 4",
+    "start": 1933.519,
+    "duration": 5.76,
+    "timestamp": "32:13"
+  },
+  {
+    "text": "p.m., but excluding 4 p.m., you can",
+    "start": 1936.32,
+    "duration": 7.28,
+    "timestamp": "32:16"
+  },
+  {
+    "text": "index as A2 8. If you want to extract",
+    "start": 1939.279,
+    "duration": 7.28,
+    "timestamp": "32:19"
+  },
+  {
+    "text": "data every 60 minutes, you can index it",
+    "start": 1943.6,
+    "duration": 7.559,
+    "timestamp": "32:23"
+  },
+  {
+    "text": "as a colon 2.",
+    "start": 1946.559,
+    "duration": 4.6,
+    "timestamp": "32:26"
+  },
+  {
+    "text": "Now let's look at the notebook. Go to",
+    "start": 1951.679,
+    "duration": 6.081,
+    "timestamp": "32:31"
+  },
+  {
+    "text": "section 2.3. In this section, we will",
+    "start": 1954.24,
+    "duration": 9.24,
+    "timestamp": "32:34"
+  },
+  {
+    "text": "use only the data from January 2010.",
+    "start": 1957.76,
+    "duration": 5.72,
+    "timestamp": "32:37"
+  },
+  {
+    "text": "As we just saw, we use square brackets",
+    "start": 1964.799,
+    "duration": 5.281,
+    "timestamp": "32:44"
+  },
+  {
+    "text": "to retrieve elements from an array or",
+    "start": 1967.679,
+    "duration": 5.521,
+    "timestamp": "32:47"
+  },
+  {
+    "text": "slice an array. For example, we can",
+    "start": 1970.08,
+    "duration": 6.0,
+    "timestamp": "32:50"
+  },
+  {
+    "text": "access the t-max from January 1st with",
+    "start": 1973.2,
+    "duration": 6.0,
+    "timestamp": "32:53"
+  },
+  {
+    "text": "Jan Tmax 0. Keep in mind that the",
+    "start": 1976.08,
+    "duration": 8.12,
+    "timestamp": "32:56"
+  },
+  {
+    "text": "indexing in Python starts from zero.",
+    "start": 1979.2,
+    "duration": 5.0,
+    "timestamp": "32:59"
+  },
+  {
+    "text": "Using a negative number will retrieve",
+    "start": 1985.279,
+    "duration": 4.801,
+    "timestamp": "33:05"
+  },
+  {
+    "text": "elements counting from the end. For",
+    "start": 1987.6,
+    "duration": 6.4,
+    "timestamp": "33:07"
+  },
+  {
+    "text": "example, t-max from January 31st would",
+    "start": 1990.08,
+    "duration": 8.68,
+    "timestamp": "33:10"
+  },
+  {
+    "text": "be Jan Tax minus one.",
+    "start": 1994.0,
+    "duration": 4.76,
+    "timestamp": "33:14"
+  },
+  {
+    "text": "You can also retrieve multiple elements",
+    "start": 1999.679,
+    "duration": 7.161,
+    "timestamp": "33:19"
+  },
+  {
+    "text": "regardless of its order as well.",
+    "start": 2002.399,
+    "duration": 4.441,
+    "timestamp": "33:22"
+  },
+  {
+    "text": "Next, let's look at slicing. As we saw",
+    "start": 2007.76,
+    "duration": 5.68,
+    "timestamp": "33:27"
+  },
+  {
+    "text": "in the slides, slicing uses square",
+    "start": 2010.64,
+    "duration": 5.759,
+    "timestamp": "33:30"
+  },
+  {
+    "text": "brackets with three specifications. The",
+    "start": 2013.44,
+    "duration": 7.359,
+    "timestamp": "33:33"
+  },
+  {
+    "text": "start, end, and step index. For example,",
+    "start": 2016.399,
+    "duration": 6.88,
+    "timestamp": "33:36"
+  },
+  {
+    "text": "we can access the T-max from the first",
+    "start": 2020.799,
+    "duration": 6.321,
+    "timestamp": "33:40"
+  },
+  {
+    "text": "seven days using Jan Tmax 07",
+    "start": 2023.279,
+    "duration": 6.321,
+    "timestamp": "33:43"
+  },
+  {
+    "text": "and calculate the average maximum",
+    "start": 2027.12,
+    "duration": 5.48,
+    "timestamp": "33:47"
+  },
+  {
+    "text": "temperature.",
+    "start": 2029.6,
+    "duration": 3.0,
+    "timestamp": "33:49"
+  },
+  {
+    "text": "Also, we can look at precipitation on",
+    "start": 2033.76,
+    "duration": 5.84,
+    "timestamp": "33:53"
+  },
+  {
+    "text": "every Friday using genp0",
+    "start": 2036.32,
+    "duration": 7.16,
+    "timestamp": "33:56"
+  },
+  {
+    "text": "col 7.",
+    "start": 2039.6,
+    "duration": 3.88,
+    "timestamp": "33:59"
+  },
+  {
+    "text": "Let's move on to 2D arrays. We can",
+    "start": 2044.399,
+    "duration": 5.041,
+    "timestamp": "34:04"
+  },
+  {
+    "text": "actually reuse most of the concepts that",
+    "start": 2047.2,
+    "duration": 5.199,
+    "timestamp": "34:07"
+  },
+  {
+    "text": "we covered in 1D arrays.",
+    "start": 2049.44,
+    "duration": 5.12,
+    "timestamp": "34:09"
+  },
+  {
+    "text": "Just as we created a one-dimensional",
+    "start": 2052.399,
+    "duration": 4.801,
+    "timestamp": "34:12"
+  },
+  {
+    "text": "array earlier, a two-dimensional array",
+    "start": 2054.56,
+    "duration": 5.039,
+    "timestamp": "34:14"
+  },
+  {
+    "text": "can be formed by nesting lists within",
+    "start": 2057.2,
+    "duration": 5.28,
+    "timestamp": "34:17"
+  },
+  {
+    "text": "another list. This structure organizes",
+    "start": 2059.599,
+    "duration": 5.76,
+    "timestamp": "34:19"
+  },
+  {
+    "text": "data into rows and columns or in",
+    "start": 2062.48,
+    "duration": 6.32,
+    "timestamp": "34:22"
+  },
+  {
+    "text": "mathematical terms, matrices. Each row",
+    "start": 2065.359,
+    "duration": 6.32,
+    "timestamp": "34:25"
+  },
+  {
+    "text": "can represent a data entry and each",
+    "start": 2068.8,
+    "duration": 5.76,
+    "timestamp": "34:28"
+  },
+  {
+    "text": "column can represent an attribute. Note",
+    "start": 2071.679,
+    "duration": 5.44,
+    "timestamp": "34:31"
+  },
+  {
+    "text": "that in Python you can write with line",
+    "start": 2074.56,
+    "duration": 5.519,
+    "timestamp": "34:34"
+  },
+  {
+    "text": "breaks which helps improve readability",
+    "start": 2077.119,
+    "duration": 6.161,
+    "timestamp": "34:37"
+  },
+  {
+    "text": "especially with larger data sets.",
+    "start": 2080.079,
+    "duration": 5.681,
+    "timestamp": "34:40"
+  },
+  {
+    "text": "As you may have imagined universal",
+    "start": 2083.28,
+    "duration": 4.799,
+    "timestamp": "34:43"
+  },
+  {
+    "text": "functions in numpy are extended to",
+    "start": 2085.76,
+    "duration": 4.96,
+    "timestamp": "34:45"
+  },
+  {
+    "text": "n-dimensional arrays. This means that",
+    "start": 2088.079,
+    "duration": 5.121,
+    "timestamp": "34:48"
+  },
+  {
+    "text": "you can perform elementwise arithmetic",
+    "start": 2090.72,
+    "duration": 5.04,
+    "timestamp": "34:50"
+  },
+  {
+    "text": "operations on multi-dimensional data",
+    "start": 2093.2,
+    "duration": 4.8,
+    "timestamp": "34:53"
+  },
+  {
+    "text": "just as effortlessly as you do with",
+    "start": 2095.76,
+    "duration": 5.04,
+    "timestamp": "34:55"
+  },
+  {
+    "text": "one-dimensional arrays. For example,",
+    "start": 2098.0,
+    "duration": 6.24,
+    "timestamp": "34:58"
+  },
+  {
+    "text": "consider two 2D arrays A and B. When you",
+    "start": 2100.8,
+    "duration": 6.96,
+    "timestamp": "35:00"
+  },
+  {
+    "text": "add them together using A + B, NPI",
+    "start": 2104.24,
+    "duration": 5.68,
+    "timestamp": "35:04"
+  },
+  {
+    "text": "automatically adds each corresponding",
+    "start": 2107.76,
+    "duration": 4.72,
+    "timestamp": "35:07"
+  },
+  {
+    "text": "pair of elements, resulting in a new",
+    "start": 2109.92,
+    "duration": 5.04,
+    "timestamp": "35:09"
+  },
+  {
+    "text": "array where each element is the sum of",
+    "start": 2112.48,
+    "duration": 5.84,
+    "timestamp": "35:12"
+  },
+  {
+    "text": "the elements from A and B. This is the",
+    "start": 2114.96,
+    "duration": 5.68,
+    "timestamp": "35:14"
+  },
+  {
+    "text": "same for subtraction as well as other",
+    "start": 2118.32,
+    "duration": 4.32,
+    "timestamp": "35:18"
+  },
+  {
+    "text": "operations.",
+    "start": 2120.64,
+    "duration": 4.64,
+    "timestamp": "35:20"
+  },
+  {
+    "text": "Broadcasting is also applied just like",
+    "start": 2122.64,
+    "duration": 5.28,
+    "timestamp": "35:22"
+  },
+  {
+    "text": "1D arrays. This means that when",
+    "start": 2125.28,
+    "duration": 5.76,
+    "timestamp": "35:25"
+  },
+  {
+    "text": "operating a scaler with a 2D array, the",
+    "start": 2127.92,
+    "duration": 5.52,
+    "timestamp": "35:27"
+  },
+  {
+    "text": "scaler is extended to match the array's",
+    "start": 2131.04,
+    "duration": 5.28,
+    "timestamp": "35:31"
+  },
+  {
+    "text": "shape. When you operate with a 2D array",
+    "start": 2133.44,
+    "duration": 5.6,
+    "timestamp": "35:33"
+  },
+  {
+    "text": "with one dimension of size one, it will",
+    "start": 2136.32,
+    "duration": 4.96,
+    "timestamp": "35:36"
+  },
+  {
+    "text": "extend in that direction to match the",
+    "start": 2139.04,
+    "duration": 3.92,
+    "timestamp": "35:39"
+  },
+  {
+    "text": "dimensions.",
+    "start": 2141.28,
+    "duration": 4.799,
+    "timestamp": "35:41"
+  },
+  {
+    "text": "If array is size 3x 1 and array B is",
+    "start": 2142.96,
+    "duration": 5.6,
+    "timestamp": "35:42"
+  },
+  {
+    "text": "size 2, then both arrays will be",
+    "start": 2146.079,
+    "duration": 4.641,
+    "timestamp": "35:46"
+  },
+  {
+    "text": "extended to match the dimensions of each",
+    "start": 2148.56,
+    "duration": 4.559,
+    "timestamp": "35:48"
+  },
+  {
+    "text": "other. This results in both arrays",
+    "start": 2150.72,
+    "duration": 6.0,
+    "timestamp": "35:50"
+  },
+  {
+    "text": "extended to shape 3x two. Understanding",
+    "start": 2153.119,
+    "duration": 6.24,
+    "timestamp": "35:53"
+  },
+  {
+    "text": "the concept of axis is essential when",
+    "start": 2156.72,
+    "duration": 4.72,
+    "timestamp": "35:56"
+  },
+  {
+    "text": "working with multi-dimensional arrays in",
+    "start": 2159.359,
+    "duration": 5.281,
+    "timestamp": "35:59"
+  },
+  {
+    "text": "numpy. An axis defines the direction",
+    "start": 2161.44,
+    "duration": 5.44,
+    "timestamp": "36:01"
+  },
+  {
+    "text": "along which operations are performed",
+    "start": 2164.64,
+    "duration": 4.88,
+    "timestamp": "36:04"
+  },
+  {
+    "text": "within an nd array.",
+    "start": 2166.88,
+    "duration": 5.12,
+    "timestamp": "36:06"
+  },
+  {
+    "text": "For example, consider a one-dimensional",
+    "start": 2169.52,
+    "duration": 5.2,
+    "timestamp": "36:09"
+  },
+  {
+    "text": "array like the one on the left. Since",
+    "start": 2172.0,
+    "duration": 5.68,
+    "timestamp": "36:12"
+  },
+  {
+    "text": "there's only one dimension, the axis is",
+    "start": 2174.72,
+    "duration": 5.84,
+    "timestamp": "36:14"
+  },
+  {
+    "text": "zero and any operation you perform will",
+    "start": 2177.68,
+    "duration": 5.52,
+    "timestamp": "36:17"
+  },
+  {
+    "text": "apply to the entire array. For a",
+    "start": 2180.56,
+    "duration": 4.64,
+    "timestamp": "36:20"
+  },
+  {
+    "text": "two-dimensional array like the one on",
+    "start": 2183.2,
+    "duration": 5.12,
+    "timestamp": "36:23"
+  },
+  {
+    "text": "the right, specifying axis zero means",
+    "start": 2185.2,
+    "duration": 6.0,
+    "timestamp": "36:25"
+  },
+  {
+    "text": "you are focusing on the rows.",
+    "start": 2188.32,
+    "duration": 6.0,
+    "timestamp": "36:28"
+  },
+  {
+    "text": "On the other hand, specifying axis one",
+    "start": 2191.2,
+    "duration": 5.36,
+    "timestamp": "36:31"
+  },
+  {
+    "text": "means the columns.",
+    "start": 2194.32,
+    "duration": 4.4,
+    "timestamp": "36:34"
+  },
+  {
+    "text": "This might be easier to understand when",
+    "start": 2196.56,
+    "duration": 4.799,
+    "timestamp": "36:36"
+  },
+  {
+    "text": "the arrays are written flat, especially",
+    "start": 2198.72,
+    "duration": 4.48,
+    "timestamp": "36:38"
+  },
+  {
+    "text": "for arrays with more than three",
+    "start": 2201.359,
+    "duration": 4.841,
+    "timestamp": "36:41"
+  },
+  {
+    "text": "dimensions.",
+    "start": 2203.2,
+    "duration": 3.0,
+    "timestamp": "36:43"
+  },
+  {
+    "text": "Aggregation is also almost the same for",
+    "start": 2207.599,
+    "duration": 5.201,
+    "timestamp": "36:47"
+  },
+  {
+    "text": "multi-dimensional arrays. The biggest",
+    "start": 2210.24,
+    "duration": 4.8,
+    "timestamp": "36:50"
+  },
+  {
+    "text": "difference is that arrays have more than",
+    "start": 2212.8,
+    "duration": 4.64,
+    "timestamp": "36:52"
+  },
+  {
+    "text": "one dimension. So you need to specify",
+    "start": 2215.04,
+    "duration": 4.16,
+    "timestamp": "36:55"
+  },
+  {
+    "text": "which dimension you want to apply the",
+    "start": 2217.44,
+    "duration": 4.48,
+    "timestamp": "36:57"
+  },
+  {
+    "text": "function. Imagine having a table where",
+    "start": 2219.2,
+    "duration": 5.12,
+    "timestamp": "36:59"
+  },
+  {
+    "text": "the rows represent subjects and the",
+    "start": 2221.92,
+    "duration": 5.12,
+    "timestamp": "37:01"
+  },
+  {
+    "text": "columns represent different students.",
+    "start": 2224.32,
+    "duration": 4.88,
+    "timestamp": "37:04"
+  },
+  {
+    "text": "You might wonder what are A and D's",
+    "start": 2227.04,
+    "duration": 4.799,
+    "timestamp": "37:07"
+  },
+  {
+    "text": "highest scores or what are the highest",
+    "start": 2229.2,
+    "duration": 4.879,
+    "timestamp": "37:09"
+  },
+  {
+    "text": "scores for each subject. Using",
+    "start": 2231.839,
+    "duration": 4.801,
+    "timestamp": "37:11"
+  },
+  {
+    "text": "aggregation functions, you can easily",
+    "start": 2234.079,
+    "duration": 4.961,
+    "timestamp": "37:14"
+  },
+  {
+    "text": "answer these questions if the dimension",
+    "start": 2236.64,
+    "duration": 5.04,
+    "timestamp": "37:16"
+  },
+  {
+    "text": "is specified correctly.",
+    "start": 2239.04,
+    "duration": 5.12,
+    "timestamp": "37:19"
+  },
+  {
+    "text": "If you just apply epmax, you will get",
+    "start": 2241.68,
+    "duration": 5.2,
+    "timestamp": "37:21"
+  },
+  {
+    "text": "the maximum score of all students in all",
+    "start": 2244.16,
+    "duration": 4.48,
+    "timestamp": "37:24"
+  },
+  {
+    "text": "subjects.",
+    "start": 2246.88,
+    "duration": 4.479,
+    "timestamp": "37:26"
+  },
+  {
+    "text": "With multi-dimensional arrays, you can",
+    "start": 2248.64,
+    "duration": 5.439,
+    "timestamp": "37:28"
+  },
+  {
+    "text": "specify the axis to operate the function",
+    "start": 2251.359,
+    "duration": 6.401,
+    "timestamp": "37:31"
+  },
+  {
+    "text": "using the axis argument by applying epax",
+    "start": 2254.079,
+    "duration": 7.121,
+    "timestamp": "37:34"
+  },
+  {
+    "text": "axis zero. Numpy performs aggregation",
+    "start": 2257.76,
+    "duration": 5.839,
+    "timestamp": "37:37"
+  },
+  {
+    "text": "column-wise and returns the highest",
+    "start": 2261.2,
+    "duration": 4.96,
+    "timestamp": "37:41"
+  },
+  {
+    "text": "score for each student.",
+    "start": 2263.599,
+    "duration": 6.081,
+    "timestamp": "37:43"
+  },
+  {
+    "text": "If you change to epimeax axis one, numpy",
+    "start": 2266.16,
+    "duration": 5.76,
+    "timestamp": "37:46"
+  },
+  {
+    "text": "examines each row individually and",
+    "start": 2269.68,
+    "duration": 4.32,
+    "timestamp": "37:49"
+  },
+  {
+    "text": "returns the highest score in each",
+    "start": 2271.92,
+    "duration": 3.76,
+    "timestamp": "37:51"
+  },
+  {
+    "text": "subject.",
+    "start": 2274.0,
+    "duration": 3.92,
+    "timestamp": "37:54"
+  },
+  {
+    "text": "This applies to other functions as well,",
+    "start": 2275.68,
+    "duration": 5.2,
+    "timestamp": "37:55"
+  },
+  {
+    "text": "such as calculating the minimum, sum,",
+    "start": 2277.92,
+    "duration": 8.679,
+    "timestamp": "37:57"
+  },
+  {
+    "text": "mean, standard deviation, and more.",
+    "start": 2280.88,
+    "duration": 5.719,
+    "timestamp": "38:00"
+  },
+  {
+    "text": "Now, let's return to the notebook. Go to",
+    "start": 2287.76,
+    "duration": 6.28,
+    "timestamp": "38:07"
+  },
+  {
+    "text": "section 2.4.",
+    "start": 2290.48,
+    "duration": 3.56,
+    "timestamp": "38:10"
+  },
+  {
+    "text": "Um, so I'm going to pause post a video",
+    "start": 2297.52,
+    "duration": 9.839,
+    "timestamp": "38:17"
+  },
+  {
+    "text": "moment and I want us to do a practice",
+    "start": 2302.0,
+    "duration": 7.599,
+    "timestamp": "38:22"
+  },
+  {
+    "text": "question again",
+    "start": 2307.359,
+    "duration": 5.521,
+    "timestamp": "38:27"
+  },
+  {
+    "text": "for question 2.2.",
+    "start": 2309.599,
+    "duration": 7.121,
+    "timestamp": "38:29"
+  },
+  {
+    "text": "Yeah. Before we further into the 2D",
+    "start": 2312.88,
+    "duration": 5.44,
+    "timestamp": "38:32"
+  },
+  {
+    "text": "arrays",
+    "start": 2316.72,
+    "duration": 7.119,
+    "timestamp": "38:36"
+  },
+  {
+    "text": "and the notebooks. Um and I think when",
+    "start": 2318.32,
+    "duration": 10.0,
+    "timestamp": "38:38"
+  },
+  {
+    "text": "I'm looking at these questions I think a",
+    "start": 2323.839,
+    "duration": 6.801,
+    "timestamp": "38:43"
+  },
+  {
+    "text": "lot of you",
+    "start": 2328.32,
+    "duration": 5.6,
+    "timestamp": "38:48"
+  },
+  {
+    "text": "finding little bit difficult and like",
+    "start": 2330.64,
+    "duration": 6.959,
+    "timestamp": "38:50"
+  },
+  {
+    "text": "fast and there I know there are a lot of",
+    "start": 2333.92,
+    "duration": 7.52,
+    "timestamp": "38:53"
+  },
+  {
+    "text": "information and I think you don't need",
+    "start": 2337.599,
+    "duration": 7.201,
+    "timestamp": "38:57"
+  },
+  {
+    "text": "to understand everything",
+    "start": 2341.44,
+    "duration": 7.84,
+    "timestamp": "39:01"
+  },
+  {
+    "text": "for now. Um I think it is very hard to",
+    "start": 2344.8,
+    "duration": 8.72,
+    "timestamp": "39:04"
+  },
+  {
+    "text": "just understand everything um just um",
+    "start": 2349.28,
+    "duration": 8.079,
+    "timestamp": "39:09"
+  },
+  {
+    "text": "listening one time. So um I recommend",
+    "start": 2353.52,
+    "duration": 9.28,
+    "timestamp": "39:13"
+  },
+  {
+    "text": "you to maybe try to understand",
+    "start": 2357.359,
+    "duration": 7.921,
+    "timestamp": "39:17"
+  },
+  {
+    "text": "the",
+    "start": 2362.8,
+    "duration": 7.36,
+    "timestamp": "39:22"
+  },
+  {
+    "text": "question number one level which is not",
+    "start": 2365.28,
+    "duration": 9.12,
+    "timestamp": "39:25"
+  },
+  {
+    "text": "that hard I find.",
+    "start": 2370.16,
+    "duration": 7.36,
+    "timestamp": "39:30"
+  },
+  {
+    "text": "And then you can um",
+    "start": 2374.4,
+    "duration": 7.84,
+    "timestamp": "39:34"
+  },
+  {
+    "text": "your buys um by watching recordings or",
+    "start": 2377.52,
+    "duration": 8.599,
+    "timestamp": "39:37"
+  },
+  {
+    "text": "um the slides.",
+    "start": 2382.24,
+    "duration": 3.879,
+    "timestamp": "39:42"
+  },
+  {
+    "text": "So yeah and in this question",
+    "start": 2386.16,
+    "duration": 8.64,
+    "timestamp": "39:46"
+  },
+  {
+    "text": "it's asking me to using the array",
+    "start": 2390.48,
+    "duration": 10.879,
+    "timestamp": "39:50"
+  },
+  {
+    "text": "January t-max that we built on the above",
+    "start": 2394.8,
+    "duration": 8.96,
+    "timestamp": "39:54"
+  },
+  {
+    "text": "create a new array",
+    "start": 2401.359,
+    "duration": 6.0,
+    "timestamp": "40:01"
+  },
+  {
+    "text": "T-max Monday month that contains the",
+    "start": 2403.76,
+    "duration": 7.44,
+    "timestamp": "40:03"
+  },
+  {
+    "text": "maximum temperatures of all Mondays in",
+    "start": 2407.359,
+    "duration": 5.361,
+    "timestamp": "40:07"
+  },
+  {
+    "text": "January.",
+    "start": 2411.2,
+    "duration": 4.56,
+    "timestamp": "40:11"
+  },
+  {
+    "text": "As mentioned previously, January 1st is",
+    "start": 2412.72,
+    "duration": 7.52,
+    "timestamp": "40:12"
+  },
+  {
+    "text": "a Friday, so um we don't really have a",
+    "start": 2415.76,
+    "duration": 9.599,
+    "timestamp": "40:15"
+  },
+  {
+    "text": "lot of time, so I'll keep it um",
+    "start": 2420.24,
+    "duration": 7.76,
+    "timestamp": "40:20"
+  },
+  {
+    "text": "fast. But",
+    "start": 2425.359,
+    "duration": 6.0,
+    "timestamp": "40:25"
+  },
+  {
+    "text": "assuming to create t-max,",
+    "start": 2428.0,
+    "duration": 8.44,
+    "timestamp": "40:28"
+  },
+  {
+    "text": "then what you need to",
+    "start": 2431.359,
+    "duration": 5.081,
+    "timestamp": "40:31"
+  },
+  {
+    "text": "think about in here is um this um AI is",
+    "start": 2436.56,
+    "duration": 6.96,
+    "timestamp": "40:36"
+  },
+  {
+    "text": "going to do it for me anyways. But um",
+    "start": 2440.8,
+    "duration": 7.799,
+    "timestamp": "40:40"
+  },
+  {
+    "text": "no, it's not what I want to do.",
+    "start": 2443.52,
+    "duration": 5.079,
+    "timestamp": "40:43"
+  },
+  {
+    "text": "You need to note that um in numpy I",
+    "start": 2450.88,
+    "duration": 7.6,
+    "timestamp": "40:50"
+  },
+  {
+    "text": "think it's in Python 2 um the index",
+    "start": 2455.359,
+    "duration": 6.641,
+    "timestamp": "40:55"
+  },
+  {
+    "text": "doesn't start from one. Yeah, that's",
+    "start": 2458.48,
+    "duration": 7.76,
+    "timestamp": "40:58"
+  },
+  {
+    "text": "step one point. So in in this case we",
+    "start": 2462.0,
+    "duration": 8.48,
+    "timestamp": "41:02"
+  },
+  {
+    "text": "want all the Mondays and then the f",
+    "start": 2466.24,
+    "duration": 8.16,
+    "timestamp": "41:06"
+  },
+  {
+    "text": "January 1st is start um starting from",
+    "start": 2470.48,
+    "duration": 7.44,
+    "timestamp": "41:10"
+  },
+  {
+    "text": "Friday. So it's Friday,",
+    "start": 2474.4,
+    "duration": 6.56,
+    "timestamp": "41:14"
+  },
+  {
+    "text": "Saturday, Sunday and Monday. So there is",
+    "start": 2477.92,
+    "duration": 4.88,
+    "timestamp": "41:17"
+  },
+  {
+    "text": "four",
+    "start": 2480.96,
+    "duration": 3.359,
+    "timestamp": "41:20"
+  },
+  {
+    "text": "days.",
+    "start": 2482.8,
+    "duration": 4.559,
+    "timestamp": "41:22"
+  },
+  {
+    "text": "So that um but you don't want to put",
+    "start": 2484.319,
+    "duration": 6.641,
+    "timestamp": "41:24"
+  },
+  {
+    "text": "four in here since it starts from zero.",
+    "start": 2487.359,
+    "duration": 7.281,
+    "timestamp": "41:27"
+  },
+  {
+    "text": "So 0 1 2 3. So you need to put three at",
+    "start": 2490.96,
+    "duration": 5.52,
+    "timestamp": "41:30"
+  },
+  {
+    "text": "first.",
+    "start": 2494.64,
+    "duration": 3.439,
+    "timestamp": "41:34"
+  },
+  {
+    "text": "then",
+    "start": 2496.48,
+    "duration": 5.639,
+    "timestamp": "41:36"
+  },
+  {
+    "text": "these um",
+    "start": 2498.079,
+    "duration": 4.04,
+    "timestamp": "41:38"
+  },
+  {
+    "text": "think you've covered in here is slicing.",
+    "start": 2504.319,
+    "duration": 6.961,
+    "timestamp": "41:44"
+  },
+  {
+    "text": "So for the rows um the next slicing row",
+    "start": 2507.52,
+    "duration": 7.52,
+    "timestamp": "41:47"
+  },
+  {
+    "text": "is for the end. So we don't need it for",
+    "start": 2511.28,
+    "duration": 5.44,
+    "timestamp": "41:51"
+  },
+  {
+    "text": "now.",
+    "start": 2515.04,
+    "duration": 6.88,
+    "timestamp": "41:55"
+  },
+  {
+    "text": "Then for the steps, the um last",
+    "start": 2516.72,
+    "duration": 9.599,
+    "timestamp": "41:56"
+  },
+  {
+    "text": "element, the steps, you want",
+    "start": 2521.92,
+    "duration": 7.919,
+    "timestamp": "42:01"
+  },
+  {
+    "text": "all the max temperatures of all Mondays.",
+    "start": 2526.319,
+    "duration": 7.921,
+    "timestamp": "42:06"
+  },
+  {
+    "text": "Therefore, you want it to make it to",
+    "start": 2529.839,
+    "duration": 9.361,
+    "timestamp": "42:09"
+  },
+  {
+    "text": "every week, right? So, left seven days.",
+    "start": 2534.24,
+    "duration": 9.2,
+    "timestamp": "42:14"
+  },
+  {
+    "text": "That's it. Oh, I think you need to run",
+    "start": 2539.2,
+    "duration": 8.48,
+    "timestamp": "42:19"
+  },
+  {
+    "text": "these all all these cells",
+    "start": 2543.44,
+    "duration": 9.24,
+    "timestamp": "42:23"
+  },
+  {
+    "text": "now, but it should be working.",
+    "start": 2547.68,
+    "duration": 5.0,
+    "timestamp": "42:27"
+  },
+  {
+    "text": "The next question, it's a little bit",
+    "start": 2555.44,
+    "duration": 6.32,
+    "timestamp": "42:35"
+  },
+  {
+    "text": "seems like a little bit difficult, but",
+    "start": 2557.52,
+    "duration": 7.04,
+    "timestamp": "42:37"
+  },
+  {
+    "text": "um it's not [clears throat] that hard.",
+    "start": 2561.76,
+    "duration": 5.12,
+    "timestamp": "42:41"
+  },
+  {
+    "text": "It's just asking me to calculate the",
+    "start": 2564.56,
+    "duration": 5.12,
+    "timestamp": "42:44"
+  },
+  {
+    "text": "average max temperature of all Monday in",
+    "start": 2566.88,
+    "duration": 7.6,
+    "timestamp": "42:46"
+  },
+  {
+    "text": "January and standard deviation of all",
+    "start": 2569.68,
+    "duration": 7.28,
+    "timestamp": "42:49"
+  },
+  {
+    "text": "max temperature of all Mondays in",
+    "start": 2574.48,
+    "duration": 6.879,
+    "timestamp": "42:54"
+  },
+  {
+    "text": "January. So, and that these hints um are",
+    "start": 2576.96,
+    "duration": 7.04,
+    "timestamp": "42:56"
+  },
+  {
+    "text": "talking about the standard deviation how",
+    "start": 2581.359,
+    "duration": 6.0,
+    "timestamp": "43:01"
+  },
+  {
+    "text": "do you the formula and how do you",
+    "start": 2584.0,
+    "duration": 5.839,
+    "timestamp": "43:04"
+  },
+  {
+    "text": "how what what is going on and something",
+    "start": 2587.359,
+    "duration": 4.881,
+    "timestamp": "43:07"
+  },
+  {
+    "text": "like that. But like when you're using",
+    "start": 2589.839,
+    "duration": 7.681,
+    "timestamp": "43:09"
+  },
+  {
+    "text": "Numpy, you can [snorts] skip these um",
+    "start": 2592.24,
+    "duration": 8.4,
+    "timestamp": "43:12"
+  },
+  {
+    "text": "steps by just using",
+    "start": 2597.52,
+    "duration": 6.12,
+    "timestamp": "43:17"
+  },
+  {
+    "text": "a",
+    "start": 2600.64,
+    "duration": 3.0,
+    "timestamp": "43:20"
+  },
+  {
+    "text": "I'm not sure where it covers but anyways",
+    "start": 2605.76,
+    "duration": 11.48,
+    "timestamp": "43:25"
+  },
+  {
+    "text": "you just you can just use the",
+    "start": 2612.079,
+    "duration": 5.161,
+    "timestamp": "43:32"
+  },
+  {
+    "text": "let me so for standard deviation.",
+    "start": 2617.92,
+    "duration": 5.439,
+    "timestamp": "43:37"
+  },
+  {
+    "text": "Standard deviation",
+    "start": 2620.48,
+    "duration": 5.119,
+    "timestamp": "43:40"
+  },
+  {
+    "text": "temperature",
+    "start": 2623.359,
+    "duration": 7.281,
+    "timestamp": "43:43"
+  },
+  {
+    "text": "max uh Monday",
+    "start": 2625.599,
+    "duration": 7.76,
+    "timestamp": "43:45"
+  },
+  {
+    "text": "Monday",
+    "start": 2630.64,
+    "duration": 8.24,
+    "timestamp": "43:50"
+  },
+  {
+    "text": "you can just use standard deviation",
+    "start": 2633.359,
+    "duration": 10.24,
+    "timestamp": "43:53"
+  },
+  {
+    "text": "then t-max Monday. So that that just",
+    "start": 2638.88,
+    "duration": 9.719,
+    "timestamp": "43:58"
+  },
+  {
+    "text": "gives an answer for this question.",
+    "start": 2643.599,
+    "duration": 5.0,
+    "timestamp": "44:03"
+  },
+  {
+    "text": "Um and that um works for",
+    "start": 2648.8,
+    "duration": 11.279,
+    "timestamp": "44:08"
+  },
+  {
+    "text": "average mean which is mean too. Um yeah",
+    "start": 2655.2,
+    "duration": 10.0,
+    "timestamp": "44:15"
+  },
+  {
+    "text": "so I'll move on to the lecture video.",
+    "start": 2660.079,
+    "duration": 8.0,
+    "timestamp": "44:20"
+  },
+  {
+    "text": "Here we will look at 2D arrays but the",
+    "start": 2665.2,
+    "duration": 4.96,
+    "timestamp": "44:25"
+  },
+  {
+    "text": "same thing applies to higher dimensional",
+    "start": 2668.079,
+    "duration": 4.321,
+    "timestamp": "44:28"
+  },
+  {
+    "text": "arrays as well.",
+    "start": 2670.16,
+    "duration": 5.28,
+    "timestamp": "44:30"
+  },
+  {
+    "text": "As explained, creating a 2D array in",
+    "start": 2672.4,
+    "duration": 5.84,
+    "timestamp": "44:32"
+  },
+  {
+    "text": "numpy is almost identical to creating a",
+    "start": 2675.44,
+    "duration": 6.72,
+    "timestamp": "44:35"
+  },
+  {
+    "text": "1D array by using epi.array function.",
+    "start": 2678.24,
+    "duration": 5.92,
+    "timestamp": "44:38"
+  },
+  {
+    "text": "However, there is also a reshape",
+    "start": 2682.16,
+    "duration": 4.159,
+    "timestamp": "44:42"
+  },
+  {
+    "text": "function which allows you to resize your",
+    "start": 2684.16,
+    "duration": 4.959,
+    "timestamp": "44:44"
+  },
+  {
+    "text": "array in the way you like. For example,",
+    "start": 2686.319,
+    "duration": 5.76,
+    "timestamp": "44:46"
+  },
+  {
+    "text": "instead of defining a 3x 2 matrix from",
+    "start": 2689.119,
+    "duration": 5.681,
+    "timestamp": "44:49"
+  },
+  {
+    "text": "the beginning, you can first create a 1D",
+    "start": 2692.079,
+    "duration": 6.401,
+    "timestamp": "44:52"
+  },
+  {
+    "text": "array and then reshape into 3x two. Note",
+    "start": 2694.8,
+    "duration": 5.68,
+    "timestamp": "44:54"
+  },
+  {
+    "text": "that the total number of elements have",
+    "start": 2698.48,
+    "duration": 6.76,
+    "timestamp": "44:58"
+  },
+  {
+    "text": "to match before and after the reshaping.",
+    "start": 2700.48,
+    "duration": 4.76,
+    "timestamp": "45:00"
+  },
+  {
+    "text": "Another useful aspect of reshaping is",
+    "start": 2706.56,
+    "duration": 4.32,
+    "timestamp": "45:06"
+  },
+  {
+    "text": "that you do not need to specify all",
+    "start": 2709.04,
+    "duration": 5.44,
+    "timestamp": "45:09"
+  },
+  {
+    "text": "axes. For example, in the same example,",
+    "start": 2710.88,
+    "duration": 6.0,
+    "timestamp": "45:10"
+  },
+  {
+    "text": "if you specify the first axis to have",
+    "start": 2714.48,
+    "duration": 4.8,
+    "timestamp": "45:14"
+  },
+  {
+    "text": "three rows, you already know the other",
+    "start": 2716.88,
+    "duration": 4.719,
+    "timestamp": "45:16"
+  },
+  {
+    "text": "axis will have two columns because the",
+    "start": 2719.28,
+    "duration": 5.68,
+    "timestamp": "45:19"
+  },
+  {
+    "text": "total number of elements is six. So you",
+    "start": 2721.599,
+    "duration": 5.681,
+    "timestamp": "45:21"
+  },
+  {
+    "text": "can just write minus one and numpy will",
+    "start": 2724.96,
+    "duration": 4.8,
+    "timestamp": "45:24"
+  },
+  {
+    "text": "do the rest for you. Of course, if you",
+    "start": 2727.28,
+    "duration": 4.72,
+    "timestamp": "45:27"
+  },
+  {
+    "text": "try to specify the first axis to have",
+    "start": 2729.76,
+    "duration": 4.64,
+    "timestamp": "45:29"
+  },
+  {
+    "text": "four rows, it will return an error",
+    "start": 2732.0,
+    "duration": 7.04,
+    "timestamp": "45:32"
+  },
+  {
+    "text": "because six is not divisible by four.",
+    "start": 2734.4,
+    "duration": 7.919,
+    "timestamp": "45:34"
+  },
+  {
+    "text": "Let's move on to section 2.4.2.",
+    "start": 2739.04,
+    "duration": 5.68,
+    "timestamp": "45:39"
+  },
+  {
+    "text": "Here we will treat the entire Noah data",
+    "start": 2742.319,
+    "duration": 5.52,
+    "timestamp": "45:42"
+  },
+  {
+    "text": "set as a 2D array.",
+    "start": 2744.72,
+    "duration": 5.599,
+    "timestamp": "45:44"
+  },
+  {
+    "text": "Math operations are the same for 2D",
+    "start": 2747.839,
+    "duration": 5.841,
+    "timestamp": "45:47"
+  },
+  {
+    "text": "arrays. It will be applied elementwise.",
+    "start": 2750.319,
+    "duration": 6.081,
+    "timestamp": "45:50"
+  },
+  {
+    "text": "If we divide the data set by 10, this",
+    "start": 2753.68,
+    "duration": 7.24,
+    "timestamp": "45:53"
+  },
+  {
+    "text": "operation will be done universally.",
+    "start": 2756.4,
+    "duration": 4.52,
+    "timestamp": "45:56"
+  },
+  {
+    "text": "Move on to section 2.4.3.",
+    "start": 2762.319,
+    "duration": 4.121,
+    "timestamp": "46:02"
+  },
+  {
+    "text": "For multi-dimensional arrays, we call",
+    "start": 2768.48,
+    "duration": 5.92,
+    "timestamp": "46:08"
+  },
+  {
+    "text": "each dimension an axis. If the array is",
+    "start": 2771.28,
+    "duration": 6.4,
+    "timestamp": "46:11"
+  },
+  {
+    "text": "2D, the first axis is the row and the",
+    "start": 2774.4,
+    "duration": 6.4,
+    "timestamp": "46:14"
+  },
+  {
+    "text": "second axis is the column.",
+    "start": 2777.68,
+    "duration": 5.52,
+    "timestamp": "46:17"
+  },
+  {
+    "text": "For different kinds of operations, you",
+    "start": 2780.8,
+    "duration": 4.96,
+    "timestamp": "46:20"
+  },
+  {
+    "text": "can specify the axis number to calculate",
+    "start": 2783.2,
+    "duration": 5.68,
+    "timestamp": "46:23"
+  },
+  {
+    "text": "that operation along a certain axis. For",
+    "start": 2785.76,
+    "duration": 6.4,
+    "timestamp": "46:25"
+  },
+  {
+    "text": "example, just ep.mminx will return the",
+    "start": 2788.88,
+    "duration": 5.6,
+    "timestamp": "46:28"
+  },
+  {
+    "text": "smallest number in the data set.",
+    "start": 2792.16,
+    "duration": 5.679,
+    "timestamp": "46:32"
+  },
+  {
+    "text": "However, writing np.mminxis0,",
+    "start": 2794.48,
+    "duration": 5.52,
+    "timestamp": "46:34"
+  },
+  {
+    "text": "we can access the lowest value for",
+    "start": 2797.839,
+    "duration": 8.28,
+    "timestamp": "46:37"
+  },
+  {
+    "text": "t-max, t min and prcp respectively.",
+    "start": 2800.0,
+    "duration": 6.119,
+    "timestamp": "46:40"
+  },
+  {
+    "text": "In such cases, the dimension of the",
+    "start": 2807.119,
+    "duration": 4.96,
+    "timestamp": "46:47"
+  },
+  {
+    "text": "array will be reduced. If you want to",
+    "start": 2809.68,
+    "duration": 5.12,
+    "timestamp": "46:49"
+  },
+  {
+    "text": "keep the dimensions as a 2D array, you",
+    "start": 2812.079,
+    "duration": 6.24,
+    "timestamp": "46:52"
+  },
+  {
+    "text": "set the keep dims argument to true.",
+    "start": 2814.8,
+    "duration": 7.519,
+    "timestamp": "46:54"
+  },
+  {
+    "text": "Now, let's return back to the slides.",
+    "start": 2818.319,
+    "duration": 6.481,
+    "timestamp": "46:58"
+  },
+  {
+    "text": "Continuing",
+    "start": 2822.319,
+    "duration": 4.721,
+    "timestamp": "47:02"
+  },
+  {
+    "text": "with this same example from before of a",
+    "start": 2824.8,
+    "duration": 5.2,
+    "timestamp": "47:04"
+  },
+  {
+    "text": "2D array representing students scores in",
+    "start": 2827.04,
+    "duration": 5.52,
+    "timestamp": "47:07"
+  },
+  {
+    "text": "different subjects, let's explore how to",
+    "start": 2830.0,
+    "duration": 4.56,
+    "timestamp": "47:10"
+  },
+  {
+    "text": "extract specific elements using",
+    "start": 2832.56,
+    "duration": 4.799,
+    "timestamp": "47:12"
+  },
+  {
+    "text": "indexing. You might wonder what is",
+    "start": 2834.56,
+    "duration": 6.4,
+    "timestamp": "47:14"
+  },
+  {
+    "text": "student D's math grades or what are AB",
+    "start": 2837.359,
+    "duration": 7.441,
+    "timestamp": "47:17"
+  },
+  {
+    "text": "and C's grades in English and Spanish.",
+    "start": 2840.96,
+    "duration": 6.08,
+    "timestamp": "47:20"
+  },
+  {
+    "text": "For better understanding of indexing in",
+    "start": 2844.8,
+    "duration": 5.12,
+    "timestamp": "47:24"
+  },
+  {
+    "text": "2D arrays, recall the flattened version",
+    "start": 2847.04,
+    "duration": 5.92,
+    "timestamp": "47:27"
+  },
+  {
+    "text": "of writing 2D arrays.",
+    "start": 2849.92,
+    "duration": 5.679,
+    "timestamp": "47:29"
+  },
+  {
+    "text": "To extract a specific element, you need",
+    "start": 2852.96,
+    "duration": 5.68,
+    "timestamp": "47:32"
+  },
+  {
+    "text": "to specify the index for all the axis.",
+    "start": 2855.599,
+    "duration": 5.441,
+    "timestamp": "47:35"
+  },
+  {
+    "text": "For 2D arrays, you need to pass two",
+    "start": 2858.64,
+    "duration": 5.76,
+    "timestamp": "47:38"
+  },
+  {
+    "text": "indexes separated by a comma. The first",
+    "start": 2861.04,
+    "duration": 6.24,
+    "timestamp": "47:41"
+  },
+  {
+    "text": "index will be used for the first axis or",
+    "start": 2864.4,
+    "duration": 5.439,
+    "timestamp": "47:44"
+  },
+  {
+    "text": "the row and the second index will be",
+    "start": 2867.28,
+    "duration": 5.6,
+    "timestamp": "47:47"
+  },
+  {
+    "text": "used for the second axis, the column.",
+    "start": 2869.839,
+    "duration": 5.201,
+    "timestamp": "47:49"
+  },
+  {
+    "text": "You can also use negative indexing as",
+    "start": 2872.88,
+    "duration": 5.439,
+    "timestamp": "47:52"
+  },
+  {
+    "text": "well. You can extract multiple elements",
+    "start": 2875.04,
+    "duration": 6.319,
+    "timestamp": "47:55"
+  },
+  {
+    "text": "along an axis by using slicing. For",
+    "start": 2878.319,
+    "duration": 6.0,
+    "timestamp": "47:58"
+  },
+  {
+    "text": "example, you can write a zero which is",
+    "start": 2881.359,
+    "duration": 6.401,
+    "timestamp": "48:01"
+  },
+  {
+    "text": "short for a zon to extract only the",
+    "start": 2884.319,
+    "duration": 6.161,
+    "timestamp": "48:04"
+  },
+  {
+    "text": "first row of the array. Recall how the",
+    "start": 2887.76,
+    "duration": 6.24,
+    "timestamp": "48:07"
+  },
+  {
+    "text": "colon was used for slicing 1D arrays. So",
+    "start": 2890.48,
+    "duration": 6.16,
+    "timestamp": "48:10"
+  },
+  {
+    "text": "a colon without any specification of",
+    "start": 2894.0,
+    "duration": 5.52,
+    "timestamp": "48:14"
+  },
+  {
+    "text": "start or end index means to take all the",
+    "start": 2896.64,
+    "duration": 5.439,
+    "timestamp": "48:16"
+  },
+  {
+    "text": "elements along that axis.",
+    "start": 2899.52,
+    "duration": 4.799,
+    "timestamp": "48:19"
+  },
+  {
+    "text": "Similarly, if you want to extract column",
+    "start": 2902.079,
+    "duration": 4.721,
+    "timestamp": "48:22"
+  },
+  {
+    "text": "one from the array, you would write a",
+    "start": 2904.319,
+    "duration": 5.601,
+    "timestamp": "48:24"
+  },
+  {
+    "text": "colon one. For axis one and more, you",
+    "start": 2906.8,
+    "duration": 6.08,
+    "timestamp": "48:26"
+  },
+  {
+    "text": "cannot abbreviate the colon.",
+    "start": 2909.92,
+    "duration": 5.439,
+    "timestamp": "48:29"
+  },
+  {
+    "text": "Finally, you can slice along multiple",
+    "start": 2912.88,
+    "duration": 6.0,
+    "timestamp": "48:32"
+  },
+  {
+    "text": "axis to extract consecutive elements. In",
+    "start": 2915.359,
+    "duration": 6.0,
+    "timestamp": "48:35"
+  },
+  {
+    "text": "this example, we are extracting elements",
+    "start": 2918.88,
+    "duration": 5.76,
+    "timestamp": "48:38"
+  },
+  {
+    "text": "up to index one along axis zero and all",
+    "start": 2921.359,
+    "duration": 6.641,
+    "timestamp": "48:41"
+  },
+  {
+    "text": "elements after index one along axis one",
+    "start": 2924.64,
+    "duration": 6.64,
+    "timestamp": "48:44"
+  },
+  {
+    "text": "resulting in 2x3 array.",
+    "start": 2928.0,
+    "duration": 5.92,
+    "timestamp": "48:48"
+  },
+  {
+    "text": "While basic indexing allows us to access",
+    "start": 2931.28,
+    "duration": 5.12,
+    "timestamp": "48:51"
+  },
+  {
+    "text": "elements using simple row and column",
+    "start": 2933.92,
+    "duration": 4.88,
+    "timestamp": "48:53"
+  },
+  {
+    "text": "numbers, there are times when we need to",
+    "start": 2936.4,
+    "duration": 4.4,
+    "timestamp": "48:56"
+  },
+  {
+    "text": "extract elements that are scattered",
+    "start": 2938.8,
+    "duration": 4.0,
+    "timestamp": "48:58"
+  },
+  {
+    "text": "across different positions within an",
+    "start": 2940.8,
+    "duration": 3.519,
+    "timestamp": "49:00"
+  },
+  {
+    "text": "array.",
+    "start": 2942.8,
+    "duration": 3.68,
+    "timestamp": "49:02"
+  },
+  {
+    "text": "Suppose we want to extract the elements",
+    "start": 2944.319,
+    "duration": 5.201,
+    "timestamp": "49:04"
+  },
+  {
+    "text": "2 and 12 from this array. These elements",
+    "start": 2946.48,
+    "duration": 5.92,
+    "timestamp": "49:06"
+  },
+  {
+    "text": "are located at distinct positions. Two",
+    "start": 2949.52,
+    "duration": 5.599,
+    "timestamp": "49:09"
+  },
+  {
+    "text": "is in the first row, second column while",
+    "start": 2952.4,
+    "duration": 5.679,
+    "timestamp": "49:12"
+  },
+  {
+    "text": "12 is in the third row, fourth column.",
+    "start": 2955.119,
+    "duration": 5.361,
+    "timestamp": "49:15"
+  },
+  {
+    "text": "To achieve this, we can use advanced",
+    "start": 2958.079,
+    "duration": 4.161,
+    "timestamp": "49:18"
+  },
+  {
+    "text": "indexing.",
+    "start": 2960.48,
+    "duration": 4.48,
+    "timestamp": "49:20"
+  },
+  {
+    "text": "Depending on how we specify the indices,",
+    "start": 2962.24,
+    "duration": 5.359,
+    "timestamp": "49:22"
+  },
+  {
+    "text": "we could either extract them in a single",
+    "start": 2964.96,
+    "duration": 4.72,
+    "timestamp": "49:24"
+  },
+  {
+    "text": "row or column.",
+    "start": 2967.599,
+    "duration": 3.921,
+    "timestamp": "49:27"
+  },
+  {
+    "text": "When working with multi-dimensional",
+    "start": 2969.68,
+    "duration": 4.56,
+    "timestamp": "49:29"
+  },
+  {
+    "text": "data, there are specific rules that help",
+    "start": 2971.52,
+    "duration": 5.36,
+    "timestamp": "49:31"
+  },
+  {
+    "text": "us extract elements located at various",
+    "start": 2974.24,
+    "duration": 5.04,
+    "timestamp": "49:34"
+  },
+  {
+    "text": "positions efficiently.",
+    "start": 2976.88,
+    "duration": 5.199,
+    "timestamp": "49:36"
+  },
+  {
+    "text": "The first rule is axis- wise indexing,",
+    "start": 2979.28,
+    "duration": 5.839,
+    "timestamp": "49:39"
+  },
+  {
+    "text": "meaning we specify indices for each axis",
+    "start": 2982.079,
+    "duration": 6.081,
+    "timestamp": "49:42"
+  },
+  {
+    "text": "separately. In a two-dimensional array,",
+    "start": 2985.119,
+    "duration": 5.521,
+    "timestamp": "49:45"
+  },
+  {
+    "text": "this means providing one set of indices",
+    "start": 2988.16,
+    "duration": 5.919,
+    "timestamp": "49:48"
+  },
+  {
+    "text": "for the rows axis zero and another set",
+    "start": 2990.64,
+    "duration": 7.04,
+    "timestamp": "49:50"
+  },
+  {
+    "text": "for the columns axis one. The second",
+    "start": 2994.079,
+    "duration": 6.881,
+    "timestamp": "49:54"
+  },
+  {
+    "text": "rule shape and position preservation",
+    "start": 2997.68,
+    "duration": 5.36,
+    "timestamp": "49:57"
+  },
+  {
+    "text": "ensures that the structure of the output",
+    "start": 3000.96,
+    "duration": 4.399,
+    "timestamp": "50:00"
+  },
+  {
+    "text": "array matches the arrangement of the",
+    "start": 3003.04,
+    "duration": 5.2,
+    "timestamp": "50:03"
+  },
+  {
+    "text": "specified indices. This means that the",
+    "start": 3005.359,
+    "duration": 5.2,
+    "timestamp": "50:05"
+  },
+  {
+    "text": "extracted elements retain their relative",
+    "start": 3008.24,
+    "duration": 4.64,
+    "timestamp": "50:08"
+  },
+  {
+    "text": "positions based on how the indices were",
+    "start": 3010.559,
+    "duration": 4.8,
+    "timestamp": "50:10"
+  },
+  {
+    "text": "provided, maintaining the integrity of",
+    "start": 3012.88,
+    "duration": 4.8,
+    "timestamp": "50:12"
+  },
+  {
+    "text": "the data structure.",
+    "start": 3015.359,
+    "duration": 4.96,
+    "timestamp": "50:15"
+  },
+  {
+    "text": "Lastly, the rule of omitting notation",
+    "start": 3017.68,
+    "duration": 5.12,
+    "timestamp": "50:17"
+  },
+  {
+    "text": "encourages us to simplify our indexing",
+    "start": 3020.319,
+    "duration": 4.8,
+    "timestamp": "50:20"
+  },
+  {
+    "text": "expressions by leveraging NPI's",
+    "start": 3022.8,
+    "duration": 5.279,
+    "timestamp": "50:22"
+  },
+  {
+    "text": "broadcasting feature whenever possible.",
+    "start": 3025.119,
+    "duration": 5.041,
+    "timestamp": "50:25"
+  },
+  {
+    "text": "This allows for more concise and",
+    "start": 3028.079,
+    "duration": 5.201,
+    "timestamp": "50:28"
+  },
+  {
+    "text": "readable code. Let's look at each rule",
+    "start": 3030.16,
+    "duration": 5.199,
+    "timestamp": "50:30"
+  },
+  {
+    "text": "in more detail.",
+    "start": 3033.28,
+    "duration": 5.52,
+    "timestamp": "50:33"
+  },
+  {
+    "text": "The first rule axis wise indexing means",
+    "start": 3035.359,
+    "duration": 6.321,
+    "timestamp": "50:35"
+  },
+  {
+    "text": "that we pass the indexes as lists. One",
+    "start": 3038.8,
+    "duration": 6.4,
+    "timestamp": "50:38"
+  },
+  {
+    "text": "for axis 0 and another for index one and",
+    "start": 3041.68,
+    "duration": 7.52,
+    "timestamp": "50:41"
+  },
+  {
+    "text": "so forth. In the example 2 and 12 are",
+    "start": 3045.2,
+    "duration": 7.84,
+    "timestamp": "50:45"
+  },
+  {
+    "text": "located at index 01 and index 2 3",
+    "start": 3049.2,
+    "duration": 6.399,
+    "timestamp": "50:49"
+  },
+  {
+    "text": "respectively. We organize them so that",
+    "start": 3053.04,
+    "duration": 4.96,
+    "timestamp": "50:53"
+  },
+  {
+    "text": "the indexes are stored in separate lists",
+    "start": 3055.599,
+    "duration": 7.921,
+    "timestamp": "50:55"
+  },
+  {
+    "text": "for each access. As a result, a0213",
+    "start": 3058.0,
+    "duration": 8.48,
+    "timestamp": "50:58"
+  },
+  {
+    "text": "returns an array 212.",
+    "start": 3063.52,
+    "duration": 5.2,
+    "timestamp": "51:03"
+  },
+  {
+    "text": "The second rule ensures that the shape",
+    "start": 3066.48,
+    "duration": 4.079,
+    "timestamp": "51:06"
+  },
+  {
+    "text": "and positions of the elements in the",
+    "start": 3068.72,
+    "duration": 4.72,
+    "timestamp": "51:08"
+  },
+  {
+    "text": "output array align with the indices you",
+    "start": 3070.559,
+    "duration": 5.76,
+    "timestamp": "51:10"
+  },
+  {
+    "text": "provide. For example, consider changing",
+    "start": 3073.44,
+    "duration": 5.44,
+    "timestamp": "51:13"
+  },
+  {
+    "text": "the indexing of the previous example so",
+    "start": 3076.319,
+    "duration": 5.921,
+    "timestamp": "51:16"
+  },
+  {
+    "text": "that its shape is one by two array.",
+    "start": 3078.88,
+    "duration": 5.92,
+    "timestamp": "51:18"
+  },
+  {
+    "text": "Now the output shape is also size one",
+    "start": 3082.24,
+    "duration": 6.319,
+    "timestamp": "51:22"
+  },
+  {
+    "text": "two retaining the shape of the indexing.",
+    "start": 3084.8,
+    "duration": 6.559,
+    "timestamp": "51:24"
+  },
+  {
+    "text": "The third rule is omitting notation.",
+    "start": 3088.559,
+    "duration": 4.641,
+    "timestamp": "51:28"
+  },
+  {
+    "text": "Broadcasting applies to advanced",
+    "start": 3091.359,
+    "duration": 4.401,
+    "timestamp": "51:31"
+  },
+  {
+    "text": "indexing as well. So you can abbreviate",
+    "start": 3093.2,
+    "duration": 5.52,
+    "timestamp": "51:33"
+  },
+  {
+    "text": "the indexing to improve readability. For",
+    "start": 3095.76,
+    "duration": 5.599,
+    "timestamp": "51:35"
+  },
+  {
+    "text": "example, suppose we want to extract two",
+    "start": 3098.72,
+    "duration": 4.96,
+    "timestamp": "51:38"
+  },
+  {
+    "text": "non-consecutive elements along axis",
+    "start": 3101.359,
+    "duration": 5.441,
+    "timestamp": "51:41"
+  },
+  {
+    "text": "zero. We could specify axis zero for",
+    "start": 3103.68,
+    "duration": 5.76,
+    "timestamp": "51:43"
+  },
+  {
+    "text": "both elements, but we can just replace",
+    "start": 3106.8,
+    "duration": 5.279,
+    "timestamp": "51:46"
+  },
+  {
+    "text": "it with a single zero.",
+    "start": 3109.44,
+    "duration": 4.96,
+    "timestamp": "51:49"
+  },
+  {
+    "text": "Similarly, if we want to extract four",
+    "start": 3112.079,
+    "duration": 5.04,
+    "timestamp": "51:52"
+  },
+  {
+    "text": "elements as described in the slide, we",
+    "start": 3114.4,
+    "duration": 5.36,
+    "timestamp": "51:54"
+  },
+  {
+    "text": "can abbreviate both the indexes of axis",
+    "start": 3117.119,
+    "duration": 6.48,
+    "timestamp": "51:57"
+  },
+  {
+    "text": "0 and one by shaping the index of axis 0",
+    "start": 3119.76,
+    "duration": 6.72,
+    "timestamp": "51:59"
+  },
+  {
+    "text": "as a single column and the index of axis",
+    "start": 3123.599,
+    "duration": 5.921,
+    "timestamp": "52:03"
+  },
+  {
+    "text": "one as a single row. Broadcasting will",
+    "start": 3126.48,
+    "duration": 4.96,
+    "timestamp": "52:06"
+  },
+  {
+    "text": "handle this so that it automatically",
+    "start": 3129.52,
+    "duration": 4.559,
+    "timestamp": "52:09"
+  },
+  {
+    "text": "aligns their shapes and returns an array",
+    "start": 3131.44,
+    "duration": 5.28,
+    "timestamp": "52:11"
+  },
+  {
+    "text": "and 2x two shape.",
+    "start": 3134.079,
+    "duration": 4.881,
+    "timestamp": "52:14"
+  },
+  {
+    "text": "Finally, of course, you can combine",
+    "start": 3136.72,
+    "duration": 4.96,
+    "timestamp": "52:16"
+  },
+  {
+    "text": "basic indexing and advanced indexing to",
+    "start": 3138.96,
+    "duration": 5.119,
+    "timestamp": "52:18"
+  },
+  {
+    "text": "extract elements from arrays in whatever",
+    "start": 3141.68,
+    "duration": 4.399,
+    "timestamp": "52:21"
+  },
+  {
+    "text": "way you wish.",
+    "start": 3144.079,
+    "duration": 4.161,
+    "timestamp": "52:24"
+  },
+  {
+    "text": "So, if we go back to the quick quiz from",
+    "start": 3146.079,
+    "duration": 4.401,
+    "timestamp": "52:26"
+  },
+  {
+    "text": "earlier, the answer to the first",
+    "start": 3148.24,
+    "duration": 4.72,
+    "timestamp": "52:28"
+  },
+  {
+    "text": "question will be indexing the array at",
+    "start": 3150.48,
+    "duration": 7.28,
+    "timestamp": "52:30"
+  },
+  {
+    "text": "13. To extract A, B, and C's grades in",
+    "start": 3152.96,
+    "duration": 7.52,
+    "timestamp": "52:32"
+  },
+  {
+    "text": "English and Spanish, we would combine",
+    "start": 3157.76,
+    "duration": 5.359,
+    "timestamp": "52:37"
+  },
+  {
+    "text": "basic and advanced indexing as shown in",
+    "start": 3160.48,
+    "duration": 5.8,
+    "timestamp": "52:40"
+  },
+  {
+    "text": "the slide.",
+    "start": 3163.119,
+    "duration": 3.161,
+    "timestamp": "52:43"
+  },
+  {
+    "text": "Let's take a look at the notebook again.",
+    "start": 3167.28,
+    "duration": 6.2,
+    "timestamp": "52:47"
+  },
+  {
+    "text": "Go to section 2.5.1.",
+    "start": 3169.44,
+    "duration": 4.04,
+    "timestamp": "52:49"
+  },
+  {
+    "text": "Indexing for 2D arrays is the same as",
+    "start": 3173.839,
+    "duration": 5.361,
+    "timestamp": "52:53"
+  },
+  {
+    "text": "indexing for 2D lists by using two",
+    "start": 3176.559,
+    "duration": 6.04,
+    "timestamp": "52:56"
+  },
+  {
+    "text": "square brackets.",
+    "start": 3179.2,
+    "duration": 3.399,
+    "timestamp": "52:59"
+  },
+  {
+    "text": "However, what's different is that you",
+    "start": 3183.92,
+    "duration": 4.8,
+    "timestamp": "53:03"
+  },
+  {
+    "text": "can use just one bracket with commas to",
+    "start": 3186.0,
+    "duration": 5.839,
+    "timestamp": "53:06"
+  },
+  {
+    "text": "extract a single element. Also, if you",
+    "start": 3188.72,
+    "duration": 5.119,
+    "timestamp": "53:08"
+  },
+  {
+    "text": "want to extract several rows along a",
+    "start": 3191.839,
+    "duration": 4.641,
+    "timestamp": "53:11"
+  },
+  {
+    "text": "certain axis, you need to use two square",
+    "start": 3193.839,
+    "duration": 6.921,
+    "timestamp": "53:13"
+  },
+  {
+    "text": "brackets and a nested structure.",
+    "start": 3196.48,
+    "duration": 4.28,
+    "timestamp": "53:16"
+  },
+  {
+    "text": "Next, let's move to section 2.5.2 to",
+    "start": 3202.0,
+    "duration": 5.119,
+    "timestamp": "53:22"
+  },
+  {
+    "text": "look at some examples of advanced",
+    "start": 3205.44,
+    "duration": 4.679,
+    "timestamp": "53:25"
+  },
+  {
+    "text": "indexing.",
+    "start": 3207.119,
+    "duration": 3.0,
+    "timestamp": "53:27"
+  },
+  {
+    "text": "If we want to extract elements at 0 1",
+    "start": 3211.28,
+    "duration": 6.4,
+    "timestamp": "53:31"
+  },
+  {
+    "text": "and 2 1, we can specify 0 and two along",
+    "start": 3213.68,
+    "duration": 7.6,
+    "timestamp": "53:33"
+  },
+  {
+    "text": "axis 0 and one along axis one. Depending",
+    "start": 3217.68,
+    "duration": 6.48,
+    "timestamp": "53:37"
+  },
+  {
+    "text": "how you write 0 and two, the output will",
+    "start": 3221.28,
+    "duration": 5.6,
+    "timestamp": "53:41"
+  },
+  {
+    "text": "be either 2x one array or one by two",
+    "start": 3224.16,
+    "duration": 5.72,
+    "timestamp": "53:44"
+  },
+  {
+    "text": "array.",
+    "start": 3226.88,
+    "duration": 3.0,
+    "timestamp": "53:46"
+  },
+  {
+    "text": "Next, if we want to extract elements at",
+    "start": 3231.04,
+    "duration": 6.88,
+    "timestamp": "53:51"
+  },
+  {
+    "text": "2 1 and 2 3, we specify two along axis 0",
+    "start": 3233.44,
+    "duration": 9.56,
+    "timestamp": "53:53"
+  },
+  {
+    "text": "and 1 and 3 along axis 1.",
+    "start": 3237.92,
+    "duration": 5.08,
+    "timestamp": "53:57"
+  },
+  {
+    "text": "Now, if we want to extract elements at 0",
+    "start": 3244.0,
+    "duration": 8.559,
+    "timestamp": "54:04"
+  },
+  {
+    "text": "1, 03, 2, 1, and 2 3, we write 02 along",
+    "start": 3246.72,
+    "duration": 10.0,
+    "timestamp": "54:06"
+  },
+  {
+    "text": "axis 0 and 1 3 along one. Here we will",
+    "start": 3252.559,
+    "duration": 7.441,
+    "timestamp": "54:12"
+  },
+  {
+    "text": "need to be careful to write 02 as 2x 1",
+    "start": 3256.72,
+    "duration": 7.52,
+    "timestamp": "54:16"
+  },
+  {
+    "text": "array and 1 3 as 1 by 2 array. If we for",
+    "start": 3260.0,
+    "duration": 7.28,
+    "timestamp": "54:20"
+  },
+  {
+    "text": "example write both as a simple list it",
+    "start": 3264.24,
+    "duration": 8.92,
+    "timestamp": "54:24"
+  },
+  {
+    "text": "will extract elements at 01 and 2 3.",
+    "start": 3267.28,
+    "duration": 5.88,
+    "timestamp": "54:27"
+  },
+  {
+    "text": "Since this way of writing is complex",
+    "start": 3273.76,
+    "duration": 5.28,
+    "timestamp": "54:33"
+  },
+  {
+    "text": "especially for higher dimensional arrays",
+    "start": 3276.24,
+    "duration": 8.2,
+    "timestamp": "54:36"
+  },
+  {
+    "text": "there is a function called numpy x.",
+    "start": 3279.04,
+    "duration": 5.4,
+    "timestamp": "54:39"
+  },
+  {
+    "text": "Next, let's move on to slicing. Again,",
+    "start": 3285.2,
+    "duration": 6.24,
+    "timestamp": "54:45"
+  },
+  {
+    "text": "slicing in 2D is also similar to slicing",
+    "start": 3288.319,
+    "duration": 7.681,
+    "timestamp": "54:48"
+  },
+  {
+    "text": "in 1D. For example, X 5 will return the",
+    "start": 3291.44,
+    "duration": 10.2,
+    "timestamp": "54:51"
+  },
+  {
+    "text": "first five rows of X, the Noah data set.",
+    "start": 3296.0,
+    "duration": 5.64,
+    "timestamp": "54:56"
+  },
+  {
+    "text": "We can retrieve T-max and T-min on a",
+    "start": 3302.48,
+    "duration": 8.359,
+    "timestamp": "55:02"
+  },
+  {
+    "text": "3day span using X col 32.",
+    "start": 3305.2,
+    "duration": 5.639,
+    "timestamp": "55:05"
+  },
+  {
+    "text": "In multi-dimensional arrays, we can use",
+    "start": 3312.48,
+    "duration": 6.32,
+    "timestamp": "55:12"
+  },
+  {
+    "text": "a single colon to skip a certain axis.",
+    "start": 3315.359,
+    "duration": 6.881,
+    "timestamp": "55:15"
+  },
+  {
+    "text": "For example, to retrieve t min and prcp",
+    "start": 3318.8,
+    "duration": 7.2,
+    "timestamp": "55:18"
+  },
+  {
+    "text": "for all rows, we write x col minus 2",
+    "start": 3322.24,
+    "duration": 6.76,
+    "timestamp": "55:22"
+  },
+  {
+    "text": "colon.",
+    "start": 3326.0,
+    "duration": 3.0,
+    "timestamp": "55:26"
+  },
+  {
+    "text": "Finally, let's talk about boolean",
+    "start": 3330.16,
+    "duration": 5.199,
+    "timestamp": "55:30"
+  },
+  {
+    "text": "indexing. Boolean indexing allows us to",
+    "start": 3332.16,
+    "duration": 6.24,
+    "timestamp": "55:32"
+  },
+  {
+    "text": "filter elements based on a condition.",
+    "start": 3335.359,
+    "duration": 5.121,
+    "timestamp": "55:35"
+  },
+  {
+    "text": "For example, imagine we have a",
+    "start": 3338.4,
+    "duration": 4.32,
+    "timestamp": "55:38"
+  },
+  {
+    "text": "two-dimensional array A that looks like",
+    "start": 3340.48,
+    "duration": 4.72,
+    "timestamp": "55:40"
+  },
+  {
+    "text": "this. If we want to select elements that",
+    "start": 3342.72,
+    "duration": 5.28,
+    "timestamp": "55:42"
+  },
+  {
+    "text": "are divisible by three, we can apply the",
+    "start": 3345.2,
+    "duration": 6.639,
+    "timestamp": "55:45"
+  },
+  {
+    "text": "condition a percent 3 equals to zero.",
+    "start": 3348.0,
+    "duration": 6.24,
+    "timestamp": "55:48"
+  },
+  {
+    "text": "This condition creates a boolean array",
+    "start": 3351.839,
+    "duration": 4.641,
+    "timestamp": "55:51"
+  },
+  {
+    "text": "where each element is true if it meets",
+    "start": 3354.24,
+    "duration": 5.68,
+    "timestamp": "55:54"
+  },
+  {
+    "text": "the condition and false otherwise.",
+    "start": 3356.48,
+    "duration": 6.639,
+    "timestamp": "55:56"
+  },
+  {
+    "text": "By using this boolean array to index a,",
+    "start": 3359.92,
+    "duration": 5.36,
+    "timestamp": "55:59"
+  },
+  {
+    "text": "numpy will return a one-dimensional",
+    "start": 3363.119,
+    "duration": 4.801,
+    "timestamp": "56:03"
+  },
+  {
+    "text": "array containing only the elements that",
+    "start": 3365.28,
+    "duration": 5.36,
+    "timestamp": "56:05"
+  },
+  {
+    "text": "satisfy the condition. This is helpful",
+    "start": 3367.92,
+    "duration": 4.399,
+    "timestamp": "56:07"
+  },
+  {
+    "text": "when you want to filter the elements",
+    "start": 3370.64,
+    "duration": 4.0,
+    "timestamp": "56:10"
+  },
+  {
+    "text": "that fulfill a certain condition from a",
+    "start": 3372.319,
+    "duration": 5.961,
+    "timestamp": "56:12"
+  },
+  {
+    "text": "large data set.",
+    "start": 3374.64,
+    "duration": 3.64,
+    "timestamp": "56:14"
+  },
+  {
+    "text": "Let's look at an example of this using",
+    "start": 3379.119,
+    "duration": 7.081,
+    "timestamp": "56:19"
+  },
+  {
+    "text": "the notebook. Go to section 2.5.3.",
+    "start": 3381.04,
+    "duration": 5.16,
+    "timestamp": "56:21"
+  },
+  {
+    "text": "In the Noah data set, there are certain",
+    "start": 3386.48,
+    "duration": 7.599,
+    "timestamp": "56:26"
+  },
+  {
+    "text": "rows where PRCP is equal to 9,999,",
+    "start": 3388.96,
+    "duration": 7.2,
+    "timestamp": "56:28"
+  },
+  {
+    "text": "which represents data that was not",
+    "start": 3394.079,
+    "duration": 4.881,
+    "timestamp": "56:34"
+  },
+  {
+    "text": "recorded correctly. We can find out by",
+    "start": 3396.16,
+    "duration": 8.919,
+    "timestamp": "56:36"
+  },
+  {
+    "text": "creating a boolean array X= to 999.9.",
+    "start": 3398.96,
+    "duration": 6.119,
+    "timestamp": "56:38"
+  },
+  {
+    "text": "We can also use Boolean indexing to",
+    "start": 3407.839,
+    "duration": 6.76,
+    "timestamp": "56:47"
+  },
+  {
+    "text": "extract only specific axes.",
+    "start": 3410.16,
+    "duration": 4.439,
+    "timestamp": "56:50"
+  },
+  {
+    "text": "You can also apply boolean indexing",
+    "start": 3415.52,
+    "duration": 5.12,
+    "timestamp": "56:55"
+  },
+  {
+    "text": "along only a certain axis or use it for",
+    "start": 3417.76,
+    "duration": 7.64,
+    "timestamp": "56:57"
+  },
+  {
+    "text": "other functions such as ex function.",
+    "start": 3420.64,
+    "duration": 4.76,
+    "timestamp": "57:00"
+  },
+  {
+    "text": "Let's take a moment to recap what we've",
+    "start": 3426.319,
+    "duration": 5.04,
+    "timestamp": "57:06"
+  },
+  {
+    "text": "learned about numpy this week. Numpy is",
+    "start": 3428.48,
+    "duration": 5.44,
+    "timestamp": "57:08"
+  },
+  {
+    "text": "an essential library for performing data",
+    "start": 3431.359,
+    "duration": 5.601,
+    "timestamp": "57:11"
+  },
+  {
+    "text": "manipulation efficiently in Python. We",
+    "start": 3433.92,
+    "duration": 5.28,
+    "timestamp": "57:13"
+  },
+  {
+    "text": "started by learning how to create an ND",
+    "start": 3436.96,
+    "duration": 6.08,
+    "timestamp": "57:16"
+  },
+  {
+    "text": "array using the np.array function.",
+    "start": 3439.2,
+    "duration": 6.639,
+    "timestamp": "57:19"
+  },
+  {
+    "text": "We then explored how NPI's functions are",
+    "start": 3443.04,
+    "duration": 5.039,
+    "timestamp": "57:23"
+  },
+  {
+    "text": "universal, letting us perform",
+    "start": 3445.839,
+    "duration": 4.48,
+    "timestamp": "57:25"
+  },
+  {
+    "text": "elementwise calculations without the",
+    "start": 3448.079,
+    "duration": 4.961,
+    "timestamp": "57:28"
+  },
+  {
+    "text": "need for loops. Broadcasting was another",
+    "start": 3450.319,
+    "duration": 5.52,
+    "timestamp": "57:30"
+  },
+  {
+    "text": "key topic, enabling us to operate on",
+    "start": 3453.04,
+    "duration": 4.88,
+    "timestamp": "57:33"
+  },
+  {
+    "text": "arrays of different sizes by",
+    "start": 3455.839,
+    "duration": 4.321,
+    "timestamp": "57:35"
+  },
+  {
+    "text": "automatically adjusting their shapes to",
+    "start": 3457.92,
+    "duration": 5.12,
+    "timestamp": "57:37"
+  },
+  {
+    "text": "match. Understanding indexing and the",
+    "start": 3460.16,
+    "duration": 5.199,
+    "timestamp": "57:40"
+  },
+  {
+    "text": "concept of axes in n-dimensional arrays",
+    "start": 3463.04,
+    "duration": 5.12,
+    "timestamp": "57:43"
+  },
+  {
+    "text": "was crucial as it helped us extract",
+    "start": 3465.359,
+    "duration": 5.041,
+    "timestamp": "57:45"
+  },
+  {
+    "text": "specific elements or subarrays with",
+    "start": 3468.16,
+    "duration": 3.84,
+    "timestamp": "57:48"
+  },
+  {
+    "text": "ease.",
+    "start": 3470.4,
+    "duration": 4.0,
+    "timestamp": "57:50"
+  },
+  {
+    "text": "Aggregation functions are perfect for",
+    "start": 3472.0,
+    "duration": 5.28,
+    "timestamp": "57:52"
+  },
+  {
+    "text": "calculating statistics along each axis",
+    "start": 3474.4,
+    "duration": 5.36,
+    "timestamp": "57:54"
+  },
+  {
+    "text": "of our data. Whether it's finding the",
+    "start": 3477.28,
+    "duration": 5.76,
+    "timestamp": "57:57"
+  },
+  {
+    "text": "maximum value, calculating the sum, or",
+    "start": 3479.76,
+    "duration": 5.92,
+    "timestamp": "57:59"
+  },
+  {
+    "text": "determining the average, these functions",
+    "start": 3483.04,
+    "duration": 5.36,
+    "timestamp": "58:03"
+  },
+  {
+    "text": "help us summarize and interpret our data",
+    "start": 3485.68,
+    "duration": 4.48,
+    "timestamp": "58:05"
+  },
+  {
+    "text": "effectively.",
+    "start": 3488.4,
+    "duration": 6.04,
+    "timestamp": "58:08"
+  },
+  {
+    "text": "That concludes today's lecture.",
+    "start": 3490.16,
+    "duration": 4.28,
+    "timestamp": "58:10"
+  },
+  {
+    "text": ">> All right, everyone.",
+    "start": 3496.88,
+    "duration": 8.0,
+    "timestamp": "58:16"
+  },
+  {
+    "text": "So again I think it might be a lot of",
+    "start": 3500.72,
+    "duration": 6.879,
+    "timestamp": "58:20"
+  },
+  {
+    "text": "information for",
+    "start": 3504.88,
+    "duration": 6.88,
+    "timestamp": "58:24"
+  },
+  {
+    "text": "I think most of you if you are not you",
+    "start": 3507.599,
+    "duration": 6.321,
+    "timestamp": "58:27"
+  },
+  {
+    "text": "have not any bit of science or",
+    "start": 3511.76,
+    "duration": 5.039,
+    "timestamp": "58:31"
+  },
+  {
+    "text": "mathematics background but [sighs] yeah",
+    "start": 3513.92,
+    "duration": 7.52,
+    "timestamp": "58:33"
+  },
+  {
+    "text": "again you just um don't worry about it",
+    "start": 3516.799,
+    "duration": 7.921,
+    "timestamp": "58:36"
+  },
+  {
+    "text": "just keep um revising and practicing",
+    "start": 3521.44,
+    "duration": 8.0,
+    "timestamp": "58:41"
+  },
+  {
+    "text": "that would really help and",
+    "start": 3524.72,
+    "duration": 9.359,
+    "timestamp": "58:44"
+  },
+  {
+    "text": "for Now I there were actually two more",
+    "start": 3529.44,
+    "duration": 7.28,
+    "timestamp": "58:49"
+  },
+  {
+    "text": "practice questions but",
+    "start": 3534.079,
+    "duration": 6.401,
+    "timestamp": "58:54"
+  },
+  {
+    "text": "only have about 15",
+    "start": 3536.72,
+    "duration": 8.639,
+    "timestamp": "58:56"
+  },
+  {
+    "text": "Oops that's not I want to show um have",
+    "start": 3540.48,
+    "duration": 11.44,
+    "timestamp": "59:00"
+  },
+  {
+    "text": "15 minutes left. So, and I've seen that",
+    "start": 3545.359,
+    "duration": 11.641,
+    "timestamp": "59:05"
+  },
+  {
+    "text": "quite some of you are",
+    "start": 3551.92,
+    "duration": 5.08,
+    "timestamp": "59:11"
+  },
+  {
+    "text": "thinking like curious that how you can",
+    "start": 3559.52,
+    "duration": 7.76,
+    "timestamp": "59:19"
+  },
+  {
+    "text": "use these numpy",
+    "start": 3562.559,
+    "duration": 8.601,
+    "timestamp": "59:22"
+  },
+  {
+    "text": "into actual",
+    "start": 3567.28,
+    "duration": 3.88,
+    "timestamp": "59:27"
+  },
+  {
+    "text": "um like a data science skills and what",
+    "start": 3572.079,
+    "duration": 8.161,
+    "timestamp": "59:32"
+  },
+  {
+    "text": "what I can do with the Python and",
+    "start": 3575.599,
+    "duration": 8.72,
+    "timestamp": "59:35"
+  },
+  {
+    "text": "all that type of question. And I really",
+    "start": 3580.24,
+    "duration": 5.92,
+    "timestamp": "59:40"
+  },
+  {
+    "text": "think",
+    "start": 3584.319,
+    "duration": 3.681,
+    "timestamp": "59:44"
+  },
+  {
+    "text": "that",
+    "start": 3586.16,
+    "duration": 5.199,
+    "timestamp": "59:46"
+  },
+  {
+    "text": "um for example, if we look at this",
+    "start": 3588.0,
+    "duration": 6.16,
+    "timestamp": "59:48"
+  },
+  {
+    "text": "question, it in this question is asking",
+    "start": 3591.359,
+    "duration": 6.96,
+    "timestamp": "59:51"
+  },
+  {
+    "text": "me to standardize",
+    "start": 3594.16,
+    "duration": 5.679,
+    "timestamp": "59:54"
+  },
+  {
+    "text": "um",
+    "start": 3598.319,
+    "duration": 6.721,
+    "timestamp": "59:58"
+  },
+  {
+    "text": "the data in here. and",
+    "start": 3599.839,
+    "duration": 11.28,
+    "timestamp": "59:59"
+  },
+  {
+    "text": "what what why why um the thing is um",
+    "start": 3605.04,
+    "duration": 10.4,
+    "timestamp": "01:00:05"
+  },
+  {
+    "text": "standardize um these",
+    "start": 3611.119,
+    "duration": 9.041,
+    "timestamp": "01:00:11"
+  },
+  {
+    "text": "data helps in terms of machine learning",
+    "start": 3615.44,
+    "duration": 6.24,
+    "timestamp": "01:00:15"
+  },
+  {
+    "text": "um",
+    "start": 3620.16,
+    "duration": 4.72,
+    "timestamp": "01:00:20"
+  },
+  {
+    "text": "for example in these data we have",
+    "start": 3621.68,
+    "duration": 6.399,
+    "timestamp": "01:00:21"
+  },
+  {
+    "text": "temperature maximum temperature minimum",
+    "start": 3624.88,
+    "duration": 7.28,
+    "timestamp": "01:00:24"
+  },
+  {
+    "text": "temperature and also pre participation",
+    "start": 3628.079,
+    "duration": 8.641,
+    "timestamp": "01:00:28"
+  },
+  {
+    "text": "um which is in like mill or degrees. And",
+    "start": 3632.16,
+    "duration": 8.24,
+    "timestamp": "01:00:32"
+  },
+  {
+    "text": "they are the these value are really like",
+    "start": 3636.72,
+    "duration": 7.76,
+    "timestamp": "01:00:36"
+  },
+  {
+    "text": "different and those the the value",
+    "start": 3640.4,
+    "duration": 5.6,
+    "timestamp": "01:00:40"
+  },
+  {
+    "text": "difference",
+    "start": 3644.48,
+    "duration": 7.72,
+    "timestamp": "01:00:44"
+  },
+  {
+    "text": "like high or low really um",
+    "start": 3646.0,
+    "duration": 6.2,
+    "timestamp": "01:00:46"
+  },
+  {
+    "text": "effect um in the in terms of machine",
+    "start": 3653.2,
+    "duration": 7.44,
+    "timestamp": "01:00:53"
+  },
+  {
+    "text": "learning. So that um standardize allow",
+    "start": 3656.24,
+    "duration": 8.72,
+    "timestamp": "01:00:56"
+  },
+  {
+    "text": "you to make all the",
+    "start": 3660.64,
+    "duration": 8.88,
+    "timestamp": "01:01:00"
+  },
+  {
+    "text": "scale or value to make it um really easy",
+    "start": 3664.96,
+    "duration": 10.0,
+    "timestamp": "01:01:04"
+  },
+  {
+    "text": "to compare and yeah.",
+    "start": 3669.52,
+    "duration": 9.039,
+    "timestamp": "01:01:09"
+  },
+  {
+    "text": "So yeah and actually in this case you",
+    "start": 3674.96,
+    "duration": 7.2,
+    "timestamp": "01:01:14"
+  },
+  {
+    "text": "standardize um",
+    "start": 3678.559,
+    "duration": 6.641,
+    "timestamp": "01:01:18"
+  },
+  {
+    "text": "this data um all the rows going to",
+    "start": 3682.16,
+    "duration": 5.679,
+    "timestamp": "01:01:22"
+  },
+  {
+    "text": "become for example in the mean would",
+    "start": 3685.2,
+    "duration": 6.08,
+    "timestamp": "01:01:25"
+  },
+  {
+    "text": "become zero and for the standard",
+    "start": 3687.839,
+    "duration": 7.52,
+    "timestamp": "01:01:27"
+  },
+  {
+    "text": "deviation would become one. So it really",
+    "start": 3691.28,
+    "duration": 6.4,
+    "timestamp": "01:01:31"
+  },
+  {
+    "text": "easy to",
+    "start": 3695.359,
+    "duration": 7.041,
+    "timestamp": "01:01:35"
+  },
+  {
+    "text": "compare that and",
+    "start": 3697.68,
+    "duration": 7.52,
+    "timestamp": "01:01:37"
+  },
+  {
+    "text": "we're talking about numpy and what numpy",
+    "start": 3702.4,
+    "duration": 4.719,
+    "timestamp": "01:01:42"
+  },
+  {
+    "text": "does is",
+    "start": 3705.2,
+    "duration": 6.399,
+    "timestamp": "01:01:45"
+  },
+  {
+    "text": "it helps to um calculate all all those",
+    "start": 3707.119,
+    "duration": 8.161,
+    "timestamp": "01:01:47"
+  },
+  {
+    "text": "values and all those data really fastly",
+    "start": 3711.599,
+    "duration": 10.321,
+    "timestamp": "01:01:51"
+  },
+  {
+    "text": "than um the python coding. So that is um",
+    "start": 3715.28,
+    "duration": 10.4,
+    "timestamp": "01:01:55"
+  },
+  {
+    "text": "why we are learning um numpy today and",
+    "start": 3721.92,
+    "duration": 7.439,
+    "timestamp": "01:02:01"
+  },
+  {
+    "text": "we're going to cover um about more",
+    "start": 3725.68,
+    "duration": 5.919,
+    "timestamp": "01:02:05"
+  },
+  {
+    "text": "depths about data science and machine",
+    "start": 3729.359,
+    "duration": 6.641,
+    "timestamp": "01:02:09"
+  },
+  {
+    "text": "learning skills um later sessions but",
+    "start": 3731.599,
+    "duration": 7.681,
+    "timestamp": "01:02:11"
+  },
+  {
+    "text": "yeah it is just the beginning of these",
+    "start": 3736.0,
+    "duration": 4.88,
+    "timestamp": "01:02:16"
+  },
+  {
+    "text": "those",
+    "start": 3739.28,
+    "duration": 9.36,
+    "timestamp": "01:02:19"
+  },
+  {
+    "text": "um road maps. So yeah, I hope you stay",
+    "start": 3740.88,
+    "duration": 10.8,
+    "timestamp": "01:02:20"
+  },
+  {
+    "text": "in tune and",
+    "start": 3748.64,
+    "duration": 6.88,
+    "timestamp": "01:02:28"
+  },
+  {
+    "text": "I really recommend you to revise these",
+    "start": 3751.68,
+    "duration": 9.0,
+    "timestamp": "01:02:31"
+  },
+  {
+    "text": "um and lectures.",
+    "start": 3755.52,
+    "duration": 5.16,
+    "timestamp": "01:02:35"
+  }
+]

@@ -91,9 +91,10 @@ Work-in-Progress (WIP) limit is strictly set to 5. An active subject MUST be mar
   - Task Board: [TASKS.md](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/TASKS.md)
   - Materials: [03_Materials](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/03_Materials)
   - Assignments: [04_Assignments](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments)
+  - Competition: [05_Competition](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/05_Competition)
   - Notes: [06_Notes_Transcripts](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/06_Notes_Transcripts)
-- Focus: High-performance data processing with NumPy for Session 2 (2026-09-24).
-- Checkpoint: Hoàn thành khảo sát Buổi 1; HW1 đạt 3/3 điểm; Hoàn thành thực hành NumPy Benchmark (numpy_benchmark_template.py), Boolean Masking (main.py), và thao tác trục Axis 0/1 (numpy_axes_practice.py).
+- Focus: Supervised Learning (Session 5), Model Evaluation & Cross-Validation (Session 6), Home Credit Default Risk Competition, and Telecom PoC Final Assignment.
+- Checkpoint: HW1, HW2, HW3 đều đạt 3.0/3.0; Khảo sát điểm danh Buổi 1, 2, 3 OK; đã đồng bộ học liệu Drive đến Session 6, Competition (hạn 2026-11-20), Final Assignment (hạn 2026-11-28) và Office Hours.
 
 ### 4.2 Machine Learning
 - Path: [Machine_Learning](file:///D:/02_Learning_Knowledge/Machine_Learning)
@@ -148,7 +149,7 @@ Work-in-Progress (WIP) limit is strictly set to 5. An active subject MUST be mar
   - Materials & Code: [03_Materials_Code](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/03_Materials_Code)
   - Roadmap (v2, 2026-10-10): [04_Roadmaps/ROADMAP.md](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/04_Roadmaps/ROADMAP.md)
 - Focus: Autonomous agent architectures, tool-use protocols, and function calling workflows.
-- Checkpoint: Lecture notes and curriculum structured in 02_Notes_Summaries.
+- Checkpoint: Hoàn thành bộ slide tương tác 31 slides cho Lab 1 (đạt 0 errors, 0 warnings trong aurora_audit, xuất PDF 6.5 MB, preview trên cổng 4747); tích hợp 2 vết chạy Mira, 1 thẻ SRS Vega, bài tập Order & Match, và Predict trích xuất code trực tiếp; tài liệu my_react_notes.md đầy đủ; 4 thẻ nhớ nạp vào Vega; verify_labs.py đạt 4/4 PASS.
 
 ---
 

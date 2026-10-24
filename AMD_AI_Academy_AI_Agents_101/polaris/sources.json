@@ -1,0 +1,35 @@
+[
+  {
+    "id": "S1",
+    "kind": "video",
+    "title": "Keys to Understanding ReAct: Synergizing Reasoning and Acting in Language Models",
+    "author": "Arize AI",
+    "url": "https://www.youtube.com/watch?v=QX-p-vsDoiQ",
+    "oaUrl": "https://www.youtube.com/watch?v=QX-p-vsDoiQ",
+    "label": "extension",
+    "quality": {
+      "score": 5,
+      "why": "Video presentation / lecture (Priority 5); Exact title match for query \"ReAct Synergizing Reasoning and Acting in Language Models\"; Keywords matched in title: react, synergizing, reasoning"
+    },
+    "accessed": "2026-10-11",
+    "capture": "captures/S1.md",
+    "notes": "Venue: Arize AI | Citations: 5371773"
+  },
+  {
+    "id": "S2",
+    "kind": "paper",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "author": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
+    "date": "2022-01-01",
+    "url": "https://arxiv.org/abs/2210.03629",
+    "oaUrl": "https://arxiv.org/pdf/2210.03629v3",
+    "label": "extension",
+    "quality": {
+      "score": 5,
+      "why": "Primary research paper / preprint (Priority 3); Exact title match for query \"ReAct Synergizing Reasoning and Acting in Language Models\"; Keywords matched in title: react, synergizing, reasoning"
+    },
+    "accessed": "2026-10-11",
+    "capture": "captures/S2.md",
+    "notes": "Venue: arXiv | arXiv: 2210.03629"
+  }
+]

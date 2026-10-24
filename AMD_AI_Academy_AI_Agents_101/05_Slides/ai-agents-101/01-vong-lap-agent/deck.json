@@ -4,6 +4,7 @@
   "lang": "vi",
   "theme": "midnight",
   "accent": "cyan",
+  "scene": "circuit",
   "slides": [
     {
       "type": "title",
@@ -166,29 +167,29 @@
         "**Phần Code thực thi:** Lắp ghép prompt ngữ cảnh, gọi hàm parser bóc tách regex, kiểm tra an toàn và chạy hàm Python `TOOLS[tool_name](arg)`, đo lường số bước và ngắt vòng lặp."
       ],
       "source": "Khóa học · Lab 1 dòng 259-313",
-      "notes": "Rất nhiều lập trình viên mới lầm tưởng Agent tự gọi tool. Thực tế, mô hình chỉ sinh chuỗi văn bản; hàm Python TOOLS[tool_name](tool_arg) ở dòng 291 mới là nơi thực sự kích hoạt tính toán."
+      "notes": "Rất nhiều lập trình viên mới lầm tưởng Agent tự gọi tool. Thực tế, mô hình chỉ sinh chuỗi văn bản; hàm Python TOOLS[tool_name](tool_arg) ở dòng 294 mới là nơi thực sự kích hoạt tính toán."
     },
     {
       "type": "code",
       "eyebrow": "Mã nguồn tham chiếu (1/2)",
       "title": "Trái tim vòng lặp: Khởi tạo & Lối thoát",
       "file": "../../../03_Materials_Code/01_pure_react_agent.py",
-      "lines": "259,264-265,268,274",
+      "lines": "262,267,271,277",
       "steps": [
         {
-          "lines": "259",
+          "lines": "262",
           "text": "Vòng lặp đếm bước với chốt chặn cứng `max_iterations = 6`."
         },
         {
-          "lines": "264-265,268",
+          "lines": "267,271",
           "text": "Tái tạo `context_prompt` và gọi Parser bóc tách chuỗi."
         },
         {
-          "lines": "274",
+          "lines": "277",
           "text": "Nếu có `final_answer`: Thoát ngay lập tức, không gọi tool."
         }
       ],
-      "source": "Khóa học · Lab 1 dòng 259-283",
+      "source": "Khóa học · Lab 1 dòng 262-286",
       "notes": "Khởi tạo vòng lặp và kiểm tra điều kiện thoát Final Answer ngay ở đầu mỗi lượt lặp."
     },
     {
@@ -196,19 +197,29 @@
       "eyebrow": "Mã nguồn tham chiếu (2/2)",
       "title": "Trái tim vòng lặp: Thực thi Tool & State",
       "file": "../../../03_Materials_Code/01_pure_react_agent.py",
-      "lines": "286,290-291,300-302",
+      "lines": "289,293-294,303-305",
       "steps": [
         {
-          "lines": "286,290-291",
+          "lines": "289,293-294",
           "text": "Nếu có `tool_name`: Chạy hàm trong `TOOLS` dict để tạo Observation."
         },
         {
-          "lines": "300-302",
+          "lines": "303-305",
           "text": "Ghi nhận Thought, Action, Observation vào `history` buffer."
         }
       ],
-      "source": "Khóa học · Lab 1 dòng 286-303",
+      "source": "Khóa học · Lab 1 dòng 289-305",
       "notes": "Code Python thực thi hàm công cụ và cập nhật lịch sử tương tác vào bộ nhớ context."
+    },
+    {
+      "caption": "Đoán giá trị trước khi bấm tiếp: history lớn dần sau mỗi vòng. Nhấn Esc để trả bàn phím lại cho slide.",
+      "eyebrow": "Chạy từng dòng",
+      "id": "trace-react-loop",
+      "notes": "Đây là lần chạy thật của ReActAgent.run với mô hình giả lập tất định, được Mira ghi lại từng dòng. Mỗi vòng thêm đúng ba mục vào history: Thought, Action, Observation. Ở vòng 4 LLM trả Final Answer nên vòng lặp thoát bình thường.",
+      "player": "mira/react-loop/index.html",
+      "source": "AMD AI Academy · Lab 1 · vết chạy thật của 01_pure_react_agent.py (dòng 259-302)",
+      "title": "Vòng lặp ReAct chạy thật",
+      "type": "trace"
     },
     {
       "type": "notebook",
@@ -248,7 +259,7 @@
       "hints": [
         "Mock LLM kiểm tra từ khóa trong câu hỏi để chọn kịch bản 4 bước."
       ],
-      "source": "Khóa học · Lab 1 dòng 178-202",
+      "source": "Khóa học · Lab 1 dòng 178-202 (vết chạy thực tế từ stdout)",
       "notes": "Đây là kịch bản Scenario 1 trong DeterministicMockLLM. Toàn bộ các bước khớp chính xác với luồng điều phối của ReActAgent."
     },
     {
@@ -262,7 +273,7 @@
       "hints": [
         "Kiểm tra các câu lệnh if/elif trong hàm generate của Mock LLM xem có khớp 'react' không."
       ],
-      "source": "Khóa học · Lab 1 dòng 225-236",
+      "source": "Khóa học · Lab 1 dòng 225-236 (vết chạy thực tế từ stdout)",
       "notes": "Điểm cốt lõi giúp học viên phân biệt giữa việc kiểm thử logic điều phối của Code và năng lực hiểu ngôn ngữ tự nhiên của LLM thật."
     },
     {
@@ -320,7 +331,7 @@
           "explain": "Sai. Parser chỉ bóc tách chuỗi từng lượt độc lập, không kiểm soát số bước."
         },
         {
-          "text": "Vòng lặp dừng ở lượt 5 vì SYSTEM_PROMPT được ghép lại vào prompt ở mỗi lượt.",
+          "text": "Dừng ở lượt 5 do SYSTEM_PROMPT được ghép lại mỗi lượt.",
           "explain": "Sai. SYSTEM_PROMPT được ghép lại mỗi lượt (dòng 264) nhưng chỉ là văn bản gửi cho mô hình; số lượt do range(1, self.max_iterations + 1) ở dòng 259 quyết định."
         }
       ],

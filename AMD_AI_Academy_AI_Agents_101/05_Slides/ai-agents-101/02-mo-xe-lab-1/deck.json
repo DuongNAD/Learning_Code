@@ -4,6 +4,7 @@
   "lang": "vi",
   "theme": "titanium",
   "accent": "orange",
+  "scene": "circuit",
   "slides": [
     {
       "type": "title",
@@ -71,18 +72,18 @@
       "eyebrow": "Mổ xẻ mã nguồn (1/2)",
       "title": "ReActParser: Ưu tiên Final Answer",
       "file": "../../../03_Materials_Code/01_pure_react_agent.py",
-      "lines": "135-137,140",
+      "lines": "135-137,141",
       "steps": [
         {
           "lines": "135-137",
           "text": "Quét `Final Answer:`; nếu thấy, lập tức trích xuất chuỗi kết quả."
         },
         {
-          "lines": "140",
+          "lines": "141",
           "text": "Trả về `(thought, None, None, final_ans)` và kết thúc hàm parse."
         }
       ],
-      "source": "Khóa học · Lab 1 dòng 133-140",
+      "source": "Khóa học · Lab 1 dòng 135-141",
       "notes": "Ưu tiên Final Answer ở đầu hàm parse là nguyên nhân dẫn đến bẫy bỏ qua Action khi LLM tự sinh cả Action lẫn Final Answer trong cùng một lượt."
     },
     {
@@ -90,19 +91,29 @@
       "eyebrow": "Mổ xẻ mã nguồn (2/2)",
       "title": "ReActParser: Bóc tách Action hai định dạng",
       "file": "../../../03_Materials_Code/01_pure_react_agent.py",
-      "lines": "148-151,155-156,159",
+      "lines": "148-153",
       "steps": [
         {
-          "lines": "148-151",
-          "text": "Định dạng 1: Bắt cú pháp ngoặc `Action: tool_name[arg]`."
+          "lines": "148-149",
+          "text": "Định dạng 1: Bắt cú pháp ngoặc `Action: tool_name[arg]` qua regex."
         },
         {
-          "lines": "155-156,159",
-          "text": "Định dạng 2: Bắt cú pháp 2 dòng `Action:` và `Action Input:`."
+          "lines": "150-153",
+          "text": "Trích xuất tool_name, tool_arg và trả về tuple 4 phần tử."
         }
       ],
-      "source": "Khóa học · Lab 1 dòng 146-161",
-      "notes": "Hỗ trợ cả hai cú pháp nhưng regex dùng lazy match nên dễ lỗi khi gặp ngoặc lồng."
+      "source": "Khóa học · Lab 1 dòng 148-153",
+      "notes": "Hỗ trợ cú pháp ngoặc nhưng regex dùng lazy match nên dễ lỗi khi gặp ngoặc lồng."
+    },
+    {
+      "caption": "Đoán giá trị trước khi bấm tiếp: regex nào khớp, nhóm nào được lấy. Nhấn Esc để trả bàn phím lại cho slide.",
+      "eyebrow": "Chạy từng dòng",
+      "id": "trace-regex-parse",
+      "notes": "Vết này chạy ReActParser.parse trên đúng phản hồi mà LLM giả lập sinh ra ở vòng 2. Chú ý thứ tự: kiểm tra Final Answer trước, rồi mới bóc Thought và Action.",
+      "player": "mira/regex-parse/index.html",
+      "source": "AMD AI Academy · Lab 1 · vết chạy thật của ReActParser.parse (dòng 135-151)",
+      "title": "Bóc tách Action bằng Regex",
+      "type": "trace"
     },
     {
       "type": "section",
@@ -161,16 +172,16 @@
       "title": "Xử Lý Tool Không Tồn Tại",
       "text": "Khi LLM đề xuất gọi tool ngoài danh mục như `Action: query_pricing[\"MI300X\"]`, hệ thống xử lý thế nào để không bị crash?",
       "items": [
-        "**Kiểm tra an toàn (dòng 290):** Kiểm tra `if tool_name in TOOLS:` trước khi gọi hàm, chặn lỗi `KeyError`.",
-        "**Observation báo lỗi (dòng 294):** Gán `observation = f\"Error: Tool '{tool_name}' does not exist...\"`.",
-        "**Ghi vào History (dòng 300-302):** Nối Observation lỗi vào `history` như dữ kiện bình thường.",
+        "**Kiểm tra an toàn (dòng 293):** Kiểm tra `if tool_name in TOOLS:` trước khi gọi hàm, chặn lỗi `KeyError`.",
+        "**Observation báo lỗi (dòng 297):** Gán `observation = f\"Error: Tool '{tool_name}' does not exist...\"`.",
+        "**Ghi vào History (dòng 303-305):** Nối Observation lỗi vào `history` như dữ kiện bình thường.",
         "**Tự sửa sai cần LLM thật:** Quá trình tự sửa sai đòi hỏi LLM thật đọc Observation trong prompt lượt sau; `DeterministicMockLLM` trong Lab 1 bỏ qua prompt nên không thể tự sửa."
       ],
       "code": {
         "file": "../../../03_Materials_Code/01_pure_react_agent.py",
-        "lines": "290-294,300-302"
+        "lines": "293-297"
       },
-      "source": "Khóa học · Lab 1 dòng 290-294, 300-302",
+      "source": "Khóa học · Lab 1 dòng 293-297",
       "notes": "Biến đổi ngoại lệ thành thông báo lỗi trong Observation giúp LLM có cơ hội tự điều chỉnh hành động ở vòng lặp kế tiếp."
     },
     {

@@ -43,16 +43,28 @@ GCI_World_2026_September/
 |   |-- Lecture_01_Orientation_Official_Recording.mp4
 |   `-- archive/
 |-- 02_Shortcuts/                # Loi tat truy cap nhanh (.url va .webloc)
+|   |-- 01_Google_Drive_Tai_Lieu (.url & .webloc)
 |   |-- 12_Slide_Buoi0_Preparatory (.url & .webloc)
 |   |-- 13_Slide_Buoi1_Orientation (.url & .webloc)
 |   |-- 14_Slide_Buoi2_NumPy_Interactive (.url & .webloc)
 |   `-- 18_Slides_Master_Hub (.url & .webloc)
 |-- 03_Materials/                # Tai lieu chinh thuc tu giang vien (PDF, Notebooks)
 |   |-- 00_Preparatory/          # GCI Basic Learning Materials (PDF/DOCX), Pre-lecture slides & notebooks
-|   |-- 01_Orientation/          # lec1_slides.pdf
-|   `-- 02_NumPy/                # lec2_slides.pdf, lec2_notebook.ipynb, HW1 for Session2.ipynb
-|-- 04_Assignments/              # Thuc hanh va bai tap hang tuan (HW1..HW8)
-|-- 05_Competition/              # Du an tham gia cuoc thi Machine Learning
+|   |-- 01_Orientation/          # lec1_slides.pdf, TA_Lecturer_Self-Introduction.pdf
+|   |-- 02_NumPy/                # lec2_slides.pdf, lec2_notebook.ipynb, lec2_notebook_answer.ipynb, HW1 for Session2.ipynb
+|   |-- 03_Pandas/               # lec3_slides.pdf, lec3_notebook.ipynb, lec3_notebook_answer.ipynb, HW2 for Session3.ipynb
+|   |-- 04_Visualization/        # lec4_slides.pdf, lec4_notebook.ipynb, lec4_notebook_answer.ipynb, HW3 for Session4.ipynb
+|   |-- 05_Supervised_Learning/  # lec5_slides.pdf, lec5-1/5-2 notebooks (+answers), HW4 for Session5.ipynb
+|   |-- 06_Model_Evaluation/     # lec6_slides.pdf, lec6_notebook.ipynb, HW5 for Session6.ipynb
+|   `-- 07_Supplementary_Office_Hours/ # Rie, Talitha & Satomi Office Hours (PDF, HTML, Notebooks)
+|-- 04_Assignments/              # Thuc hanh, bai tap hang tuan (HW1..HW8) & Final Assignment
+|   |-- Homework_Session_2/      # HW1: NumPy (3.0/3.0)
+|   |-- Homework_Session_3/      # HW2: Pandas (3.0/3.0)
+|   |-- Homework_Session_4/      # HW3: Pareto Analysis (3.0/3.0)
+|   |-- Homework_Session_5/      # HW4: Simple Linear Regression & R-squared (due 2026-10-30)
+|   |-- Homework_Session_6/      # HW5: Pipeline & k-Fold Cross-Validation (due 2026-11-05)
+|   `-- Final_Assignment/        # Telecom Company A PoC Proposal (due 2026-11-28 11:30 UTC)
+|-- 05_Competition/              # Home Credit Default Risk Competition (due 2026-11-20 01:00 UTC)
 |-- 06_Notes_Transcripts/        # Ban boc bang YouTube Session 1 & 2 (JSON + full.md)
 |-- explorable/                  # He thong hoc lieu tuong tac ThreeUI Explorable
 |-- roadmap/                     # ROADMAP.md = lo trinh v2 (bat dau tu day); micro roadmap & matrix cu

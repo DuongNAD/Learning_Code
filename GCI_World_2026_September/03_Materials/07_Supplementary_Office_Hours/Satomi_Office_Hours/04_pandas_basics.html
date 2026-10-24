@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pandas Basics | Satomi’s Office Hours | GCI World</title>
+<style>
+:root{
+  --bg:#07111e;--panel:#102338;--panel2:#0c1b2e;--line:#31566e;
+  --text:#edf7ff;--muted:#bdd0e2;--cyan:#55e6e4;--mint:#66e3b3;
+  --yellow:#ffd07a;--pink:#f0a7bf;--danger:#ff9d9d
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);
+  background:
+    linear-gradient(rgba(72,143,173,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(72,143,173,.045) 1px,transparent 1px),
+    radial-gradient(ellipse 85% 430px at 50% -80px,#124464 0%,transparent 75%),
+    linear-gradient(#07111e,#081625);
+  background-size:28px 28px,28px 28px,auto,auto;
+  font:18px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+button{font:inherit;cursor:pointer}
+a{color:#8feee0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#0a1c2fee;border-bottom:1px solid #32677a;backdrop-filter:blur(14px)
+}
+header>div{
+  max-width:1180px;margin:auto;padding:13px 24px;
+  display:flex;justify-content:space-between;gap:16px;align-items:center
+}
+.bread{font-size:15px;color:#d7e8f7}.bread span{color:var(--mint)}
+.backlink{
+  text-decoration:none;border:1px solid var(--line);border-radius:8px;
+  padding:7px 12px;font-size:14px;white-space:nowrap
+}
+main{max-width:1180px;margin:auto;padding:30px 24px 70px}
+.hero{padding:16px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.16em;color:var(--mint)}
+.hero h1{font-size:clamp(40px,5vw,62px);line-height:1.08;font-weight:560;margin:12px 0}
+.hero p{font-size:clamp(19px,2vw,23px);color:var(--muted);max-width:900px}
+.bridge{
+  margin-top:22px;padding:20px;border:1px solid #3f7c85;border-radius:15px;
+  background:linear-gradient(130deg,#0e2d3e,#0c1c2d)
+}
+.bridge-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.bridge-card{border:1px solid #345b72;border-radius:12px;padding:18px;background:#10273a}
+.bridge-card h3{margin:0 0 8px;font-size:22px;font-weight:560}
+.bridge-card p{margin:0;color:var(--muted)}
+.bridge-arrow{font-size:36px;color:var(--cyan)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{
+  text-decoration:none;background:#112a3f;border:1px solid #3e647c;
+  border-radius:20px;padding:8px 12px;font-size:13px
+}
+.chapter{
+  scroll-margin-top:92px;padding:30px 0 42px;border-top:1px solid #31516b
+}
+.topic{font-size:13px;letter-spacing:.13em;color:var(--cyan)}
+.chapter h2{font-size:clamp(28px,3.3vw,39px);font-weight:560;margin:6px 0}
+.desc{font-size:19px;color:var(--muted);margin:0 0 18px;max-width:980px}
+.stage{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:14px;align-items:stretch
+}
+.pane{
+  border:1px solid #365771;border-radius:14px;background:var(--panel);
+  padding:19px;min-width:0;height:430px;overflow:auto;display:flex;flex-direction:column
+}
+.visual-pane{background:var(--panel2);overflow:hidden}
+.pane-label{font-size:12px;letter-spacing:.12em;color:var(--cyan);margin-bottom:12px}
+.code{
+  font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;
+  white-space:pre;overflow:auto
+}
+.code-line{display:block;padding:1px 8px;border-left:3px solid transparent;border-radius:4px;min-height:26px}
+.code-line.current{background:#234a61;border-left-color:var(--mint)}
+.comment{color:#a9c1ce}
+.graphic{
+  flex:none;height:255px;min-height:255px;display:flex;align-items:center;
+  justify-content:center;overflow:auto;padding:6px
+}
+.graphic-inner{
+  width:100%;min-height:220px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:12px;animation:reveal .3s ease
+}
+@keyframes reveal{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.caption{
+  height:88px;min-height:88px;max-height:88px;margin-top:auto;
+  border-top:1px solid #2f4a63;padding:12px 5px 0;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:18px;color:#eaf6ff;overflow:auto
+}
+.controls{
+  min-height:52px;height:52px;display:flex;align-items:center;justify-content:flex-end;
+  gap:9px;margin-top:12px
+}
+.controls button{
+  border:1px solid #47758a;border-radius:9px;padding:9px 15px;background:#143047;color:white;
+  min-width:90px
+}
+.controls button.play{background:#54dec0;border-color:#54dec0;color:#07252a}
+.controls button:disabled{opacity:.38;cursor:default}
+.progress{margin-right:auto;color:#bfd1df;font-size:14px}
+.table{
+  border-collapse:collapse;min-width:360px;background:#0d2032;border-radius:10px;overflow:hidden
+}
+.table th,.table td{border:1px solid #355970;padding:8px 12px;text-align:center}
+.table th{background:#143147;color:#90f0e2;font-weight:560}
+.table td.sel,.table th.sel{background:#1b564a;box-shadow:inset 0 0 0 2px #66e3b3}
+.table tr.dim{opacity:.36}
+.pill{
+  border:1px solid #4f8299;background:#143146;border-radius:10px;
+  padding:11px 16px;text-align:center
+}
+.pill.emph{border-color:var(--mint);background:#164437}
+.pill.warn{border-color:#c69e51;color:#ffe0a3}
+.arrow{font-size:28px;color:var(--cyan)}
+.result{font-size:clamp(27px,3vw,40px);font-weight:620;color:var(--mint)}
+.sub{font-size:14px;color:#c6d7e5;text-align:center}
+.flow{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}
+.boolean{display:grid;grid-template-columns:repeat(3,72px);gap:8px}
+.boolean div{padding:12px;border:1px solid #4b7184;background:#133146;border-radius:8px;text-align:center}
+.boolean .true{border-color:var(--mint);background:#15483e}
+.callout{
+  margin-top:18px;padding:20px;border:1px solid #3a7e78;border-radius:13px;background:#0f3040
+}
+.callout h3{margin:0 0 8px;font-size:22px;font-weight:560}
+.callout p{margin:0;color:#deedf6}
+.compare{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px
+}
+.compare>div{border:1px solid #345970;background:#10283b;border-radius:12px;padding:18px}
+.compare h3{margin:0 0 8px;font-size:22px;font-weight:560}
+.compare ul{margin:8px 0 0;padding-left:20px;color:#d6e6f1}
+.lookup{
+  border:1px solid #3a7d76;border-radius:14px;background:#0f2e3b;padding:22px;margin-top:20px
+}
+.lookup h2{margin:0 0 8px;font-size:29px;font-weight:560}
+.lookup-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.lookup-step{border:1px solid #355b70;border-radius:10px;padding:14px;background:#10273a;text-align:center}
+.lookup-step b{display:block;color:var(--mint);margin-bottom:5px}
+footer{border-top:1px solid #345367;padding:24px;color:#b7cbdc;font-size:14px;text-align:center}
+code.inline{font:16px ui-monospace,SFMono-Regular,Consolas,monospace;color:#aaf3e4}
+
+.chapter-overview{
+  margin-top:26px;padding:22px;border:1px solid #3c667c;border-radius:15px;
+  background:linear-gradient(145deg,#0d2234,#0b1a2a)
+}
+.chapter-overview h2{font-size:29px;font-weight:560;margin:5px 0 6px}
+.overview-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px
+}
+.overview-grid a{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  border:1px solid #365b72;border-radius:10px;padding:12px 14px;background:#10283b;color:var(--text)
+}
+.overview-grid a:hover{border-color:var(--mint);background:#123142}
+.overview-grid .num{
+  flex:0 0 auto;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+  background:#143b4d;color:var(--mint);font-size:13px;letter-spacing:.04em
+}
+.overview-grid .label{font-size:15px;line-height:1.25}
+.chapter{
+  position:relative;
+  margin-top:14px;
+  padding:38px 0 50px;
+  border-top:1px solid #31516b
+}
+.chapter:before{
+  content:"";
+  position:absolute;left:0;top:-1px;width:110px;height:2px;
+  background:linear-gradient(90deg,var(--cyan),transparent)
+}
+
+.about-pandas{
+  margin-top:22px;padding:20px;border:1px solid #397380;border-radius:14px;
+  background:linear-gradient(135deg,#0e2b3d,#0b1c2c)
+}
+.about-pandas-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:stretch
+}
+.about-pandas .card{
+  border:1px solid #345b72;border-radius:11px;background:#10273a;padding:18px
+}
+.about-pandas h3{margin:0 0 8px;font-size:21px;font-weight:560}
+.about-pandas p{margin:6px 0;color:#d8e9f3}
+.official-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:10px;text-decoration:none;
+  border:1px solid #51a59b;border-radius:9px;padding:9px 12px;background:#123c43;color:#b9fff1
+}
+.homework-summary{
+  margin:26px 0 8px;padding:22px;border:1px solid #74693b;border-radius:14px;
+  background:linear-gradient(135deg,#2c2818,#211f17)
+}
+.homework-summary h2{font-size:30px;font-weight:560;margin:6px 0 8px}
+.homework-summary p{color:#f0e6c4}
+.homework-summary ul{padding-left:22px;color:#f2e8c6}
+.hw-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px
+}
+.hw-card{
+  border:1px solid #665e38;border-radius:10px;background:#292719;padding:14px
+}
+.hw-card b{display:block;color:#ffd978;margin-bottom:5px}
+.homework-tip{
+  margin:14px 0 4px;padding:14px 16px;border-left:3px solid var(--yellow);
+  border-radius:8px;background:#2d2a1c;color:#fff1c8
+}
+.homework-tip .tip-label{
+  display:block;font-size:12px;letter-spacing:.12em;color:var(--yellow);margin-bottom:4px
+}
+.homework-tip code{
+  font:15px ui-monospace,SFMono-Regular,Consolas,monospace;color:#fff8df
+}
+@media(max-width:850px){
+  .about-pandas-grid,.hw-grid{grid-template-columns:1fr}
+}
+
+
+.terminology-tip{
+  margin:18px 0 4px;padding:18px;border:1px solid #426f82;border-radius:12px;
+  background:linear-gradient(135deg,#10283a,#0d1f31)
+}
+.terminology-tip h3{margin:0 0 8px;font-size:22px;font-weight:560}
+.terminology-tip p{margin:6px 0;color:#dbeaf3}
+.term-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px
+}
+.term-card{
+  border:1px solid #3d6278;border-radius:10px;background:#102a3e;padding:14px;min-height:138px
+}
+.term-card .kind{font-size:12px;letter-spacing:.1em;color:var(--cyan);margin-bottom:6px}
+.term-card .codeish{
+  font:16px ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9fff1;
+  margin-bottom:6px;word-break:break-word
+}
+.term-card .small{font-size:14px;color:#c7d9e5;line-height:1.4}
+.term-flow{
+  display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  margin-top:14px;padding:12px;border:1px solid #33566a;border-radius:10px;background:#0c2030
+}
+.term-node{
+  border:1px solid #4d7c91;border-radius:9px;background:#143348;padding:10px 13px;text-align:center
+}
+.term-node.emph{border-color:var(--mint);background:#16453d}
+.term-arrow{color:var(--cyan);font-size:23px}
+
+.hierarchy-tip{
+  margin-top:16px;padding:16px;border:1px solid #3f657a;border-radius:10px;
+  background:#0b1d2c
+}
+.hierarchy-tip .hierarchy-title{
+  font-size:13px;letter-spacing:.12em;color:var(--mint);margin-bottom:8px
+}
+.hierarchy-tip pre{
+  margin:0;white-space:pre-wrap;
+  font:15px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#e8f4fb
+}
+.hierarchy-tip .hierarchy-note{
+  margin-top:10px;color:#bfd2df;font-size:14px
+}
+
+
+.csv-example{
+  margin:16px 0 4px;padding:16px;border:1px solid #416d7f;border-radius:11px;
+  background:#0d2232
+}
+.csv-example-head{margin-bottom:10px}
+.csv-example-title{font-size:15px;letter-spacing:.08em;color:var(--mint)}
+.csv-example pre{
+  margin:0;white-space:pre;overflow:auto;
+  font:15px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#edf7ff;background:#081923;border:1px solid #2f5263;
+  border-radius:8px;padding:14px
+}
+.copy-status{font-size:13px;color:#bcd1de;margin-top:8px;min-height:20px}
+
+
+.drive-tip{
+  margin:14px 0 4px;padding:15px 16px;border-left:3px solid var(--cyan);
+  border-radius:8px;background:#10283a;color:#e3f2f8
+}
+.drive-tip .tip-label{
+  display:block;font-size:12px;letter-spacing:.12em;color:var(--cyan);margin-bottom:6px
+}
+.drive-tip pre{
+  margin:10px 0 0;white-space:pre-wrap;
+  font:15px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#eff9ff;background:#081923;border:1px solid #2f5263;border-radius:8px;padding:12px
+}
+
+@media(max-width:900px){.term-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.term-grid{grid-template-columns:1fr}}
+
+
+.numpy-pandas-visual{margin-top:22px}
+.numpy-pandas-visual h2{margin:5px 0 8px;font-size:30px;font-weight:560}
+.np-pd-path{
+  display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.15fr);
+  gap:18px;align-items:center;margin-top:18px
+}
+.np-pd-stage{
+  border:1px solid #3c6479;border-radius:13px;background:#10283a;
+  padding:18px;min-height:260px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px
+}
+.pandas-stage{border-color:#4c8f82;background:#102f38}
+.np-pd-badge{
+  font-size:12px;letter-spacing:.15em;color:var(--cyan);
+  border:1px solid #456b7d;border-radius:999px;padding:5px 10px
+}
+.np-array{
+  display:grid;grid-template-columns:repeat(2,70px);gap:7px
+}
+.np-array div{
+  border:1px solid #4b7084;background:#14354a;border-radius:7px;
+  padding:12px;text-align:center;font:18px ui-monospace,SFMono-Regular,Consolas,monospace
+}
+.np-pd-note{text-align:center;color:#edf7ff;font-size:17px}
+.np-pd-note span{color:#bcd0df;font-size:14px}
+.np-pd-arrow{text-align:center;color:var(--cyan)}
+.arrow-line{font-size:48px;line-height:1}
+.arrow-label{font-size:13px;color:#bed2df;margin-top:7px}
+.mini-df{border-collapse:collapse;background:#0c2230}
+.mini-df th,.mini-df td{border:1px solid #487489;padding:10px 13px;text-align:center}
+.mini-df thead th{color:#8ff1e1;background:#153849}
+.mini-df tbody th{color:#8ff1e1;background:#143346}
+.relationship-map{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px
+}
+.relation-item{
+  border:1px solid #365c71;border-radius:10px;background:#0e2435;
+  padding:13px;text-align:center;display:grid;grid-template-columns:1fr auto 1fr;
+  gap:8px;align-items:center;font-size:14px
+}
+.relation-left{color:#dceaf3}
+.relation-arrow{color:var(--cyan);font-size:20px}
+.relation-right{color:#b9f7e9}
+.bridge-message{
+  margin-top:16px;padding:14px 16px;border:1px solid #4b857d;border-radius:10px;
+  background:#123a3b;color:#e5f7f2;text-align:center
+}
+@media(max-width:850px){
+  .np-pd-path{grid-template-columns:1fr}
+  .np-pd-arrow .arrow-line{transform:rotate(90deg)}
+  .relationship-map{grid-template-columns:1fr}
+}
+
+@media(max-width:850px){.overview-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.overview-grid{grid-template-columns:1fr}}
+
+@media(max-width:850px){
+  .stage{grid-template-columns:1fr}.pane{height:360px}.visual-pane{height:400px}
+  .bridge-grid{grid-template-columns:1fr}.bridge-arrow{transform:rotate(90deg);text-align:center}
+  .compare{grid-template-columns:1fr}.lookup-grid{grid-template-columns:1fr}
+  main{padding:22px 13px}.table{min-width:300px}
+}
+@media(max-width:430px){
+  .pane{height:385px}.visual-pane{height:405px}.graphic{height:245px;min-height:245px}
+  .controls{gap:5px}.controls button{min-width:0;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+@media print{header,.toc,.controls{display:none}.chapter{break-inside:avoid}}
+
+/* Official documentation links: always stack vertically and never underline */
+.doc-links{
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  gap:12px !important;
+  margin:14px 0 10px !important;
+  justify-items:start;
+}
+.doc-links a,
+.doc-links a:link,
+.doc-links a:visited,
+.doc-links a:hover,
+.doc-links a:active{
+  display:block !important;
+  width:max-content;
+  max-width:100%;
+  padding:8px 12px;
+  border:1px solid #3e7182;
+  border-radius:8px;
+  background:#102d40;
+  color:#baf7ef;
+  text-decoration:none !important;
+  text-decoration-line:none !important;
+  box-shadow:none;
+}
+.doc-links a:hover{
+  border-color:var(--mint);
+  background:#15394c;
+}
+
+</style>
+</head>
+<body>
+<header><div>
+  <div class="bread">GCI World / Satomi’s Office Hours / <span>Pandas Basics</span></div>
+  <a class="backlink" href="03_numpy_basics.html">← NumPy Basics</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">PAGE 04 · PANDAS BASICS · 15 TOPICS</div>
+  <h1>Pandas Basics</h1>
+  <p>Move from NumPy arrays to labeled data. Learn how to inspect, select, filter, calculate, group, and clean real-world datasets.</p>
+
+
+  <section class="about-pandas" aria-label="About pandas">
+    <div class="topic">ABOUT PANDAS</div>
+    <div class="about-pandas-grid">
+      <div class="card">
+        <h3>Why is it called “pandas”?</h3>
+        <p>The name is partly derived from <strong>panel data</strong>, a term used in econometrics for datasets that observe multiple subjects over time.</p>
+        <p>Older pandas documentation even described the wordplay as <strong>pan(el)-da(ta)-s</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>Use the official documentation as your dictionary</h3>
+        <p>You do not need to memorize every method. Learn the concept, then look up the syntax when you need it.</p>
+        <a class="official-link" href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener noreferrer">pandas Official Documentation ↗</a>
+        <br>
+        <a class="official-link" href="https://pandas.pydata.org/about/" target="_blank" rel="noopener noreferrer">About pandas ↗</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="terminology-tip" aria-labelledby="terminology-title">
+    <div class="topic">TERMINOLOGY TIP</div>
+    <h3 id="terminology-title">Module, Function, Method, and Constructor</h3>
+    <p>These words describe different roles in Python. Recognizing the difference will make pandas documentation easier to read.</p>
+
+    <div class="term-grid">
+      <div class="term-card">
+        <div class="kind">MODULE</div>
+        <div class="codeish">import math</div>
+        <div class="small">A reusable Python module. Example: the standard-library <code>math</code> module.</div>
+      </div>
+      <div class="term-card">
+        <div class="kind">FUNCTION</div>
+        <div class="codeish">pd.read_csv(...)</div>
+        <div class="small">A function exposed through pandas. It reads CSV data and returns a DataFrame.</div>
+      </div>
+      <div class="term-card">
+        <div class="kind">METHOD</div>
+        <div class="codeish">df.head()</div>
+        <div class="small">A function attached to an object. Here, <code>head()</code> is a DataFrame method.</div>
+      </div>
+      <div class="term-card">
+        <div class="kind">CONSTRUCTOR CALL</div>
+        <div class="codeish">pd.DataFrame(...)</div>
+        <div class="small">Creates a new DataFrame object. <code>__init__()</code> is the initializer used during initialization.</div>
+      </div>
+    </div>
+
+    <div class="term-flow">
+      <div class="term-node">math<br><span class="sub">module</span></div>
+      <div class="term-arrow">→</div>
+      <div class="term-node emph">math.sqrt()<br><span class="sub">function</span></div>
+    </div>
+
+    <div class="term-flow">
+      <div class="term-node">pandas<br><span class="sub">package</span></div>
+      <div class="term-arrow">→</div>
+      <div class="term-node emph">pd.read_csv()<br><span class="sub">function</span></div>
+      <div class="term-arrow">·</div>
+      <div class="term-node emph">pd.DataFrame(...)<br><span class="sub">constructor call</span></div>
+      <div class="term-arrow">·</div>
+      <div class="term-node emph">df.head()<br><span class="sub">method</span></div>
+    </div>
+
+    <div class="hierarchy-tip">
+      <div class="hierarchy-title">PLAIN-TEXT HIERARCHY</div>
+      <pre>my_package/               ← Package
+├── calculator.py         ← Module
+│   ├── add()             ← Function
+│   └── subtract()        ← Function
+│
+├── statistics.py         ← Module
+│   ├── average()         ← Function
+│   └── maximum()         ← Function
+│
+└── models.py             ← Module
+    └── Student           ← Class
+        └── study()       ← Method</pre>
+      <div class="hierarchy-note">Simplified beginner model: a package organizes modules; modules can contain functions and classes; classes can contain methods.</div>
+    </div>
+
+    <p style="margin-top:12px"><strong>Quick rule:</strong> module/package = where code is organized; function/method = what code does; constructor call = creates an object.</p>
+  </section>
+
+
+  
+  <section class="bridge numpy-pandas-visual" aria-labelledby="np-pd-title">
+    <div class="topic">FROM NUMPY TO PANDAS</div>
+    <h2 id="np-pd-title">Same values. More structure.</h2>
+    <p class="desc">NumPy gives us fast numerical arrays. Pandas keeps those array ideas, then adds labels and table-oriented tools that make real datasets easier to understand and analyze.</p>
+
+    <div class="np-pd-path">
+      <div class="np-pd-stage">
+        <div class="np-pd-badge">NUMPY</div>
+        <div class="np-array">
+          <div>80</div><div>70</div>
+          <div>90</div><div>85</div>
+        </div>
+        <div class="np-pd-note">2D array<br><span>Values + positions</span></div>
+      </div>
+
+      <div class="np-pd-arrow">
+        <div class="arrow-line">→</div>
+        <div class="arrow-label">Add labels<br>and table tools</div>
+      </div>
+
+      <div class="np-pd-stage pandas-stage">
+        <div class="np-pd-badge">PANDAS</div>
+        <table class="mini-df">
+          <thead>
+            <tr><th></th><th>Math</th><th>English</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Alice</th><td>80</td><td>70</td></tr>
+            <tr><th>Bob</th><td>90</td><td>85</td></tr>
+          </tbody>
+        </table>
+        <div class="np-pd-note">DataFrame<br><span>Values + row labels + column labels</span></div>
+      </div>
+    </div>
+
+    <div class="relationship-map">
+      <div class="relation-item">
+        <div class="relation-left">NumPy array</div>
+        <div class="relation-arrow">→</div>
+        <div class="relation-right">Pandas Series / DataFrame</div>
+      </div>
+      <div class="relation-item">
+        <div class="relation-left">Boolean indexing</div>
+        <div class="relation-arrow">→</div>
+        <div class="relation-right">Filtering rows</div>
+      </div>
+      <div class="relation-item">
+        <div class="relation-left">mean(), sum(), axis</div>
+        <div class="relation-arrow">→</div>
+        <div class="relation-right">Labeled calculations by row / column</div>
+      </div>
+    </div>
+
+    <div class="bridge-message">
+      <strong>Think of Pandas as the next step after NumPy:</strong>
+      familiar array concepts, plus labels and tools for data organized in rows and columns.
+    </div>
+  </section>
+
+
+
+  <section class="chapter-overview" aria-labelledby="overview-title">
+    <div class="topic">COURSE MAP</div>
+    <h2 id="overview-title">15 Topics at a Glance</h2>
+    <p class="desc">Use this map to see the full learning path. You can jump directly to any topic.</p>
+    <div class="overview-grid" id="overview-grid"></div>
+  </section>
+
+</section>
+
+
+<section class="homework-summary" id="homework-guide">
+  <div class="topic">HOMEWORK CONNECTION · SESSION 3</div>
+  <h2>What does the homework really ask you to do?</h2>
+  <p>The MyAnimeList homework asks you to use a prepared <code class="inline">DataFrame</code>, calculate one summary value for each anime <code class="inline">Type</code>, and return the result in a specific order and type.</p>
+  <div class="hw-grid">
+    <div class="hw-card"><b>INPUT</b><code class="inline">anime_data_extracted</code><br>A preprocessed <code class="inline">pd.DataFrame</code>.</div>
+    <div class="hw-card"><b>CALCULATION</b>Use <code class="inline">Type</code> as the category and calculate the mean of <code class="inline">Score</code> for each category.</div>
+    <div class="hw-card"><b>OUTPUT</b>Return a <code class="inline">pd.Series</code> whose values are sorted from highest to lowest.</div>
+  </div>
+  <ul>
+    <li>The preparation cells already remove unknown scores and convert <code class="inline">Score</code> to numeric data.</li>
+    <li>Keep the function name and parameter unchanged.</li>
+    <li>Do not add imports, downloads, or file-loading code inside <code class="inline">homework()</code>.</li>
+    <li>Return the final object. Printing it is not the same as returning it.</li>
+    <li>Run the provided test cases after every change.</li>
+  </ul>
+  <p style="margin-bottom:0"><strong>Important:</strong> the tips below give you the building blocks, but they intentionally do not show the complete homework solution.</p>
+</section>
+
+
+<div id="chapters"></div>
+
+<section class="lookup" id="lookup">
+  <div class="topic">LEARNING STRATEGY</div>
+  <h2>Don’t Memorize Pandas</h2>
+  <p>There are many methods. Learn the concept, describe the task, and look up the syntax when you need it.</p>
+  <div class="lookup-grid">
+    <div class="lookup-step"><b>1 · Describe</b>What do you want to do?</div>
+    <div class="lookup-step"><b>2 · Search</b>Find the method.</div>
+    <div class="lookup-step"><b>3 · Read</b>Check official docs and examples.</div>
+    <div class="lookup-step"><b>4 · Experiment</b>Try a small example.</div>
+    <div class="lookup-step"><b>5 · Apply</b>Use it on your dataset.</div>
+  </div>
+  <p style="margin-bottom:0"><strong>Learning rule:</strong> Learn concepts. Look up syntax.</p>
+</section>
+
+<section class="callout">
+  <h3>NumPy + Pandas</h3>
+  <div class="compare">
+    <div>
+      <h3>NumPy is especially useful for</h3>
+      <ul><li>Numerical arrays</li><li>Matrix calculations</li><li>Vectorized operations</li><li>Mathematical operations</li></ul>
+    </div>
+    <div>
+      <h3>Pandas is especially useful for</h3>
+      <ul><li>Rows and columns</li><li>Labeled data</li><li>CSV / Excel-like datasets</li><li>Filtering, grouping, and cleaning</li></ul>
+    </div>
+  </div>
+  <p style="margin-top:16px"><strong>Pandas does not replace NumPy.</strong> It extends the ideas you learned in NumPy for real-world datasets.</p>
+</section>
+</main>
+
+<footer>© 2026 Satomi Sugiyama. All rights reserved. · Pandas Basics · 15 Topics<br><span style="opacity:.78">References: pandas official documentation and the Session 3 homework notebook.</span></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+
+const lessons=[
+{
+ n:'01',name:'From NumPy to Pandas',
+ desc:'The same values can become easier to understand when rows and columns have labels.',
+ docs:[['pd.DataFrame','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html']],
+ code:[
+'import numpy as np',
+'import pandas as pd',
+'',
+'scores = np.array([[80, 70],',
+'                   [90, 85]])',
+'',
+'df = pd.DataFrame(scores,',
+'    columns=["Math", "English"],',
+'    index=["Alice", "Bob"])'
+ ],
+ steps:[
+ {line:3,v:'array',c:'Start with a NumPy 2D array.'},
+ {line:6,v:'df',c:'Pandas adds row and column labels to the same data.'},
+ {line:8,v:'context',c:'Same data. More context.'}
+ ]
+},
+{
+ n:'02',name:'Series and DataFrame',
+ desc:'Series is one-dimensional labeled data. DataFrame is two-dimensional data with rows and columns.',
+ docs:[['pd.Series','https://pandas.pydata.org/docs/reference/api/pandas.Series.html'],['pd.DataFrame','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html']],
+ tip:'Homework tip: The required return type is pd.Series. Notice how a Series has labels (its index) and values — both matter in the expected output.',
+ code:[
+'scores = pd.Series([80, 90, 75],',
+'    index=["Alice", "Bob", "Charlie"])',
+'',
+'data = {',
+'    "name": ["Alice", "Bob", "Charlie"],',
+'    "score": [80, 90, 75]',
+'}',
+'df = pd.DataFrame(data)'
+ ],
+ steps:[
+ {line:0,v:'series',c:'A Series is like one labeled column.'},
+ {line:3,v:'dict',c:'A dictionary can provide multiple columns.'},
+ {line:7,v:'dataframe',c:'A DataFrame is a table with rows and columns.'}
+ ]
+},
+{
+ n:'03',name:'Loading Data',
+ desc:'Real analysis often begins by loading a CSV file instead of typing every value by hand.',
+ docs:[['pd.read_csv','https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html'],['DataFrame.head','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html']],
+ code:[
+'import pandas as pd',
+'',
+'df = pd.read_csv("students.csv")',
+'',
+'print(df.head())'
+ ],
+ steps:[
+ {line:2,v:'csv',c:'read_csv() loads a CSV file into a DataFrame.'},
+ {line:4,v:'head',c:'Before analyzing data, look at your data.'}
+ ]
+},
+{
+ n:'04',name:'Understanding Your DataFrame',
+ desc:'Ask simple questions about the dataset before you start analysis.',
+ docs:[['DataFrame.head','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html'],['DataFrame.shape','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shape.html'],['DataFrame.columns','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.columns.html'],['DataFrame.dtypes','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dtypes.html'],['DataFrame.info','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.info.html'],['DataFrame.describe','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html']],
+ tip:'Homework tip: Inspect the prepared DataFrame before solving the task. Confirm that Type and Score exist and that Score is numeric.',
+ code:[
+'df.head()',
+'df.shape',
+'df.columns',
+'df.dtypes',
+'df.info()',
+'df.describe()'
+ ],
+ steps:[
+ {line:0,v:'inspect-head',c:'head() shows the first rows.'},
+ {line:1,v:'inspect-shape',c:'shape tells you rows × columns.'},
+ {line:2,v:'inspect-cols',c:'columns shows the column labels.'},
+ {line:3,v:'inspect-types',c:'dtypes shows the type of each column.'},
+ {line:4,v:'inspect-info',c:'info() summarizes structure and missing values.'},
+ {line:5,v:'inspect-desc',c:'describe() summarizes numeric columns.'}
+ ]
+},
+{
+ n:'05',name:'Selecting Columns',
+ desc:'Select only the columns you need.',
+ docs:[['DataFrame.__getitem__','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.__getitem__.html']],
+ tip:'Homework tip: Focus on the columns the question actually needs. The task is about Type and Score; unrelated columns can be ignored.',
+ code:[
+'df["score"]',
+'',
+'df[["name", "score"]]'
+ ],
+ steps:[
+ {line:0,v:'col-one',c:'One pair of brackets selects one column.'},
+ {line:2,v:'col-two',c:'A list of column names selects multiple columns.'}
+ ]
+},
+{
+ n:'06',name:'Selecting Rows: loc and iloc',
+ desc:'loc selects by label. iloc selects by integer position.',
+ docs:[['DataFrame.loc','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html'],['DataFrame.iloc','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html']],
+ code:[
+'df.index = ["A", "B", "C"]',
+'',
+'df.loc["B"]',
+'df.iloc[1]'
+ ],
+ steps:[
+ {line:0,v:'row-labels',c:'Give the rows visible labels.'},
+ {line:2,v:'loc',c:'loc looks for a row label.'},
+ {line:3,v:'iloc',c:'iloc looks for a row position.'}
+ ]
+},
+{
+ n:'07',name:'Filtering Data',
+ desc:'Pandas filtering uses the same Boolean-indexing idea you learned in NumPy.',
+ docs:[['Boolean indexing guide','https://pandas.pydata.org/docs/user_guide/indexing.html#boolean-indexing']],
+ code:[
+'condition = df["score"] >= 80',
+'print(condition)',
+'',
+'filtered = df[df["score"] >= 80]',
+'print(filtered)'
+ ],
+ steps:[
+ {line:0,v:'condition',c:'First, create a True / False condition.'},
+ {line:1,v:'boolean',c:'The condition produces one Boolean value per row.'},
+ {line:3,v:'filter',c:'Use the Boolean condition to keep only matching rows.'}
+ ]
+},
+{
+ n:'08',name:'Adding and Changing Columns',
+ desc:'Create new information from existing columns.',
+ docs:[['DataFrame.assign','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html']],
+ code:[
+'df["passed"] = df["score"] >= 80',
+'print(df)'
+ ],
+ steps:[
+ {line:0,v:'newcol',c:'A new column can be created from an expression.'},
+ {line:1,v:'newcol-done',c:'Each row now contains a derived True / False value.'}
+ ]
+},
+{
+ n:'09',name:'Basic Calculations',
+ desc:'Many aggregation ideas from NumPy appear again in Pandas.',
+ docs:[['Series.mean','https://pandas.pydata.org/docs/reference/api/pandas.Series.mean.html'],['Series.sum','https://pandas.pydata.org/docs/reference/api/pandas.Series.sum.html'],['Series.max','https://pandas.pydata.org/docs/reference/api/pandas.Series.max.html'],['Series.min','https://pandas.pydata.org/docs/reference/api/pandas.Series.min.html']],
+ tip:'Homework tip: The statistic requested by the homework is the mean. The key question is: mean of which values, within which categories?',
+ code:[
+'df["score"].mean()',
+'df["score"].sum()',
+'df["score"].max()',
+'df["score"].min()'
+ ],
+ steps:[
+ {line:0,v:'calc-mean',c:'mean() calculates the average.'},
+ {line:1,v:'calc-sum',c:'sum() calculates the total.'},
+ {line:2,v:'calc-max',c:'max() finds the largest value.'},
+ {line:3,v:'calc-min',c:'min() finds the smallest value.'}
+ ]
+},
+{
+ n:'10',name:'Axis: Rows and Columns',
+ desc:'The axis idea from NumPy also appears in Pandas.',
+ docs:[['DataFrame.mean','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html']],
+ code:[
+'df[["Math", "English"]].mean(axis=0)',
+'df[["Math", "English"]].mean(axis=1)'
+ ],
+ steps:[
+ {line:0,v:'axis0',c:'axis=0 reduces down the rows, producing one result per column.'},
+ {line:1,v:'axis1',c:'axis=1 reduces across the columns, producing one result per row.'}
+ ]
+},
+{
+ n:'11',name:'Sorting Data',
+ desc:'Sort rows by the values in a column.',
+ docs:[['DataFrame.sort_values','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html']],
+ tip:'Homework tip: The final values must be sorted from highest to lowest. Check the ascending option carefully when you sort.',
+ code:[
+'df.sort_values("score")',
+'',
+'df.sort_values("score", ascending=False)'
+ ],
+ steps:[
+ {line:0,v:'sort-asc',c:'Sort from smaller scores to larger scores.'},
+ {line:2,v:'sort-desc',c:'ascending=False reverses the order.'}
+ ]
+},
+{
+ n:'12',name:'Missing Values',
+ desc:'Real-world datasets often contain missing values. First understand what the missing data means.',
+ docs:[['DataFrame.isna','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html'],['DataFrame.dropna','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html'],['DataFrame.fillna','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html']],
+ code:[
+'df.isna()',
+'df.isna().sum()',
+'',
+'df.dropna()',
+'df.fillna(0)'
+ ],
+ steps:[
+ {line:0,v:'na-map',c:'isna() marks missing cells as True.'},
+ {line:1,v:'na-count',c:'sum() counts missing values in each column.'},
+ {line:3,v:'dropna',c:'dropna() removes rows with missing values.'},
+ {line:4,v:'fillna',c:'fillna() replaces missing values with a chosen value.'}
+ ]
+},
+{
+ n:'13',name:'GroupBy',
+ desc:'Split data into groups, calculate something for each group, then combine the results.',
+ docs:[['DataFrame.groupby','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html'],['GroupBy.mean','https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.mean.html']],
+ tip:'Homework tip: GroupBy is the central concept for this assignment. Think in three stages: split rows by Type → calculate a mean Score for each group → combine the results.',
+ code:[
+'data = {',
+'  "team": ["A", "A", "B", "B"],',
+'  "score": [80, 90, 70, 100]',
+'}',
+'df = pd.DataFrame(data)',
+'',
+'result = df.groupby("team")["score"].mean()',
+'print(result)'
+ ],
+ steps:[
+ {line:4,v:'group-original',c:'Start with one DataFrame.'},
+ {line:6,v:'group-split',c:'Split rows by the team label.'},
+ {line:6,v:'group-calc',c:'Calculate the mean inside each group.'},
+ {line:7,v:'group-result',c:'Combine the group results into a new labeled result.'}
+ ]
+},
+{
+ n:'14',name:'Method Chaining',
+ desc:'Pandas operations can be combined, but readable code is more important than short code.',
+ docs:[['Method chaining guide','https://pandas.pydata.org/docs/user_guide/basics.html#tablewise-function-application'],['DataFrame.pipe','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pipe.html']],
+ tip:'Homework tip: You may solve the task in several readable steps. A one-line chain is not required; intermediate variables often make debugging easier.',
+ code:[
+'result = df[df["score"] >= 80].sort_values(',
+'    "score",',
+'    ascending=False',
+')',
+'',
+'# The same idea can be written in steps:',
+'passed = df[df["score"] >= 80]',
+'result = passed.sort_values("score", ascending=False)'
+ ],
+ steps:[
+ {line:0,v:'chain',c:'Filter first, then sort the filtered rows.'},
+ {line:5,v:'split',c:'If one line becomes hard to read, split the work into named steps.'}
+ ]
+},
+{
+ n:'15',name:'NumPy and Pandas Together',
+ desc:'Pandas builds on familiar NumPy concepts instead of replacing them.',
+ docs:[['Pandas API reference','https://pandas.pydata.org/docs/reference/index.html']],
+ tip:'Homework tip: The grader checks the returned object. Inside homework(), return the final pd.Series — do not rely on print() or display().',
+ code:[
+'# NumPy idea            # Pandas idea',
+'# ndarray               # Series / DataFrame',
+'# shape                 # df.shape',
+'# Boolean indexing      # filtering',
+'# aggregation           # mean(), sum(), ...',
+'# axis                  # rows / columns'
+ ],
+ steps:[
+ {line:1,v:'map1',c:'NumPy ndarray → Pandas Series / DataFrame.'},
+ {line:2,v:'map2',c:'NumPy shape → df.shape.'},
+ {line:3,v:'map3',c:'Boolean indexing → DataFrame filtering.'},
+ {line:4,v:'map4',c:'Aggregation ideas remain familiar.'},
+ {line:5,v:'map5',c:'The axis concept also carries over.'}
+ ]
+}
+];
+
+const sampleRows=[
+  ['Alice','80','True'],
+  ['Bob','90','True'],
+  ['Charlie','75','False']
+];
+
+function table(headers,rows,opts={}){
+  const selCols=opts.selCols||[], selRows=opts.selRows||[];
+  return `<table class="table"><thead><tr>${headers.map((h,i)=>`<th class="${selCols.includes(i)?'sel':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,ri)=>`<tr class="${opts.dimRows?.includes(ri)?'dim':''}">${r.map((x,ci)=>`<td class="${selCols.includes(ci)||selRows.includes(ri)?'sel':''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function visualize(key){
+  const t=(x)=>`<div class="graphic-inner">${x}</div>`;
+  switch(key){
+    case 'array':
+      return t(`<div class="pill">NumPy array</div><div class="result">[[80, 70], [90, 85]]</div><div class="sub">Values only</div>`);
+    case 'df':
+      return t(table(['','Math','English'],[['Alice','80','70'],['Bob','90','85']]));
+    case 'context':
+      return t(`<div class="result">Same data. More context.</div><div class="flow"><div class="pill">Rows have labels</div><div class="pill">Columns have names</div></div>`);
+    case 'series':
+      return t(table(['Label','score'],[['Alice','80'],['Bob','90'],['Charlie','75']]));
+    case 'dict':
+      return t(`<div class="flow"><div class="pill">name → 3 values</div><div class="pill">score → 3 values</div></div><div class="arrow">↓</div>`);
+    case 'dataframe':
+      return t(table(['name','score'],[['Alice','80'],['Bob','90'],['Charlie','75']]));
+    case 'csv':
+      return t(`<div class="pill">students.csv</div><div class="arrow">↓ pd.read_csv() ↓</div><div class="pill emph">DataFrame</div>`);
+    case 'head':
+      return t(table(['name','score'],[['Alice','80'],['Bob','90'],['Charlie','75']]) + `<div class="sub">head() previews the first rows.</div>`);
+    case 'inspect-head':
+      return t(`<div class="pill emph">df.head()</div><div class="sub">Preview the first rows.</div>`);
+    case 'inspect-shape':
+      return t(`<div class="pill emph">df.shape</div><div class="result">(3, 2)</div><div class="sub">3 rows × 2 columns</div>`);
+    case 'inspect-cols':
+      return t(`<div class="pill emph">df.columns</div><div class="flow"><div class="pill">name</div><div class="pill">score</div></div>`);
+    case 'inspect-types':
+      return t(`<div class="pill">name → object</div><div class="pill">score → int64</div>`);
+    case 'inspect-info':
+      return t(`<div class="pill">Rows: 3</div><div class="pill">Columns: 2</div><div class="pill">Missing values: 0</div>`);
+    case 'inspect-desc':
+      return t(table(['','score'],[['count','3'],['mean','81.7'],['min','75'],['max','90']]));
+    case 'col-one':
+      return t(table(['name','score'],[['Alice','80'],['Bob','90'],['Charlie','75']],{selCols:[1]}));
+    case 'col-two':
+      return t(table(['name','score'],[['Alice','80'],['Bob','90'],['Charlie','75']],{selCols:[0,1]}));
+    case 'row-labels':
+      return t(table(['index','name','score'],[['A','Alice','80'],['B','Bob','90'],['C','Charlie','75']]));
+    case 'loc':
+      return t(table(['index','name','score'],[['A','Alice','80'],['B','Bob','90'],['C','Charlie','75']],{selRows:[1]} ) + `<div class="pill emph">loc["B"] → label B</div>`);
+    case 'iloc':
+      return t(table(['position','name','score'],[['0','Alice','80'],['1','Bob','90'],['2','Charlie','75']],{selRows:[1]}) + `<div class="pill emph">iloc[1] → second row</div>`);
+    case 'condition':
+      return t(`<div class="pill">score ≥ 80</div><div class="arrow">↓</div><div class="sub">Evaluate the condition for each row.</div>`);
+    case 'boolean':
+      return t(`<div class="boolean"><div class="true">True</div><div class="true">True</div><div>False</div></div><div class="sub">Alice · Bob · Charlie</div>`);
+    case 'filter':
+      return t(table(['name','score'],[['Alice','80'],['Bob','90'],['Charlie','75']],{dimRows:[2],selRows:[0,1]}) + `<div class="sub">Keep only rows where the condition is True.</div>`);
+    case 'newcol':
+      return t(`<div class="flow"><div class="pill">score</div><div class="arrow">→</div><div class="pill">score ≥ 80</div><div class="arrow">→</div><div class="pill emph">passed</div></div>`);
+    case 'newcol-done':
+      return t(table(['name','score','passed'],sampleRows,{selCols:[2]}));
+    case 'calc-mean':
+      return t(`<div class="flow"><div class="pill">80</div><div class="pill">90</div><div class="pill">75</div></div><div class="arrow">↓ mean() ↓</div><div class="result">81.67</div>`);
+    case 'calc-sum':
+      return t(`<div class="flow"><div class="pill">80</div><div class="pill">90</div><div class="pill">75</div></div><div class="arrow">↓ sum() ↓</div><div class="result">245</div>`);
+    case 'calc-max':
+      return t(`<div class="flow"><div class="pill">80</div><div class="pill emph">90</div><div class="pill">75</div></div><div class="result">90</div>`);
+    case 'calc-min':
+      return t(`<div class="flow"><div class="pill">80</div><div class="pill">90</div><div class="pill emph">75</div></div><div class="result">75</div>`);
+    case 'axis0':
+      return t(table(['','Math','English'],[['Alice','80','70'],['Bob','90','85']]) + `<div class="arrow">↓ down the rows ↓</div><div class="flow"><div class="pill emph">Math: 85</div><div class="pill emph">English: 77.5</div></div>`);
+    case 'axis1':
+      return t(table(['','Math','English'],[['Alice','80','70'],['Bob','90','85']]) + `<div class="arrow">→ across columns →</div><div class="flow"><div class="pill emph">Alice: 75</div><div class="pill emph">Bob: 87.5</div></div>`);
+    case 'sort-asc':
+      return t(table(['name','score'],[['Charlie','75'],['Alice','80'],['Bob','90']]));
+    case 'sort-desc':
+      return t(table(['name','score'],[['Bob','90'],['Alice','80'],['Charlie','75']]));
+    case 'na-map':
+      return t(table(['name','score'],[['False','False'],['False','True'],['False','False']]) + `<div class="sub">True marks a missing cell.</div>`);
+    case 'na-count':
+      return t(`<div class="pill">name → 0 missing</div><div class="pill warn">score → 1 missing</div>`);
+    case 'dropna':
+      return t(`<div class="pill warn">Row with missing score</div><div class="arrow">↓ dropna() ↓</div><div class="pill emph">Row removed</div>`);
+    case 'fillna':
+      return t(`<div class="pill warn">score = NaN</div><div class="arrow">↓ fillna(0) ↓</div><div class="pill emph">score = 0</div>`);
+    case 'group-original':
+      return t(table(['team','score'],[['A','80'],['A','90'],['B','70'],['B','100']]));
+    case 'group-split':
+      return t(`<div class="flow"><div class="pill">Team A<br>80, 90</div><div class="pill">Team B<br>70, 100</div></div>`);
+    case 'group-calc':
+      return t(`<div class="flow"><div class="pill emph">A: (80+90)/2 = 85</div><div class="pill emph">B: (70+100)/2 = 85</div></div>`);
+    case 'group-result':
+      return t(table(['team','mean score'],[['A','85.0'],['B','85.0']]));
+    case 'chain':
+      return t(`<div class="flow"><div class="pill">Filter score ≥ 80</div><div class="arrow">→</div><div class="pill">Sort descending</div><div class="arrow">→</div><div class="pill emph">Result</div></div>`);
+    case 'split':
+      return t(`<div class="flow"><div class="pill">passed = filter(...)</div><div class="arrow">→</div><div class="pill">result = sort(...)</div></div><div class="sub">Readable steps are perfectly fine.</div>`);
+    case 'map1':
+      return t(`<div class="pill">NumPy ndarray</div><div class="arrow">→</div><div class="pill emph">Pandas Series / DataFrame</div>`);
+    case 'map2':
+      return t(`<div class="pill">array.shape</div><div class="arrow">→</div><div class="pill emph">df.shape</div>`);
+    case 'map3':
+      return t(`<div class="pill">array[condition]</div><div class="arrow">→</div><div class="pill emph">df[condition]</div>`);
+    case 'map4':
+      return t(`<div class="pill">np.mean()</div><div class="arrow">→</div><div class="pill emph">Series.mean()</div>`);
+    case 'map5':
+      return t(`<div class="pill">axis</div><div class="arrow">→</div><div class="pill emph">rows / columns</div>`);
+  }
+}
+
+let state=Array(lessons.length).fill(0);
+let timers=Array(lessons.length).fill(null);
+
+function render(i){
+  const l=lessons[i],s=l.steps[state[i]];
+  $('code-'+i).innerHTML=l.code.map((line,k)=>{
+    const m=line.match(/^(.*?)(\s+#.*)$/);
+    return `<span class="code-line ${s.line===k?'current':''}">${escapeHTML(m?m[1]:line)}${m?`<span class="comment">${escapeHTML(m[2])}</span>`:''}</span>`;
+  }).join('');
+  $('graphic-'+i).innerHTML=visualize(s.v);
+  $('caption-'+i).textContent=s.c;
+  $('progress-'+i).textContent=`${state[i]+1} / ${l.steps.length}`;
+  $('prev-'+i).disabled=state[i]===0;
+  $('next-'+i).disabled=state[i]===l.steps.length-1;
+}
+function stop(i){if(timers[i])clearInterval(timers[i]);timers[i]=null;$('play-'+i).textContent='▶ Play'}
+function move(i,d){stop(i);state[i]=Math.max(0,Math.min(lessons[i].steps.length-1,state[i]+d));render(i)}
+function play(i){
+  if(timers[i]){stop(i);return}
+  if(state[i]===lessons[i].steps.length-1)state[i]=0;
+  render(i);$('play-'+i).textContent='Ⅱ Pause';
+  timers[i]=setInterval(()=>{if(state[i]<lessons[i].steps.length-1){state[i]++;render(i)}else stop(i)},2600)
+}
+
+
+
+function build(){
+  $('overview-grid').innerHTML=lessons.map(l=>`<a href="#topic-${l.n}"><span class="num">${l.n}</span><span class="label">${escapeHTML(l.name)}</span></a>`).join('');
+  $('chapters').innerHTML=lessons.map((l,i)=>`
+    <section class="chapter" id="topic-${l.n}">
+      <div class="topic">TOPIC ${l.n}</div>
+      <h2>${escapeHTML(l.name)}</h2>
+      <p class="desc">${escapeHTML(l.desc)}</p>
+      ${l.docs ? `<div class="doc-links">${l.docs.map(d=>`<a href="${d[1]}" target="_blank" rel="noopener noreferrer">${escapeHTML(d[0])} · Official docs ↗</a>`).join('')}</div>` : ''}
+      ${l.n==='01' ? `<div class="constructor-note"><code>pd.DataFrame(...)</code> is a <strong>class constructor call</strong>. It creates a new <code>DataFrame</code> object. In Python, <code>__init__()</code> is the initializer method used during object initialization.</div>` : ''}
+      ${l.n==='03' ? `
+      <div class="csv-example">
+        <div class="csv-example-head">
+          <div class="csv-example-title">SAMPLE FILE · students.csv</div>
+        </div>
+        <pre id="csv-sample">name,score
+Alice,80
+Bob,90
+Charlie,75</pre>
+        <div class="copy-status">Copy this text into a new file named <code>students.csv</code>, then place it in the same folder as your notebook or script.</div>
+      </div>
+      <div class="drive-tip">
+        <span class="tip-label">COLAB TIP · GOOGLE DRIVE</span>
+        <div>After you mount and authorize Google Drive in Colab, your personal Drive is typically available under:</div>
+        <pre>/content/drive/MyDrive/</pre>
+        <div style="margin-top:10px">Example:</div>
+        <pre>from google.colab import drive
+drive.mount('/content/drive')
+
+df = pd.read_csv('/content/drive/MyDrive/data/students.csv')</pre>
+        <div style="margin-top:10px">This lets Colab read files stored in your own Google Drive.</div>
+        <div style="margin-top:12px;padding:11px 12px;border:1px solid #4b6f80;border-radius:8px;background:#0d2130">
+          <strong>If you see:</strong>
+          <pre style="margin-top:8px">Drive already mounted at /content/drive/...</pre>
+          <div style="margin-top:8px">your Google Drive is already connected. <strong>This is not an error.</strong> You can continue using the mounted Drive and run the pandas code normally.</div>
+        </div>
+      </div>` : ''}
+      <div class="stage">
+        <div class="pane">
+          <div class="pane-label">PYTHON CODE</div>
+          <div class="code" id="code-${i}"></div>
+        </div>
+        <div class="pane visual-pane">
+          <div class="pane-label">VISUAL EXECUTION</div>
+          <div class="graphic" id="graphic-${i}"></div>
+          <div class="caption" id="caption-${i}" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="progress" id="progress-${i}"></span>
+        <button id="prev-${i}">← Back</button>
+        <button class="play" id="play-${i}">▶ Play</button>
+        <button id="next-${i}">Next →</button>
+      </div>
+      ${l.tip ? `<div class="homework-tip"><span class="tip-label">HOMEWORK TIP</span>${escapeHTML(l.tip)}</div>` : ''}
+    </section>`).join('');
+  lessons.forEach((_,i)=>{
+    $('prev-'+i).onclick=()=>move(i,-1);
+    $('next-'+i).onclick=()=>move(i,1);
+    $('play-'+i).onclick=()=>play(i);
+    render(i);
+  });
+}
+build();
+</script>
+</body>
+</html>

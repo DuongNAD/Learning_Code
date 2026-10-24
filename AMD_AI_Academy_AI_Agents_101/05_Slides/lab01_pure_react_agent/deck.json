@@ -1,0 +1,614 @@
+{
+  "accent": "orange",
+  "author": "AMD AI Academy & DeepTutor",
+  "background": "mesh",
+  "lang": "vi",
+  "scene": "circuit",
+  "theme": "titanium",
+  "title": "ReAct Agent từ Số 0",
+  "slides": [
+    {
+      "accent": "orange",
+      "icon": "ph:robot-duotone",
+      "subtitle": "Khám phá kiến trúc suy luận và hành động độc lập của AI Agents",
+      "theme": "titanium",
+      "title": "ReAct Agent\ntừ số 0",
+      "type": "title"
+    },
+    {
+      "type": "agenda"
+    },
+    {
+      "eyebrow": "Chương 1",
+      "subtitle": "Từ mô hình ngôn ngữ tĩnh đến tác tử hành động thực tế",
+      "title": "1. Nền tảng & Cơ chế ReAct",
+      "type": "section"
+    },
+    {
+      "kicker": "Khái niệm nền tảng",
+      "notes": "Mô hình ngôn ngữ lớn (LLM) thuần túy chỉ là bộ dự đoán token tiếp theo. Chúng không có mắt để nhìn trạng thái hệ thống, không có tay để gọi API bên ngoài. ReAct (Yao et al., 2022) kết hợp suy luận nội tại (Reasoning) với hành động ngoại vi (Acting).",
+      "source": "Yao et al., 2022 (ICLR 2023)",
+      "text": "LLM thuần túy chỉ có thể ++nói++.\nReAct trao cho nó đôi tay để ==hành động== và đôi mắt để ==quan sát==.",
+      "type": "statement"
+    },
+    {
+      "columns": [
+        {
+          "items": [
+            "Dễ gặp hiện tượng ảo giác (Hallucination)",
+            "Dữ liệu đóng băng tại thời điểm huấn luyện",
+            "Dễ tính nhẩm sai số học phức tạp"
+          ],
+          "subtitle": "Chỉ dùng kiến thức đóng băng",
+          "title": "LLM Thuần Túy",
+          "tone": "bad"
+        },
+        {
+          "highlight": true,
+          "items": [
+            "Lập luận rõ ràng qua từng bước Thought",
+            "Ủy thác tính toán & tra cứu qua Action",
+            "Cập nhật dữ kiện thực qua Observation"
+          ],
+          "subtitle": "Mở rộng năng lực bằng công cụ",
+          "title": "ReAct Agent",
+          "tone": "good"
+        }
+      ],
+      "eyebrow": "So sánh kiến trúc",
+      "notes": "ReAct đưa chuỗi suy luận Chain-of-Thought vào vòng lặp tương tác với thế giới thực. Mỗi bước suy nghĩ được kiểm chứng ngay lập tức bằng dữ kiện thu được từ công cụ.",
+      "source": "AMD AI Academy · AI Agents 101",
+      "title": "LLM Đơn Lẻ vs ReAct Agent",
+      "type": "compare",
+      "vs": true
+    },
+    {
+      "center": "Vòng lặp ReAct",
+      "centerIcon": "ph:arrows-clockwise-duotone",
+      "eyebrow": "Chu trình vận hành",
+      "items": [
+        {
+          "icon": "ph:brain-duotone",
+          "text": "Phân tích mục tiêu và dữ liệu hiện có",
+          "title": "1. Thought"
+        },
+        {
+          "icon": "ph:wrench-duotone",
+          "text": "Ra lệnh gọi công cụ name[arg]",
+          "title": "2. Action"
+        },
+        {
+          "icon": "ph:terminal-window-duotone",
+          "text": "Nhận kết quả thực thi từ môi trường",
+          "title": "3. Observation"
+        },
+        {
+          "icon": "ph:check-circle-duotone",
+          "text": "Trả lời khi đã đủ dữ kiện tin cậy",
+          "title": "4. Final Answer"
+        }
+      ],
+      "notes": "Vòng lặp diễn ra từ 1 đến nhiều lượt (thường giới hạn tối đa 5-6 bước). Khi Agent nhận thấy trong Observation đã có đầy đủ câu trả lời, nó sẽ không gọi Action nữa mà chuyển sang sinh Final Answer.",
+      "source": "AMD AI Academy · Lab 1",
+      "title": "Chu trình 4 bước của ReAct",
+      "type": "cycle"
+    },
+    {
+      "caption": "Quy trình tuần hoàn khép kín giữa lập luận và môi trường thực thi",
+      "code": "flowchart LR\n  Q([Câu hỏi]) --> T[1. Thought]\n  T --> A[2. Action]\n  A --> O[3. Observation]\n  O --> T\n  T --> F([4. Final Answer])",
+      "eyebrow": "Luồng dữ liệu",
+      "notes": "Quan sát nhánh rẽ tại khối điều kiện: nếu chưa đủ thông tin, Agent sẽ kích hoạt Action và môi trường bên ngoài sẽ chèn Observation trở lại vào ngữ cảnh hội thoại, tạo thành chu trình phản hồi kín.",
+      "source": "AMD AI Academy · Lab 1",
+      "title": "Sơ đồ tuần hoàn ReAct Loop",
+      "type": "diagram"
+    },
+    {
+      "eyebrow": "Cung điện ghi nhớ",
+      "id": "react-palace",
+      "notes": "Hãy bước vào căn phòng làm việc kỹ sư của bạn: đi từ cửa ra vào, qua bàn làm việc, mở vali công cụ, quan sát màn hình và cuối cùng đặt bút ký vào sổ nghiệm thu.",
+      "source": "Kỹ thuật siêu trí nhớ Loci",
+      "stations": [
+        {
+          "hook": "Bạn đẩy cánh cửa mở ra và nhận được một tờ đề bài hóc búa từ khách hàng",
+          "icon": "ph:door-duotone",
+          "item": "Nhận yêu cầu Question",
+          "place": "Cửa phòng làm việc"
+        },
+        {
+          "hook": "Bạn ngồi xuống bàn, chống cằm tập trung suy luận phân tích từng chi tiết",
+          "icon": "ph:brain-duotone",
+          "item": "Lập luận Thought",
+          "place": "Bàn làm việc"
+        },
+        {
+          "hook": "Bạn với tay mở chiếc vali đồ nghề sáng bóng, chọn chiếc kìm chuẩn xác",
+          "icon": "ph:wrench-duotone",
+          "item": "Thực thi Action",
+          "place": "Vali công cụ"
+        },
+        {
+          "hook": "Bạn ngước nhìn lên màn hình lớn và thấy dòng dữ liệu kết quả nhảy ra xanh mướt",
+          "icon": "ph:terminal-window-duotone",
+          "item": "Quan sát Observation",
+          "place": "Màn hình giám sát"
+        },
+        {
+          "hook": "Bạn gập quyển sổ bìa da lại và mỉm cười chốt lời giải đáp trọn vẹn",
+          "icon": "ph:check-circle-duotone",
+          "item": "Đúc kết Final Answer",
+          "place": "Sổ nghiệm thu"
+        }
+      ],
+      "title": "Cung điện ReAct: Căn phòng kỹ sư AI",
+      "type": "palace"
+    },
+    {
+      "eyebrow": "Ghi chép cốt lõi",
+      "lines": [
+        "# Định nghĩa ReAct (Yao et al., 2022)",
+        {
+          "def": "kết hợp suy luận từng bước (Reasoning) và gọi công cụ (Acting)",
+          "term": "ReAct"
+        },
+        "# Công thức luồng thực thi",
+        "= \\text{Question} \\to (\\text{Thought} \\to \\text{Action} \\to \\text{Observation})^* \\to \\text{Final Answer}",
+        "# Nguyên tắc cốt tử",
+        "! Bắt buộc có max_steps để chặn vòng lặp suy luận vô hạn",
+        "! Observation là dữ liệu thực tế đẩy ngược vào ngữ cảnh LLM",
+        "@ Thám tử: Cửa -> Bàn -> Vali kìm -> Màn hình -> Sổ ký"
+      ],
+      "notes": "Hãy chép 6 dòng này vào sổ tay học tập của bạn. Đây là xương sống của mọi hệ thống Agent tự trị hiện đại.",
+      "page": "AMD Academy · Lab 1",
+      "source": "Sổ tay kỹ sư DeepTutor",
+      "title": "Sổ tay: Bản chất vòng lặp ReAct",
+      "type": "notebook"
+    },
+    {
+      "eyebrow": "Chương 2",
+      "subtitle": "Mổ xẻ mã nguồn Python thuần túy không phụ thuộc thư viện ngoài",
+      "title": "2. Mổ xẻ Mã nguồn Lab 1",
+      "type": "section"
+    },
+    {
+      "dedent": true,
+      "eyebrow": "Đặc tả giao thức",
+      "file": "../../03_Materials_Code/01_pure_react_agent.py",
+      "filename": "01_pure_react_agent.py",
+      "lang": "python",
+      "lines": "119-126",
+      "notes": "Prompt là linh hồn của ReAct. Nếu không có định dạng chuẩn, LLM sẽ tự do nói chuyện và hệ thống phần mềm không thể bóc tách được lệnh gọi hàm.",
+      "source": "AMD AI Academy · Lab 1 (Lines 119-126)",
+      "steps": [
+        {
+          "lines": "1-2",
+          "text": "Khai báo định dạng câu hỏi đầu vào."
+        },
+        {
+          "lines": "3-5",
+          "text": "Khuôn mẫu Thought, Action, Observation."
+        },
+        {
+          "lines": "6-8",
+          "text": "Quy tắc kết thúc với Final Answer khi đủ thông tin."
+        }
+      ],
+      "title": "Khuôn mẫu System Prompt",
+      "type": "code"
+    },
+    {
+      "cards": [
+        {
+          "icon": "ph:check-circle-duotone",
+          "text": "Luôn quét điều kiện dừng trước tiên để tránh bẫy lặp vô tận.",
+          "title": "1. Final Answer (Ưu tiên 1)"
+        },
+        {
+          "icon": "ph:brain-duotone",
+          "text": "Trích xuất chuỗi lập luận CoT để lưu lại lịch sử tư duy.",
+          "title": "2. Thought Block"
+        },
+        {
+          "icon": "ph:wrench-duotone",
+          "text": "Bóc tách cặp tool_name và argument bằng biểu thức chính quy Regex.",
+          "title": "3. Action [Argument]"
+        }
+      ],
+      "eyebrow": "Kiến trúc Parser",
+      "notes": "Thứ tự ưu tiên của Parser là nguyên tắc sống còn: Final Answer -> Thought -> Action. Nếu đảo lộn, Agent sẽ bị bắt nhầm câu kết luận thành lệnh gọi tool.",
+      "source": "AMD AI Academy · Lab 1",
+      "subtitle": "Phân giải văn bản tự nhiên thành lời gọi hàm có cấu trúc",
+      "title": "3 Khối Nhận Diện của ReAct Parser",
+      "type": "bento"
+    },
+    {
+      "dedent": true,
+      "eyebrow": "Xử lý chuỗi",
+      "file": "../../03_Materials_Code/01_pure_react_agent.py",
+      "filename": "01_pure_react_agent.py",
+      "lang": "python",
+      "lines": "135-141",
+      "notes": "Regex Parser giúp hệ thống độc lập hoàn toàn với JSON Mode hay các API function calling độc quyền. Luôn ưu tiên quét Final Answer trước Action.",
+      "source": "AMD AI Academy · Lab 1 (Lines 135-141)",
+      "steps": [
+        {
+          "lines": "1-3",
+          "text": "Bắt khớp cụm Final Answer để kích hoạt nhánh dừng."
+        },
+        {
+          "lines": "4-6",
+          "text": "Trích xuất Thought trước khi kết luận."
+        },
+        {
+          "lines": "7",
+          "text": "Ngắt vòng lặp và trả về kết quả thành công."
+        }
+      ],
+      "title": "Bóc tách Final Answer & Thought",
+      "type": "code"
+    },
+    {
+      "caption": "Đoán giá trị trước khi bấm tiếp: regex nào khớp, nhóm nào được lấy. Nhấn Esc để trả bàn phím lại cho slide.",
+      "eyebrow": "Chạy từng dòng",
+      "id": "trace-regex-parse",
+      "notes": "Vết này chạy ReActParser.parse trên đúng phản hồi mà LLM giả lập sinh ra ở vòng 2. Chú ý thứ tự: kiểm tra Final Answer trước, rồi mới bóc Thought và Action.",
+      "player": "mira/regex-parse/index.html",
+      "source": "AMD AI Academy · Lab 1 · vết chạy thật của ReActParser.parse (dòng 135-151)",
+      "title": "Bóc tách Action bằng Regex",
+      "type": "trace"
+    },
+    {
+      "dedent": true,
+      "eyebrow": "Động cơ điều phối",
+      "file": "../../03_Materials_Code/01_pure_react_agent.py",
+      "filename": "01_pure_react_agent.py",
+      "lang": "python",
+      "lines": "264-285",
+      "notes": "Vòng lặp duy trì biến đếm step. Nếu LLM rơi vào vòng lặp suy luận vô tận, max_steps sẽ cắt đứt quá trình và bảo vệ tài nguyên tính toán.",
+      "source": "AMD AI Academy · Lab 1 (Lines 264-285)",
+      "steps": [
+        {
+          "lines": "1-4",
+          "text": "Ghép ngữ cảnh lịch sử vào prompt và gọi LLM generate."
+        },
+        {
+          "lines": "6-7",
+          "text": "Bóc tách phản hồi bằng ReActParser."
+        },
+        {
+          "lines": "12-22",
+          "text": "Nếu có Final Answer thì ngắt vòng lặp và trả về kết quả thành công."
+        }
+      ],
+      "title": "Vòng lặp Execution Loop",
+      "type": "code"
+    },
+    {
+      "caption": "Đoán giá trị trước khi bấm tiếp: history lớn dần sau mỗi vòng. Nhấn Esc để trả bàn phím lại cho slide.",
+      "eyebrow": "Chạy từng dòng",
+      "id": "trace-react-loop",
+      "notes": "Đây là lần chạy thật của ReActAgent.run với mô hình giả lập tất định, được Mira ghi lại từng dòng. Mỗi vòng thêm đúng ba mục vào history: Thought, Action, Observation. Ở vòng 4 LLM trả Final Answer nên vòng lặp thoát bình thường.",
+      "player": "mira/react-loop/index.html",
+      "source": "AMD AI Academy · Lab 1 · vết chạy thật của 01_pure_react_agent.py (dòng 259-302)",
+      "title": "Vòng lặp ReAct chạy thật",
+      "type": "trace"
+    },
+    {
+      "columns": [
+        {
+          "items": [
+            "Ứng dụng dừng đột ngột khi gặp lỗi cú pháp tool",
+            "Người dùng nhận mã lỗi hệ thống 500",
+            "Mất toàn bộ ngữ cảnh các turn trước đó"
+          ],
+          "subtitle": "Quăng ngoại lệ (Crash)",
+          "title": "Cách làm truyền thống",
+          "tone": "bad"
+        },
+        {
+          "highlight": true,
+          "items": [
+            "Bơm chuỗi lỗi kèm list tool vào Observation",
+            "LLM tự phân tích lại và chọn đúng tool ở turn sau",
+            "Hệ thống vận hành liên tục không sập luồng"
+          ],
+          "subtitle": "Bơm lỗi vào Observation",
+          "title": "Error Feedback Injection",
+          "tone": "good"
+        }
+      ],
+      "eyebrow": "Cơ chế chịu lỗi",
+      "notes": "Error Feedback Injection biến lỗi ngoại lệ thành dữ liệu ngữ cảnh tức thời giúp LLM tự sửa sai (Self-Correction).",
+      "source": "AMD AI Academy · Best Practices",
+      "title": "Xử lý lỗi Tool: Crash vs Error Injection",
+      "type": "compare",
+      "vs": true
+    },
+    {
+      "concept": {
+        "icon": "ph:robot-duotone",
+        "label": "ReAct Agent"
+      },
+      "eyebrow": "Mô hình liên tưởng",
+      "known": {
+        "icon": "ph:magnifying-glass-duotone",
+        "label": "Thám tử hiện trường"
+      },
+      "limit": "Thám tử có trực giác và cảm xúc; ReAct Agent hoàn toàn phụ thuộc vào chất lượng của Prompt và tính đúng đắn của công cụ.",
+      "notes": "Hình ảnh thám tử điều tra hiện trường giúp người học ghi nhớ ngay lập tức 4 thành phần: Giả thuyết (Thought), Dụng cụ đo (Action), Kết quả xét nghiệm (Observation), Kết án (Final Answer).",
+      "pairs": [
+        {
+          "concept": "Thought: Phân tích mục tiêu",
+          "known": "Hình dung giả thuyết phá án"
+        },
+        {
+          "concept": "Action: lookup_hardware",
+          "known": "Mở vali lấy kính lúp kiểm tra hiện trường"
+        },
+        {
+          "concept": "Observation: Dữ liệu thực tế",
+          "known": "Kết quả mẫu xét nghiệm từ phòng thí nghiệm"
+        },
+        {
+          "concept": "Final Answer: Lời giải đáp",
+          "known": "Tuyên bố kết luận vụ án trước tòa"
+        }
+      ],
+      "source": "Mô hình tư duy DeepTutor",
+      "title": "ReAct Agent như một thám tử điều tra",
+      "type": "analogy"
+    },
+    {
+      "eyebrow": "Chương 3",
+      "subtitle": "Thực hành kiểm thử, truy vết và phản biện Socratic",
+      "title": "3. Thực hành & Khắc sâu Kiến thức",
+      "type": "section"
+    },
+    {
+      "eyebrow": "Truy vết thực thi",
+      "headers": [
+        "Turn",
+        "Lập luận (Thought)",
+        "Hành động (Action)",
+        "Kết quả (Observation)"
+      ],
+      "highlight": 3,
+      "notes": "Quan sát cách kết quả từ Observation ở lượt trước trở thành dữ kiện đầu vào để sinh Thought ở lượt tiếp theo.",
+      "rows": [
+        [
+          "Turn 1",
+          "Cần tìm NPU TOPS của Ryzen AI 9",
+          "lookup_hardware[Ryzen AI 9]",
+          "XDNA 2 NPU = 50 TOPS"
+        ],
+        [
+          "Turn 2",
+          "Tính tổng cụm 8 node: 8 * 50",
+          "calculate[8 * 50]",
+          "400 TOPS"
+        ],
+        [
+          "Turn 3",
+          "So sánh với Apple M3 (18 TOPS)",
+          "calculate[400 / 18]",
+          "22.2222x"
+        ],
+        [
+          "Turn 4",
+          "Đã đủ dữ kiện tính toán kết luận",
+          "(Không gọi Action)",
+          "Final Answer: Gấp ~22.22 lần"
+        ]
+      ],
+      "source": "01_pure_react_agent.py (Trace)",
+      "title": "Bảng Trace: Cụm 8 APU Ryzen AI 9 vs Apple M3",
+      "type": "table"
+    },
+    {
+      "command": "python 01_pure_react_agent.py",
+      "dedent": true,
+      "explain": "Công cụ lookup_hardware hợp lệ nên hàm được gọi và trả về thông số 50 NPU TOPS.",
+      "eyebrow": "Dự đoán kết quả",
+      "file": "../../03_Materials_Code/01_pure_react_agent.py",
+      "filename": "01_pure_react_agent.py",
+      "hints": [
+        "Kiểm tra điều kiện if tool_name in TOOLS"
+      ],
+      "lines": "287-293",
+      "notes": "Bài tập dự đoán giúp người học liên kết logic rẽ nhánh trong Python với chuỗi văn bản Observation hiển thị trong console.",
+      "output": "🛠️  Action: lookup_hardware[Ryzen AI 9 HX 370]\n👁️  Observation: AMD Ryzen AI 9 HX 370: 50 NPU TOPS",
+      "question": "Khi LLM sinh lệnh lookup_hardware, khối mã sẽ in và trả về kết quả gì?",
+      "source": "AMD AI Academy · 01_pure_react_agent.py",
+      "title": "Dự đoán luồng chạy ReAct Lab 1",
+      "type": "predict"
+    },
+    {
+      "explanation": "Mỗi turn bắt đầu bằng ngữ cảnh lịch sử hội thoại, LLM phân tích Thought, đưa ra Action, Parser bóc tách cú pháp, và môi trường trả về Observation cho lượt kế tiếp.",
+      "eyebrow": "Thực hành tương tác",
+      "items": [
+        "Nhận câu hỏi hoặc Observation vào ngữ cảnh",
+        "LLM phân tích và sinh suy luận Thought",
+        "LLM sinh lệnh gọi công cụ Action",
+        "ReActParser bóc tách tên tool và tham số",
+        "Thực thi tool và sinh Observation mới"
+      ],
+      "notes": "Trình tự này lặp đi lặp lại cho đến khi LLM nhận định đã đủ dữ kiện và sinh Final Answer thay cho Action.",
+      "source": "Yao et al., 2022",
+      "subtitle": "Kéo các bước vào đúng trình tự vận hành của tác tử",
+      "title": "Sắp xếp chu trình một Turn của ReAct",
+      "type": "order"
+    },
+    {
+      "explanation": "Mỗi thành phần trong ReAct giữ một vai trò không thể thay thế: Thought suy luận phân tích, Action gọi công cụ ngoại vi, Observation thu thập kết quả, Final Answer đúc kết lời giải, và max_steps làm chốt chặn bảo vệ tài nguyên.",
+      "eyebrow": "Thực hành ghép đôi",
+      "notes": "Các cặp ghép củng cố mối tương quan giữa kiến trúc lý thuyết và hiện thực mã nguồn trong Lab 1.",
+      "pairs": [
+        {
+          "icon": "ph:brain-duotone",
+          "left": "Thought",
+          "right": "Suy luận phân tích Chain-of-Thought nội tại"
+        },
+        {
+          "icon": "ph:wrench-duotone",
+          "left": "Action",
+          "right": "Lệnh gọi công cụ ngoại vi name[arg]"
+        },
+        {
+          "icon": "ph:terminal-window-duotone",
+          "left": "Observation",
+          "right": "Dữ liệu thực tế từ môi trường thực thi"
+        },
+        {
+          "icon": "ph:check-circle-duotone",
+          "left": "Final Answer",
+          "right": "Lời giải đáp dứt điểm khi đủ dữ kiện"
+        },
+        {
+          "icon": "ph:shield-check-duotone",
+          "left": "max_steps",
+          "right": "Chốt chặn guardrail chống vòng lặp vô hạn"
+        }
+      ],
+      "source": "AMD AI Academy · Architecture",
+      "subtitle": "Nối từng thành phần với chức năng tương ứng trong kiến trúc",
+      "title": "Ghép thuật ngữ & vai trò trong ReAct",
+      "type": "match"
+    },
+    {
+      "answer": "Trả về thông báo lỗi có cấu trúc vào Observation để LLM tự sửa sai.",
+      "eyebrow": "Tình huống thực tế",
+      "hints": [
+        "Không để lỗi làm dừng ứng dụng.",
+        "Observation là dữ liệu đầu vào cho lượt suy luận kế tiếp."
+      ],
+      "level": "medium",
+      "notes": "Kỹ thuật Error Feedback Injection giúp Agent tự sửa sai mà không làm đứt gãy luồng thực thi.",
+      "problem": "LLM gọi **Action: web_search[\"AMD\"]** nhưng thiếu tool này. Agent phản hồi Observation thế nào?",
+      "solution": [
+        "Kiểm tra `if tool not in tools:`",
+        "Tạo thông báo lỗi kèm danh sách tool hợp lệ.",
+        "Chèn vào Observation để LLM tự chọn lại tool đúng."
+      ],
+      "source": "Kỹ thuật Error Feedback Injection",
+      "time": 60,
+      "title": "Bài tập: Xử lý ngoại lệ công cụ lạ",
+      "type": "exercise"
+    },
+    {
+      "explanation": "Đây là 5 từ khóa kỹ thuật cốt tử cấu thành xương sống của mọi ReAct Agent.",
+      "eyebrow": "Luyện phản xạ ghi nhớ",
+      "hint": "4 từ khóa tiếng Anh viết hoa chữ cái đầu và tên biến guardrail.",
+      "input": true,
+      "notes": "Điền từ khuyết giúp củng cố phản xạ thuật ngữ tiếng Anh trong kiến trúc Agent.",
+      "source": "Yao et al., 2022",
+      "text": "Chu trình ReAct tuần hoàn gồm 4 bước: [[Thought]] để lập luận phân tích, [[Action]] để gọi công cụ ngoại vi, [[Observation]] để nhận kết quả thực tế, và [[Final Answer]] để kết luận. Ngưỡng ngắt cứng [[max_steps]] ngăn chặn vòng lặp vô hạn.",
+      "title": "Điền từ: Chu trình ReAct",
+      "type": "cloze"
+    },
+    {
+      "back": "1. Thought (Lập luận nội tại)\n2. Action (Gọi công cụ name[arg])\n3. Observation (Nhận dữ liệu từ môi trường)\n4. Final Answer (Kết luận khi đã đủ thông tin)",
+      "card": "c_mv3kmnc7001_m6dq",
+      "eyebrow": "Ôn tập ngắt quãng · Vega FSRS",
+      "front": "Trong mô hình ReAct (Yao et al., 2022), chu trình 4 bước tuần hoàn khép kín gồm những thành phần nào theo đúng thứ tự?",
+      "hint": "4 bước tuần hoàn: Suy nghĩ -> Hành động -> Quan sát -> Kết luận",
+      "hook": "Thám tử: Cửa phòng (Question) -> Bàn (Thought) -> Vali (Action) -> Màn hình (Observation) -> Sổ ký (Final Answer)",
+      "notes": "Thẻ ghi nhớ FSRS được đồng bộ tự động với kho thẻ nhớ Vega. Hãy tự đánh giá mức độ ghi nhớ của bạn (1: Quên, 2: Khó, 3: Nhớ, 4: Dễ) để thuật toán lên lịch ôn tập tối ưu.",
+      "origin": {
+        "href": "index.html",
+        "label": "AMD AI Academy · Lab 1"
+      },
+      "source": "Vega FSRS Memory Engine",
+      "type": "srs"
+    },
+    {
+      "answer": 0,
+      "explanation": "Luôn luôn phải kiểm tra Final Answer trước để ưu tiên điều kiện dừng. Nếu quét Action trước, những câu phủ định hoặc trích dẫn lịch sử chứa từ khóa Action sẽ bị bắt nhầm thành lệnh gọi tool, khiến Agent lặp vô tận.",
+      "eyebrow": "Cạm bẫy thiết kế Parser",
+      "notes": "Đây là một trong những bug kinh điển nhất khi tự viết ReAct Parser từ scratch. Luôn ưu tiên bắt điều kiện dừng trước.",
+      "options": [
+        {
+          "explain": "Chính xác! Nếu quét Action trước, hệ thống sẽ tiếp tục gọi tool dù LLM đã tuyên bố kết thúc.",
+          "text": "Agent bị kẹt vào vòng lặp gọi lại Action và không bao giờ thoát"
+        },
+        {
+          "explain": "Sai, regex không tự động hiểu ngữ cảnh nếu thứ tự if/else bị đặt sai.",
+          "text": "Chương trình tự động nhận diện đúng ý định của LLM"
+        },
+        {
+          "explain": "Sai, regex vẫn khớp chuỗi bình thường nhưng lấy nhầm dữ liệu.",
+          "text": "Hệ điều hành báo lỗi RegexMatchError và dừng chương trình"
+        }
+      ],
+      "question": "Nếu LLM sinh câu: 'Tôi không gọi Action: calculate nữa. Final Answer: Kết quả là 400', chuyện gì xảy ra nếu Parser quét Action trước?",
+      "source": "AMD AI Academy · Parser Architecture",
+      "type": "quiz"
+    },
+    {
+      "answer": 0,
+      "explanation": "CoT thông thường chỉ là quá trình sinh từ nội tại nên rất dễ tính nhẩm sai. ReAct giải quyết triệt để điểm yếu này bằng cách ủy thác phép tính cho một công cụ chuyên biệt (hàm Python calculate).",
+      "eyebrow": "Kiểm tra hiểu biết",
+      "notes": "Sức mạnh lớn nhất của Agent không phải là biết tất cả, mà là biết khi nào cần dùng công cụ bên ngoài để đảm bảo độ chính xác 100%.",
+      "options": [
+        {
+          "explain": "Chính xác! Công cụ ngoài đảm bảo tính tất định và không bị ảo giác số học.",
+          "text": "CoT dễ nhầm tính nhẩm; ReAct ủy thác cho tool Python tính chuẩn xác."
+        },
+        {
+          "explain": "Số lượng tham số của mô hình là cố định trong cả hai phương pháp.",
+          "text": "ReAct sử dụng mô hình có số lượng tham số lớn gấp đôi."
+        },
+        {
+          "explain": "ReAct không cập nhật trọng số (weights) của mô hình trong lúc suy luận.",
+          "text": "ReAct tự động cập nhật trọng số mô hình khi phát hiện tính sai."
+        }
+      ],
+      "question": "Tại sao ReAct Agent giải quyết bài toán số học tốt hơn Chain-of-Thought (CoT) thông thường?",
+      "source": "Yao et al., 2022",
+      "type": "quiz"
+    },
+    {
+      "answer": 0,
+      "explanation": "Nếu không có max_steps, khi LLM rơi vào bẫy lặp (ví dụ: liên tục gọi cùng một tool với đối số sai), vòng lặp sẽ chạy vô hạn gây treo ứng dụng và cạn kiệt chi phí token.",
+      "eyebrow": "Kiểm tra hiểu biết",
+      "notes": "Một Agent an toàn trong môi trường sản xuất luôn luôn phải có ngưỡng ngắt cứng (hard ceiling) về số bước và ngân sách token.",
+      "options": [
+        {
+          "explain": "Chính xác! max_steps là chốt chặn cứng bảo vệ hệ thống.",
+          "text": "max_steps (giới hạn số vòng lặp tối đa)"
+        },
+        {
+          "explain": "Temperature chỉ điều chỉnh tính ngẫu nhiên của phân bố xác suất token.",
+          "text": "Nhiệt độ (Temperature) của mô hình"
+        },
+        {
+          "explain": "Độ dài prompt không ngăn được vòng lặp vô hạn nếu code while True.",
+          "text": "Số lượng ký tự trong System Prompt"
+        }
+      ],
+      "question": "Thành phần nào đóng vai trò 'Dây an toàn' (Guardrail) ngăn Agent lặp vô hạn và làm cạn kiệt tài nguyên?",
+      "source": "AMD AI Academy · Best Practices",
+      "type": "quiz"
+    },
+    {
+      "eyebrow": "Hành trình gợi nhớ",
+      "from": "react-palace",
+      "mode": "recall",
+      "notes": "Hãy đi lại cung điện trí nhớ căn phòng kỹ sư và kiểm tra xem bạn nhớ được bao nhiêu trạm tương ứng với quy trình ReAct.",
+      "title": "Ôn tập: Đi dạo cung điện ReAct",
+      "type": "palace"
+    },
+    {
+      "eyebrow": "Đúc kết",
+      "items": [
+        "ReAct = Reasoning (lập luận CoT) + Acting (gọi công cụ ngoại vi)",
+        "Chu trình 4 bước khép kín: Thought -> Action -> Observation -> Final Answer",
+        "Bóc tách lệnh bằng Regex linh hoạt mà không cần phụ thuộc JSON mode",
+        "Luôn trang bị max_steps và cơ chế Error Feedback để Agent tự sửa sai an toàn"
+      ],
+      "notes": "Bạn đã hoàn thành bài học nhập môn về ReAct Agent thuần túy. Hãy mở file 01_pure_react_agent.py và thử nghiệm tự tay chạy thử các ca kiểm thử!",
+      "score": true,
+      "source": "AMD AI Academy",
+      "title": "Ghi nhớ bài học",
+      "type": "summary"
+    }
+  ]
+}

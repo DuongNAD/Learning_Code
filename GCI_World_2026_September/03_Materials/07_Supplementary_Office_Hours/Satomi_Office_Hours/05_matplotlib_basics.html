@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Matplotlib Basics | Satomi's Office Hours | GCI World</title>
+<style>
+:root{--bg:#07111e;--panel:#102338;--panel2:#0c1b2e;--line:#31566e;--text:#edf7ff;--muted:#bdd0e2;--cyan:#55e6e4;--mint:#66e3b3;--yellow:#ffd07a;--pink:#f0a7bf;--blue:#f08aa6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:linear-gradient(rgba(72,143,173,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(72,143,173,.045) 1px,transparent 1px),radial-gradient(ellipse 85% 430px at 50% -80px,#124464 0%,transparent 75%),linear-gradient(#07111e,#081625);background-size:28px 28px,28px 28px,auto,auto;font:18px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:#8feee0}button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:10;background:#0a1c2fee;border-bottom:1px solid #32677a;backdrop-filter:blur(14px)}header>div{max-width:1180px;margin:auto;padding:13px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center}.bread{font-size:15px;color:#d7e8f7}.bread span{color:var(--mint)}.backlink{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px;white-space:nowrap}main{max-width:1180px;margin:auto;padding:30px 24px 70px}.hero{padding:16px 0 30px}.eyebrow{font-size:13px;letter-spacing:.16em;color:var(--mint)}.hero h1{font-size:clamp(40px,5vw,62px);line-height:1.08;font-weight:560;margin:12px 0}.hero p{font-size:clamp(19px,2vw,23px);color:var(--muted);max-width:930px}.hero-note{margin-top:18px;padding:18px;border:1px solid #3b7184;border-radius:14px;background:linear-gradient(135deg,#0e2d3e,#0c1c2d)}.hero-note strong{color:var(--mint)}.course-map{margin-top:24px;padding:22px;border:1px solid #3c667c;border-radius:15px;background:linear-gradient(145deg,#0d2234,#0b1a2a)}.course-map h2{font-size:29px;font-weight:560;margin:5px 0 6px}.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.overview-grid a{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid #365b72;border-radius:10px;padding:12px 14px;background:#10283b;color:var(--text)}.overview-grid a:hover{border-color:var(--mint);background:#123142}.num{flex:0 0 auto;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#143b4d;color:var(--mint);font-size:13px}.label{font-size:15px;line-height:1.25}.chapter{scroll-margin-top:90px;position:relative;margin-top:14px;padding:38px 0 50px;border-top:1px solid #31516b}.chapter:before{content:"";position:absolute;left:0;top:-1px;width:110px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}.topic{font-size:13px;letter-spacing:.13em;color:var(--cyan)}.chapter h2{font-size:clamp(28px,3.3vw,39px);font-weight:560;margin:6px 0}.desc{font-size:19px;color:var(--muted);margin:0 0 18px;max-width:980px}.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:14px;align-items:stretch}.pane{border:1px solid #365771;border-radius:14px;background:var(--panel);padding:19px;min-width:0;height:560px;overflow:auto;display:flex;flex-direction:column}
+.topic9-tall .pane{height:700px}
+.topic9-tall .graphic{height:505px;min-height:505px}
+.topic9-tall .graphic-inner{min-height:475px}
+.topic9-tall .caption{height:110px;min-height:110px;max-height:110px;overflow:hidden}
+.visual-pane{background:var(--panel2);overflow:hidden}.pane-label{font-size:12px;letter-spacing:.12em;color:var(--cyan);margin-bottom:12px}.code{font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto}.code-line{display:block;padding:1px 8px;border-left:3px solid transparent;border-radius:4px;min-height:26px}.code-line.current{background:#234a61;border-left-color:var(--mint)}.comment{color:#a9c1ce}.graphic{flex:none;height:380px;min-height:380px;display:flex;align-items:center;justify-content:center;overflow:visible;padding:6px}.graphic-inner{width:100%;min-height:350px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;animation:reveal .3s ease;overflow:visible}@keyframes reveal{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.caption{height:98px;min-height:98px;max-height:98px;margin-top:auto;border-top:1px solid #2f4a63;padding:12px 5px 0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;color:#eaf6ff;overflow:auto}.controls{min-height:52px;height:52px;display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:12px}.controls button{border:1px solid #47758a;border-radius:9px;padding:9px 15px;background:#143047;color:white;min-width:90px}.controls button.play{background:#54dec0;border-color:#54dec0;color:#07252a}.controls button:disabled{opacity:.38;cursor:default}.progress{margin-right:auto;color:#bfd1df;font-size:14px}.tip{margin:14px 0 18px;border-left:3px solid var(--yellow);border-radius:8px;background:#2d2a1c;padding:14px 16px;color:#fff2ca}.tip .tag{display:block;font-size:12px;letter-spacing:.12em;color:var(--yellow);margin-bottom:5px}.final-tip{border-left-color:var(--blue);background:#18263b;color:#dcecff}.final-tip .tag{color:var(--blue)}.card{border:1px solid #345b72;border-radius:12px;padding:16px;background:#10283b;min-width:130px;text-align:center}.card.emph{border-color:var(--mint);background:#164437}.card.warn{border-color:var(--yellow);background:#3a311e}.flow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.arrow{font-size:28px;color:var(--cyan)}.result{font-size:clamp(27px,3vw,40px);font-weight:620;color:var(--mint)}.sub{font-size:14px;color:#c6d7e5;text-align:center}svg{max-width:100%;height:auto}.legend-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px}.legend-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.hw-walkthrough{margin-top:26px;border:1px solid #6f653a;border-radius:14px;background:#272417;padding:22px}.hw-walkthrough h2{margin:0 0 8px;font-size:31px;font-weight:560}.hw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.hw-step{border:1px solid #5f5735;border-radius:10px;background:#312d1f;padding:15px}.hw-step b{color:var(--yellow)}.lookup{border:1px solid #3a7d76;border-radius:14px;background:#0f2e3b;padding:22px;margin-top:24px}.lookup h2{margin:0 0 8px;font-size:29px;font-weight:560}.lookup-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}.lookup-step{border:1px solid #355b70;border-radius:10px;padding:14px;background:#10273a;text-align:center}.lookup-step b{display:block;color:var(--mint);margin-bottom:5px}footer{border-top:1px solid #345367;padding:24px;color:#b7cbdc;font-size:14px;text-align:center}
+.big-picture-visual{
+  margin-top:20px;padding:22px;border:1px solid #3b7184;border-radius:14px;
+  background:linear-gradient(135deg,#0f2d3d,#0b1b2b)
+}
+.big-picture-visual h2{
+  margin:0 0 8px;font-size:30px;font-weight:560
+}
+.bp-flow{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px;
+  align-items:center;margin-top:16px
+}
+.bp-stage{
+  border:1px solid #365b72;border-radius:12px;background:#10283b;padding:16px;text-align:center
+}
+.bp-stage .kicker{
+  font-size:12px;letter-spacing:.12em;color:var(--cyan);margin-bottom:6px
+}
+.bp-stage h3{
+  margin:0;font-size:24px;font-weight:560
+}
+.bp-stage p{
+  margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.4
+}
+.bp-stage.numpy{border-color:#66e3b3;background:#163f37}
+.bp-stage.pandas{border-color:#55e6e4;background:#133846}
+.bp-stage.mpl{border-color:#f08aa6;background:#182c47}
+.bp-stage.outcome{border-color:#ffd07a;background:#3a311e}
+.bp-arrow{
+  font-size:30px;color:var(--cyan);text-align:center
+}
+.bp-note{
+  margin-top:14px;color:#d7e8f7
+}
+.bp-mini{
+  margin-top:14px;display:flex;gap:10px;flex-wrap:wrap
+}
+.bp-mini .mini-card{
+  flex:1 1 180px;border:1px solid #355b70;border-radius:10px;
+  background:#10273a;padding:12px 14px
+}
+.bp-mini .mini-card b{color:var(--mint)}
+@media(max-width:950px){
+  .bp-flow{grid-template-columns:1fr;gap:12px}
+  .bp-arrow{transform:rotate(90deg)}
+}
+
+
+.bonus-section{
+  margin-top:28px;padding:22px;border:1px solid #3f6f87;border-radius:14px;
+  background:linear-gradient(145deg,#102638,#0b1d2d)
+}
+.bonus-section h2{margin:0 0 8px;font-size:30px;font-weight:560}
+.bonus-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px
+}
+.bonus-card{
+  border:1px solid #365b72;border-radius:11px;background:#10283b;padding:16px
+}
+.bonus-card h3{margin:0 0 7px;font-size:20px;font-weight:560;color:var(--mint)}
+.bonus-card p{margin:0;color:var(--muted);font-size:15px}
+.colab-section{
+  margin-top:28px;padding:22px;border:1px solid #4e7f72;border-radius:14px;
+  background:linear-gradient(145deg,#102d2a,#0b1f25)
+}
+.colab-section h2{margin:0 0 8px;font-size:30px;font-weight:560}
+.colab-flow{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:16px
+}
+.colab-step{
+  border:1px solid #3c6b66;border-radius:10px;background:#12302f;padding:14px;text-align:center
+}
+.colab-step b{display:block;color:var(--mint);margin-bottom:4px}
+.official-link{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  border:1px solid #4b8b86;border-radius:9px;padding:9px 12px;
+  background:#123a3d;color:#b9fff1;font-size:14px
+}
+.official-link:hover{border-color:var(--mint);background:#16484a}
+.code-snippet{
+  margin-top:16px;border:1px solid #365771;border-radius:10px;background:#0d1e2e;
+  padding:15px;font:15px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap
+}
+@media(max-width:900px){.bonus-grid{grid-template-columns:1fr 1fr}.colab-flow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.bonus-grid,.colab-flow{grid-template-columns:1fr}}
+
+
+.big-picture-diagram{
+  margin-top:20px;padding:22px;border:1px solid #3b7184;border-radius:16px;
+  background:linear-gradient(145deg,#0e2638,#0b1b2b)
+}
+.big-picture-diagram h2{margin:0 0 8px;font-size:30px;font-weight:560}
+.bp-svg-wrap{
+  margin-top:16px;border:1px solid #365771;border-radius:14px;
+  background:#0c1b2e;padding:12px;overflow:auto
+}
+.bp-caption{margin-top:14px;color:#dbeaf5}
+.bp-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bp-legend-item{
+  border:1px solid #365b72;border-radius:10px;background:#10283b;
+  padding:10px 12px;font-size:14px;color:#dfeef8;flex:1 1 220px
+}
+.bp-legend-item b{color:var(--mint)}
+
+
+.fa-case-diagram{
+  margin-top:22px;padding:22px;border:1px solid #4e7f72;border-radius:16px;
+  background:linear-gradient(145deg,#102d2a,#0b1f25)
+}
+.fa-case-diagram h3{margin:0 0 8px;font-size:24px;font-weight:560}
+.fa-svg-wrap{
+  margin-top:16px;border:1px solid #3c6b66;border-radius:14px;
+  background:#0c1b2e;padding:12px;overflow:auto
+}
+.fa-caption{margin-top:12px;color:#dbeaf5}
+
+
+.icon-title{
+  display:flex;align-items:center;gap:10px
+}
+.icon-title .title-icon{
+  width:30px;height:30px;display:inline-grid;place-items:center;
+  border:1px solid #4d7b91;border-radius:8px;background:#10283b;flex:0 0 auto
+}
+.icon-title svg{width:18px;height:18px;stroke:#8feee0;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+@media(max-width:850px){.stage{grid-template-columns:1fr}.pane{height:360px}.visual-pane{height:400px}.overview-grid{grid-template-columns:1fr 1fr}.lookup-grid{grid-template-columns:1fr}.hw-grid{grid-template-columns:1fr}main{padding:22px 13px}}@media(max-width:520px){.overview-grid{grid-template-columns:1fr}}@media(max-width:430px){.pane{height:385px}.visual-pane{height:405px}.graphic{height:245px;min-height:245px}.controls{gap:5px}.controls button{min-width:0;padding:9px 10px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div><div class="bread">GCI World / Satomi's Office Hours / <span>Matplotlib Basics</span></div><a class="backlink" href="04_pandas_basics_v3_homework_tips.html">← Pandas Basics</a></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">PAGE 05 · MATPLOTLIB BASICS · 12 TOPICS</div>
+<h1>Matplotlib Basics</h1>
+<p>Learn how to turn data into visuals, understand patterns, communicate findings, and use visualization to support this week's Pareto-analysis homework.</p>
+
+<div class="hero-note">
+    <strong>Pronunciation:</strong> “MAT-plot-lib.”
+  </div>
+
+
+
+<section class="course-map"><div class="topic">COURSE MAP</div><h2>12 Topics at a Glance</h2><div class="overview-grid" id="overview-grid"></div></section>
+</section>
+<section class="lookup" style="margin-top:22px;margin-bottom:28px">
+  <div class="topic">OFFICIAL REFERENCES</div>
+  <h2>Official References</h2>
+  <p>Keep these official resources open while you learn and practice. Use them as your primary reference for syntax, examples, and plotting options.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <a class="official-link" href="https://matplotlib.org/stable/" target="_blank" rel="noopener noreferrer">Matplotlib Documentation ↗</a>
+    <a class="official-link" href="https://matplotlib.org/stable/gallery/index.html" target="_blank" rel="noopener noreferrer">Matplotlib Gallery ↗</a>
+    <a class="official-link" href="https://matplotlib.org/cheatsheets/" target="_blank" rel="noopener noreferrer">Official Matplotlib Cheat Sheets ↗</a>
+    <a class="official-link" href="https://matplotlib.org/cheatsheets/cheatsheets.pdf" target="_blank" rel="noopener noreferrer">Official Cheat Sheet PDF ↗</a>
+    <a class="official-link" href="https://matplotlib.org/stable/api/animation_api.html" target="_blank" rel="noopener noreferrer">Animation API ↗</a>
+    <a class="official-link" href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener noreferrer">Google Colab FAQ ↗</a>
+  </div>
+</section>
+<section class="colab-section">
+  <div class="topic">MINI HANDS-ON · GOOGLE COLAB</div>
+  <h2>Create Your Own Colab Notebook in Google Drive</h2>
+  <p class="desc">A short hands-on step can help learners move from “watching code” to “trying code themselves.”</p>
+
+  <div class="colab-flow">
+    <div class="colab-step"><b>1</b>Open Google Drive</div>
+    <div class="colab-step"><b>2</b>Click New</div>
+    <div class="colab-step"><b>3</b>Choose More → Google Colaboratory</div>
+    <div class="colab-step"><b>4</b>Rename the notebook</div>
+    <div class="colab-step"><b>5</b>Run your first cell</div>
+  </div>
+
+  <div class="code-snippet">import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [10, 20, 15, 30]
+
+plt.plot(x, y)
+plt.show()</div>
+
+  <div style="margin-top:16px">
+    <a class="official-link" href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener noreferrer">Official Google Colab FAQ ↗</a>
+  </div>
+
+  <div class="tip" style="margin-bottom:0">
+    <span class="tag">HANDS-ON TIP</span>
+    Ask learners to create one notebook, run this plot, then change one value in <code>y</code> and run it again. That is enough to make the session interactive without turning the entire Office Hour into a workshop.
+  </div>
+</section>
+
+
+
+
+<div id="chapters"></div>
+<section class="hw-walkthrough">
+<div class="topic">HOMEWORK VISUAL WALKTHROUGH</div><h2>Understand the Logic Before You Code</h2><p>This section explains the homework visually without showing the final solution.</p>
+<div class="hw-grid">
+<div class="hw-step"><b>1 · Sort</b><br>Put the selected metric in descending order.</div>
+<div class="hw-step"><b>2 · Rank</b><br>Give each row a unique ordering. The homework specifies <code>rank(method="first")</code>.</div>
+<div class="hw-step"><b>3 · Divide</b><br>Use quantile-based grouping so the groups contain approximately equal numbers of rows.</div>
+<div class="hw-step"><b>4 · Calculate</b><br>Find each group's share of the overall metric total.</div>
+<div class="hw-step"><b>5 · Sort Groups</b><br>Order the resulting proportions from largest to smallest.</div>
+<div class="hw-step"><b>6 · Return</b><br>Return a <code>pd.Series</code>. Showing the result with <code>print()</code> or <code>display()</code> is not the same as returning it.</div>
+</div><p style="margin-bottom:0;color:#f2e8c6"><strong>Key idea:</strong> Equal-sized groups means approximately equal numbers of rows, not equal value ranges.</p></section>
+
+<section class="bonus-section">
+  <div class="topic">BONUS · MATPLOTLIB CAN DO MORE</div>
+  <h2>Beyond Static Charts</h2>
+  <p class="desc">You do not need these for today's basics, but they show how far Matplotlib can go.</p>
+  <div class="bonus-grid">
+    <div class="bonus-card">
+      <h3>Animation</h3>
+      <p><code>matplotlib.animation.FuncAnimation</code> can update a chart over time — useful for time series, simulations, and learning curves.</p>
+      <a class="official-link" href="https://matplotlib.org/stable/users/explain/animations/animations.html" target="_blank" rel="noopener noreferrer">Official Animation Guide ↗</a>
+    </div>
+    <div class="bonus-card">
+      <h3>Heatmaps</h3>
+      <p><code>plt.imshow()</code> turns a NumPy array into a color-based visual. Great for matrices and image-like data.</p>
+      <a class="official-link" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html" target="_blank" rel="noopener noreferrer">Official imshow() Docs ↗</a>
+    </div>
+    <div class="bonus-card">
+      <h3>Annotations</h3>
+      <p><code>plt.annotate()</code> can highlight important points, peaks, outliers, or findings in presentation charts.</p>
+      <a class="official-link" href="https://matplotlib.org/stable/users/explain/text/annotations.html" target="_blank" rel="noopener noreferrer">Official Annotation Guide ↗</a>
+    </div>
+    <div class="bonus-card">
+      <h3>3D & Colormaps</h3>
+      <p>Matplotlib also supports 3D plots and many colormaps — visually impressive, but use them only when they improve clarity.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <a class="official-link" href="https://matplotlib.org/stable/api/toolkits/mplot3d.html" target="_blank" rel="noopener noreferrer">Official 3D Docs ↗</a>
+        <a class="official-link" href="https://matplotlib.org/stable/tutorials/colors/colormaps.html" target="_blank" rel="noopener noreferrer">Official Colormap Guide ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-snippet"># Animation example for Colab / Jupyter / VS Code Notebook
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+x = np.linspace(0, 2 * np.pi, 100)
+y = np.sin(x)
+
+fig, ax = plt.subplots()
+line, = ax.plot([], [])
+
+ax.set_xlim(0, 2 * np.pi)
+ax.set_ylim(-1.2, 1.2)
+
+def update(frame):
+    line.set_data(x[:frame], y[:frame])
+    return line,
+
+animation = FuncAnimation(
+    fig,
+    update,
+    frames=len(x),
+    interval=50
+)
+
+# Hide the static figure and display the animation inline
+plt.close(fig)
+HTML(animation.to_jshtml())</div>
+</section>
+
+<section class="bonus-section" style="margin-top:24px">
+  <div class="topic">QUICK REFERENCE</div>
+  <h2>Official Matplotlib Cheat Sheets</h2>
+  <p class="desc">Keep the official cheat sheet nearby while coding. It summarizes common plots, figure anatomy, subplots, markers, legends, annotations, animation, styles, and more.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="official-link" href="https://matplotlib.org/cheatsheets/" target="_blank" rel="noopener noreferrer">Official Matplotlib Cheat Sheets ↗</a>
+    <a class="official-link" href="https://matplotlib.org/cheatsheets/cheatsheets.pdf" target="_blank" rel="noopener noreferrer">Official Cheat Sheet PDF ↗</a>
+  </div>
+</section>
+
+<section class="lookup"><div class="topic">LEARNING STRATEGY</div><h2>Do Not Memorize Matplotlib</h2><p>There are many plotting options. Learn the graph concepts, then look up the syntax you need.</p><div class="lookup-grid"><div class="lookup-step"><b>1 · Ask</b>What do I want to show?</div><div class="lookup-step"><b>2 · Choose</b>Pick the graph type.</div><div class="lookup-step"><b>3 · Plot</b>Try a minimal example.</div><div class="lookup-step"><b>4 · Label</b>Add context.</div><div class="lookup-step"><b>5 · Explain</b>Tell the story.</div></div><div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="official-link" href="https://matplotlib.org/stable/" target="_blank" rel="noopener noreferrer">Official Matplotlib Documentation ↗</a>
+    <a class="official-link" href="https://matplotlib.org/stable/gallery/index.html" target="_blank" rel="noopener noreferrer">Official Example Gallery ↗</a>
+    <a class="official-link" href="https://matplotlib.org/cheatsheets/" target="_blank" rel="noopener noreferrer">Official Matplotlib Cheat Sheets ↗</a>
+  </div></section>
+
+
+
+</main>
+<footer>© 2026 Satomi Sugiyama. All rights reserved. · Matplotlib Basics · 12 Topics</footer>
+<script>
+const $=id=>document.getElementById(id),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const lessons=[
+{n:'01',name:'Big Picture: NumPy, Pandas, and Matplotlib',desc:'See how the three libraries work together in one data-science workflow, then connect that flow to the kind of business problem you solve in the final assignment.',final:'your analysis must be understandable to other people, not only correct in code.'},
+{n:'02',name:'What Is Matplotlib?',desc:'Matplotlib is a widely used Python library for data visualization. pyplot provides a convenient plotting interface.',code:['import matplotlib.pyplot as plt','',
+'# matplotlib → package',
+'# matplotlib.pyplot → module inside the matplotlib package',
+'# plt → alias for matplotlib.pyplot'],steps:[{line:0,v:'import',c:'Import matplotlib.pyplot using the standard alias plt.'},{line:2,v:'pyplot',c:'pyplot is designed for quick, trial-and-error visualization.'}]},
+{n:'03',name:'Your First Plot',desc:'A minimal plot needs data, a plotting function, and a display step.',code:['x = [1, 2, 3, 4]','y = [10, 20, 15, 30]','','plt.plot(x, y)','plt.show()'],steps:[{line:0,v:'data',c:'Pair values by position: x[0] with y[0], x[1] with y[1], and so on. Each pair becomes one point on the graph.'},{line:3,v:'first-line',c:'plot() draws a line through the points.'},{line:4,v:'show',c:'show() displays the figure.'}]},
+{n:'04',name:'Line Plot vs. Scatter Plot',desc:'Different graph types answer different questions.',code:['plt.plot(x, y)','plt.show()','','plt.scatter(x, y)','plt.show()'],steps:[{line:0,v:'line',c:'Line plots are useful for trends and ordered change.'},{line:3,v:'scatter',c:'Scatter plots are useful for relationships between two variables.'}]},
+{n:'05',name:'Bar Charts',desc:'Bar charts are useful for comparing categories.',code:['groups = ["Group 1", "Group 2", "Group 3"]','values = [0.60, 0.27, 0.13]','','plt.bar(groups, values)','plt.show()'],tip:'your homework calculates one proportion for each group. A bar chart is a natural way to compare those group proportions.',steps:[{line:0,v:'bars-data',c:'Each group is a category.'},{line:3,v:'bars',c:'Bar height represents the value for each category.'}]},
+{n:'06',name:'Histograms',desc:'Histograms show the distribution of one quantitative variable.',code:['plt.hist(anime_data["Completed"], bins=30)','plt.show()'],tip:'before Pareto analysis, a histogram can reveal whether the selected metric is balanced or highly skewed.',steps:[{line:0,v:'hist-small',c:'More bins reveal local detail but may look noisy.'},{line:0,v:'hist-large',c:'Fewer bins make the overall distribution easier to see.'},{line:0,v:'hist-skew',c:'A skewed distribution can motivate Pareto-style analysis.'}]},
+{n:'07',name:'Titles, Labels, Legends, and Grid',desc:'A graph should make sense even when the audience cannot see your code.',code:['plt.plot(x, y, label="Sales")','plt.title("Monthly Sales")','plt.xlabel("Month")','plt.ylabel("Revenue")','plt.legend()','plt.grid(True)'],final:'presentation graphs should be understandable without requiring the audience to inspect your notebook.',steps:[{line:0,v:'label-line',c:'label= gives a plotted series a name.'},{line:1,v:'title',c:'title() explains what the graph is about.'},{line:2,v:'axes-labels',c:'xlabel() and ylabel() explain each axis.'},{line:4,v:'legend',c:'legend() identifies plotted series.'},{line:5,v:'grid',c:'grid() can make values easier to compare.'}]},
+{n:'08',name:'Sorting Changes the Story',desc:'The same values can become much easier to understand after sorting.',code:[
+'df = pd.DataFrame({',
+'    "Group": ["Group 3", "Group 1", "Group 2"],',
+'    "Proportion": [0.13, 0.60, 0.27]',
+'})',
+'',
+'# Sort by Proportion in descending order',
+'df = df.sort_values("Proportion", ascending=False)',
+'',
+'plt.bar(df["Group"], df["Proportion"])',
+'plt.show()'
+],tip:'The homework asks for group proportions in descending order. Pandas sort_values() is a simple way to sort a DataFrame by one column.',steps:[
+{line:0,v:'sort-df-before',c:'Start with a DataFrame that keeps each group and its value together.'},
+{line:6,v:'sort-df-code',c:'sort_values() sorts the rows by the Proportion column. ascending=False means largest to smallest.'},
+{line:6,v:'sort-df-after',c:'After sorting, the DataFrame rows are ordered from the largest proportion to the smallest.'},
+{line:8,v:'sort-df-plot',c:'plt.bar() uses the sorted Group column for the x-axis and the sorted Proportion column for bar heights. plt.show() displays the chart.'}
+]},
+{n:'09',name:'Two Y-Axes (Multiple Axes)',desc:'Use two y-axes when two values share the same x-axis but have different meanings or scales. In Matplotlib, twinx() creates a second y-axis on the right.',code:[
+'groups = ["Group 1", "Group 2", "Group 3", "Group 4", "Group 5"]',
+'proportions = [0.52, 0.25, 0.13, 0.07, 0.03]',
+'cumulative = np.cumsum(proportions)',
+'',
+'fig, ax1 = plt.subplots()',
+'ax2 = ax1.twinx()',
+'',
+'ax1.bar(groups, proportions)',
+'ax2.plot(groups, cumulative, marker="o", color="tab:red")',
+'plt.show()'
+],steps:[
+{line:0,v:'axes-why',c:'Why use two y-axes? Use them when two values share the same x-axis but have different meanings or scales. Example: individual proportion on the left and cumulative proportion on the right.'},
+{line:0,v:'axes-groups',c:'groups contains the category labels that will appear along the shared x-axis.'},
+{line:1,v:'axes-proportions',c:'proportions contains the contribution of each group. These values will become the bar heights.'},
+{line:2,v:'axes-cumulative',c:'np.cumsum() creates running totals. The cumulative line shows how quickly the total approaches 100% as more groups are included.'},
+{line:4,v:'axes-concept',c:'plt.subplots() returns two objects: a Figure and an Axes. Python unpacks those two returned objects into fig and ax1.'},
+{line:5,v:'axes-two-sides',c:'twinx() adds a second Axes on the right side. Both Axes share the same x-axis.'},
+{line:7,v:'axes-bar-left',c:'The bars use the left y-axis to show each group\'s individual proportion.'},
+{line:8,v:'axes-line-right',c:'The line uses the right y-axis to show the cumulative proportion. color="tab:red" makes ax2 easy to distinguish from ax1.'},
+{line:9,v:'axis-both',c:'The final chart combines two different y-axis scales in one figure.'}
+]},
+{n:'10',name:'Pareto Principle and Pareto Chart',desc:'The Pareto principle is the idea that a relatively small share of causes can account for a large share of results. It is often summarized as the 80/20 rule, but 80/20 is a rule of thumb, not a fixed law.',code:[
+'# Pareto principle (80/20 rule)',
+'# A small number of causes may explain a large share of the result.',
+'',
+'groups = ["Group 1", "Group 2", "Group 3", "Group 4", "Group 5"]',
+'proportions = [0.52, 0.25, 0.13, 0.07, 0.03]',
+'cumulative = np.cumsum(proportions)',
+'',
+'# Pareto chart',
+'# bars → individual contribution',
+'# line → cumulative contribution'
+],tip:'this visualization helps you understand the idea behind the Pareto-analysis homework without showing the homework solution.',final:'The homework asks you to calculate how much each ranked group contributes to the overall total. A Pareto-style view helps you see whether a small number of top groups account for a large share of that total. The homework returns a pandas.Series; the chart is only a visual aid for understanding and checking the result.',steps:[
+{line:0,v:'pareto-principle',c:'The Pareto principle asks whether a small part of the causes accounts for a large part of the result. The familiar 80/20 ratio is only a rule of thumb.'},
+{line:4,v:'pareto-example',c:'In this illustrative example, Group 1 contributes 52%, and Groups 1–2 together contribute 77%.'},
+{line:4,v:'pareto-bars',c:'Bars show how much each group contributes individually.'},
+{line:5,v:'pareto-cum',c:'The cumulative line shows how quickly the total approaches 100%.'},
+{line:9,v:'pareto-full',c:'A Pareto chart combines the individual contributions and the cumulative contribution in one view.'}
+]},
+{n:'11',name:'Choosing the Right Graph',desc:'Choose a graph based on the question you want to answer, not because the graph looks impressive.',code:['# Compare categories → bar chart','# Distribution        → histogram','# Relationship        → scatter plot','# Trend               → line plot','# Contribution        → Pareto chart'],final:'graph choice should support the point you want to communicate.',steps:[{line:0,v:'choose-bar',c:'Use a bar chart to compare categories.'},{line:1,v:'choose-hist',c:'Use a histogram to study a distribution.'},{line:2,v:'choose-scatter',c:'Use a scatter plot to study relationships.'},{line:3,v:'choose-line',c:'Use a line plot to show ordered change or trend.'},{line:4,v:'choose-pareto',c:'Use a Pareto chart to show contribution and accumulation.'}]},
+{n:'12',name:'How the Homework Logic Works',desc:'Walk through the analysis flow behind the homework without revealing the final solution code. Use the comments as hints, then connect each step to the visual explanation.',code:[
+'# 1. Put the data in an order that makes the strongest items come first.',
+'# Think: which column determines "strongest"?',
+'',
+'# 2. Create a stable ordering even when some values are the same.',
+'# Think: how can ties be handled consistently?',
+'',
+'# 3. Split the ordered rows into n groups of similar size.',
+'# Think: which pandas tool can divide ranked data into quantile-based groups?',
+'',
+'# 4. Find how much each group contributes.',
+'# Think: combine rows by group, then calculate each group\'s total.',
+'',
+'# 5. Turn group totals into proportions of the whole.',
+'# Think: group total / overall total.',
+'',
+'# 6. Arrange the final proportions from largest to smallest.',
+'',
+'# 7. Return the required pandas.Series.'
+],tip:'Use the visual explanation to understand the transformation at each step, then write the code yourself. The comments are hints, not the solution.',steps:[
+{line:0,v:'hw-flow-sort',c:'First, sort the selected metric from largest to smallest so the strongest items appear first.'},
+{line:3,v:'hw-flow-rank',c:'Next, create a unique ranking. Tied metric values still need distinct ranks so later grouping is stable.'},
+{line:6,v:'hw-flow-qcut',c:'Then divide those ranks into n groups with roughly equal numbers of rows.'},
+{line:9,v:'hw-flow-groupsum',c:'Add the selected metric within each group to get one total per group.'},
+{line:12,v:'hw-flow-share',c:'Turn each group total into a proportion of the overall total.'},
+{line:15,v:'hw-flow-sortresult',c:'Sort the proportions so the largest contribution appears first.'},
+{line:18,v:'hw-flow-return',c:'Return the final pandas.Series. That is the object the grader expects.'}
+]}
+
+];
+function chartSVG(type){const w=430,h=215,p=34,base=`<line x1="${p}" y1="${h-p}" x2="${w-10}" y2="${h-p}" stroke="#6d8aa0"/><line x1="${p}" y1="10" x2="${p}" y2="${h-p}" stroke="#6d8aa0"/>`;if(type==='line')return`<svg viewBox="0 0 ${w} ${h}">${base}<polyline points="55,150 145,95 235,120 340,45" fill="none" stroke="#66e3b3" stroke-width="4"/><circle cx="55" cy="150" r="5" fill="#66e3b3"/><circle cx="145" cy="95" r="5" fill="#66e3b3"/><circle cx="235" cy="120" r="5" fill="#66e3b3"/><circle cx="340" cy="45" r="5" fill="#66e3b3"/></svg>`;if(type==='scatter')return`<svg viewBox="0 0 ${w} ${h}">${base}<circle cx="60" cy="155" r="6" fill="#f08aa6"/><circle cx="120" cy="135" r="6" fill="#f08aa6"/><circle cx="180" cy="120" r="6" fill="#f08aa6"/><circle cx="250" cy="95" r="6" fill="#f08aa6"/><circle cx="320" cy="65" r="6" fill="#f08aa6"/><circle cx="360" cy="80" r="6" fill="#f08aa6"/></svg>`;if(type==='bars')return`<svg viewBox="0 0 ${w} ${h}">${base}<rect x="65" y="55" width="70" height="126" fill="#66e3b3"/><rect x="175" y="122" width="70" height="59" fill="#55e6e4"/><rect x="285" y="153" width="70" height="28" fill="#f08aa6"/><text x="100" y="203" text-anchor="middle" fill="#cde1ed">G1</text><text x="210" y="203" text-anchor="middle" fill="#cde1ed">G2</text><text x="320" y="203" text-anchor="middle" fill="#cde1ed">G3</text></svg>`;if(type==='hist')return`<svg viewBox="0 0 ${w} ${h}">${base}<rect x="55" y="150" width="24" height="31" fill="#55e6e4"/><rect x="80" y="132" width="24" height="49" fill="#55e6e4"/><rect x="105" y="110" width="24" height="71" fill="#55e6e4"/><rect x="130" y="80" width="24" height="101" fill="#55e6e4"/><rect x="155" y="45" width="24" height="136" fill="#55e6e4"/><rect x="180" y="70" width="24" height="111" fill="#55e6e4"/><rect x="205" y="105" width="24" height="76" fill="#55e6e4"/><rect x="230" y="125" width="24" height="56" fill="#55e6e4"/><rect x="255" y="145" width="24" height="36" fill="#55e6e4"/><rect x="280" y="158" width="24" height="23" fill="#55e6e4"/><rect x="305" y="168" width="24" height="13" fill="#55e6e4"/><rect x="330" y="174" width="24" height="7" fill="#55e6e4"/></svg>`;if(type==='pareto')return`<svg viewBox="0 0 ${w} ${h}">${base}<rect x="55" y="78" width="48" height="103" fill="#66e3b3"/><rect x="120" y="132" width="48" height="49" fill="#55e6e4"/><rect x="185" y="155" width="48" height="26" fill="#f08aa6"/><rect x="250" y="168" width="48" height="13" fill="#f0a7bf"/><rect x="315" y="175" width="48" height="6" fill="#ffd07a"/><polyline points="79,92 144,55 209,36 274,26 339,21" fill="none" stroke="#ffd07a" stroke-width="4"/><circle cx="79" cy="92" r="4" fill="#ffd07a"/><circle cx="144" cy="55" r="4" fill="#ffd07a"/><circle cx="209" cy="36" r="4" fill="#ffd07a"/><circle cx="274" cy="26" r="4" fill="#ffd07a"/><circle cx="339" cy="21" r="4" fill="#ffd07a"/></svg>`;return''}
+function visual(key){const w=x=>`<div class="graphic-inner">${x}</div>`;switch(key){case'tool-numpy':return w(`<div class="card emph">NumPy<br><span class="sub">calculate</span></div>`);case'tool-pandas':return w(`<div class="card emph">Pandas<br><span class="sub">organize & analyze</span></div>`);case'tool-mpl':return w(`<div class="card emph">Matplotlib<br><span class="sub">see & communicate</span></div>`);case'tool-together':return w(`<div class="flow"><div class="card">NumPy</div><div class="arrow">↔</div><div class="card">Pandas</div><div class="arrow">↔</div><div class="card">Matplotlib</div></div>`);case'fa-analysis':return w(`<div class="card">Analysis</div>`);case'fa-findings':return w(`<div class="flow"><div class="card">Analysis</div><div class="arrow">→</div><div class="card emph">Findings</div></div>`);case'fa-visual':return w(`<div class="flow"><div class="card">Findings</div><div class="arrow">→</div><div class="card emph">Visualization</div></div>`);case'fa-story':return w(`<div class="flow"><div class="card">Analysis</div><div class="arrow">→</div><div class="card">Visualization</div><div class="arrow">→</div><div class="card emph">Presentation</div></div>`);case'import':return w(`<div class="result">import matplotlib.pyplot as plt</div>`);case'pyplot':return w(`<div class="card emph">pyplot</div><div class="sub">Quick, practical plotting interface</div>`);case'data':return w(`
+  <div style="width:100%;max-width:720px">
+    <div class="sub" style="margin-bottom:14px">Values in the same position become one <strong>(x, y)</strong> point.</div>
+    <div style="display:grid;grid-template-columns:72px repeat(4,1fr);gap:8px;align-items:center">
+      <div class="sub" style="text-align:right;padding-right:8px">x</div>
+      <div class="card emph" style="min-width:0;padding:12px">1</div>
+      <div class="card emph" style="min-width:0;padding:12px">2</div>
+      <div class="card emph" style="min-width:0;padding:12px">3</div>
+      <div class="card emph" style="min-width:0;padding:12px">4</div>
+
+      <div class="sub" style="text-align:right;padding-right:8px">y</div>
+      <div class="card" style="min-width:0;padding:12px">10</div>
+      <div class="card" style="min-width:0;padding:12px">20</div>
+      <div class="card" style="min-width:0;padding:12px">15</div>
+      <div class="card" style="min-width:0;padding:12px">30</div>
+
+      <div></div>
+      <div style="text-align:center;color:#55e6e4;font-size:20px">↓</div>
+      <div style="text-align:center;color:#55e6e4;font-size:20px">↓</div>
+      <div style="text-align:center;color:#55e6e4;font-size:20px">↓</div>
+      <div style="text-align:center;color:#55e6e4;font-size:20px">↓</div>
+
+      <div class="sub" style="text-align:right;padding-right:8px">points</div>
+      <div class="result" style="padding:10px;font-size:15px">(1, 10)</div>
+      <div class="result" style="padding:10px;font-size:15px">(2, 20)</div>
+      <div class="result" style="padding:10px;font-size:15px">(3, 15)</div>
+      <div class="result" style="padding:10px;font-size:15px">(4, 30)</div>
+    </div>
+    <div class="sub" style="margin-top:14px">Matplotlib uses these four coordinate pairs to place points on the graph.</div>
+  </div>
+`);case'first-line':return w(chartSVG('line'));case'show':return w(chartSVG('line')+`<div class="sub">The figure is displayed.</div>`);case'line':return w(chartSVG('line'));case'scatter':return w(chartSVG('scatter'));case'bars-data':return w(`<div class="flow"><div class="card">Group 1<br>0.60</div><div class="card">Group 2<br>0.27</div><div class="card">Group 3<br>0.13</div></div>`);case'bars':return w(chartSVG('bars'));case'sort-df-before':return w(`<div style="width:88%;max-width:620px">
+      <div class="sub" style="margin-bottom:12px">A DataFrame keeps labels and values together.</div>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;border:1px solid #365771;border-radius:10px;overflow:hidden">
+        <div class="card emph" style="border-radius:0;margin:0">Group</div><div class="card emph" style="border-radius:0;margin:0">Proportion</div>
+        <div class="card" style="border-radius:0;margin:0">Group 3</div><div class="card" style="border-radius:0;margin:0">0.13</div>
+        <div class="card" style="border-radius:0;margin:0">Group 1</div><div class="card" style="border-radius:0;margin:0">0.60</div>
+        <div class="card" style="border-radius:0;margin:0">Group 2</div><div class="card" style="border-radius:0;margin:0">0.27</div>
+      </div>
+    </div>`);case'sort-df-code':return w(`<div style="width:88%;max-width:620px">
+      <div class="result" style="font-size:17px">df.sort_values("Proportion", ascending=False)</div>
+      <div class="sub" style="margin-top:14px">Sort the whole DataFrame by one column.</div>
+      <div class="sub">Largest value → smallest value</div>
+    </div>`);case'sort-df-after':return w(`<div style="width:88%;max-width:620px">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;border:1px solid #365771;border-radius:10px;overflow:hidden;margin-bottom:14px">
+        <div class="card emph" style="border-radius:0;margin:0">Group</div><div class="card emph" style="border-radius:0;margin:0">Proportion</div>
+        <div class="card" style="border-radius:0;margin:0">Group 1</div><div class="card" style="border-radius:0;margin:0">0.60</div>
+        <div class="card" style="border-radius:0;margin:0">Group 2</div><div class="card" style="border-radius:0;margin:0">0.27</div>
+        <div class="card" style="border-radius:0;margin:0">Group 3</div><div class="card" style="border-radius:0;margin:0">0.13</div>
+      </div>
+      <div class="sub">Now the rows are already in the order we want to plot.</div>
+    </div>`);case'sort-df-plot':return w(`
+      ${chartSVG('bars')}
+      <div class="sub">The sorted DataFrame is now displayed as a descending bar chart.</div>
+    `);case'hist-small':return w(chartSVG('hist')+`<div class="sub">More bins → more local detail.</div>`);case'hist-large':return w(chartSVG('hist')+`<div class="sub">Fewer bins → clearer overall shape.</div>`);case'hist-skew':return w(chartSVG('hist')+`<div class="card warn">Question: is most of the total concentrated in a small part of the data?</div>`);case'label-line':return w(chartSVG('line')+`<div class="sub">Series label: Sales</div>`);case'title':return w(chartSVG('line')+`<div class="result" style="font-size:24px">Monthly Sales</div>`);case'axes-labels':return w(chartSVG('line')+`<div class="sub">X: Month · Y: Revenue</div>`);case'legend':return w(chartSVG('line')+`<div class="legend-row"><span><span class="legend-dot" style="background:#66e3b3"></span>Sales</span></div>`);case'grid':return w(chartSVG('line')+`<div class="sub">Grid lines improve value comparison.</div>`);case'unsorted':return w(`<div class="flow"><div class="card">G3<br>13%</div><div class="card emph">G1<br>60%</div><div class="card">G2<br>27%</div></div><div class="sub">Same data, harder to scan.</div>`);case'sorted':return w(chartSVG('bars')+`<div class="sub">Largest → smallest</div>`);case'prop':return w(`<div class="result">0.60</div><div class="sub">proportion</div>`);case'percent':return w(`<div class="flow"><div class="card">0.60</div><div class="arrow">× 100 →</div><div class="card emph">60%</div></div>`);case'fig-axes':return w(`<div class="card" style="width:85%">Figure<div class="card emph" style="margin-top:12px">Axes</div></div>`);case'ax-bar':return w(chartSVG('bars')+`<div class="sub">The Axes object owns the plot.</div>`);case'axis-data':return w(`<div style="width:92%;max-width:660px">
+  <div class="sub" style="margin-bottom:12px">Define the data before creating the chart.</div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid #365771;border-radius:10px;overflow:hidden">
+    <div class="card emph" style="border-radius:0;margin:0">Group</div>
+    <div class="card emph" style="border-radius:0;margin:0">Proportion</div>
+    <div class="card emph" style="border-radius:0;margin:0">Cumulative</div>
+    <div class="card" style="border-radius:0;margin:0">Group 1</div><div class="card" style="border-radius:0;margin:0">0.52</div><div class="card" style="border-radius:0;margin:0">0.52</div>
+    <div class="card" style="border-radius:0;margin:0">Group 2</div><div class="card" style="border-radius:0;margin:0">0.25</div><div class="card" style="border-radius:0;margin:0">0.77</div>
+    <div class="card" style="border-radius:0;margin:0">Group 3</div><div class="card" style="border-radius:0;margin:0">0.13</div><div class="card" style="border-radius:0;margin:0">0.90</div>
+  </div>
+</div>`);case'axes-why':return w(`
+  <div style="width:94%;max-width:720px">
+    <div style="font-size:22px;font-weight:700;margin-bottom:12px">Why use two y-axes?</div>
+    <div class="sub" style="margin-bottom:18px">
+      Use two y-axes when two values share the same x-axis but have different meanings or scales.
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:12px;align-items:center">
+      <div class="card emph" style="padding:18px">
+        <div style="font-size:20px;font-weight:700">Left y-axis</div>
+        <div class="sub" style="margin-top:6px">Individual proportion</div>
+      </div>
+
+      <div class="arrow" style="font-size:26px">+</div>
+
+      <div class="card" style="padding:18px;border-color:#f08aa6">
+        <div style="font-size:20px;font-weight:700;color:#f6b3c5">Right y-axis</div>
+        <div class="sub" style="margin-top:6px">Cumulative proportion</div>
+      </div>
+    </div>
+
+    <div class="result" style="margin-top:18px;font-size:16px">
+      Shared x-axis: Group 1, Group 2, Group 3, ...
+    </div>
+
+    <div class="sub" style="margin-top:14px">
+      This lets you compare each group's contribution and how quickly the total builds up in the same chart.
+    </div>
+  </div>
+`);case'axes-groups':return w(`
+  <div style="width:94%;max-width:720px">
+    <div class="sub" style="margin-bottom:16px">These labels define the categories on the shared x-axis.</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+      <div class="card emph">Group 1</div>
+      <div class="card emph">Group 2</div>
+      <div class="card emph">Group 3</div>
+      <div class="card emph">Group 4</div>
+      <div class="card emph">Group 5</div>
+    </div>
+    <div style="height:36px;position:relative;margin-top:10px">
+      <div style="position:absolute;left:4%;right:4%;top:10px;border-top:2px solid #8aa5ba"></div>
+      <div class="sub" style="position:absolute;left:0;right:0;top:17px;text-align:center">shared x-axis</div>
+    </div>
+  </div>
+`);case'axes-proportions':return w(`
+  <div style="width:94%;max-width:720px">
+    <div class="sub" style="margin-bottom:14px">Each proportion becomes the height of one bar.</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;height:230px">
+      <div style="text-align:center"><div style="height:156px;background:#66e3b3;border-radius:8px 8px 0 0"></div><div class="sub">G1<br><strong>0.52</strong></div></div>
+      <div style="text-align:center"><div style="height:75px;background:#66e3b3;border-radius:8px 8px 0 0"></div><div class="sub">G2<br><strong>0.25</strong></div></div>
+      <div style="text-align:center"><div style="height:39px;background:#66e3b3;border-radius:8px 8px 0 0"></div><div class="sub">G3<br><strong>0.13</strong></div></div>
+      <div style="text-align:center"><div style="height:21px;background:#66e3b3;border-radius:8px 8px 0 0"></div><div class="sub">G4<br><strong>0.07</strong></div></div>
+      <div style="text-align:center"><div style="height:9px;background:#66e3b3;border-radius:8px 8px 0 0"></div><div class="sub">G5<br><strong>0.03</strong></div></div>
+    </div>
+    <div class="result" style="margin-top:16px;font-size:17px">0.52 + 0.25 + 0.13 + 0.07 + 0.03 = 1.00</div>
+  </div>
+`);case'axes-cumulative':return w(`
+  <div style="width:94%;max-width:720px">
+    <div class="sub" style="margin-bottom:14px">
+      <strong>np.cumsum()</strong> adds each value to everything before it.
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%">
+      <div style="min-width:0;border:1px solid #345b72;border-radius:10px;padding:12px 6px;text-align:center;background:#10283b">0.52</div>
+      <div style="min-width:0;border:1px solid #345b72;border-radius:10px;padding:12px 6px;text-align:center;background:#10283b">0.25</div>
+      <div style="min-width:0;border:1px solid #345b72;border-radius:10px;padding:12px 6px;text-align:center;background:#10283b">0.13</div>
+      <div style="min-width:0;border:1px solid #345b72;border-radius:10px;padding:12px 6px;text-align:center;background:#10283b">0.07</div>
+      <div style="min-width:0;border:1px solid #345b72;border-radius:10px;padding:12px 6px;text-align:center;background:#10283b">0.03</div>
+
+      <div class="arrow" style="text-align:center">↓</div>
+      <div class="arrow" style="text-align:center">↓</div>
+      <div class="arrow" style="text-align:center">↓</div>
+      <div class="arrow" style="text-align:center">↓</div>
+      <div class="arrow" style="text-align:center">↓</div>
+
+      <div style="min-width:0;border:1px solid #66e3b3;border-radius:10px;padding:12px 6px;text-align:center;background:#164437">0.52</div>
+      <div style="min-width:0;border:1px solid #66e3b3;border-radius:10px;padding:12px 6px;text-align:center;background:#164437">0.77</div>
+      <div style="min-width:0;border:1px solid #66e3b3;border-radius:10px;padding:12px 6px;text-align:center;background:#164437">0.90</div>
+      <div style="min-width:0;border:1px solid #66e3b3;border-radius:10px;padding:12px 6px;text-align:center;background:#164437">0.97</div>
+      <div style="min-width:0;border:1px solid #66e3b3;border-radius:10px;padding:12px 6px;text-align:center;background:#164437">1.00</div>
+    </div>
+
+    <div class="result" style="margin-top:16px;font-size:17px">
+      cumulative = [0.52, 0.77, 0.90, 0.97, 1.00]
+    </div>
+    <div class="sub" style="margin-top:8px">Example: 0.52 + 0.25 = 0.77</div>
+
+    <div style="margin-top:18px;width:100%;border:1px solid #f08aa6;border-radius:12px;padding:14px 16px;background:#10283b">
+      <div style="font-size:17px;font-weight:700;text-align:center;margin-bottom:6px">
+        Why use the cumulative line?
+      </div>
+      <div class="sub" style="line-height:1.5">
+        It shows how quickly the total approaches 100% as groups are added.
+        You can see how many top groups explain most of the total.
+      </div>
+      <div style="margin-top:9px;text-align:center;color:#66e3b3;font-weight:600;font-size:15px">
+        52% → 77% → 90% → 97% → 100%
+      </div>
+    </div>
+  </div>
+`);case'axes-concept':return w(`
+  <div style="width:94%;max-width:720px">
+    <div class="sub" style="margin-bottom:14px">
+      <strong>plt.subplots()</strong> returns <strong>two objects</strong>.
+      Python receives them in two variables.
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr auto 1.25fr;gap:16px;align-items:center;margin-bottom:18px">
+      <div class="result" style="font-size:18px;padding:16px">plt.subplots()</div>
+      <div class="arrow" style="font-size:28px">→</div>
+      <div class="card emph" style="padding:16px">
+        <div style="font-size:17px">( Figure object , Axes object )</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
+      <div class="card" style="padding:18px">
+        <div class="sub">1st returned object</div>
+        <div style="font-size:24px;font-weight:700;margin-top:6px">fig</div>
+        <div class="sub">Figure = whole canvas</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="sub">2nd returned object</div>
+        <div style="font-size:24px;font-weight:700;margin-top:6px">ax1</div>
+        <div class="sub">Axes = plotting area</div>
+      </div>
+    </div>
+
+    <div class="result" style="font-size:18px">fig, ax1 = plt.subplots()</div>
+    <div class="sub" style="margin-top:10px">
+      This is Python tuple unpacking: two returned objects → two variables.
+    </div>
+  </div>
+`);case'axes-two-sides':return w(`
+  <div style="width:94%;max-width:740px">
+    <div class="sub" style="margin-bottom:14px">
+      Two Axes share the same x-axis, but each has its own y-axis.
+    </div>
+
+    <div style="display:grid;grid-template-columns:140px 1fr 140px;gap:14px;align-items:center">
+      <div class="card emph" style="padding:14px;text-align:center">
+        <div style="font-size:18px;font-weight:700">ax1</div>
+        <div class="sub" style="margin-top:4px">Left y-axis</div>
+        <div class="sub" style="margin-top:8px;color:#9fe8d0">Individual<br>proportion</div>
+      </div>
+
+      <svg viewBox="0 0 480 270" width="100%" role="img" aria-label="One chart with a left and right y axis">
+        <rect x="35" y="20" width="410" height="205" rx="12" fill="#0c1b2e" stroke="#365771"/>
+        <line x1="80" y1="185" x2="400" y2="185" stroke="#8aa5ba" stroke-width="2"/>
+        <line x1="80" y1="55" x2="80" y2="185" stroke="#66e3b3" stroke-width="4"/>
+        <line x1="400" y1="55" x2="400" y2="185" stroke="#f08aa6" stroke-width="4"/>
+
+        <rect x="105" y="105" width="34" height="80" rx="4" fill="#66e3b3"/>
+        <rect x="165" y="145" width="34" height="40" rx="4" fill="#66e3b3"/>
+        <rect x="225" y="164" width="34" height="21" rx="4" fill="#66e3b3"/>
+        <rect x="285" y="174" width="34" height="11" rx="4" fill="#66e3b3"/>
+        <rect x="345" y="180" width="34" height="5" rx="3" fill="#66e3b3"/>
+
+        <polyline points="122,118 182,85 242,66 302,57 362,52"
+          fill="none" stroke="#f08aa6" stroke-width="4"/>
+        <circle cx="122" cy="118" r="5" fill="#f08aa6"/>
+        <circle cx="182" cy="85" r="5" fill="#f08aa6"/>
+        <circle cx="242" cy="66" r="5" fill="#f08aa6"/>
+        <circle cx="302" cy="57" r="5" fill="#f08aa6"/>
+        <circle cx="362" cy="52" r="5" fill="#f08aa6"/>
+
+        <text x="240" y="215" text-anchor="middle" fill="#bdd0e2" font-size="15">Shared x-axis: Groups</text>
+      </svg>
+
+      <div class="card" style="padding:14px;text-align:center;border-color:#f08aa6">
+        <div style="font-size:18px;font-weight:700;color:#f6b3c5">ax2</div>
+        <div class="sub" style="margin-top:4px">Right y-axis</div>
+        <div class="sub" style="margin-top:8px;color:#f6b3c5">Cumulative<br>proportion</div>
+      </div>
+    </div>
+
+    <div class="result" style="margin-top:14px;font-size:15px">
+      Same groups on x-axis → bars use ax1, cumulative line uses ax2
+    </div>
+  </div>
+`);case'axes-bar-left':return w(`
+  <div style="width:92%;max-width:700px">
+    ${chartSVG('bars')}
+    <div class="sub">ax1.bar(...) → bars read values from the <strong>left y-axis</strong>.</div>
+  </div>
+`);case'axes-line-right':return w(`
+  <div style="width:92%;max-width:700px">
+    <svg viewBox="0 0 430 215" width="100%" role="img" aria-label="Cumulative line using right y axis">
+      <line x1="34" y1="181" x2="420" y2="181" stroke="#6d8aa0"/>
+      <line x1="420" y1="10" x2="420" y2="181" stroke="#f08aa6" stroke-width="3"/>
+      <polyline points="60,105 145,65 230,42 315,28 390,20" fill="none" stroke="#f08aa6" stroke-width="4"/>
+      <circle cx="60" cy="105" r="5" fill="#f08aa6"/><circle cx="145" cy="65" r="5" fill="#f08aa6"/>
+      <circle cx="230" cy="42" r="5" fill="#f08aa6"/><circle cx="315" cy="28" r="5" fill="#f08aa6"/><circle cx="390" cy="20" r="5" fill="#f08aa6"/>
+      <text x="405" y="105" text-anchor="middle" fill="#a9d0ff" font-size="14" transform="rotate(90 405 105)">right y-axis</text>
+    </svg>
+    <div class="sub">ax2.plot(...) → the cumulative line reads values from the <strong>right y-axis</strong> and shows how quickly the total approaches 100% as groups are added.</div>
+  </div>
+`);case'axis-left':return w(chartSVG('bars')+`<div class="sub">Left axis: individual proportions</div>`);case'axis-right':return w(`<div class="flow"><div class="card">Left Y-axis<br>Proportion</div><div class="card emph">Right Y-axis<br>Cumulative</div></div>`);case'axis-both':return w(chartSVG('pareto'));case'pareto-principle':return w(`
+  <div style="width:92%;max-width:700px">
+    <div class="sub" style="margin-bottom:16px">Pareto Principle — often called the <strong>80/20 rule</strong></div>
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center">
+      <div class="card emph" style="padding:22px">
+        <div style="font-size:20px;font-weight:700;color:#90f0e2;margin-bottom:4px">20%</div>
+        <div style="font-size:34px;font-weight:700">Small Share</div>
+        <div class="sub">of Causes</div>
+      </div>
+      <div class="arrow" style="font-size:30px">→</div>
+      <div class="card" style="padding:22px;border-color:#ffd07a">
+        <div style="font-size:20px;font-weight:700;color:#ffe39d;margin-bottom:4px">80%</div>
+        <div style="font-size:34px;font-weight:700;color:#ffe39d">Large Share</div>
+        <div class="sub">of Results</div>
+      </div>
+    </div>
+    <div class="result" style="margin-top:18px;font-size:18px">Example idea: about 20% of causes → about 80% of effects</div>
+    <div class="sub" style="margin-top:10px">80/20 is a rule of thumb, not a fixed law.</div>
+  </div>
+`);case'pareto-example':return w(`
+  <div style="width:92%;max-width:700px">
+    <div class="sub" style="margin-bottom:14px">Illustrative contribution by group</div>
+    <div style="display:flex;gap:8px;align-items:flex-end;height:190px;justify-content:center">
+      <div style="width:90px;text-align:center"><div style="height:125px;background:#66e3b3;border-radius:8px 8px 0 0"></div><div class="sub">G1<br>52%</div></div>
+      <div style="width:90px;text-align:center"><div style="height:60px;background:#f08aa6;border-radius:8px 8px 0 0"></div><div class="sub">G2<br>25%</div></div>
+      <div style="width:90px;text-align:center"><div style="height:31px;background:#8fa7ff;border-radius:8px 8px 0 0"></div><div class="sub">G3<br>13%</div></div>
+      <div style="width:90px;text-align:center"><div style="height:17px;background:#f0a7bf;border-radius:8px 8px 0 0"></div><div class="sub">G4<br>7%</div></div>
+      <div style="width:90px;text-align:center"><div style="height:8px;background:#ffd07a;border-radius:8px 8px 0 0"></div><div class="sub">G5<br>3%</div></div>
+    </div>
+    <div class="result" style="margin-top:18px;font-size:17px">Group 1 + Group 2 = 77% of the total</div>
+  </div>
+`);case'pareto-bars':return w(chartSVG('bars')+`<div class="sub">Individual contribution</div>`);case'pareto-cum':return w(`<div class="flow"><div class="card">52%</div><div class="arrow">→</div><div class="card">77%</div><div class="arrow">→</div><div class="card emph">90%</div></div><div class="sub">Cumulative contribution</div>`);case'pareto-full':return w(chartSVG('pareto'));case'choose-bar':return w(`<div style="width:92%;max-width:680px">${chartSVG('bars')}<div class="sub" style="margin-top:10px"><strong>Bar chart</strong> — compare values across categories.</div></div>`);case'choose-hist':return w(`<div style="width:92%;max-width:680px">${chartSVG('hist')}<div class="sub" style="margin-top:10px"><strong>Histogram</strong> — see how numeric values are distributed.</div></div>`);case'choose-scatter':return w(`<div style="width:92%;max-width:680px">${chartSVG('scatter')}<div class="sub" style="margin-top:10px"><strong>Scatter plot</strong> — look for relationships between two numeric variables.</div></div>`);case'choose-line':return w(`<div style="width:92%;max-width:680px">${chartSVG('line')}<div class="sub" style="margin-top:10px"><strong>Line plot</strong> — show ordered change or a trend.</div></div>`);case'choose-pareto':return w(`<div style="width:92%;max-width:680px">${chartSVG('pareto')}<div class="sub" style="margin-top:10px"><strong>Pareto chart</strong> — show individual contribution and cumulative contribution together.</div></div>`);case'hw-flow-sort':return w(`
+  <div style="width:94%;max-width:700px">
+    <div class="sub" style="margin-bottom:14px">Sort the selected metric from highest to lowest.</div>
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center">
+      <div class="card">
+        72<br>95<br>61<br>88<br>79
+      </div>
+      <div class="arrow">→</div>
+      <div class="card emph">
+        95<br>88<br>79<br>72<br>61
+      </div>
+    </div>
+    <div class="result" style="margin-top:14px">Highest values move to the top.</div>
+  </div>
+`);case'hw-flow-rank':return w(`
+  <div style="width:94%;max-width:700px">
+    <div class="sub" style="margin-bottom:14px">Give every row a unique rank.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="card emph">Metric</div><div class="card emph">Rank</div>
+      <div class="card">95</div><div class="card">1</div>
+      <div class="card">88</div><div class="card">2</div>
+      <div class="card">88</div><div class="card">3</div>
+      <div class="card">79</div><div class="card">4</div>
+    </div>
+    <div class="sub" style="margin-top:12px"><code>method="first"</code> breaks ties by row order.</div>
+  </div>
+`);case'hw-flow-qcut':return w(`
+  <div style="width:94%;max-width:720px">
+    <div class="sub" style="margin-bottom:14px">Split the ranked rows into <strong>n</strong> groups of roughly equal size.</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div class="card emph">Group 1<br><span class="sub">top ranks</span></div>
+      <div class="card">Group 2</div>
+      <div class="card">Group 3</div>
+      <div class="card">...</div>
+    </div>
+    <div class="result" style="margin-top:14px">pd.qcut(ranks, q=n)</div>
+  </div>
+`);case'hw-flow-groupsum':return w(`
+  <div style="width:94%;max-width:700px">
+    <div class="sub" style="margin-bottom:14px">Add the metric values inside each group.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="card emph">Group</div><div class="card emph">Group total</div>
+      <div class="card">Group 1</div><div class="card">520</div>
+      <div class="card">Group 2</div><div class="card">250</div>
+      <div class="card">Group 3</div><div class="card">130</div>
+    </div>
+  </div>
+`);case'hw-flow-share':return w(`
+  <div style="width:94%;max-width:700px">
+    <div class="sub" style="margin-bottom:14px">Convert group totals into shares of the overall total.</div>
+    <div class="flow">
+      <div class="card">Group 1 total<br><strong>520</strong></div>
+      <div class="arrow">÷</div>
+      <div class="card">Overall total<br><strong>1000</strong></div>
+      <div class="arrow">=</div>
+      <div class="card emph"><strong>0.52</strong></div>
+    </div>
+    <div class="result" style="margin-top:14px">Each value answers: “What share of the total comes from this group?”</div>
+  </div>
+`);case'hw-flow-sortresult':return w(`
+  <div style="width:94%;max-width:700px">
+    <div class="sub" style="margin-bottom:14px">Sort the final proportions from largest to smallest.</div>
+    <div class="flow">
+      <div class="card emph">Group 1<br>0.52</div>
+      <div class="card">Group 2<br>0.25</div>
+      <div class="card">Group 3<br>0.13</div>
+      <div class="card">...</div>
+    </div>
+  </div>
+`);case'hw-flow-return':return w(`
+  <div style="width:94%;max-width:700px">
+    <div class="flow">
+      <div class="card">Grouped proportions</div>
+      <div class="arrow">→</div>
+      <div class="card emph">pandas.Series</div>
+    </div>
+    <div class="sub" style="margin-top:14px">This final Series is the homework output.</div>
+  </div>
+`)}}
+
+let state=Array(lessons.length).fill(0),timers=Array(lessons.length).fill(null);function render(i){const l=lessons[i],s=l.steps[state[i]];$('code-'+i).innerHTML=l.code.map((line,k)=>{const m=line.match(/^(.*?)(\s+#.*)$/);return`<span class="code-line ${s.line===k?'current':''}">${esc(m?m[1]:line)}${m?`<span class="comment">${esc(m[2])}</span>`:''}</span>`}).join('');$('graphic-'+i).innerHTML=visual(s.v);$('caption-'+i).textContent=s.c;$('progress-'+i).textContent=`${state[i]+1} / ${l.steps.length}`;$('prev-'+i).disabled=state[i]===0;$('next-'+i).disabled=state[i]===l.steps.length-1}function stop(i){if(timers[i])clearInterval(timers[i]);timers[i]=null;$('play-'+i).textContent='▶ Play'}function move(i,d){stop(i);state[i]=Math.max(0,Math.min(lessons[i].steps.length-1,state[i]+d));render(i)}function play(i){if(timers[i]){stop(i);return}if(state[i]===lessons[i].steps.length-1)state[i]=0;render(i);$('play-'+i).textContent='Ⅱ Pause';timers[i]=setInterval(()=>{if(state[i]<lessons[i].steps.length-1){state[i]++;render(i)}else stop(i)},2600)}
+function build(){
+  $('overview-grid').innerHTML=lessons.map(l=>`<a href="#topic-${l.n}" data-target="topic-${l.n}"><span class="num">${l.n}</span><span class="label">${esc(l.name)}</span></a>`).join('');
+
+  $('chapters').innerHTML=lessons.map((l,i)=>{
+    if(l.n==='01'){
+      return `<section class="chapter ${l.n==='03'?'topic3-tall':''}" id="topic-${l.n}">
+        <div class="topic">TOPIC ${l.n}</div>
+        <h2>${esc(l.name)}</h2>
+        <p class="desc">${esc(l.desc)}</p>
+        
+
+<section class="big-picture-diagram" aria-labelledby="big-picture-title">
+  <h3 id="big-picture-title" class="icon-title" style="font-size:24px;font-weight:560;margin:0 0 8px">
+      <span class="title-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v4M20 12h-4M12 20v-4M4 12h4"></path></svg>
+      </span>
+      How the Workflow Connects
+    </h3>
+  <p class="desc" style="margin-bottom:10px">Think of the three libraries as connected tools in one data-science workflow.</p>
+  <div class="bp-svg-wrap">
+    <svg viewBox="0 0 1360 620" width="100%" role="img" aria-label="Big picture data science workflow diagram with icons">
+      <defs>
+        <linearGradient id="gRaw" x1="0" x2="1"><stop offset="0%" stop-color="#22384d"/><stop offset="100%" stop-color="#1a2d3d"/></linearGradient>
+        <linearGradient id="gNumpy" x1="0" x2="1"><stop offset="0%" stop-color="#18473c"/><stop offset="100%" stop-color="#14352f"/></linearGradient>
+        <linearGradient id="gPandas" x1="0" x2="1"><stop offset="0%" stop-color="#154455"/><stop offset="100%" stop-color="#123341"/></linearGradient>
+        <linearGradient id="gMpl" x1="0" x2="1"><stop offset="0%" stop-color="#1b3557"/><stop offset="100%" stop-color="#162844"/></linearGradient>
+        <linearGradient id="gOutcome" x1="0" x2="1"><stop offset="0%" stop-color="#4d3a19"/><stop offset="100%" stop-color="#352912"/></linearGradient>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55e6e4"/></marker>
+        <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd07a"/></marker>
+      </defs>
+
+      <!-- Main workflow boxes -->
+      <rect x="45"  y="185" width="190" height="165" rx="18" fill="url(#gRaw)"    stroke="#5b829c"/>
+      <rect x="315" y="185" width="210" height="165" rx="18" fill="url(#gNumpy)"  stroke="#66e3b3"/>
+      <rect x="605" y="185" width="235" height="165" rx="18" fill="url(#gPandas)" stroke="#55e6e4"/>
+      <rect x="920" y="185" width="255" height="165" rx="18" fill="url(#gMpl)"    stroke="#f08aa6"/>
+
+      <!-- Outcome boxes -->
+      <rect x="1205" y="85"  width="125" height="145" rx="18" fill="url(#gOutcome)" stroke="#ffd07a"/>
+      <rect x="1205" y="380" width="125" height="165" rx="18" fill="url(#gOutcome)" stroke="#ffd07a"/>
+
+      <!-- Icon circles -->
+      <circle cx="140" cy="160" r="28" fill="#10283b" stroke="#f08aa6"/>
+      <g transform="translate(126 146)" stroke="#9fd0ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8h9l2-3h7a2 2 0 0 1 2 2v13H2z"/><path d="M2 8V5h7l2 3"/>
+      </g>
+      <circle cx="420" cy="160" r="28" fill="#10283b" stroke="#66e3b3"/>
+      <g transform="translate(407 147)" stroke="#98f0c8" fill="none" stroke-width="2" stroke-linecap="round">
+        <rect x="2" y="1" width="22" height="24" rx="3"/><line x1="7" y1="7" x2="19" y2="7"/><circle cx="8" cy="14" r="1.5"/><circle cx="14" cy="14" r="1.5"/><circle cx="20" cy="14" r="1.5"/><circle cx="8" cy="20" r="1.5"/><circle cx="14" cy="20" r="1.5"/><circle cx="20" cy="20" r="1.5"/>
+      </g>
+      <circle cx="722" cy="160" r="28" fill="#10283b" stroke="#55e6e4"/>
+      <g transform="translate(708 146)" stroke="#8ff5f2" fill="none" stroke-width="2" stroke-linecap="round">
+        <rect x="2" y="2" width="24" height="22" rx="2"/><line x1="2" y1="9" x2="26" y2="9"/><line x1="10" y1="2" x2="10" y2="24"/><line x1="18" y1="2" x2="18" y2="24"/>
+      </g>
+      <circle cx="1048" cy="160" r="28" fill="#10283b" stroke="#f08aa6"/>
+      <g transform="translate(1034 147)" stroke="#9fd0ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 23h24M4 21V4"/><polyline points="6,17 12,12 16,14 23,6"/><polyline points="19,6 23,6 23,10"/>
+      </g>
+      <circle cx="1267" cy="60" r="24" fill="#10283b" stroke="#ffd07a"/>
+      <g transform="translate(1255 48)" stroke="#ffe39d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 2h12l4 4v16H4z"/><path d="M16 2v5h5"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/>
+      </g>
+      <circle cx="1267" cy="355" r="24" fill="#10283b" stroke="#ffd07a"/>
+      <g transform="translate(1254 344)" stroke="#ffe39d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="6" width="24" height="16" rx="2"/><path d="M9 6V3h10v3"/><line x1="2" y1="12" x2="26" y2="12"/>
+      </g>
+
+      <!-- Raw Data -->
+      <text x="140" y="222" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.8">START</text>
+      <text x="140" y="258" text-anchor="middle" fill="#edf7ff" font-size="30" font-weight="600">Raw Data</text>
+      <text x="140" y="290" text-anchor="middle" fill="#bdd0e2" font-size="16">numbers, tables,</text>
+      <text x="140" y="312" text-anchor="middle" fill="#bdd0e2" font-size="16">messy information</text>
+
+      <!-- NumPy -->
+      <text x="420" y="222" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.8">NUMPY</text>
+      <text x="420" y="258" text-anchor="middle" fill="#edf7ff" font-size="30" font-weight="600">Calculate</text>
+      <text x="420" y="290" text-anchor="middle" fill="#bdd0e2" font-size="16">arrays, math,</text>
+      <text x="420" y="312" text-anchor="middle" fill="#bdd0e2" font-size="16">cumulative sums</text>
+
+      <!-- Pandas -->
+      <text x="722" y="222" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.8">PANDAS</text>
+      <text x="722" y="256" text-anchor="middle" fill="#edf7ff" font-size="23" font-weight="600">Organize &amp; Analyze</text>
+      <text x="722" y="290" text-anchor="middle" fill="#bdd0e2" font-size="16">rows, columns,</text>
+      <text x="722" y="312" text-anchor="middle" fill="#bdd0e2" font-size="16">filtering, grouping</text>
+
+      <!-- Matplotlib -->
+      <text x="1048" y="222" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.8">MATPLOTLIB</text>
+      <text x="1048" y="256" text-anchor="middle" fill="#edf7ff" font-size="21" font-weight="600">See &amp; Communicate</text>
+      <text x="1048" y="290" text-anchor="middle" fill="#bdd0e2" font-size="16">plots, patterns,</text>
+      <text x="1048" y="312" text-anchor="middle" fill="#bdd0e2" font-size="16">storytelling</text>
+
+      <!-- Homework -->
+      <text x="1267" y="120" text-anchor="middle" fill="#ffe8b3" font-size="11.5" letter-spacing="1.7">WHY IT MATTERS</text>
+      <text x="1267" y="154" text-anchor="middle" fill="#edf7ff" font-size="18" font-weight="600">Homework</text>
+      <text x="1267" y="184" text-anchor="middle" fill="#d8e9f3" font-size="13.5">check if results</text>
+      <text x="1267" y="203" text-anchor="middle" fill="#d8e9f3" font-size="13.5">look reasonable</text>
+
+      <!-- Final Assignment -->
+      <text x="1267" y="415" text-anchor="middle" fill="#ffe8b3" font-size="11.5" letter-spacing="1.7">WHY IT MATTERS</text>
+      <text x="1267" y="450" text-anchor="middle" fill="#edf7ff" font-size="16" font-weight="600">Final Assignment</text>
+      <text x="1267" y="480" text-anchor="middle" fill="#d8e9f3" font-size="13.5">explain findings</text>
+      <text x="1267" y="499" text-anchor="middle" fill="#d8e9f3" font-size="13.5">in presentation slides</text>
+
+      <!-- Main arrows -->
+      <line x1="235" y1="267" x2="315" y2="267" stroke="#55e6e4" stroke-width="4" marker-end="url(#arrow)"/>
+      <line x1="525" y1="267" x2="605" y2="267" stroke="#55e6e4" stroke-width="4" marker-end="url(#arrow)"/>
+      <line x1="840" y1="267" x2="920" y2="267" stroke="#55e6e4" stroke-width="4" marker-end="url(#arrow)"/>
+
+      <path d="M1175 248 C 1192 225, 1198 195, 1205 165" fill="none" stroke="#ffd07a" stroke-width="3" marker-end="url(#arrow2)"/>
+      <path d="M1175 288 C 1192 330, 1198 370, 1205 430" fill="none" stroke="#ffd07a" stroke-width="3" marker-end="url(#arrow2)"/>
+
+      <!-- Feedback loop -->
+      <path d="M1030 390 C 980 485, 705 545, 430 525 C 250 512, 108 455, 88 370" fill="none" stroke="#55e6e4" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+      <text x="680" y="585" text-anchor="middle" fill="#bdd0e2" font-size="15.5">In real projects, we move back and forth between these tools.</text>
+    </svg>
+  </div>
+</section>
+
+
+        
+
+<section class="fa-case-diagram" aria-labelledby="fa-case-title">
+  <h3 id="fa-case-title" class="icon-title">
+      <span class="title-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 3h8v4H8z"></path><path d="M5 7h14v12H5z"></path><path d="M9 11h6M9 15h4"></path></svg>
+      </span>
+      What the Final Assignment Looks Like
+    </h3>
+  <p class="desc" style="margin-bottom:10px">Example inspired by GCI Japan: a company has a management problem, related data is provided, and you act as a consultant to discover the cause and recommend effective actions.</p>
+  <div class="fa-svg-wrap">
+    <svg viewBox="0 0 1360 500" width="100%" role="img" aria-label="Final assignment consultant workflow diagram with icons">
+      <defs>
+        <linearGradient id="fa1" x1="0" x2="1"><stop offset="0%" stop-color="#3b2e18"/><stop offset="100%" stop-color="#2f2514"/></linearGradient>
+        <linearGradient id="fa2" x1="0" x2="1"><stop offset="0%" stop-color="#1f3552"/><stop offset="100%" stop-color="#182944"/></linearGradient>
+        <linearGradient id="fa3" x1="0" x2="1"><stop offset="0%" stop-color="#18473c"/><stop offset="100%" stop-color="#14352f"/></linearGradient>
+        <linearGradient id="fa4" x1="0" x2="1"><stop offset="0%" stop-color="#154455"/><stop offset="100%" stop-color="#123341"/></linearGradient>
+        <linearGradient id="fa5" x1="0" x2="1"><stop offset="0%" stop-color="#1b3557"/><stop offset="100%" stop-color="#162844"/></linearGradient>
+        <marker id="faArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55e6e4"/></marker>
+      </defs>
+
+      <rect x="30" y="160" width="190" height="170" rx="18" fill="url(#fa1)" stroke="#ffd07a"/>
+      <rect x="270" y="160" width="190" height="170" rx="18" fill="url(#fa2)" stroke="#f08aa6"/>
+      <rect x="510" y="160" width="210" height="170" rx="18" fill="url(#fa3)" stroke="#66e3b3"/>
+      <rect x="770" y="160" width="220" height="170" rx="18" fill="url(#fa4)" stroke="#55e6e4"/>
+      <rect x="1040" y="160" width="280" height="170" rx="18" fill="url(#fa5)" stroke="#f0a7bf"/>
+
+      <!-- Icon circles -->
+      <circle cx="125" cy="130" r="28" fill="#10283b" stroke="#ffd07a"/>
+      <g transform="translate(111 116)" stroke="#ffe39d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="2" width="20" height="24"/><line x1="9" y1="7" x2="9" y2="9"/><line x1="15" y1="7" x2="15" y2="9"/><line x1="9" y1="13" x2="9" y2="15"/><line x1="15" y1="13" x2="15" y2="15"/><rect x="10" y="20" width="8" height="6"/>
+      </g>
+      <circle cx="365" cy="130" r="28" fill="#10283b" stroke="#f08aa6"/>
+      <g transform="translate(351 116)" stroke="#9fd0ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8h9l2-3h7a2 2 0 0 1 2 2v13H2z"/><path d="M2 8V5h7l2 3"/>
+      </g>
+      <circle cx="615" cy="130" r="28" fill="#10283b" stroke="#66e3b3"/>
+      <g transform="translate(601 116)" stroke="#98f0c8" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="7" r="5"/><path d="M4 25c1-6 5-9 10-9s9 3 10 9"/><path d="M11 17l3 4 3-4"/>
+      </g>
+      <circle cx="880" cy="130" r="28" fill="#10283b" stroke="#55e6e4"/>
+      <g transform="translate(867 117)" stroke="#8ff5f2" fill="none" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"/><line x1="15" y1="15" x2="24" y2="24"/>
+      </g>
+      <circle cx="1180" cy="130" r="28" fill="#10283b" stroke="#f0a7bf"/>
+      <g transform="translate(1168 115)" stroke="#ffc2d3" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a8 8 0 0 0-5 14c2 2 3 3 3 6h4c0-3 1-4 3-6a8 8 0 0 0-5-14z"/><line x1="10" y1="25" x2="14" y2="25"/>
+      </g>
+
+      <text x="125" y="200" text-anchor="middle" fill="#ffe8b3" font-size="14" letter-spacing="1.4">BUSINESS PROBLEM</text>
+      <text x="125" y="238" text-anchor="middle" fill="#edf7ff" font-size="25" font-weight="600">Company Issue</text>
+      <text x="125" y="270" text-anchor="middle" fill="#d8e9f3" font-size="15">for example:</text>
+      <text x="125" y="292" text-anchor="middle" fill="#d8e9f3" font-size="15">sales decline, churn,</text>
+      <text x="125" y="314" text-anchor="middle" fill="#d8e9f3" font-size="15">low profit, inefficiency</text>
+
+      <text x="365" y="200" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.4">DATA PROVIDED</text>
+      <text x="365" y="238" text-anchor="middle" fill="#edf7ff" font-size="24" font-weight="600">Relevant Data</text>
+      <text x="365" y="270" text-anchor="middle" fill="#d8e9f3" font-size="15">sales, customers,</text>
+      <text x="365" y="292" text-anchor="middle" fill="#d8e9f3" font-size="15">operations, surveys,</text>
+      <text x="365" y="314" text-anchor="middle" fill="#d8e9f3" font-size="15">or other related tables</text>
+
+      <text x="615" y="200" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.4">YOUR ROLE</text>
+      <text x="615" y="238" text-anchor="middle" fill="#edf7ff" font-size="26" font-weight="600">Consultant</text>
+      <text x="615" y="270" text-anchor="middle" fill="#d8e9f3" font-size="15">clean, analyze,</text>
+      <text x="615" y="292" text-anchor="middle" fill="#d8e9f3" font-size="15">compare, visualize</text>
+      <text x="615" y="314" text-anchor="middle" fill="#d8e9f3" font-size="15">using Python tools</text>
+
+      <text x="880" y="200" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.4">INSIGHT</text>
+      <text x="880" y="238" text-anchor="middle" fill="#edf7ff" font-size="24" font-weight="600">Find the Cause</text>
+      <text x="880" y="270" text-anchor="middle" fill="#d8e9f3" font-size="15">discover patterns,</text>
+      <text x="880" y="292" text-anchor="middle" fill="#d8e9f3" font-size="15">bottlenecks, or</text>
+      <text x="880" y="314" text-anchor="middle" fill="#d8e9f3" font-size="15">high-impact factors</text>
+
+      <text x="1180" y="200" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.4">GOAL</text>
+      <text x="1180" y="238" text-anchor="middle" fill="#edf7ff" font-size="24" font-weight="600">Recommend Actions</text>
+      <text x="1180" y="270" text-anchor="middle" fill="#d8e9f3" font-size="15">propose effective</text>
+      <text x="1180" y="292" text-anchor="middle" fill="#d8e9f3" font-size="15">measures and explain</text>
+      <text x="1180" y="314" text-anchor="middle" fill="#d8e9f3" font-size="15">them with clear charts</text>
+
+      <line x1="220" y1="245" x2="270" y2="245" stroke="#55e6e4" stroke-width="4" marker-end="url(#faArrow)"/>
+      <line x1="460" y1="245" x2="510" y2="245" stroke="#55e6e4" stroke-width="4" marker-end="url(#faArrow)"/>
+      <line x1="720" y1="245" x2="770" y2="245" stroke="#55e6e4" stroke-width="4" marker-end="url(#faArrow)"/>
+      <line x1="990" y1="245" x2="1040" y2="245" stroke="#55e6e4" stroke-width="4" marker-end="url(#faArrow)"/>
+
+      <!-- Matplotlib helper card -->
+      <rect x="450" y="385" width="460" height="92" rx="16" fill="#10283b" stroke="#f08aa6"/>
+      <circle cx="505" cy="431" r="24" fill="#173451" stroke="#f08aa6"/>
+      <g transform="translate(492 418)" stroke="#9fd0ff" fill="none" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="23" x2="25" y2="23"/><rect x="5" y="13" width="4" height="10"/><rect x="12" y="8" width="4" height="15"/><rect x="19" y="3" width="4" height="20"/>
+      </g>
+      <text x="715" y="420" text-anchor="middle" fill="#90f0e2" font-size="14" letter-spacing="1.4">HOW MATPLOTLIB HELPS</text>
+      <text x="715" y="447" text-anchor="middle" fill="#edf7ff" font-size="15">Turn your analysis into charts</text>
+      <text x="715" y="466" text-anchor="middle" fill="#edf7ff" font-size="15">that make the story clear.</text>
+    </svg>
+  </div>
+  <p class="fa-caption">Goal: use data to understand the business problem, explain the cause, and propose effective actions backed by evidence.</p>
+</section>
+
+
+        ${l.final?`<div class="tip final-tip"><span class="tag">FINAL ASSIGNMENT CONNECTION</span>${esc(l.final)}</div>`:''}
+      </section>`;
+    }
+
+    return `<section class="chapter ${l.n==='09'?'topic9-tall':''}" id="topic-${l.n}">
+      <div class="topic">TOPIC ${l.n}</div>
+      <h2>${esc(l.name)}</h2>
+      <p class="desc">${esc(l.desc)}</p>
+      <div class="stage">
+        <div class="pane">
+          <div class="pane-label">PYTHON CODE / CONCEPT</div>
+          <div class="code" id="code-${i}"></div>
+        </div>
+        <div class="pane visual-pane">
+          <div class="pane-label">VISUAL EXPLANATION</div>
+          <div class="graphic" id="graphic-${i}"></div>
+          <div class="caption" id="caption-${i}" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="progress" id="progress-${i}"></span>
+        <button id="prev-${i}">← Back</button>
+        <button class="play" id="play-${i}">▶ Play</button>
+        <button id="next-${i}">Next →</button>
+      </div>
+      ${l.tip?`<div class="tip"><span class="tag">HOMEWORK CONNECTION</span>${esc(l.tip)}</div>`:''}
+      ${l.final?`<div class="tip final-tip"><span class="tag">FINAL ASSIGNMENT CONNECTION</span>${esc(l.final)}</div>`:''}
+    </section>`;
+  }).join('');
+
+  $('overview-grid').querySelectorAll('a[data-target]').forEach(link=>{
+    link.addEventListener('click',e=>{
+      e.preventDefault();
+      const id=link.dataset.target;
+      const target=document.getElementById(id);
+      if(!target)return;
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      if(history && history.replaceState){
+        history.replaceState(null,'','#'+id);
+      }else{
+        location.hash=id;
+      }
+    });
+  });
+
+  lessons.forEach((l,i)=>{
+    if(l.n==='01') return;
+    $('prev-'+i).onclick=()=>move(i,-1);
+    $('next-'+i).onclick=()=>move(i,1);
+    $('play-'+i).onclick=()=>play(i);
+    render(i);
+  });
+}
+build();
+</script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+{
+  "system": "Unified Slidev Presentation System",
+  "version": "2.0.0",
+  "methodology": "4-Tier Systematic E2E Verification",
+  "test_matrix": [
+    {
+      "id": "TC-T1-BLD-01",
+      "tier": 1,
+      "category": "Build Verification",
+      "name": "Clean Build Exit Code 0",
+      "description": "Verifies that Slidev CLI build executes cleanly without fatal exceptions or non-zero exit codes",
+      "input": "npx slidev build slides.md --base ./",
+      "expected_output": {
+        "exit_code": 0,
+        "stdout_contains": "built in"
+      },
+      "source": "ORIGINAL_REQUEST.md § Acceptance Criteria"
+    },
+    {
+      "id": "TC-T1-BLD-02",
+      "tier": 1,
+      "category": "Build Verification",
+      "name": "dist/index.html SPA Artifact Presence",
+      "description": "Verifies that production entry HTML exists in dist/ and exceeds minimum size of 1,000 bytes",
+      "input": "dist/index.html",
+      "expected_output": {
+        "exists": true,
+        "min_size_bytes": 1000,
+        "contains": "<!DOCTYPE html>"
+      },
+      "source": "slidev_architecture_spec.md § 6.2"
+    },
+    {
+      "id": "TC-T1-BLD-03",
+      "tier": 1,
+      "category": "Build Verification",
+      "name": "KaTeX Web Font Bundle Integrity",
+      "description": "Verifies self-hosted KaTeX WOFF2, WOFF, and TTF font assets are copied to dist/assets/",
+      "input": "dist/assets/KaTeX_*.woff2",
+      "expected_output": {
+        "min_font_count": 5,
+        "fonts_present": ["KaTeX_Main-Regular", "KaTeX_Math-Italic", "KaTeX_AMS-Regular"]
+      },
+      "source": "slidev_architecture_spec.md § 6.1"
+    },
+    {
+      "id": "TC-T1-BLD-04",
+      "tier": 1,
+      "category": "Build Verification",
+      "name": "UnoCSS Global Stylesheet Bundle",
+      "description": "Verifies that the compiled CSS bundle contains utility classes, design tokens, and dark theme variables",
+      "input": "dist/assets/*.css",
+      "expected_output": {
+        "exists": true,
+        "min_size_bytes": 10000,
+        "contains_rules": ["--un-", "font-sans", "background"]
+      },
+      "source": "PROJECT.md § Design System"
+    },
+    {
+      "id": "TC-T1-BLD-05",
+      "tier": 1,
+      "category": "Build Verification",
+      "name": "JavaScript Chunks & Client Modules",
+      "description": "Verifies production JS bundle incorporates Vue 3 runtime, Shiki syntax highlighter, and Slidev client core",
+      "input": "dist/assets/*.js",
+      "expected_output": {
+        "min_chunk_count": 3,
+        "bundles_present": ["vue", "shiki", "index"]
+      },
+      "source": "slidev_architecture_spec.md § 6.1"
+    },
+    {
+      "id": "TC-T1-NAV-01",
+      "tier": 1,
+      "category": "Navigation & Presentation Controls",
+      "name": "Keyboard Directional & Space Navigation",
+      "description": "Verifies configuration for arrow keys and spacebar advancing slides and step animations",
+      "input": "slides.md frontmatter & Slidev navigation engine",
+      "expected_output": {
+        "keys_supported": ["ArrowRight", "Space", "ArrowLeft"],
+        "behavior": "slide-left transition"
+      },
+      "source": "PROJECT.md § Feature Inventory (Feature 3)"
+    },
+    {
+      "id": "TC-T1-NAV-02",
+      "tier": 1,
+      "category": "Navigation & Presentation Controls",
+      "name": "Fullscreen Mode Key 'F' Toggle",
+      "description": "Verifies built-in fullscreen shortcut mapping in Slidev runtime",
+      "input": "Keyboard 'F' key event",
+      "expected_output": {
+        "action": "document.documentElement.requestFullscreen",
+        "configured": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R5"
+    },
+    {
+      "id": "TC-T1-NAV-03",
+      "tier": 1,
+      "category": "Navigation & Presentation Controls",
+      "name": "Overview Grid Gallery Key 'O' & Route",
+      "description": "Verifies Overview Grid shortcut mapping and route availability in production build",
+      "input": "Keyboard 'O' key & /overview route",
+      "expected_output": {
+        "overview_accessible": true,
+        "gallery_grid_present": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R5"
+    },
+    {
+      "id": "TC-T1-NAV-04",
+      "tier": 1,
+      "category": "Navigation & Presentation Controls",
+      "name": "Presenter Dual-Screen Route '/presenter'",
+      "description": "Verifies Presenter mode console route with timer bar, speaker notes, and upcoming slide preview",
+      "input": "/presenter route access",
+      "expected_output": {
+        "presenter_view_valid": true,
+        "timer_present": true
+      },
+      "source": "slidev_architecture_spec.md § 5.5"
+    },
+    {
+      "id": "TC-T1-NAV-05",
+      "tier": 1,
+      "category": "Navigation & Presentation Controls",
+      "name": "Live Drawing Annotation Toolbar Configuration",
+      "description": "Verifies drawings configuration in frontmatter allowing audience annotation without persisting dirty state",
+      "input": "slides.md drawings frontmatter block",
+      "expected_output": {
+        "drawings_enabled": true,
+        "persist": false
+      },
+      "source": "slidev_architecture_spec.md § 5.5"
+    },
+    {
+      "id": "TC-T1-FNT-01",
+      "tier": 1,
+      "category": "Typography Foundation",
+      "name": "Google Fonts Import in styles/index.css",
+      "description": "Verifies styles/index.css imports Be Vietnam Pro, Plus Jakarta Sans, and JetBrains Mono from Google Fonts",
+      "input": "styles/index.css",
+      "expected_output": {
+        "imports_be_vietnam_pro": true,
+        "imports_plus_jakarta_sans": true,
+        "imports_jetbrains_mono": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R1"
+    },
+    {
+      "id": "TC-T1-FNT-02",
+      "tier": 1,
+      "category": "Typography Foundation",
+      "name": "Global CSS Font-Family Declarations",
+      "description": "Verifies styles/index.css assigns Plus Jakarta Sans to body, Be Vietnam Pro to headings, and JetBrains Mono to code",
+      "input": "styles/index.css",
+      "expected_output": {
+        "body_font": "Plus Jakarta Sans",
+        "headings_font": "Be Vietnam Pro",
+        "code_font": "JetBrains Mono"
+      },
+      "source": "ORIGINAL_REQUEST.md § R1"
+    },
+    {
+      "id": "TC-T1-FNT-03",
+      "tier": 1,
+      "category": "Typography Foundation",
+      "name": "Slidev Frontmatter fonts: Declarations",
+      "description": "Verifies fonts: frontmatter configuration across slides.md and all 3 standalone deck entries",
+      "input": "slides.md, slides-gci-b0.md, slides-gci-b1.md, slides-aiml.md",
+      "expected_output": {
+        "all_entries_configured": true,
+        "sans_declared": "Plus Jakarta Sans",
+        "mono_declared": "JetBrains Mono"
+      },
+      "source": "ORIGINAL_REQUEST.md § R1"
+    },
+    {
+      "id": "TC-T1-FNT-04",
+      "tier": 1,
+      "category": "Typography Foundation",
+      "name": "UnoCSS Theme Typography Configuration",
+      "description": "Verifies uno.config.ts configures fontFamily with Be Vietnam Pro for display, Plus Jakarta Sans for sans, JetBrains Mono for mono",
+      "input": "uno.config.ts",
+      "expected_output": {
+        "display_font": "Be Vietnam Pro",
+        "sans_font": "Plus Jakarta Sans",
+        "mono_font": "JetBrains Mono"
+      },
+      "source": "PROJECT.md § Interface Contracts"
+    },
+    {
+      "id": "TC-T1-DSN-01",
+      "tier": 1,
+      "category": "Deep-Tech Aesthetic Tokens",
+      "name": "Specular Card Glass Token Definition",
+      "description": "Verifies card-glass shortcut in uno.config.ts or styles/index.css incorporates backdrop-blur-md and specular border border-white/10",
+      "input": "uno.config.ts & styles/index.css",
+      "expected_output": {
+        "card_glass_present": true,
+        "specular_border": "border-white/10",
+        "backdrop_blur": "backdrop-blur-md"
+      },
+      "source": "ORIGINAL_REQUEST.md § R2"
+    },
+    {
+      "id": "TC-T1-DSN-02",
+      "tier": 1,
+      "category": "Deep-Tech Aesthetic Tokens",
+      "name": "High-Contrast Gradient Text Utilities",
+      "description": "Verifies presence of high-contrast gradient text utilities (indigo-cyan, cyan-emerald, emerald-teal, amber-rose)",
+      "input": "uno.config.ts & styles/index.css",
+      "expected_output": {
+        "gradient_indigo_cyan": true,
+        "gradient_cyan_emerald": true,
+        "gradient_emerald_teal": true,
+        "gradient_amber_rose": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R2"
+    },
+    {
+      "id": "TC-T1-DSN-03",
+      "tier": 1,
+      "category": "Deep-Tech Aesthetic Tokens",
+      "name": "Card Color Variants & Interactive Micro-Interactions",
+      "description": "Verifies card color variants (card-glow, card-cyan, card-emerald, card-amber, card-rose) and badge/button micro-interactions",
+      "input": "uno.config.ts",
+      "expected_output": {
+        "card_variants_present": true,
+        "badges_present": true,
+        "buttons_present": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R2"
+    },
+    {
+      "id": "TC-T1-MTH-01",
+      "tier": 1,
+      "category": "KaTeX Math Rendering",
+      "name": "Inline Math Formula Syntax ($...$)",
+      "description": "Validates inline math formula formatting and ensures 100% balanced single-dollar delimiters",
+      "input": "decks/*.md inline formulas",
+      "expected_output": {
+        "inline_formulas_valid": true,
+        "delimiter_balance": "100%"
+      },
+      "source": "PROJECT.md § Mathematical Typesetting"
+    },
+    {
+      "id": "TC-T1-MTH-02",
+      "tier": 1,
+      "category": "KaTeX Math Rendering",
+      "name": "Block Display Math Formula Syntax ($$...$$)",
+      "description": "Validates display math equations and ensures 100% balanced double-dollar delimiters",
+      "input": "decks/*.md block equations",
+      "expected_output": {
+        "block_equations_valid": true,
+        "delimiter_balance": "100%"
+      },
+      "source": "PROJECT.md § Mathematical Typesetting"
+    },
+    {
+      "id": "TC-T1-MTH-03",
+      "tier": 1,
+      "category": "KaTeX Math Rendering",
+      "name": "Stepped Equation Line Highlighting Syntax",
+      "description": "Validates Slidev range syntax for step-highlighted LaTeX equations",
+      "input": "decks/*.md stepped equations ($$ {1|2|3})",
+      "expected_output": {
+        "syntax_valid": true
+      },
+      "source": "slidev_architecture_spec.md § 5.3"
+    },
+    {
+      "id": "TC-T1-MTH-04",
+      "tier": 1,
+      "category": "KaTeX Math Rendering",
+      "name": "LaTeX Math Symbol & Subscript Escaping Integrity",
+      "description": "Verifies math subscripts are safely wrapped in delimiters to prevent markdown italics clashes",
+      "input": "decks/*.md subscripts and Greek letters",
+      "expected_output": {
+        "subscript_collisions": 0
+      },
+      "source": "TEST_INFRA.md § Tier 1"
+    },
+    {
+      "id": "TC-T1-MTH-05",
+      "tier": 1,
+      "category": "KaTeX Math Rendering",
+      "name": "Matrix & Equation Environments Matching",
+      "description": "Validates LaTeX matrix environments (aligned, bmatrix, cases) for matching \\begin and \\end pairs",
+      "input": "decks/*.md LaTeX environments",
+      "expected_output": {
+        "mismatched_environments": 0
+      },
+      "source": "TEST_INFRA.md § Tier 1"
+    },
+    {
+      "id": "TC-T1-MTH-06",
+      "tier": 1,
+      "category": "KaTeX Math Rendering",
+      "name": "Exact 163 KaTeX Equations Inventory Balance",
+      "description": "Verifies the exact presentation equation balance of 163 equations (100 inline expressions, 63 block display)",
+      "input": "All slide decks",
+      "expected_output": {
+        "total_equations": 163,
+        "inline_equations": 100,
+        "block_equations": 63
+      },
+      "source": "PROJECT.md § Architecture & Feature Inventory"
+    },
+    {
+      "id": "TC-T1-CMP-01",
+      "tier": 1,
+      "category": "Interactive Components",
+      "name": "Vue 3 Auto-Loading Directory Configuration",
+      "description": "Verifies package.json and Slidev engine automatically load Vue components from components/",
+      "input": "package.json & components/ directory",
+      "expected_output": {
+        "slidev_cli_configured": true,
+        "components_discoverable": true
+      },
+      "source": "slidev_architecture_spec.md § 6.1"
+    },
+    {
+      "id": "TC-T1-CMP-02",
+      "tier": 1,
+      "category": "Interactive Components",
+      "name": "BroadcastVisualizer Component Contract",
+      "description": "Verifies BroadcastVisualizer props (initialShapeA/B), events (update:shape, step, reset), and virtual stride=0 features",
+      "input": "components/BroadcastVisualizer.vue",
+      "expected_output": {
+        "contract_valid": true,
+        "props_valid": true,
+        "features_present": ["virtual-stride-0", "dimension-alignment"]
+      },
+      "source": "component_contracts.json § BroadcastVisualizer"
+    },
+    {
+      "id": "TC-T1-CMP-03",
+      "tier": 1,
+      "category": "Interactive Components",
+      "name": "LossCurveExplorer Component Contract",
+      "description": "Verifies LossCurveExplorer props (initialLr, steps), events (change:lr, step, reset), and gradient trajectory features",
+      "input": "components/LossCurveExplorer.vue",
+      "expected_output": {
+        "contract_valid": true,
+        "props_valid": true,
+        "features_present": ["interactive-slider", "realtime-graph"]
+      },
+      "source": "component_contracts.json § LossCurveExplorer"
+    },
+    {
+      "id": "TC-T1-CMP-04",
+      "tier": 1,
+      "category": "Interactive Components",
+      "name": "InteractiveQuiz Component Contract",
+      "description": "Verifies InteractiveQuiz props (question, options, answer, explanation) and instant visual feedback",
+      "input": "components/InteractiveQuiz.vue",
+      "expected_output": {
+        "contract_valid": true,
+        "props_valid": true,
+        "feedback_functional": true
+      },
+      "source": "component_contracts.json § InteractiveQuiz"
+    },
+    {
+      "id": "TC-T1-CMP-05",
+      "tier": 1,
+      "category": "Interactive Components",
+      "name": "FoodTruckSimulator & DataFlywheel Contracts",
+      "description": "Verifies simulation components for dark data and AI flywheel loops",
+      "input": "components/FoodTruckSimulator.vue & DataFlywheel.vue",
+      "expected_output": {
+        "food_truck_valid": true,
+        "flywheel_valid": true
+      },
+      "source": "component_contracts.json"
+    },
+    {
+      "id": "TC-T1-CMP-06",
+      "tier": 1,
+      "category": "Interactive Components",
+      "name": "DeepDiveAccordion Component Contract",
+      "description": "Verifies DeepDiveAccordion props (title, badge), slot content projection, and toggle event",
+      "input": "components/DeepDiveAccordion.vue",
+      "expected_output": {
+        "title_prop_valid": true,
+        "slot_present": true,
+        "toggle_event_valid": true
+      },
+      "source": "component_contracts.json § DeepDiveAccordion"
+    },
+    {
+      "id": "TC-T1-HUB-01",
+      "tier": 1,
+      "category": "Multi-Deck Hub",
+      "name": "Master Hub slides.md Structure & Course Portal",
+      "description": "Verifies master hub portal title, guide, and 3 navigation course cards",
+      "input": "slides.md",
+      "expected_output": {
+        "portal_title_present": true,
+        "decks_linked": ["DECK 01", "DECK 02", "DECK 03"]
+      },
+      "source": "PROJECT.md § Architecture"
+    },
+    {
+      "id": "TC-T1-HUB-02",
+      "tier": 1,
+      "category": "Multi-Deck Hub",
+      "name": "Modular Sub-Deck src: Inclusions in slides.md",
+      "description": "Verifies modular inclusion of 01_gci_buoi0.md, 02_gci_buoi1.md, and 03_aiml_mastery.md in slides.md",
+      "input": "slides.md src: directives",
+      "expected_output": {
+        "inclusions_count": 3,
+        "all_files_exist": true
+      },
+      "source": "PROJECT.md § Architecture"
+    },
+    {
+      "id": "TC-T1-HUB-03",
+      "tier": 1,
+      "category": "Multi-Deck Hub",
+      "name": "Standalone Buổi 0 Entry Point (slides-gci-b0.md)",
+      "description": "Verifies standalone entry file for Buổi 0 resolves decks/01_gci_buoi0.md",
+      "input": "slides-gci-b0.md",
+      "expected_output": {
+        "resolves_subdeck": true,
+        "theme_default": true
+      },
+      "source": "PROJECT.md § Architecture"
+    },
+    {
+      "id": "TC-T1-HUB-04",
+      "tier": 1,
+      "category": "Multi-Deck Hub",
+      "name": "Standalone Buổi 1 Entry Point (slides-gci-b1.md)",
+      "description": "Verifies standalone entry file for Buổi 1 resolves decks/02_gci_buoi1.md",
+      "input": "slides-gci-b1.md",
+      "expected_output": {
+        "resolves_subdeck": true,
+        "theme_default": true
+      },
+      "source": "PROJECT.md § Architecture"
+    },
+    {
+      "id": "TC-T1-HUB-05",
+      "tier": 1,
+      "category": "Multi-Deck Hub",
+      "name": "Standalone AI/ML Mastery Entry Point (slides-aiml.md)",
+      "description": "Verifies standalone entry file for AI/ML Mastery resolves decks/03_aiml_mastery.md",
+      "input": "slides-aiml.md",
+      "expected_output": {
+        "resolves_subdeck": true,
+        "theme_default": true
+      },
+      "source": "PROJECT.md § Architecture"
+    },
+    {
+      "id": "TC-T1-HUB-06",
+      "tier": 1,
+      "category": "Multi-Deck Hub",
+      "name": "Exact 73-Slide Master Presentation Topology Inventory",
+      "description": "Verifies exact slide counts: Hub portal (2 slides) + Deck 01 (26) + Deck 02 (8) + Deck 03 (37) = exactly 73 slides",
+      "input": "Master hub and sub-deck markdown files",
+      "expected_output": {
+        "total_slides": 73,
+        "master_slides": 2,
+        "deck_01_slides": 26,
+        "deck_02_slides": 8,
+        "deck_03_slides": 37
+      },
+      "source": "PROJECT.md § Architecture & Explorer Survey 2"
+    },
+    {
+      "id": "TC-T2-BND-01",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Empty & Consecutive Slide Separator Recovery",
+      "description": "Verifies Slidev markdown parser handles consecutive slide separators without crashing",
+      "input": "Synthetic markdown with consecutive --- delimiters",
+      "expected_output": {
+        "slides_parsed_gracefully": true
+      },
+      "source": "TEST_INFRA.md § Tier 2"
+    },
+    {
+      "id": "TC-T2-BND-02",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Malformed LaTeX Syntax Detection & Isolation",
+      "description": "Scans all LaTeX formulas across decks to verify curly brace balance before compiler invocation",
+      "input": "All formulas across slide decks",
+      "expected_output": {
+        "unbalanced_formulas": 0
+      },
+      "source": "TEST_INFRA.md § Tier 2"
+    },
+    {
+      "id": "TC-T2-BND-03",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Extreme LaTeX Dimension Wrap & Overflow Check",
+      "description": "Verifies styles/index.css includes responsive .katex-display overflow-x: auto rule",
+      "input": "styles/index.css",
+      "expected_output": {
+        "overflow_x_rule_present": true
+      },
+      "source": "TEST_INFRA.md § Tier 2"
+    },
+    {
+      "id": "TC-T2-BND-04",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Unicode & Vietnamese Diacritic Preservation",
+      "description": "Verifies 100% UTF-8 diacritic integrity across all slide decks with zero replacement glyphs (\\uFFFD)",
+      "input": "All slide decks",
+      "expected_output": {
+        "mojibake_occurrences": 0,
+        "pedagogic_terms_intact": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R1"
+    },
+    {
+      "id": "TC-T2-FNT-05",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "KaTeX Vietnamese Diacritic Text Font Binding",
+      "description": "Verifies .katex .text font-family is explicitly mapped to Plus Jakarta Sans to prevent serif fallback on Vietnamese glyphs",
+      "input": "styles/index.css",
+      "expected_output": {
+        "katex_text_bound_to_sans": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R1"
+    },
+    {
+      "id": "TC-T2-EMJ-01",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Strict Zero-Emoji Policy Verification across Slide Decks",
+      "description": "Asserts exactly zero emojis across all slide markdown files per strict emoji_policy: none",
+      "input": "slides.md, decks/*.md, slides-*.md",
+      "expected_output": {
+        "emoji_violations_count": 0
+      },
+      "source": "User Directive (AGENTS.md & GEMINI.md: emoji_policy: none)"
+    },
+    {
+      "id": "TC-T2-EMJ-02",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Strict Zero-Emoji Policy Verification across Vue 3 Components",
+      "description": "Asserts exactly zero emojis across all Vue 3 component templates and scripts per emoji_policy: none",
+      "input": "components/*.vue",
+      "expected_output": {
+        "emoji_violations_count": 0
+      },
+      "source": "User Directive (AGENTS.md & GEMINI.md: emoji_policy: none)"
+    },
+    {
+      "id": "TC-T2-BND-05",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Code Block Fence Matching & Shiki Highlight Ranges",
+      "description": "Verifies markdown code fences match and step-highlighting ranges conform to Slidev specification",
+      "input": "All code blocks in slide decks",
+      "expected_output": {
+        "unclosed_fences": 0,
+        "malformed_ranges": 0
+      },
+      "source": "slidev_architecture_spec.md § 5.2"
+    },
+    {
+      "id": "TC-T2-BND-06",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "16:9 Viewport & Responsive Design Rules",
+      "description": "Verifies uno.config.ts and styles/index.css define card-glass tokens for 16:9 widescreen canvas",
+      "input": "uno.config.ts & styles/index.css",
+      "expected_output": {
+        "card_tokens_present": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R3"
+    },
+    {
+      "id": "TC-T2-BND-07",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Sub-Deck Relative Path Resolution Integrity",
+      "description": "Verifies all relative src: paths in entry files resolve to valid markdown files on disk",
+      "input": "Entry files",
+      "expected_output": {
+        "broken_paths": 0
+      },
+      "source": "TEST_INFRA.md § Tier 2"
+    },
+    {
+      "id": "TC-T2-BND-08",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Unescaped Vue Template Braces in Code Blocks",
+      "description": "Verifies double curly braces {{...}} inside code blocks do not trigger accidental Vue interpolation errors",
+      "input": "Code blocks in slide decks",
+      "expected_output": {
+        "unbalanced_template_braces": 0
+      },
+      "source": "slidev_architecture_spec.md § 5.2"
+    },
+    {
+      "id": "TC-T2-BND-09",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Presenter CSS Isolation Verification",
+      "description": "Verifies styles/index.css does not include unscoped global selectors that leak into presenter mode",
+      "input": "styles/index.css",
+      "expected_output": {
+        "unscoped_global_selectors": 0
+      },
+      "source": "TEST_INFRA.md § Tier 2"
+    },
+    {
+      "id": "TC-T2-BND-10",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Code Block Line Count Bound (Max 25 Lines)",
+      "description": "Verifies no code block exceeds 25 lines, maintaining strict slide ergonomics",
+      "input": "Code blocks across all slide decks",
+      "expected_output": {
+        "oversized_code_blocks": 0
+      },
+      "source": "TEST_INFRA.md § Tier 2"
+    },
+    {
+      "id": "TC-T2-BND-11",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "Base Path Relative Asset Resolution (--base ./)",
+      "description": "Verifies production HTML uses relative asset paths (./assets/...) for hosting portability",
+      "input": "dist/index.html",
+      "expected_output": {
+        "absolute_paths_found": 0
+      },
+      "source": "ORIGINAL_REQUEST.md § Verification Resources"
+    },
+    {
+      "id": "TC-T2-BND-12",
+      "tier": 2,
+      "category": "Boundary & Corner Cases",
+      "name": "16:9 Canvas Viewport Height Budget Styling Constraints",
+      "description": "Verifies styles/index.css enforces compact slide padding (<= 2rem) and heading margins (<= 0.5rem) to safeguard 551px budget",
+      "input": "styles/index.css",
+      "expected_output": {
+        "compact_padding_enforced": true,
+        "compact_heading_margin": true,
+        "compact_katex_margin": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R3 & Explorer Survey 2"
+    },
+    {
+      "id": "TC-T3-XFT-01",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "Live Sub-Deck Navigation & Theme Preservation",
+      "description": "Verifies deep dark palette (#0b0f19) is uniformly configured across master hub and all 3 sub-decks",
+      "input": "slides.md and decks/*.md frontmatters",
+      "expected_output": {
+        "theme_consistent": true,
+        "background": "#0b0f19"
+      },
+      "source": "PROJECT.md § Design System"
+    },
+    {
+      "id": "TC-T3-XFT-02",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "Overview Grid Jump to Interactive Slide Simulation",
+      "description": "Verifies overview grid index map correctly indexes total presentation slides",
+      "input": "Slide parser indices",
+      "expected_output": {
+        "total_slides_mapped": 73
+      },
+      "source": "ORIGINAL_REQUEST.md § R5"
+    },
+    {
+      "id": "TC-T3-XFT-03",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "Fullscreen Mode with Active Interactive Widget",
+      "description": "Verifies card-glass styling compatibility with fullscreen display mode",
+      "input": "Card-glass tokens in uno.config.ts and styles/index.css",
+      "expected_output": {
+        "state_preserved": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R4, R5"
+    },
+    {
+      "id": "TC-T3-XFT-04",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "Presenter Speaker Notes with KaTeX Formulas",
+      "description": "Verifies speaker notes containing LaTeX references render synchronously alongside audience view",
+      "input": "Presenter notes in 01_gci_buoi0.md and 02_gci_buoi1.md",
+      "expected_output": {
+        "notes_present": true,
+        "sync_available": true
+      },
+      "source": "slidev_architecture_spec.md § 5.5"
+    },
+    {
+      "id": "TC-T3-XFT-05",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "Stepped Formula Animation in Glassmorphism Card",
+      "description": "Verifies stepped equations inside glass cards do not cause layout reflow jumps",
+      "input": "Card-glass elements with math formulas",
+      "expected_output": {
+        "layout_stable": true
+      },
+      "source": "PROJECT.md § Feature Inventory"
+    },
+    {
+      "id": "TC-T3-XFT-06",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "Drawing Annotation Layer over Math & Code",
+      "description": "Verifies drawing toolbar canvas overlays cleanly on top of KaTeX equations and code blocks",
+      "input": "Drawing layer toggle configuration",
+      "expected_output": {
+        "drawings_non_blocking": true
+      },
+      "source": "slidev_architecture_spec.md § 5.5"
+    },
+    {
+      "id": "TC-T3-XFT-07",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "Interactive Vue 3 Widgets Integrated in Slide Card Containers",
+      "description": "Verifies that interactive components are appropriately housed within slide layout cards",
+      "input": "Slide decks embedding Vue components",
+      "expected_output": {
+        "components_housed_in_cards": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R4"
+    },
+    {
+      "id": "TC-T3-XFT-08",
+      "tier": 3,
+      "category": "Cross-Feature Combinations",
+      "name": "KaTeX Mathematical Formulas Nested in Glassmorphic Cards",
+      "description": "Verifies formulas nested in card-glass containers inherit proper contrast, centering, and margin",
+      "input": "Card-glass elements containing KaTeX blocks",
+      "expected_output": {
+        "formulas_nested_cleanly": true
+      },
+      "source": "ORIGINAL_REQUEST.md § R4"
+    },
+    {
+      "id": "TC-T4-LEC-01",
+      "tier": 4,
+      "category": "Real-World Lecture Scenarios",
+      "name": "GCI Buổi 0 Complete Preparatory Run-Through",
+      "description": "Simulates complete lecture flow for Buổi 0: Cover -> 3 Pillars -> Z-Score -> Big-O -> OLS Proof -> F01 Cycle",
+      "input": "decks/01_gci_buoi0.md",
+      "expected_output": {
+        "slides_traversed": 26,
+        "formulas_verified": ["Z = \\frac{X - \\mu}{\\sigma}", "\\mathbf{w} = (\\mathbf{X}^T\\mathbf{X})^{-1}\\mathbf{X}^T\\mathbf{y}"],
+        "run_through_success": true
+      },
+      "source": "PROJECT.md § Milestones"
+    },
+    {
+      "id": "TC-T4-LEC-02",
+      "tier": 4,
+      "category": "Real-World Lecture Scenarios",
+      "name": "GCI Buổi 1 Orientation & Economics Simulation",
+      "description": "Simulates lecture flow for Buổi 1: Cover -> Tanpin Kanri -> Data Flywheel -> Dark Data Formula -> Food Truck",
+      "input": "decks/02_gci_buoi1.md",
+      "expected_output": {
+        "slides_traversed": 8,
+        "business_concepts": ["Tanpin Kanri", "Data Flywheel", "Dark Data"],
+        "formulas_verified": ["\\text{Thất Thoát}"],
+        "run_through_success": true
+      },
+      "source": "PROJECT.md § Milestones"
+    },
+    {
+      "id": "TC-T4-LEC-03",
+      "tier": 4,
+      "category": "Real-World Lecture Scenarios",
+      "name": "AI/ML Mastery 10-Module Walkthrough",
+      "description": "Simulates lecture flow for AI/ML Mastery: Curriculum Cover -> 10-Module Roadmap -> Linear Regression -> Code",
+      "input": "decks/03_aiml_mastery.md",
+      "expected_output": {
+        "slides_traversed": 37,
+        "modules_covered": ["M01-M03", "M04-M06", "M07-M08", "M09-M10"],
+        "run_through_success": true
+      },
+      "source": "PROJECT.md § Milestones"
+    },
+    {
+      "id": "TC-T4-LEC-04",
+      "tier": 4,
+      "category": "Real-World Lecture Scenarios",
+      "name": "Rapid Slide Scrubbing Navigation Stress Test",
+      "description": "Simulates rapid slide flipping across entire presentation deck (all 73 slides), verifying zero desync",
+      "input": "Master presentation sequence (all decks combined)",
+      "expected_output": {
+        "fast_forward_complete": true,
+        "total_slides_accessible": 73
+      },
+      "source": "TEST_INFRA.md § Tier 4"
+    },
+    {
+      "id": "TC-T4-LEC-05",
+      "tier": 4,
+      "category": "Real-World Lecture Scenarios",
+      "name": "Presenter Dual-Monitor Synchronization Trace",
+      "description": "Simulates speaker screen tracking audience view across all sub-decks",
+      "input": "Slide index progression with speaker notes lookup",
+      "expected_output": {
+        "sync_indices_match": true
+      },
+      "source": "slidev_architecture_spec.md § 5.5"
+    },
+    {
+      "id": "TC-T4-OFL-01",
+      "tier": 4,
+      "category": "Real-World Lecture Scenarios",
+      "name": "Automated 73-Slide Anti-Overflow Canvas Budget Scanner",
+      "description": "Audits all 73 slides against the 551px vertical canvas height budget, asserting zero scrollbars and zero content clipping",
+      "input": "All 73 slides parsed across slides.md and decks/*.md",
+      "expected_output": {
+        "canvas_height_budget_px": 551,
+        "total_slides_checked": 73,
+        "overflow_count": 0
+      },
+      "source": "ORIGINAL_REQUEST.md § R3 & Explorer Survey 2"
+    },
+    {
+      "id": "TC-T4-BLD-ALL",
+      "tier": 4,
+      "category": "Real-World Lecture Scenarios",
+      "name": "Multi-Target Production Build Verification (All 4 Targets)",
+      "description": "Verifies that all 4 production build commands (npm run build, build:gci-b0, build:gci-b1, build:aiml) complete with exit code 0",
+      "input": "npm run build, build:gci-b0, build:gci-b1, build:aiml",
+      "expected_output": {
+        "all_builds_succeed": true,
+        "target_count": 4,
+        "exit_code": 0
+      },
+      "source": "ORIGINAL_REQUEST.md § Acceptance Criteria"
+    }
+  ]
+}

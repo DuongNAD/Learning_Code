@@ -22,23 +22,26 @@ System Task Board: [TASKS.md](file:///D:/02_Learning_Knowledge/TASKS.md)
 - Time & Deadline Schema: All task items across boards MUST conform to `- [ ] [Deadline: YYYY-MM-DD HH:mm] [Priority: P0/P1/P2] Description`.
 
 ## Today's Dynamic Goal
-- Date: 2026-10-05
-- Subject: GCI World 2026
-- Target: Hoàn thiện hàm homework() thực hiện Phân tích Pareto (Decile Analysis) trên tập dữ liệu MyAnimeList tại main.py trong Homework_Session_4: sắp xếp giảm dần theo metric_column, chia n nhóm đều bằng pd.qcut trên rank, tính tỷ lệ phần trăm đóng góp của từng nhóm và trả về pd.Series nhãn 'Group 1' đến 'Group n'.
-- Definition of Done (DoD): File main.py tại GCI_World_2026_September/04_Assignments/Homework_Session_4/ thực thi vượt qua 100% test cases cục bộ (Test Case 1, 2, 3) với exit code 0; nộp hàm homework() lên Omnicampus Autograder đạt 3.0/3.0 điểm tối đa.
-- Status: In Progress
-- Deadline: 2026-10-22 18:00
-- Priority: P0
+- Date: 2026-10-11
+- Subject: AMD AI Academy - AI Agents 101
+- Target: Tái cấu trúc và nâng cấp bộ slide Aurora Keynote cho Lab 1 Pure ReAct Agent (đáp ứng trọn vẹn Aurora Audit: code verbatim, memory palace, predict slide, recall walk); mổ xẻ 3 thành phần cốt tử (Prompt template, Regex Parser, Execution Loop với max_steps guardrail); tạo tài liệu my_react_notes.md và nạp thẻ ôn tập FSRS vào Vega.
+- Definition of Done (DoD): verify_labs.py đạt 4/4 PASS; slide lab01_pure_react_agent vượt qua aurora_audit (0 errors, 0 warnings) và xuất PDF; my_react_notes.md hoàn chỉnh với sơ đồ Mermaid và phân tích lỗi; 4 flashcards được nạp vào vega.
+- Status: Completed
+- Deadline: 2026-10-17 23:59
+- Priority: P2
 
 ## Active Priority Watchlist & Deadlines
 - [x] [Deadline: 2026-09-24 19:00] [Priority: P0] GCI World: Chuẩn bị nội dung Buổi 2 (2026-09-24): Xử lý dữ liệu hiệu năng cao với NumPy.
 - [x] [Deadline: 2026-10-08 18:00] [Priority: P0] GCI World: Khảo sát điểm danh Buổi 1 (Attendance Survey Session 1) - Status OK.
 - [x] [Deadline: 2026-10-08 18:00] [Priority: P0] GCI World: HW1 for Session 2 - Nộp bài tập tuần (Đã nộp 提出済 - Đạt 3/3 điểm tối đa).
+- [x] [Deadline: 2026-10-15 18:00] [Priority: P0] GCI World: Nộp Attendance Survey Buổi 3 trên Omnicampus (Status: OK).
+- [x] [Deadline: 2026-10-23 08:00] [Priority: P0] GCI World: HW3 for Session 4 (Pareto Analysis) - Đã nộp 提出済 (Đạt 3/3 điểm tối đa).
 - [ ] [Deadline: 2026-09-26 23:59] [Priority: P1] Machine Learning: Cài đặt thuật toán Ridge và Lasso Regularization, phân tích hiện tượng Co-efficient Shrinkage trong [01_Regression](file:///D:/02_Learning_Knowledge/Machine_Learning/02_Supervised_Learning/01_Regression).
-- [ ] [Deadline: 2026-09-27 23:59] [Priority: P1] Python Master: Khởi chạy [launch_hub.py](file:///D:/02_Learning_Knowledge/Python_Master/launch_hub.py) và chọn giải bài tập theo từng chuyên đề Bảng B.
+- [x] [Deadline: 2026-09-27 23:59] [Priority: P1] Python Master: Khởi chạy [launch_hub.py](file:///D:/02_Learning_Knowledge/Python_Master/launch_hub.py) và chọn giải bài tập theo từng chuyên đề Bảng B.
 - [ ] [Deadline: 2026-09-28 23:59] [Priority: P1] Quantum Computing: Khởi chạy công cụ luyện tập katas qua CLI: python katas/qk.py list.
-- [ ] [Deadline: 2026-09-30 23:59] [Priority: P1] AMD AI Academy: Chạy bộ kiểm thử xác thực labs [verify_labs.py](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/03_Materials_Code/verify_labs.py) sau khi thiết lập môi trường Python 3.11+.
-- [ ] [Deadline: 2026-10-15 18:00] [Priority: P0] GCI World: Nộp Attendance Survey Buổi 3 trên Omnicampus (đóng 11:00 UTC, không nhận nộp muộn; cần tối thiểu 7/14 phiếu).
+- [x] [Deadline: 2026-09-30 23:59] [Priority: P1] AMD AI Academy: Chạy bộ kiểm thử xác thực labs [verify_labs.py](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/03_Materials_Code/verify_labs.py) sau khi thiết lập môi trường Python 3.11+.
+- [x] [Deadline: 2026-10-23 08:00] [Priority: P0] GCI World: Nộp Attendance Survey Buổi 4 trên Omnicampus (Hạn chót 2026-10-23 08:00 - Status: OK).
+- [ ] [Deadline: 2026-10-30 08:00] [Priority: P0] GCI World: Nộp HW4 for Session 5 trên Omnicampus (Hạn chót 2026-10-30 08:00).
 
 ## Active Projects
 
@@ -46,10 +49,10 @@ System Task Board: [TASKS.md](file:///D:/02_Learning_Knowledge/TASKS.md)
 - Directory: [GCI_World_2026_September](file:///D:/02_Learning_Knowledge/GCI_World_2026_September)
 - Tasks: [TASKS.md](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/TASKS.md)
 - Roadmap: [ROADMAP.md](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/roadmap/ROADMAP.md)
-- Milestone: Master exploratory data analysis, Pareto/Decile analysis, and Matplotlib data visualization.
-- Checkpoint: HW1 Session 2 đạt 3.0/3.0 điểm; HW2 Session 3 đạt 3.0/3.0 điểm; Đã đồng bộ tài liệu Session 4 từ Google Drive shortcut G:\ vào 03_Materials/04_Visualization và khởi tạo xong không gian làm việc 04_Assignments/Homework_Session_4/ (README.md, main.py scaffold, PARETO_DECIL_CHEATSHEET.md).
-- Next Action: Người học triển khai hàm homework() trong main.py và kiểm thử đạt chuẩn trước khi submit Omnicampus.
-- Deadline: 2026-10-22 18:00
+- Milestone: Master exploratory data analysis, Pareto/Decile analysis, Supervised Learning, and Model Evaluation.
+- Checkpoint: HW1, HW2, HW3 đều đạt 3.0/3.0; Attendance Survey Sessions 1, 2, 3, 4 OK; đã đồng bộ toàn bộ học liệu mới trên Google Drive (Session 5, Session 6, Competition Home Credit hạn 2026-11-20 08:00, Final Assignment Telecom PoC hạn 2026-11-28 18:30, Office Hours) và khởi tạo xong workspace HW4, HW5, Competition, Final Assignment.
+- Next Action: Hoàn thành Attendance Survey Buổi 5 (hạn 2026-10-29 18:00), giải quyết HW4 Session 5 Simple Linear Regression (hạn 2026-10-30 18:00) và HW5 Session 6 Pipeline Cross-Validation (hạn 2026-11-05 18:00).
+- Deadline: 2026-10-29 18:00
 - Priority: P0
 
 ### 2. Machine Learning
@@ -66,11 +69,11 @@ System Task Board: [TASKS.md](file:///D:/02_Learning_Knowledge/TASKS.md)
 - Directory: [Python_Master](file:///D:/02_Learning_Knowledge/Python_Master)
 - Tasks: [TASKS.md](file:///D:/02_Learning_Knowledge/Python_Master/TASKS.md)
 - Roadmap: [ROADMAP.md](file:///D:/02_Learning_Knowledge/Python_Master/Roadmaps/ROADMAP.md)
-- Milestone: Complete mock tests and algorithm problem sets for Table B (COS Pro certification).
-- Checkpoint: Chẩn đoán 2026-10-10: 30/90 bài luyện PASS (Nhóm 1: 15, Nhóm 2: 14, Nhóm 3: 1, Nhóm 4-6: 0); đề 1 vòng loại 220/1000 (mới làm Q1-Q2).
-- Next Action: M0: chạy so_theo_doi.py all, làm tiếp đề 1 Q3-Q10 bấm giờ 40 phút, ghi Sổ lỗi.
-- Deadline: 2026-10-13 22:00
-- Priority: P1
+- Milestone: Chế độ duy trì vi mô (Micro-Habit Maintenance): Mỗi ngày 1 bài từ tuần tới (2026-10-12), cộng dồn nợ bài nếu nghỉ.
+- Checkpoint: Kết thúc giai đoạn cày đề tập trung; chuyển giao thức sang luyện duy trì vi mô 1 bài/ngày.
+- Next Action: Bắt đầu từ thứ Hai (2026-10-12): Mỗi ngày giải 1 bài trong kho luyen_tap, theo dõi số bài nợ tích lũy.
+- Deadline: 2026-10-12 23:59
+- Priority: P2
 
 ### 4. Quantum Computing
 - Directory: [Quantum_Computing](file:///D:/02_Learning_Knowledge/Quantum_Computing)
@@ -87,8 +90,8 @@ System Task Board: [TASKS.md](file:///D:/02_Learning_Knowledge/TASKS.md)
 - Tasks: [TASKS.md](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/TASKS.md)
 - Roadmap: [ROADMAP.md](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/04_Roadmaps/ROADMAP.md)
 - Milestone: Implement autonomous agent patterns, function calling, and tool-use workflows.
-- Checkpoint: Lộ trình v2 (2026-10-10): ghi chú cũ do AI sinh, có nội dung ngoài bài giảng; 4 lab là code tham chiếu với LLM giả lập; verify_labs.py chỉ PASS khi đặt PYTHONUTF8=1.
-- Next Action: M0: chạy verify_labs.py với PYTHONUTF8=1 đạt 4/4 PASS, tóm tắt 12 phần video, tạo Sổ lỗi.
+- Checkpoint: Hoàn thành bộ slide tương tác 31 slides cho Lab 1 (đạt 0 errors, 0 warnings trong aurora_audit, xuất PDF 6.5 MB, preview trên cổng 4747); tích hợp 2 vết chạy Mira (trace-regex-parse, trace-react-loop), 1 thẻ SRS Vega, 1 bài tập Order kéo thả, 1 bài tập Match ghép đôi, và bài tập Predict trích xuất code trực tiếp; tài liệu my_react_notes.md đầy đủ; 4 thẻ nhớ nạp vào Vega; verify_labs.py đạt 4/4 PASS.
+- Next Action: Bắt đầu nghiên cứu và thực hành Lab 2: Tool Calling Agent (Function Calling với JSON Schema và cơ chế Dispatcher).
 - Deadline: 2026-10-17 23:59
 - Priority: P2
 

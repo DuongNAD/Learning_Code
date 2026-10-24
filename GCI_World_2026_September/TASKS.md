@@ -1,8 +1,8 @@
 ---
 document_type: project_task_board
 project: GCI World 2026 September
-version: 2.1.0
-last_updated: 2026-10-01
+version: 2.2.0
+last_updated: 2026-10-17
 master_index: file:///D:/02_Learning_Knowledge/INDEX.md
 focus_board: file:///D:/02_Learning_Knowledge/ACTIVE_LEARNING.md
 central_tasks: file:///D:/02_Learning_Knowledge/TASKS.md
@@ -44,10 +44,14 @@ Project Overview: [README.md](file:///D:/02_Learning_Knowledge/GCI_World_2026_Se
 - [x] [Deadline: 2026-10-08 18:00] [Priority: P0] Homework: Giải quyết `HW1 for Session2.ipynb` trong thư mục [04_Assignments/Homework_Session_2](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Homework_Session_2) (Status: 提出済 - Đạt 3/3 điểm tối đa).
 - [ ] [Deadline: 2026-10-15 18:00] [Priority: P1] Hoàn thành đầy đủ các bài tập tự luyện và notebook thực hành theo từng tuần.
 - [ ] [Deadline: 2026-10-22 18:00] [Priority: P1] Data Competition: Phân tích dữ liệu, huấn luyện mô hình và submit ít nhất 1 lần lên nền tảng Omnicampus.
-- [ ] [Deadline: 2026-11-05 18:00] [Priority: P0] Final Assignment: Hoàn thành bài tập lớn cuối khóa đúng hạn và đúng tiêu chí nghiệm thu.
+- [ ] [Deadline: 2026-11-28 18:30] [Priority: P0] Final Assignment: Hoàn thành bài tập lớn cuối khóa đúng hạn và đúng tiêu chí nghiệm thu (Hạn chính thức Omnicampus: 2026-11-28 18:30).
 - [x] [Deadline: 2026-09-24 19:00] [Priority: P1] Thực hành: Hoàn thiện template `numpy_benchmark_template.py` tại [04_Assignments/Homework_Session_2](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Homework_Session_2), đảm bảo NumPy khớp kết quả với vòng lặp và đạt zero errors.
 - [x] [Deadline: 2026-10-15 18:00] [Priority: P0] Homework: Khởi tạo và giải quyết bài tập HW2 Session 3 (Pandas & Data Wrangling) tại [04_Assignments/Homework_Session_3](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Homework_Session_3) (Status: Hoàn thành - Đạt 3.0/3.0 điểm tối đa).
-- [ ] [Deadline: 2026-10-22 18:00] [Priority: P0] Homework: Giải quyết bài tập HW3 Session 4 (Pareto Analysis & Decile Grouping) tại [04_Assignments/Homework_Session_4](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Homework_Session_4) (Status: Đã đồng bộ tài liệu, khởi tạo README.md, cheatsheet, dataset anime.csv và main.py scaffold).
+- [x] [Deadline: 2026-10-23 08:00] [Priority: P0] Homework: Giải quyết bài tập HW3 Session 4 (Pareto Analysis & Decile Grouping) tại [04_Assignments/Homework_Session_4](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Homework_Session_4) (Status: 提出済 - Đạt 3.0/3.0 điểm tối đa trên Omnicampus).
+- [ ] [Deadline: 2026-10-30 18:00] [Priority: P0] Homework: Giải quyết bài tập HW4 Session 5 (Simple Linear Regression & R-squared) tại [04_Assignments/Homework_Session_5](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Homework_Session_5) (Hạn chính thức: 2026-10-30 11:00 UTC).
+- [ ] [Deadline: 2026-11-05 18:00] [Priority: P0] Homework: Giải quyết bài tập HW5 Session 6 (Pipeline & k-Fold Cross-Validation) tại [04_Assignments/Homework_Session_6](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Homework_Session_6) (Hạn chính thức: 2026-11-05 11:00 UTC).
+- [ ] [Deadline: 2026-11-20 08:00] [Priority: P0] In-class Competition (Home Credit Default Risk): Huấn luyện mô hình dự đoán xác suất vỡ nợ (ROC-AUC) tại [05_Competition](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/05_Competition) và nộp kết quả kèm code tái lập (Hạn chính thức: 2026-11-20 01:00 UTC).
+- [ ] [Deadline: 2026-11-21 18:30] [Priority: P1] Final Assignment (Company A Telecom PoC): Hoàn thành bản nháp chạy được (EDA + ML model + 15 slides PDF) tại [04_Assignments/Final_Assignment](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments/Final_Assignment) trước hạn chót 7 ngày.
 
 ## 4. Completed Milestones
 - [x] [Deadline: 2026-09-21 23:59] [Priority: P2] Giải nén dữ liệu: Đọc và phân tích cấu trúc file `GCI World_202609-20260920T135018Z-1-001.zip`.
@@ -73,16 +77,17 @@ Project Overview: [README.md](file:///D:/02_Learning_Knowledge/GCI_World_2026_Se
 
 ## 7. Coursework, Logistics & Autograder Deadlines
 - [x] [Deadline: 2026-10-08 11:00] [Priority: P0] Khảo sát điểm danh Buổi 1 (Attendance Survey) trên OmniCampus (Status: Hoàn thành).
-- [ ] [Deadline: 2026-10-08 11:00] [Priority: P0] Khảo sát điểm danh Buổi 2 (Attendance Survey) trên OmniCampus (Hạn chót 11:00 AM UTC, không nộp muộn).
-- [x] [Deadline: 2026-10-08 11:00] [Priority: P0] Nộp bài tập tuần 1 (HW1 - HW1 for Session2.ipynb) trên OmniCampus Autograder (Status: Đạt 3/3 điểm tối đa).
+- [x] [Deadline: 2026-10-09 08:00] [Priority: P0] Khảo sát điểm danh Buổi 2 (Attendance Survey) trên OmniCampus (Status: Hoàn thành OK).
+- [x] [Deadline: 2026-10-09 08:00] [Priority: P0] Nộp bài tập tuần 1 (HW1 - HW1 for Session2.ipynb) trên OmniCampus Autograder (Status: Đạt 3/3 điểm tối đa).
 - [ ] [Deadline: 2026-10-03 20:00] [Priority: P2] Kiểm tra hiển thị tài liệu và liên kết trên master portal README.md và INDEX.md.
 - [ ] [Deadline: 2026-10-04 20:00] [Priority: P1] Chạy bộ kiểm thử tự động pytest (test_threeui_explorable_engine.py, test_syllabus_and_slides.py) đảm bảo 100% pass.
-- [ ] [Deadline: 2026-10-11 23:59] [Priority: P0] Kiểm tra trạng thái Attendance Survey Buổi 2 (đã đóng 08/10 11:00 UTC) trên Omnicampus; nếu đã nộp thì tick task Buổi 2 ở trên.
-- [ ] [Deadline: 2026-10-15 18:00] [Priority: P0] Nộp Attendance Survey Buổi 3 trên Omnicampus (đóng 11:00 UTC, không nhận nộp muộn; cần tối thiểu 7/14 phiếu).
-- [ ] [Deadline: 2026-10-22 18:00] [Priority: P0] Nộp Attendance Survey Buổi 4 trên Omnicampus (đóng 11:00 UTC, không nhận nộp muộn).
+- [x] [Deadline: 2026-10-11 23:59] [Priority: P0] Kiểm tra trạng thái Attendance Survey Buổi 2 (đã đóng 08/10 11:00 UTC) trên Omnicampus; nếu đã nộp thì tick task Buổi 2 ở trên (Status: Đã xác nhận OK).
+- [x] [Deadline: 2026-10-16 08:00] [Priority: P0] Nộp Attendance Survey Buổi 3 trên Omnicampus (Status: Hoàn thành OK).
+- [x] [Deadline: 2026-10-23 08:00] [Priority: P0] Nộp Attendance Survey Buổi 4 trên Omnicampus (Hạn chót 2026-10-23 08:00) (Status: Hoàn thành OK).
 - [ ] [Deadline: 2026-10-29 18:00] [Priority: P0] Nộp Attendance Survey Buổi 5 (hạn suy ra theo quy tắc 2 tuần; nộp ngay tối 15/10).
-- [ ] [Deadline: 2026-10-29 18:00] [Priority: P0] Homework HW4 (Session 5 Supervised Learning) đạt 3/3 trên Omnicampus (hạn suy ra, xác nhận trong notebook HW4).
-- [ ] [Deadline: 2026-10-30 23:59] [Priority: P0] Xác minh hạn chót thật của Competition và Final Assignment sau Buổi 7 (29/10); hạn 22/10 và 05/11 ở mục 3 chưa xác minh. Thêm task mới với hạn đúng và hạn bản nháp sớm hơn 7 ngày.
+- [ ] [Deadline: 2026-10-30 08:00] [Priority: P0] Homework HW4 (Session 5 Supervised Learning) đạt 3/3 trên Omnicampus (Hạn chót 2026-10-30 08:00).
+- [x] [Deadline: 2026-10-30 23:59] [Priority: P0] Xác minh hạn chót thật của Competition và Final Assignment sau Buổi 7 (29/10); hạn 22/10 và 05/11 ở mục 3 chưa xác minh. Thêm task mới với hạn đúng và hạn bản nháp sớm hơn 7 ngày (Status: Đã xác minh Competition 2026-11-20 08:00 VN và Final Assignment 2026-11-28 18:30 VN).
 - [ ] [Deadline: 2026-11-01 23:59] [Priority: P0] Competition: nộp baseline đầu tiên trong 72 giờ sau Buổi 7 và tạo experiments.md (theo [roadmap/ROADMAP.md](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/roadmap/ROADMAP.md) mục 6.1).
-- [ ] [Deadline: 2026-11-05 18:00] [Priority: P0] Homework HW5 (Session 6 Model Evaluation) đạt 3/3 trên Omnicampus (hạn suy ra, xác nhận trong notebook HW5).
+- [ ] [Deadline: 2026-11-05 18:00] [Priority: P0] Homework HW5 (Session 6 Model Evaluation) đạt 3/3 trên Omnicampus (hạn chính thức xác nhận trong notebook HW5: 2026-11-05 11:00 UTC).
+- [x] [Deadline: 2026-10-17 18:00] [Priority: P1] Đồng bộ toàn bộ học liệu mới trên Google Drive (Session 5, Session 6, Competition, Final Assignment, Office Hours) và khởi tạo workspace bài tập HW4, HW5, Competition, Final Assignment.
 
