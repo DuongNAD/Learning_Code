@@ -1,0 +1,478 @@
+[
+  {
+    "id": "F1",
+    "claim": "Data science là lĩnh vực liên ngành tập trung rút tri thức từ dữ liệu rồi dùng tri thức đó giải quyết vấn đề ở các lĩnh vực khác; công việc gồm chuẩn bị dữ liệu, đặt bài toán, phân tích và tóm tắt kết quả, kết hợp khoa học máy tính, toán, trực quan hóa, giao tiếp và hiểu biết kinh doanh.",
+    "source": "S14",
+    "locator": "Sec. Foundations, para. 1",
+    "label": "extension",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F2",
+    "claim": "Quy trình CRISP-DM chia dự án dữ liệu thành các pha: hiểu bài toán kinh doanh, hiểu dữ liệu, chuẩn bị dữ liệu, mô hình hóa, đánh giá và triển khai; thứ tự không cứng nhắc, thường phải quay lại pha trước, và quá trình lặp lại thành vòng.",
+    "source": "S15",
+    "locator": "Sec. Major phases",
+    "label": "extension",
+    "modules": [
+      "M1",
+      "M7"
+    ]
+  },
+  {
+    "id": "F3",
+    "claim": "Jupyter Notebook là môi trường tính toán tương tác chạy trên trình duyệt, gồm danh sách các ô (cell) có thứ tự, mỗi ô chứa code, văn bản Markdown, công thức, biểu đồ hay media.",
+    "source": "S16",
+    "locator": "Sec. Jupyter Notebook, para. 1",
+    "label": "extension",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F4",
+    "claim": "Một file notebook Jupyter là file JSON, thường có đuôi .ipynb; trong đó có ô Markdown để hiển thị, ô code để chạy và phần output của ô code.",
+    "source": "S16",
+    "locator": "Sec. Jupyter Notebook, para. 3-4",
+    "label": "extension",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F5",
+    "claim": "Chú thích trong Python bắt đầu bằng dấu # và kéo dài tới hết dòng; dấu # nằm trong chuỗi chỉ là ký tự bình thường.",
+    "source": "S1",
+    "locator": "Sec. 3 intro, lines 70-74",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F6",
+    "claim": "Dấu = dùng để gán giá trị cho biến; dùng một biến chưa được gán sẽ gây lỗi.",
+    "source": "S1",
+    "locator": "Sec. 3.1.1, lines 132-140",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F7",
+    "claim": "Số nguyên có kiểu int, số có phần thập phân có kiểu float; phép chia / luôn trả về float, còn phép chia lấy phần nguyên dùng //.",
+    "source": "S1",
+    "locator": "Sec. 3.1.1, lines 106-112",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F8",
+    "claim": "Chuỗi (str) nối được bằng toán tử + và đánh chỉ số được, ký tự đầu tiên có chỉ số `0`; chuỗi không sửa được (immutable).",
+    "source": "S1",
+    "locator": "Sec. 3.1.2, lines 249, 288, 370",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F9",
+    "claim": "List viết bằng các phần tử cách nhau bởi dấu phẩy trong ngoặc vuông, có thể chứa kiểu khác nhau nhưng thường cùng một kiểu; khác với chuỗi, list sửa được (mutable) và append() thêm phần tử vào cuối.",
+    "source": "S1",
+    "locator": "Sec. 3.1.3, lines 420-457",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F10",
+    "claim": "Thụt lề là cách Python gom các câu lệnh thành khối; mọi dòng trong cùng một khối phải thụt lề bằng nhau.",
+    "source": "S1",
+    "locator": "Sec. 3.2, lines 571-578",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F11",
+    "claim": "Câu lệnh if có thể kèm nhiều nhánh elif và một nhánh else tùy chọn để chọn đường đi theo điều kiện.",
+    "source": "S2",
+    "locator": "Sec. 4.1",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F12",
+    "claim": "Vòng for của Python duyệt qua từng phần tử của một dãy (list hoặc chuỗi) theo đúng thứ tự xuất hiện.",
+    "source": "S2",
+    "locator": "Sec. 4.2, lines 95-100",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F13",
+    "claim": "range() sinh ra dãy số cộng; điểm kết thúc không bao giờ nằm trong dãy, ví dụ `range(10)` cho các số từ `0` đến `9`.",
+    "source": "S2",
+    "locator": "Sec. 4.3, lines 132-143",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F14",
+    "claim": "Từ khóa def mở đầu định nghĩa hàm, theo sau là tên hàm và danh sách tham số trong ngoặc; thân hàm bắt đầu ở dòng sau và phải thụt lề; nên viết docstring mô tả hàm.",
+    "source": "S2",
+    "locator": "Sec. 4.8, lines 513-523",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F15",
+    "claim": "Dictionary (dict) là tập các cặp khóa: giá trị với khóa không trùng nhau; cặp ngoặc nhọn rỗng {} tạo dict rỗng.",
+    "source": "S3",
+    "locator": "Sec. 5.5, lines 551-555",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F16",
+    "claim": "Mọi phần tử của một mảng NumPy cùng một kiểu dữ liệu và mảng phải có dạng chữ nhật; nhờ vậy mảng nhanh hơn và tiết kiệm bộ nhớ hơn các cấu trúc ít ràng buộc.",
+    "source": "S4",
+    "locator": "Sec. What is an array?, lines 100-113",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F17",
+    "claim": "Broadcasting cho phép tính toán giữa một mảng và một số, hoặc giữa hai mảng khác kích thước, mà không cần viết vòng lặp.",
+    "source": "S4",
+    "locator": "Sec. Broadcasting",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F18",
+    "claim": "DataFrame là cấu trúc dữ liệu hai chiều của pandas, giống một bảng có hàng và cột; read_csv() đọc file CSV thành DataFrame.",
+    "source": "S5",
+    "locator": "Sec. Basic data structures; Sec. Importing and exporting data",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F19",
+    "claim": "Group by trong pandas gồm ba bước: tách dữ liệu thành nhóm theo tiêu chí, áp dụng một hàm cho từng nhóm, rồi gộp kết quả lại.",
+    "source": "S5",
+    "locator": "Sec. Grouping",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F20",
+    "claim": "pandas phát hiện giá trị thiếu bằng isna() hoặc notna(), bỏ hàng hoặc cột thiếu bằng dropna(), và điền giá trị thay thế bằng fillna().",
+    "source": "S6",
+    "locator": "Sec. Values considered missing; Sec. Dropping missing data; Sec. Filling missing data",
+    "label": "course",
+    "modules": [
+      "M3",
+      "M7"
+    ]
+  },
+  {
+    "id": "F21",
+    "claim": "Matplotlib vẽ trên Figure, mỗi Figure chứa một hay nhiều Axes là vùng có hệ tọa độ; cách đơn giản nhất để tạo Figure có Axes là pyplot.subplots.",
+    "source": "S7",
+    "locator": "Sec. A simple example, lines 24-28",
+    "label": "course",
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "id": "F22",
+    "claim": "Độ lệch chuẩn đo mức độ phân tán của giá trị quanh trung bình: thấp thì các giá trị sát trung bình, cao thì trải rộng.",
+    "source": "S17",
+    "locator": "Sec. lead, para. 1",
+    "label": "extension",
+    "modules": [
+      "M5",
+      "M7"
+    ]
+  },
+  {
+    "id": "F23",
+    "claim": "Độ lệch chuẩn là căn bậc hai của phương sai (trung bình bình phương độ lệch so với trung bình) và có cùng đơn vị với dữ liệu.",
+    "source": "S17",
+    "locator": "Sec. lead, para. 2",
+    "label": "extension",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F24",
+    "claim": "Mức tin cậy của một khoảng tin cậy không có nghĩa là xác suất tham số thật nằm trong một khoảng cụ thể tính từ mẫu; nó nói về tỉ lệ các khoảng chứa tham số khi lặp lại việc lấy mẫu.",
+    "source": "S18",
+    "locator": "Sec. lead, para. 2",
+    "label": "extension",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F25",
+    "claim": "p-value là xác suất thu được kết quả ít nhất cũng cực đoan như kết quả đã quan sát, với giả định giả thuyết không là đúng.",
+    "source": "S19",
+    "locator": "Sec. lead, para. 1",
+    "label": "extension",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F26",
+    "claim": "p-value không đo xác suất giả thuyết đang xét là đúng và không đo độ lớn hay tầm quan trọng của hiệu ứng.",
+    "source": "S19",
+    "locator": "Sec. lead, para. 2",
+    "label": "extension",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F27",
+    "claim": "Trong SQL, mệnh đề WHERE được tính cho từng hàng; chỉ hàng cho kết quả đúng mới được giữ, hàng cho kết quả sai hoặc NULL bị loại.",
+    "source": "S8",
+    "locator": "Sec. 2.3 WHERE clause filtering",
+    "label": "course",
+    "modules": [
+      "M6"
+    ]
+  },
+  {
+    "id": "F28",
+    "claim": "Trong scikit-learn, các mô hình gọi là estimator và được huấn luyện trên dữ liệu bằng phương thức fit.",
+    "source": "S9",
+    "locator": "Sec. Fitting and predicting: estimator basics",
+    "label": "course",
+    "modules": [
+      "M8"
+    ]
+  },
+  {
+    "id": "F29",
+    "claim": "Học tham số và kiểm tra trên cùng một dữ liệu là sai phương pháp: mô hình chỉ nhớ lại nhãn sẽ đạt điểm tuyệt đối nhưng vô dụng trên dữ liệu mới (overfitting); vì vậy cần giữ riêng một phần dữ liệu làm tập test.",
+    "source": "S10",
+    "locator": "Sec. 3.1 intro, para. 1",
+    "label": "course",
+    "modules": [
+      "M8",
+      "M9"
+    ]
+  },
+  {
+    "id": "F30",
+    "claim": "Trong k-fold cross-validation, tập train được chia thành k phần; mỗi lượt huấn luyện trên k-1 phần và đánh giá trên phần còn lại, kết quả báo cáo là trung bình các lượt; vẫn nên giữ một tập test cho đánh giá cuối.",
+    "source": "S10",
+    "locator": "Sec. 3.1 intro, para. 4-5",
+    "label": "course",
+    "modules": [
+      "M9"
+    ]
+  },
+  {
+    "id": "F31",
+    "claim": "Precision là khả năng mô hình không gán nhãn dương cho mẫu âm; recall là khả năng mô hình tìm ra đủ các mẫu dương.",
+    "source": "S12",
+    "locator": "Sec. 3.4.4.9 Precision, recall and F-measures",
+    "label": "course",
+    "modules": [
+      "M9"
+    ]
+  },
+  {
+    "id": "F32",
+    "claim": "Rò rỉ dữ liệu xảy ra khi thông tin không có lúc dự đoán lại được dùng khi xây mô hình, khiến đánh giá quá lạc quan; quy tắc chung là không bao giờ gọi fit trên dữ liệu test.",
+    "source": "S11",
+    "locator": "Sec. 12.2 Data leakage",
+    "label": "course",
+    "modules": [
+      "M10"
+    ]
+  },
+  {
+    "id": "F33",
+    "claim": "Một pipeline thường gồm bước tiền xử lý biến đổi hoặc điền dữ liệu, rồi một mô hình dự đoán cuối cùng.",
+    "source": "S9",
+    "locator": "Sec. Transformers and pre-processors",
+    "label": "course",
+    "modules": [
+      "M10"
+    ]
+  },
+  {
+    "id": "F34",
+    "claim": "Overfitting là khi mô hình khớp quá sát dữ liệu hiện có nên dự đoán kém trên dữ liệu mới; underfitting là khi mô hình không nắm được cấu trúc của dữ liệu, ví dụ dùng mô hình tuyến tính cho dữ liệu phi tuyến.",
+    "source": "S20",
+    "locator": "Sec. lead, para. 1-2",
+    "label": "extension",
+    "modules": [
+      "M9",
+      "M10"
+    ]
+  },
+  {
+    "id": "F35",
+    "claim": "K-means chia mẫu thành các nhóm bằng cách cực tiểu inertia (tổng bình phương khoảng cách trong cụm) và cần biết trước số cụm.",
+    "source": "S13",
+    "locator": "Sec. 2.3.2 K-means, para. 1",
+    "label": "course",
+    "modules": [
+      "M11"
+    ]
+  },
+  {
+    "id": "F36",
+    "claim": "List của Python chứa được nhiều kiểu khác nhau và nhanh khi thao tác với vài phần tử; NumPy phát huy khi có lượng lớn dữ liệu cùng kiểu cần xử lý.",
+    "source": "S4",
+    "locator": "Sec. Why use NumPy?",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F37",
+    "claim": "Một mảng NumPy có ndim (số chiều), shape (tuple số phần tử theo từng chiều), size (tổng số phần tử, bằng tích các số trong shape) và dtype (kiểu dữ liệu).",
+    "source": "S4",
+    "locator": "Sec. Array attributes",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F38",
+    "claim": "Mảng NumPy đánh chỉ số và cắt lát giống list Python, ví dụ data[1] và data[0:2].",
+    "source": "S4",
+    "locator": "Sec. Indexing and slicing, para. 1",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F39",
+    "claim": "Có thể lọc mảng bằng điều kiện: a[a < 5] lấy các phần tử thỏa điều kiện; nhiều điều kiện ghép bằng & và |.",
+    "source": "S4",
+    "locator": "Sec. Indexing and slicing, lines 542-580",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F40",
+    "claim": "Các hàm tổng hợp như sum, min, max, mean, std mặc định tính trên cả mảng; truyền axis để tính theo chiều, ví dụ `axis=0` cho mỗi cột một giá trị.",
+    "source": "S4",
+    "locator": "Sec. More useful array operations",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F41",
+    "claim": "Phép + giữa hai mảng NumPy cùng kích thước cộng từng cặp phần tử; np.zeros và np.ones tạo mảng toàn số không hoặc toàn số một.",
+    "source": "S4",
+    "locator": "Sec. Basic array operations; Sec. How to create a basic array",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F42",
+    "claim": "pandas có hai cấu trúc chính: Series là mảng một chiều có nhãn, DataFrame là bảng hai chiều có hàng và cột.",
+    "source": "S5",
+    "locator": "Sec. Basic data structures in pandas",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F43",
+    "claim": "head() và tail() xem các hàng đầu và cuối của DataFrame; sort_values() sắp xếp theo giá trị.",
+    "source": "S5",
+    "locator": "Sec. Viewing data",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F44",
+    "claim": "Với DataFrame, df[\"tên cột\"] chọn một cột và trả về Series; loc chọn theo nhãn, iloc chọn theo vị trí.",
+    "source": "S5",
+    "locator": "Sec. Selection: Getitem, Selection by label, Selection by position",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F45",
+    "claim": "Lọc hàng bằng điều kiện trên một cột, ví dụ df[df[\"A\"] > 0] giữ các hàng có cột A dương.",
+    "source": "S5",
+    "locator": "Sec. Boolean indexing",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F46",
+    "claim": "Các phép thống kê của pandas như mean() mặc định bỏ qua giá trị thiếu.",
+    "source": "S5",
+    "locator": "Sec. Operations: Stats",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F47",
+    "claim": "Tham số how của merge quyết định khóa nào có trong kết quả: left giữ khóa của bảng trái, right của bảng phải, outer lấy hợp, inner lấy giao khóa của hai bảng; khóa thiếu ở một bên cho giá trị NA.",
+    "source": "S21",
+    "locator": "Sec. Merge types, lines 440-480",
+    "label": "course",
+    "modules": [
+      "M3",
+      "M6"
+    ]
+  }
+]

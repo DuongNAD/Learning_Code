@@ -1,0 +1,349 @@
+{
+  "title": "NumPy 1: mảng và broadcasting",
+  "subtitle": "Bài 3 · Module 2",
+  "lang": "vi",
+  "scene": "circuit",
+  "slides": [
+    {
+      "type": "title",
+      "title": "NumPy:\n++cả mảng một lần++",
+      "subtitle": "Tính trên hàng nghìn con số mà không cần viết vòng for.",
+      "icon": "ph:grid-four-duotone",
+      "notes": "NumPy là nền của pandas và scikit-learn. Mọi code trong bài nằm ở code/m2_examples.py. Trong Colab, NumPy có sẵn: chỉ cần import numpy as np."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại bài 2",
+      "cards": [
+        {
+          "front": "Lấy theo vị trí hay theo khóa: list hay dict?",
+          "back": "List theo vị trí, dict theo khóa"
+        },
+        {
+          "front": "list(range(1, 5))?",
+          "back": "[1, 2, 3, 4]"
+        },
+        {
+          "front": "Mẫu cộng dồn trong vòng for?",
+          "back": "Tạo biến bằng 0, cộng vào trong mỗi vòng"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "kicker": "Vì sao cần NumPy",
+      "text": "Khi dữ liệu ==nhiều và cùng kiểu==, NumPy tính ++cả mảng một lần++.",
+      "source": "Khóa học · NumPy: absolute basics, Why use NumPy?",
+      "notes": "List của Python chứa được đủ loại giá trị và nhanh khi làm với vài phần tử. NumPy phát huy khi có rất nhiều phần tử cùng kiểu cần xử lý, đúng tình huống của dữ liệu phân tích."
+    },
+    {
+      "type": "analogy",
+      "title": "Mảng NumPy giống một khay trứng",
+      "known": {
+        "label": "Khay trứng",
+        "icon": "ph:egg-duotone"
+      },
+      "concept": {
+        "label": "Mảng NumPy",
+        "icon": "ph:grid-four-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Mọi ô chỉ đựng trứng",
+          "concept": "Mọi phần tử cùng một kiểu (dtype)"
+        },
+        {
+          "known": "Các ô xếp hàng thẳng, hàng nào cũng đủ ô",
+          "concept": "Mảng hình chữ nhật: hàng nào cũng đủ cột"
+        },
+        {
+          "known": "Bưng cả khay đi một lần",
+          "concept": "Một phép tính áp cho cả mảng"
+        }
+      ],
+      "limit": "List thì giống một cái túi: bỏ gì vào cũng được, nhưng phải lấy ra từng món. Khay trứng chỉ có hai chiều, còn mảng NumPy có thể có nhiều chiều hơn.",
+      "source": "Khóa học · NumPy: absolute basics, What is an array?"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Tạo mảng",
+      "title": "Từ list sang mảng",
+      "file": "../code/m2_examples.py",
+      "lines": "4-11",
+      "filename": "m2_examples.py",
+      "steps": [
+        {
+          "lines": "2-3",
+          "text": "**np.array(list)** biến một list thành mảng một chiều."
+        },
+        {
+          "lines": "5-8",
+          "text": "List của các list (mỗi hàng cùng số cột) thành mảng **hai chiều**: 3 học sinh, mỗi em 4 môn."
+        }
+      ],
+      "source": "Khóa học · NumPy: absolute basics, What is an array?",
+      "notes": "Quy ước chung: import numpy as np. Mảng hai chiều phải hình chữ nhật: nếu một hàng thiếu phần tử, NumPy không tạo được mảng số bình thường."
+    },
+    {
+      "type": "table",
+      "title": "Bốn thuộc tính của một mảng",
+      "headers": [
+        "Thuộc tính",
+        "Ý nghĩa",
+        "bang cho ra"
+      ],
+      "rows": [
+        [
+          "ndim",
+          "Số chiều",
+          "2"
+        ],
+        [
+          "shape",
+          "Số phần tử theo từng chiều",
+          "(3, 4)"
+        ],
+        [
+          "size",
+          "Tổng số phần tử = tích các số trong shape",
+          "12"
+        ],
+        [
+          "dtype",
+          "Kiểu của mọi phần tử",
+          "float64"
+        ]
+      ],
+      "source": "Khóa học · NumPy: absolute basics, Array attributes · kết quả chạy thật m2_examples.py dòng 30",
+      "notes": "shape là thuộc tính bạn sẽ xem nhiều nhất. Đọc (3, 4) là: 3 hàng, 4 cột. Sang pandas, df.shape cũng đọc y như vậy."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Dấu + với list và với mảng",
+      "question": "Hai dòng này in ra gì?",
+      "file": "../code/m2_examples.py",
+      "lines": "28-29",
+      "filename": "m2_examples.py",
+      "command": "python m2_examples.py",
+      "output": "[1, 2, 3, 4]\n[4 6]",
+      "explain": "Với **list**, + là **nối**. Với **mảng**, + **cộng từng cặp** phần tử: 1 + 3 và 2 + 4. Muốn nối hai mảng thì dùng np.concatenate.",
+      "hints": [
+        "Nhớ lại: 'data' + 'science' ở bài 1 làm gì?"
+      ],
+      "source": "Khóa học · NumPy: Basic array operations · kết quả chạy thật (2 dòng đầu của output)"
+    },
+    {
+      "type": "section",
+      "title": "Chọn và lọc",
+      "subtitle": "Chỉ số, cắt lát, điều kiện, axis",
+      "icon": "ph:funnel-duotone"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Chỉ số và cắt lát",
+      "question": "Với diem = [7.5, 9.0, 4.0, 6.5, 8.0], dòng này in ra gì?",
+      "file": "../code/m2_examples.py",
+      "lines": "31",
+      "filename": "m2_examples.py",
+      "command": "python m2_examples.py",
+      "output": "7.5 [9. 4.]",
+      "explain": "Giống list: diem[0] là phần tử đầu. diem[1:3] lấy vị trí 1 và 2, **dừng trước 3**, giống range. NumPy in 9.0 gọn thành `9.`",
+      "hints": [
+        "Cắt lát a:b dừng ở đâu, giống hàm nào bạn đã học?"
+      ],
+      "source": "Khóa học · NumPy: Indexing and slicing · kết quả chạy thật (dòng 4 của output)"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Lọc bằng điều kiện",
+      "question": "diem[diem >= 8] in ra gì?",
+      "file": "../code/m2_examples.py",
+      "lines": "32",
+      "filename": "m2_examples.py",
+      "command": "python m2_examples.py",
+      "output": "[9. 8.]",
+      "explain": "**diem >= 8** tạo một mảng True/False cho từng phần tử. Đưa mảng đó vào ngoặc vuông thì chỉ giữ các phần tử True. Ghép nhiều điều kiện bằng **&** (và) và **|** (hoặc).",
+      "hints": [
+        "Thử chạy riêng diem >= 8 xem nó là gì."
+      ],
+      "source": "Khóa học · NumPy: Indexing and slicing (lọc theo điều kiện) · kết quả chạy thật",
+      "notes": "Khi ghép hai điều kiện, nhớ đặt mỗi điều kiện trong ngoặc: diem[(diem >= 5) & (diem < 8)]."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "axis: tính theo cột hay theo hàng?",
+      "question": "bang có shape (3, 4): 3 học sinh, 4 môn. Mỗi dòng in ra bao nhiêu con số, và ý nghĩa là gì?",
+      "file": "../code/m2_examples.py",
+      "lines": "34-35",
+      "filename": "m2_examples.py",
+      "command": "python m2_examples.py",
+      "output": "[7.16666667 8.         7.16666667 8.        ]\n[7.625 6.75  8.375]",
+      "explain": "**axis=0** gộp dọc theo hàng, còn lại mỗi **cột** một số: điểm trung bình của 4 môn. **axis=1** gộp ngang theo cột, còn lại mỗi **hàng** một số: điểm trung bình của 3 học sinh.",
+      "hints": [
+        "axis là chiều bị gộp lại và biến mất."
+      ],
+      "source": "Khóa học · NumPy: More useful array operations · kết quả chạy thật (dòng 7-8 của output)",
+      "notes": "Mẹo nhớ: axis là chiều bị ép dẹp. shape (3, 4) gộp theo axis=0 thì chiều 3 biến mất, còn 4 số; gộp theo axis=1 thì chiều 4 biến mất, còn 3 số. Không truyền axis thì tính trên cả mảng, ra một số."
+    },
+    {
+      "type": "section",
+      "title": "Thay vòng for",
+      "subtitle": "Vectorization và broadcasting",
+      "icon": "ph:lightning-duotone"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Cùng một việc, hai cách",
+      "title": "Vòng for và một dòng NumPy",
+      "file": "../code/m2_examples.py",
+      "lines": "14-24",
+      "filename": "m2_examples.py",
+      "steps": [
+        {
+          "lines": "1-6",
+          "text": "Cách của bài 2: tạo list rỗng, lặp từng phần tử, cộng rồi append."
+        },
+        {
+          "lines": "9-11",
+          "text": "Cách NumPy: **mang + them** cộng số đó vào **mọi** phần tử, không cần vòng lặp."
+        }
+      ],
+      "source": "Khóa học · NumPy: Broadcasting",
+      "notes": "Viết phép tính cho cả mảng thay vì từng phần tử gọi là vectorization. Code ngắn hơn, ít lỗi hơn và với mảng lớn thì nhanh hơn nhiều; bài 4 sẽ đo thử."
+    },
+    {
+      "type": "trace",
+      "id": "trace-vong-for",
+      "eyebrow": "Dò code",
+      "title": "Vòng for làm từng phần tử một",
+      "player": "/Volumes/KINGSTON/02_Learning_Knowledge/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/code/mira/m2-examples-cong-diem-vong-for-7-5-9-0-4-0-6-5-8-0-0-5/index.html",
+      "caption": "Chạy thật cong_diem_vong_for từng dòng, 3 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Đếm xem vòng for phải chạy bao nhiêu lượt cho 5 phần tử. Với một triệu phần tử, nó chạy một triệu lượt; NumPy làm một phép tính trên cả khối."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Broadcasting: mảng cộng một số",
+      "question": "cong_diem_numpy(diem, 0.5) in ra gì?",
+      "file": "../code/m2_examples.py",
+      "lines": "36",
+      "filename": "m2_examples.py",
+      "command": "python m2_examples.py",
+      "output": "[8.  9.5 4.5 7.  8.5]",
+      "explain": "Số 0.5 được **broadcast** (lan ra) cho mọi phần tử. Kết quả giống hệt phiên bản vòng for vừa dò, nhưng là mảng thay vì list.",
+      "source": "Khóa học · NumPy: Broadcasting · kết quả chạy thật (dòng cuối của output)"
+    },
+    {
+      "type": "palace",
+      "id": "np",
+      "title": "NumPy:\nmột vòng quanh nhà",
+      "subtitle": "Sáu thao tác, sáu chỗ quen thuộc",
+      "stations": [
+        {
+          "place": "Cửa chính",
+          "item": "np.array: tạo mảng",
+          "hook": "Khay trứng đặt ngay trước cửa, mọi ô đều có trứng.",
+          "icon": "ph:egg-duotone"
+        },
+        {
+          "place": "Phòng khách",
+          "item": "shape: số hàng, số cột",
+          "hook": "Đếm ghế sofa: 3 hàng, mỗi hàng 4 chỗ.",
+          "icon": "ph:armchair-duotone"
+        },
+        {
+          "place": "Kệ sách",
+          "item": "Chỉ số và cắt lát",
+          "hook": "Rút cuốn số 1 và 2, dừng trước cuốn số 3.",
+          "icon": "ph:books-duotone"
+        },
+        {
+          "place": "Chậu cây",
+          "item": "Lọc bằng điều kiện",
+          "hook": "Cái rây chỉ giữ lại những chiếc lá to hơn 8.",
+          "icon": "ph:funnel-duotone"
+        },
+        {
+          "place": "Bàn ăn",
+          "item": "axis: gộp theo cột hay hàng",
+          "hook": "Ép dẹp khay bánh theo chiều dọc thì mỗi cột còn một miếng.",
+          "icon": "ph:arrows-in-line-vertical-duotone"
+        },
+        {
+          "place": "Vòi hoa sen",
+          "item": "Broadcasting",
+          "hook": "Một vòi nước tưới ướt cùng lúc cả khay trứng.",
+          "icon": "ph:shower-duotone"
+        }
+      ],
+      "source": "Khóa học · NumPy: absolute basics"
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Mảng NumPy",
+        "import numpy as np  ·  a = np.array([...])",
+        {
+          "term": "shape",
+          "def": "(hàng, cột); size = tích các số trong shape"
+        },
+        "a[i], a[i:j] giống list; a[a > 5] lọc theo điều kiện",
+        "a.mean(axis=0): mỗi cột một số · axis=1: mỗi hàng một số",
+        "! Mảng + mảng: cộng từng cặp (list + list: nối)",
+        "! Mảng + số: broadcasting, không cần vòng for"
+      ],
+      "source": "Khóa học · NumPy: absolute basics"
+    },
+    {
+      "type": "quiz",
+      "question": "`np.array([1, 2]) + np.array([3, 4])` cho ra gì?",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[4 6]",
+        "10",
+        "Báo lỗi vì không cộng được mảng"
+      ],
+      "answer": 1,
+      "explanation": "Với mảng, + cộng từng cặp phần tử. [1, 2, 3, 4] là kết quả của list + list, dễ nhầm nếu nghĩ mảng giống hệt list.",
+      "source": "Khóa học · NumPy: Basic array operations"
+    },
+    {
+      "type": "quiz",
+      "question": "`bang` có shape (3, 4). `bang.mean(axis=0)` cho ra bao nhiêu con số?",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "axis=0 ép dẹp chiều thứ nhất (3 hàng), còn lại mỗi cột một số: 4 số. Chọn 3 là nhầm chiều; chọn 1 là quên rằng đã truyền axis.",
+      "source": "Khóa học · NumPy: More useful array operations"
+    },
+    {
+      "type": "palace",
+      "from": "np",
+      "mode": "recall",
+      "title": "Đi lại vòng quanh nhà",
+      "subtitle": "Mỗi chỗ dừng: nói ra thao tác NumPy trước khi lật"
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Mảng NumPy: cùng kiểu, hình chữ nhật, tính cả khối",
+        "ndim, shape, size, dtype mô tả một mảng",
+        "Chỉ số và cắt lát giống list; lọc bằng a[điều kiện]",
+        "axis=0 cho mỗi cột một số, axis=1 cho mỗi hàng một số",
+        "Mảng + mảng cộng từng cặp; mảng + số là broadcasting"
+      ],
+      "notes": "Bài 4: áp dụng trên một tháng nhiệt độ, không một vòng for nào."
+    }
+  ]
+}

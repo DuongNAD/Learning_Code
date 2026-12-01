@@ -1,0 +1,58 @@
+{
+  "subject": "Data Science từ số 0 đến Data Scientist",
+  "slug": "data-science-zero-to-hero",
+  "goal": "Người chưa biết lập trình hay thống kê, sau khóa học, tự làm được trọn vẹn một dự án data science: lấy và làm sạch dữ liệu bằng Python, pandas và SQL, mô tả và trực quan hóa, kiểm định giả thuyết đơn giản, xây và đánh giá mô hình machine learning bằng scikit-learn, rồi trình bày kết luận rõ ràng.",
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Viết được chương trình Python cơ bản (biến, kiểu dữ liệu, list, dict, if, for, hàm) trong Jupyter hoặc Colab.",
+      "check": "Tự giải 5 bài tập Python của Module 1 và qua toàn bộ test kèm theo mà không xem lời giải."
+    },
+    {
+      "id": "O2",
+      "text": "Đọc, làm sạch, lọc, gộp và tổng hợp dữ liệu bảng bằng NumPy, pandas và SQL.",
+      "check": "Trả lời đúng 8/10 câu hỏi phân tích trên một bộ dữ liệu thật bằng pandas, và viết lại 5 câu trong số đó bằng SQL cho cùng kết quả."
+    },
+    {
+      "id": "O3",
+      "text": "Chọn đúng loại biểu đồ và tóm tắt dữ liệu bằng thống kê mô tả, đọc được khoảng tin cậy và p-value.",
+      "check": "Báo cáo EDA một trang gồm ít nhất 4 biểu đồ có chú thích đúng và một kiểm định giả thuyết được diễn giải đúng."
+    },
+    {
+      "id": "O4",
+      "text": "Xây, đánh giá và cải thiện mô hình hồi quy và phân loại bằng scikit-learn mà không rò rỉ dữ liệu.",
+      "check": "Notebook dùng Pipeline và cross-validation, báo cáo chỉ số phù hợp với bài toán, và giải thích được mô hình có overfit hay không."
+    },
+    {
+      "id": "O5",
+      "text": "Hoàn thành một dự án data science đầu-cuối và trình bày kết luận cho người không chuyên.",
+      "check": "Dự án cuối khóa có notebook chạy lại được từ đầu, README nêu câu hỏi, dữ liệu, phương pháp, kết quả và giới hạn."
+    }
+  ],
+  "start": "2026-12-21",
+  "hoursPerWeek": 4,
+  "sourcesOfTruth": [
+    "Python Tutorial (docs.python.org)",
+    "NumPy: the absolute basics for beginners (numpy.org)",
+    "10 minutes to pandas (pandas.pydata.org)",
+    "scikit-learn User Guide",
+    "OpenIntro Statistics (CC BY-SA)"
+  ],
+  "scope": {
+    "in": [
+      "Python cơ bản cho người mới",
+      "NumPy, pandas, trực quan hóa",
+      "Thống kê mô tả và suy luận cơ bản",
+      "SQL truy vấn",
+      "EDA và làm sạch dữ liệu",
+      "Machine learning có giám sát và không giám sát cơ bản với scikit-learn",
+      "Dự án cuối khóa"
+    ],
+    "out": [
+      "Deep learning",
+      "Big data (Spark)",
+      "Triển khai mô hình lên production"
+    ]
+  },
+  "roadmapPath": "ROADMAP.md"
+}

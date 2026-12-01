@@ -1,0 +1,386 @@
+{
+  "title": "pandas 1: DataFrame",
+  "subtitle": "Bài 5 · Module 3",
+  "lang": "vi",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "pandas:\n++bảng tính biết code++",
+      "subtitle": "Đọc, xem, chọn, lọc và xử lý ô trống trong một bảng dữ liệu thật.",
+      "icon": "ph:table-duotone",
+      "notes": "Dữ liệu trong bài là bảng bán hàng nhỏ do khóa tự soạn (mô phỏng): code/data/don_hang.csv và code/data/khach_hang.csv, đơn giá tính bằng nghìn đồng. Code chạy được nằm trong code/m3_examples.py. Output trong slide chạy bằng pandas 2.3; bản pandas khác có thể in kiểu cột chữ là str thay vì object."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại NumPy",
+      "cards": [
+        {
+          "front": "a[a >= 8] làm gì?",
+          "back": "Giữ các phần tử từ 8 trở lên"
+        },
+        {
+          "front": "shape (3, 4) đọc thế nào?",
+          "back": "3 hàng, 4 cột"
+        },
+        {
+          "front": "Mảng + một số gọi là gì?",
+          "back": "Broadcasting"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "kicker": "Hai cấu trúc của pandas",
+      "text": "**DataFrame** là một ==bảng== có hàng và cột; mỗi cột là một ++Series++.",
+      "source": "Khóa học · 10 minutes to pandas, Basic data structures",
+      "notes": "Series là mảng một chiều có nhãn, giống một cột. DataFrame là bảng hai chiều, giống cả trang tính. Quy ước chung: import pandas as pd."
+    },
+    {
+      "type": "analogy",
+      "title": "DataFrame giống một trang Excel",
+      "known": {
+        "label": "Trang tính Excel",
+        "icon": "ph:microsoft-excel-logo-duotone"
+      },
+      "concept": {
+        "label": "DataFrame",
+        "icon": "ph:table-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Dòng tiêu đề ở trên cùng",
+          "concept": "Tên cột: ma_don, so_luong..."
+        },
+        {
+          "known": "Số thứ tự dòng bên trái",
+          "concept": "Index: 0, 1, 2..."
+        },
+        {
+          "known": "Một cột dữ liệu",
+          "concept": "Một Series"
+        },
+        {
+          "known": "Ô trống",
+          "concept": "Giá trị thiếu NaN"
+        }
+      ],
+      "limit": "Excel cho sửa từng ô bằng tay; pandas làm mọi việc bằng code, nên chạy lại được y hệt trên dữ liệu mới. Và mỗi cột trong pandas có một kiểu duy nhất.",
+      "source": "Khóa học · 10 minutes to pandas, Basic data structures"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đọc dữ liệu",
+      "title": "read_csv: từ file sang DataFrame",
+      "file": "../code/m3_examples.py",
+      "lines": "6-12",
+      "filename": "m3_examples.py",
+      "steps": [
+        {
+          "lines": "6,8,10",
+          "text": "Nhập thư viện. Path giúp tìm thư mục data nằm cạnh file code."
+        },
+        {
+          "lines": "11-12",
+          "text": "**pd.read_csv** đọc mỗi file CSV thành một DataFrame: df là đơn hàng, kh là khách hàng."
+        }
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Importing and exporting data",
+      "notes": "Trong Colab: tải thư mục data lên, rồi đọc bằng pd.read_csv(\"data/don_hang.csv\"). Dữ liệu này do khóa tự soạn để học, không phải số liệu bán hàng thật."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Xem nhanh một bảng",
+      "question": "File có 16 đơn hàng và 7 cột. df.shape và df.head(3) in ra gì?",
+      "file": "../code/m3_examples.py",
+      "lines": "15-19",
+      "filename": "m3_examples.py",
+      "command": "python m3_examples.py",
+      "output": "(16, 7)\n  ma_don        ngay ma_kh      san_pham        danh_muc  so_luong  don_gia\n0    D01  2026-01-03   K01        Bút bi  Văn phòng phẩm      10.0      5.0\n1    D02  2026-01-05   K02  Vở 200 trang  Văn phòng phẩm       5.0     18.0\n2    D03  2026-01-08   K03      Tai nghe         Điện tử       1.0    350.0",
+      "explain": "**shape** là (số hàng, số cột), đọc như NumPy. **head(3)** in 3 hàng đầu kèm index bên trái. Chú ý so_luong in ra 10.0 thay vì 10: cột có một ô trống nên pandas lưu cả cột dạng số thực.",
+      "hints": [
+        "shape giống thuộc tính nào của mảng NumPy?"
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Viewing data · kết quả chạy thật (phần đầu của output)"
+    },
+    {
+      "type": "table",
+      "title": "Kiểu của từng cột: df.dtypes",
+      "headers": [
+        "Cột",
+        "dtype",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "ma_don, ngay, ma_kh, san_pham, danh_muc",
+          "object",
+          "Chữ"
+        ],
+        [
+          "so_luong",
+          "float64",
+          "Số nguyên nhưng có ô trống"
+        ],
+        [
+          "don_gia",
+          "float64",
+          "Số nguyên nhưng có ô trống"
+        ]
+      ],
+      "source": "Khóa học · kết quả chạy thật m3_examples.py (pandas 2.3) · cột 'Vì sao': Mở rộng",
+      "notes": "NaN (giá trị thiếu của NumPy) là một số thực, nên cột số nguyên có ô trống bị lưu thành float64. Cột ngay đang là chữ; Module 7 sẽ đổi nó sang kiểu ngày tháng. Luôn xem dtypes ngay sau khi đọc dữ liệu."
+    },
+    {
+      "type": "section",
+      "title": "Chọn và lọc",
+      "subtitle": "Cột, hàng, điều kiện",
+      "icon": "ph:funnel-duotone"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Chọn một cột",
+      "question": "df[\"san_pham\"].head(3) trả về kiểu gì và in ra gì?",
+      "file": "../code/m3_examples.py",
+      "lines": "36",
+      "filename": "m3_examples.py",
+      "command": "python m3_examples.py",
+      "output": "0          Bút bi\n1    Vở 200 trang\n2        Tai nghe\nName: san_pham, dtype: object",
+      "explain": "Ngoặc vuông với **một tên cột** trả về một **Series**: một cột kèm index, có tên và dtype in ở cuối. Muốn lấy nhiều cột thì đưa vào một list: df[[\"ma_don\", \"so_luong\"]] cho ra DataFrame.",
+      "source": "Khóa học · 10 minutes to pandas, Selection: Getitem · kết quả chạy thật"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lọc hàng",
+      "title": "Điều kiện trên một cột",
+      "file": "../code/m3_examples.py",
+      "lines": "22-25",
+      "filename": "m3_examples.py",
+      "steps": [
+        {
+          "lines": "3",
+          "text": "So sánh cả cột với một số cho ra một Series True/False, giống NumPy."
+        },
+        {
+          "lines": "4",
+          "text": "Đưa Series đó vào ngoặc vuông: chỉ giữ các **hàng** True."
+        }
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Boolean indexing",
+      "notes": "Ghép điều kiện như NumPy: df[(df[\"so_luong\"] >= 5) & (df[\"danh_muc\"] == \"Thời trang\")]. Nhớ ngoặc quanh từng điều kiện."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Những đơn mua từ 8 cái",
+      "question": "Có bao nhiêu đơn có so_luong từ 8 trở lên, và index của chúng là gì?",
+      "file": "../code/m3_examples.py",
+      "lines": "37",
+      "filename": "m3_examples.py",
+      "command": "python m3_examples.py",
+      "output": "   ma_don  so_luong\n0     D01      10.0\n8     D09       8.0\n13    D14      20.0",
+      "explain": "Ba đơn thỏa điều kiện. **Index giữ nguyên** (0, 8, 13) chứ không đánh lại 0, 1, 2: nhờ vậy biết hàng này nằm ở đâu trong bảng gốc. Đơn D06 có so_luong trống nên không được giữ.",
+      "source": "Khóa học · 10 minutes to pandas, Boolean indexing · kết quả chạy thật"
+    },
+    {
+      "type": "compare",
+      "title": "loc và iloc: theo nhãn hay theo vị trí?",
+      "columns": [
+        {
+          "title": "loc",
+          "icon": "ph:tag-duotone",
+          "items": [
+            "Chọn theo **nhãn** index và tên cột",
+            "df.loc[8, \"so_luong\"]",
+            "Hàng có index là 8"
+          ]
+        },
+        {
+          "title": "iloc",
+          "icon": "ph:list-numbers-duotone",
+          "items": [
+            "Chọn theo **vị trí** số, đếm từ 0",
+            "df.iloc[1, 5]",
+            "Hàng thứ hai, cột thứ sáu"
+          ]
+        }
+      ],
+      "vs": true,
+      "source": "Khóa học · 10 minutes to pandas, Selection by label, Selection by position",
+      "notes": "Trên bảng vừa lọc (index 0, 8, 13), loc[8] lấy đơn D09 còn iloc[1] cũng lấy D09 vì nó đứng thứ hai. Hai cách chỉ trùng nhau khi index là 0, 1, 2, ... liên tục."
+    },
+    {
+      "type": "section",
+      "title": "Ô trống và thống kê",
+      "subtitle": "isna, dropna, fillna, mean",
+      "icon": "ph:selection-slash-duotone"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Đếm ô trống mỗi cột",
+      "question": "df.isna().sum() in ra gì?",
+      "file": "../code/m3_examples.py",
+      "lines": "38",
+      "filename": "m3_examples.py",
+      "command": "python m3_examples.py",
+      "output": "ma_don      0\nngay        0\nma_kh       0\nsan_pham    0\ndanh_muc    0\nso_luong    1\ndon_gia     1\ndtype: int64",
+      "explain": "**isna()** cho một bảng True/False cùng kích thước; **sum()** cộng theo từng cột, mỗi True tính là 1. Hai cột số mỗi cột có một ô trống.",
+      "source": "Khóa học · Working with missing data · kết quả chạy thật"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Trung bình khi có ô trống",
+      "question": "Cột so_luong có 16 ô, một ô trống, tổng các ô còn lại là 62. df[\"so_luong\"].mean() ra bao nhiêu?",
+      "file": "../code/m3_examples.py",
+      "lines": "39",
+      "filename": "m3_examples.py",
+      "command": "python m3_examples.py",
+      "output": "4.133333333333334",
+      "explain": "pandas **bỏ qua ô trống**: 62 / 15 = 4.1333..., không phải 62 / 16. Tiện, nhưng nhớ rằng con số này chỉ tính trên 15 đơn.",
+      "hints": [
+        "Ô trống có được tính vào mẫu số không?"
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Stats · kết quả chạy thật"
+    },
+    {
+      "type": "compare",
+      "title": "Bỏ hay điền ô trống?",
+      "columns": [
+        {
+          "title": "dropna()",
+          "icon": "ph:trash-duotone",
+          "items": [
+            "Bỏ hàng (hoặc cột) có ô trống",
+            "Nhanh, nhưng mất dữ liệu",
+            "Ổn khi ít ô trống và trống ngẫu nhiên"
+          ]
+        },
+        {
+          "title": "fillna()",
+          "icon": "ph:paint-bucket-duotone",
+          "items": [
+            "Điền giá trị thay thế",
+            "Giữ đủ hàng",
+            "Phải chọn giá trị có lý do: trung vị, 0, ..."
+          ]
+        }
+      ],
+      "vs": true,
+      "source": "Khóa học · Working with missing data, Dropping and Filling",
+      "notes": "Trước khi chọn, xem tỉ lệ thiếu và lý do thiếu. Ví dụ ô so_luong trống của đơn D06 không thể điền 0 vì đơn đã bán ít nhất một cái; điền trung vị hoặc bỏ hàng đều có cái giá, và cần ghi lại đã chọn gì."
+    },
+    {
+      "type": "palace",
+      "id": "pd",
+      "title": "pandas:\nmột vòng quanh nhà",
+      "subtitle": "Sáu thao tác với bảng dữ liệu",
+      "stations": [
+        {
+          "place": "Hộp thư trước cửa",
+          "item": "read_csv: đọc file",
+          "hook": "Bưu tá nhét vào hộp thư một cuộn bảng tính dài.",
+          "icon": "ph:envelope-duotone"
+        },
+        {
+          "place": "Phòng khách",
+          "item": "shape, head, dtypes",
+          "hook": "Trải bảng lên sàn, đếm hàng cột, đọc ba dòng đầu.",
+          "icon": "ph:eye-duotone"
+        },
+        {
+          "place": "Kệ sách",
+          "item": "df[\"cột\"]: lấy một Series",
+          "hook": "Rút ra nguyên một cột sách cùng màu gáy.",
+          "icon": "ph:books-duotone"
+        },
+        {
+          "place": "Bồn rửa",
+          "item": "Lọc hàng bằng điều kiện",
+          "hook": "Cái rổ giữ lại những đơn hàng to, nước cuốn đơn nhỏ đi.",
+          "icon": "ph:funnel-duotone"
+        },
+        {
+          "place": "Công tắc đèn",
+          "item": "isna: tìm ô trống",
+          "hook": "Bật đèn lên, ô trống nào cũng sáng đỏ.",
+          "icon": "ph:lightbulb-duotone"
+        },
+        {
+          "place": "Thùng sơn",
+          "item": "dropna bỏ, fillna điền",
+          "hook": "Hoặc xé bỏ dòng thủng, hoặc quét sơn lấp ô trống.",
+          "icon": "ph:paint-bucket-duotone"
+        }
+      ],
+      "source": "Khóa học · 10 minutes to pandas"
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# pandas cơ bản",
+        "import pandas as pd  ·  df = pd.read_csv(\"file.csv\")",
+        "df.shape · df.head() · df.dtypes: xem trước khi làm gì",
+        {
+          "term": "df[\"cột\"]",
+          "def": "một Series · df[[\"a\", \"b\"]]: một DataFrame"
+        },
+        "df[df[\"cột\"] >= x]: lọc hàng, index giữ nguyên",
+        "loc theo nhãn · iloc theo vị trí",
+        "! mean() bỏ qua ô trống",
+        "! Xem tỉ lệ và lý do thiếu trước khi dropna hay fillna"
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Working with missing data"
+    },
+    {
+      "type": "quiz",
+      "question": "Bảng có 30% hàng thiếu thu nhập, phần lớn là khách lớn tuổi. Cách nào hợp lý nhất?",
+      "options": [
+        "dropna(): cứ bỏ hết cho sạch",
+        "fillna(0): coi như thu nhập bằng 0",
+        "Xem lý do thiếu, rồi chọn cách điền có lý do và ghi lại",
+        "Bỏ cả cột thu nhập"
+      ],
+      "answer": 2,
+      "explanation": "Bỏ 30% hàng sẽ mất gần hết khách lớn tuổi và làm lệch kết quả. Điền 0 là bịa ra số liệu sai. dropna không phải cách đúng cho mọi trường hợp.",
+      "source": "Khóa học · ROADMAP.md M3, hiểu lầm về dropna"
+    },
+    {
+      "type": "quiz",
+      "question": "Cột có các giá trị 2, 4, NaN. `mean()` của pandas ra bao nhiêu?",
+      "options": [
+        "2.0, vì tính (2 + 4 + 0) / 3",
+        "3.0",
+        "NaN",
+        "Báo lỗi"
+      ],
+      "answer": 1,
+      "explanation": "pandas bỏ qua ô trống: (2 + 4) / 2 = 3.0. Coi NaN là 0 là hiểu lầm phổ biến.",
+      "source": "Khóa học · 10 minutes to pandas, Stats"
+    },
+    {
+      "type": "palace",
+      "from": "pd",
+      "mode": "recall",
+      "title": "Đi lại vòng quanh nhà",
+      "subtitle": "Mỗi chỗ dừng: nói ra thao tác pandas trước khi lật"
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "DataFrame là bảng, mỗi cột là một Series",
+        "read_csv đọc file; shape, head, dtypes để xem nhanh",
+        "df[\"cột\"] chọn cột; df[điều kiện] lọc hàng",
+        "loc theo nhãn, iloc theo vị trí",
+        "isna đếm ô trống; mean() bỏ qua ô trống",
+        "dropna hay fillna: chọn có lý do"
+      ],
+      "notes": "Bài 6: groupby và merge, để trả lời những câu hỏi thật như doanh thu theo danh mục hay theo thành phố."
+    }
+  ]
+}

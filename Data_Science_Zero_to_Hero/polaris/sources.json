@@ -1,0 +1,275 @@
+[
+  {
+    "id": "S1",
+    "kind": "web",
+    "title": "The Python Tutorial - An Informal Introduction to Python",
+    "url": "https://docs.python.org/3/tutorial/introduction.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức của Python: số, chuỗi, list cho người mới."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S1.md"
+  },
+  {
+    "id": "S2",
+    "kind": "web",
+    "title": "The Python Tutorial - More Control Flow Tools",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: if, for, range, hàm."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S2.md"
+  },
+  {
+    "id": "S3",
+    "kind": "web",
+    "title": "The Python Tutorial - Data Structures",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: list, dict, tuple, set."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S3.md"
+  },
+  {
+    "id": "S4",
+    "kind": "web",
+    "title": "NumPy: the absolute basics for beginners",
+    "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Hướng dẫn chính thức của NumPy cho người mới."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S4.md"
+  },
+  {
+    "id": "S5",
+    "kind": "web",
+    "title": "10 minutes to pandas",
+    "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Hướng dẫn nhập môn chính thức của pandas."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S5.md"
+  },
+  {
+    "id": "S6",
+    "kind": "web",
+    "title": "pandas User Guide - Working with missing data",
+    "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức về dữ liệu thiếu."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S6.md"
+  },
+  {
+    "id": "S7",
+    "kind": "web",
+    "title": "Matplotlib - Quick start guide",
+    "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Hướng dẫn chính thức của Matplotlib."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S7.md"
+  },
+  {
+    "id": "S8",
+    "kind": "web",
+    "title": "SQLite - SELECT",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức cú pháp SELECT của SQLite, chạy được ngay trong Python."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S8.md"
+  },
+  {
+    "id": "S9",
+    "kind": "web",
+    "title": "scikit-learn - Getting Started",
+    "url": "https://scikit-learn.org/stable/getting_started.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: fit, predict, pipeline, đánh giá."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S9.md"
+  },
+  {
+    "id": "S10",
+    "kind": "web",
+    "title": "scikit-learn - Cross-validation: evaluating estimator performance",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức về train/test và cross-validation."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S10.md"
+  },
+  {
+    "id": "S11",
+    "kind": "web",
+    "title": "scikit-learn - Common pitfalls and recommended practices",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức về rò rỉ dữ liệu và tiền xử lý không nhất quán."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S11.md"
+  },
+  {
+    "id": "S12",
+    "kind": "web",
+    "title": "scikit-learn - Metrics and scoring",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức về các chỉ số đánh giá mô hình."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S12.md"
+  },
+  {
+    "id": "S13",
+    "kind": "web",
+    "title": "scikit-learn - Clustering",
+    "url": "https://scikit-learn.org/stable/modules/clustering.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức về k-means và phân cụm."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S13.md"
+  },
+  {
+    "id": "S14",
+    "kind": "web",
+    "title": "Wikipedia: Data science",
+    "url": "https://en.wikipedia.org/wiki/Data_science",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Định nghĩa tổng quan và lịch sử, có trích dẫn."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S14.md"
+  },
+  {
+    "id": "S15",
+    "kind": "web",
+    "title": "Wikipedia: Cross-industry standard process for data mining (CRISP-DM)",
+    "url": "https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Mô tả quy trình 6 pha phổ biến của dự án dữ liệu."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S15.md"
+  },
+  {
+    "id": "S16",
+    "kind": "web",
+    "title": "Wikipedia: Project Jupyter",
+    "url": "https://en.wikipedia.org/wiki/Project_Jupyter",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Giới thiệu notebook, kernel và cell."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S16.md"
+  },
+  {
+    "id": "S17",
+    "kind": "web",
+    "title": "Wikipedia: Standard deviation",
+    "url": "https://en.wikipedia.org/wiki/Standard_deviation",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Định nghĩa chuẩn về độ lệch chuẩn."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S17.md"
+  },
+  {
+    "id": "S18",
+    "kind": "web",
+    "title": "Wikipedia: Confidence interval",
+    "url": "https://en.wikipedia.org/wiki/Confidence_interval",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Định nghĩa và cách hiểu sai phổ biến về khoảng tin cậy."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S18.md"
+  },
+  {
+    "id": "S19",
+    "kind": "web",
+    "title": "Wikipedia: p-value",
+    "url": "https://en.wikipedia.org/wiki/P-value",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Định nghĩa p-value và các hiểu lầm."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S19.md"
+  },
+  {
+    "id": "S20",
+    "kind": "web",
+    "title": "Wikipedia: Overfitting",
+    "url": "https://en.wikipedia.org/wiki/Overfitting",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Định nghĩa overfitting và underfitting."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S20.md"
+  },
+  {
+    "id": "S21",
+    "kind": "web",
+    "title": "pandas User Guide - Merge, join, concatenate and compare",
+    "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức về merge và các kiểu join inner, left, right, outer."
+    },
+    "accessed": "2026-11-30",
+    "capture": "captures/S21.md"
+  }
+]
