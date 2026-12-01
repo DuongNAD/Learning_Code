@@ -1,0 +1,207 @@
+{
+  "title": "NumPy 2: thực hành",
+  "subtitle": "Bài 4 · Module 2",
+  "lang": "vi",
+  "scene": "waves",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Một tháng nhiệt độ,\n++không một vòng for++",
+      "subtitle": "Năm bài NumPy có test chấm, và một thử thách đo tốc độ.",
+      "icon": "ph:thermometer-duotone",
+      "notes": "Bài tập nằm trong code/m2_exercises.py, test trong code/test_m2_exercises.py. Test kiểm cả kết quả lẫn việc hàm không dùng for hay while."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại bài 3",
+      "cards": [
+        {
+          "front": "a[a > 5] làm gì?",
+          "back": "Giữ các phần tử lớn hơn 5"
+        },
+        {
+          "front": "shape (3, 4), mean(axis=1) cho mấy số?",
+          "back": "3: mỗi hàng một số"
+        },
+        {
+          "front": "mảng + 0.5 gọi là gì?",
+          "back": "Broadcasting"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Cách làm mỗi bài",
+      "items": [
+        {
+          "title": "Đọc docstring",
+          "text": "Ví dụ >>> cho biết đầu vào và đầu ra"
+        },
+        {
+          "title": "Đoán trước",
+          "text": "Ghi ra giấy kết quả mong đợi"
+        },
+        {
+          "title": "Viết một dòng",
+          "text": "Phép tính trên cả mảng, không for"
+        },
+        {
+          "title": "Chạy test",
+          "text": "python -m pytest test_m2_exercises.py"
+        }
+      ],
+      "steps": true,
+      "notes": "Trong Colab: tải lên m2_exercises.py và test_m2_exercises.py, sửa code trong file, rồi chạy ô !python -m pytest test_m2_exercises.py. Test báo FAILED kèm lý do: đọc kỹ dòng assert bị sai trước khi sửa."
+    },
+    {
+      "type": "section",
+      "title": "Năm bài tập",
+      "subtitle": "Dễ đến khó, test là người chấm",
+      "icon": "ph:flask-duotone"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 1: độ C sang độ F",
+      "level": "easy",
+      "problem": "Viết thân hàm `c_sang_f` bằng **một** phép tính trên cả mảng.",
+      "code": {
+        "file": "../code/m2_exercises.py",
+        "lines": "9-17",
+        "filename": "m2_exercises.py"
+      },
+      "time": 300,
+      "hints": [
+        "Công thức đã có trong docstring.",
+        "Broadcasting: mảng nhân một số, rồi cộng một số."
+      ],
+      "answer": "Xong khi `test_bai1_c_sang_f` báo **PASSED**.",
+      "source": "Khóa học · code/m2_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 2: lọc ngày nóng",
+      "level": "easy",
+      "problem": "Viết thân hàm `ngay_nong`: trả về các nhiệt độ từ `nguong` trở lên.",
+      "code": {
+        "file": "../code/m2_exercises.py",
+        "lines": "20-27",
+        "filename": "m2_exercises.py"
+      },
+      "time": 300,
+      "hints": [
+        "Xem lại slide \"Lọc bằng điều kiện\" của bài 3.",
+        "Điều kiện là >=, không phải >."
+      ],
+      "answer": "Xong khi `test_bai2_ngay_nong` báo **PASSED**.",
+      "source": "Khóa học · code/m2_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 3: đếm ngày nóng",
+      "level": "medium",
+      "problem": "Viết `so_ngay_nong(mang_c, nguong=30)` trả về **số ngày** có nhiệt độ từ `nguong` trở lên, kiểu `int`.",
+      "time": 420,
+      "hints": [
+        "Có thể dùng lại kết quả bài 2 rồi lấy độ dài.",
+        "Hoặc: mảng True/False có .sum(), mỗi True tính là 1.",
+        "Test kiểm kiểu int: bọc kết quả bằng int(...)."
+      ],
+      "answer": "Xong khi `test_bai3_so_ngay_nong` báo **PASSED**.",
+      "source": "Khóa học · code/m2_exercises.py · gợi ý 2: Mở rộng"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 4: trung bình mỗi tuần",
+      "level": "medium",
+      "problem": "`bang` có shape (số tuần, 7). Trả về nhiệt độ trung bình của **mỗi tuần**.",
+      "code": {
+        "file": "../code/m2_exercises.py",
+        "lines": "40-48",
+        "filename": "m2_exercises.py"
+      },
+      "time": 420,
+      "hints": [
+        "Mỗi tuần là một hàng. Bạn muốn mỗi hàng còn một số.",
+        "Chiều nào cần bị ép dẹp: chiều tuần hay chiều 7 ngày?"
+      ],
+      "answer": "Xong khi `test_bai4_tb_theo_tuan` báo **PASSED**.",
+      "source": "Khóa học · code/m2_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 5: chuẩn hóa",
+      "level": "hard",
+      "problem": "Viết thân hàm `chuan_hoa(mang)` trong **code/m2_exercises.py**: trả về **(mang - trung bình) / độ lệch chuẩn**.\n\nKết quả phải có trung bình 0 và độ lệch chuẩn 1.",
+      "time": 600,
+      "hints": [
+        "mang.mean() và mang.std() mỗi hàm cho một số.",
+        "Mảng trừ một số, rồi chia một số: hai lần broadcasting."
+      ],
+      "answer": "Xong khi `test_bai5_chuan_hoa` báo **PASSED**. Bạn sẽ gặp lại phép chuẩn hóa này ở Module 10 và 11.",
+      "source": "Khóa học · code/m2_exercises.py",
+      "notes": "Chuẩn hóa đưa các cột có thang đo khác nhau (tuổi, thu nhập) về cùng một thang. K-means và nhiều mô hình cần bước này."
+    },
+    {
+      "type": "section",
+      "title": "Thử thách",
+      "subtitle": "Vòng for và NumPy: cách nào nhanh hơn?",
+      "icon": "ph:timer-duotone"
+    },
+    {
+      "type": "exercise",
+      "title": "Đo tốc độ",
+      "level": "hard",
+      "problem": "Tính bình phương của **một triệu số** bằng hai cách: vòng for trên list và một phép tính NumPy. Đo thời gian mỗi cách, lập bảng và viết một câu giải thích.",
+      "time": 1200,
+      "hints": [
+        "Tạo dữ liệu: list(range(1_000_000)) và np.arange(1_000_000).",
+        "Đo bằng time.perf_counter() trước và sau, hoặc %timeit trong Colab.",
+        "Chạy mỗi cách vài lần, ghi trung bình: một lần đo là chưa đủ tin."
+      ],
+      "answer": "Bảng thời gian hai cách trên máy của bạn, kèm một câu giải thích vì sao chênh lệch.",
+      "source": "Khóa học · ROADMAP.md, M2 Thử thách",
+      "notes": "Con số cụ thể khác nhau theo máy, nên khóa không đưa sẵn kết quả: hãy tự đo."
+    },
+    {
+      "type": "quiz",
+      "question": "Bài 4: với `bang` shape (4, 7), bạn muốn mỗi tuần một số. Gọi `bang.mean(...)` với gì?",
+      "options": [
+        "axis=0",
+        "axis=1",
+        "Không truyền axis",
+        "axis=7"
+      ],
+      "answer": 1,
+      "explanation": "Mỗi tuần là một hàng; muốn mỗi hàng còn một số thì ép dẹp chiều 7 ngày, tức axis=1. axis=0 cho 7 số (mỗi thứ trong tuần một số); không truyền axis cho một số cho cả bảng.",
+      "source": "Khóa học · NumPy: More useful array operations",
+      "code": {
+        "file": "../code/m2_exercises.py",
+        "lines": "40-47"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Năm mẫu NumPy rút ra từ bài tập",
+      "lines": [
+        "# Thay vòng for bằng",
+        "Đổi đơn vị: a * k + b  (broadcasting)",
+        "Lọc: a[a >= nguong]",
+        "Đếm: (a >= nguong).sum()  ·  hoặc len(a[a >= nguong])",
+        "Theo hàng: a.mean(axis=1)  ·  theo cột: axis=0",
+        "! Chuẩn hóa: (a - a.mean()) / a.std()"
+      ],
+      "source": "Khóa học · NumPy: absolute basics · m2_exercises.py",
+      "notes": "Chép 5 mẫu này vào vở sau khi đã tự làm xong bài tập, không phải trước: tự tìm ra rồi mới ghi lại thì nhớ lâu hơn."
+    },
+    {
+      "type": "summary",
+      "title": "Checkpoint Module 2",
+      "items": [
+        "5 bài trong m2_exercises.py qua test, không một vòng for",
+        "Bảng đo tốc độ vòng for và NumPy trên máy của bạn",
+        "Đạt ít nhất 3/4 câu tự kiểm tra của Module 2 trong ROADMAP.md"
+      ],
+      "notes": "Module tiếp theo: pandas, làm việc với bảng dữ liệu có tên cột, xây trên chính mảng NumPy."
+    }
+  ]
+}

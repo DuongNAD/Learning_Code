@@ -1,0 +1,398 @@
+{
+  "title": "Data Science là gì và Python đầu tiên",
+  "subtitle": "Bài 1 · Module 1",
+  "lang": "vi",
+  "scene": "network",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Data Science\n++từ số 0++",
+      "subtitle": "Nghề dữ liệu làm gì, và những dòng Python đầu tiên của bạn.",
+      "icon": "ph:compass-duotone",
+      "notes": "Bài này dành cho người chưa từng lập trình. Mục tiêu: hiểu data science làm gì, mở được một notebook và viết những dòng Python đầu tiên. Chuẩn bị: một tài khoản Google để mở colab.research.google.com, hoặc Jupyter cài trên máy."
+    },
+    {
+      "type": "statement",
+      "kicker": "Ý tưởng chính",
+      "text": "Data science biến ==dữ liệu== thành ++tri thức++ để giải quyết vấn đề thật.",
+      "source": "Mở rộng · Wikipedia: Data science, Foundations",
+      "notes": "Định nghĩa phổ biến: data science là lĩnh vực liên ngành, rút tri thức từ dữ liệu rồi dùng tri thức đó giải quyết vấn đề ở lĩnh vực khác. Công việc gồm chuẩn bị dữ liệu, đặt bài toán, phân tích và tóm tắt kết quả."
+    },
+    {
+      "type": "bento",
+      "title": "Một data scientist kết hợp năm kỹ năng",
+      "cards": [
+        {
+          "title": "Lập trình",
+          "text": "Python và SQL để lấy, làm sạch, tính toán dữ liệu.",
+          "icon": "ph:code-duotone"
+        },
+        {
+          "title": "Toán và thống kê",
+          "text": "Biết khi nào một con số đáng tin.",
+          "icon": "ph:function-duotone"
+        },
+        {
+          "title": "Trực quan hóa",
+          "text": "Biểu đồ cho thấy điều bảng số che mất.",
+          "icon": "ph:chart-bar-duotone"
+        },
+        {
+          "title": "Giao tiếp",
+          "text": "Kể kết quả cho người không chuyên.",
+          "icon": "ph:chats-duotone"
+        },
+        {
+          "title": "Hiểu bài toán",
+          "text": "Hỏi đúng câu hỏi của doanh nghiệp.",
+          "icon": "ph:briefcase-duotone"
+        }
+      ],
+      "source": "Mở rộng · Wikipedia: Data science, Foundations",
+      "notes": "Không ai giỏi đều cả năm ngay từ đầu. Khóa này đi lần lượt: lập trình trước (Module 1-3), rồi trực quan hóa, thống kê, SQL, và cuối cùng là machine learning."
+    },
+    {
+      "type": "cycle",
+      "title": "Một dự án dữ liệu đi theo vòng CRISP-DM",
+      "center": "Dự án dữ liệu",
+      "items": [
+        {
+          "title": "Hiểu bài toán",
+          "text": "Doanh nghiệp cần biết gì?"
+        },
+        {
+          "title": "Hiểu dữ liệu",
+          "text": "Có dữ liệu gì, chất lượng ra sao?"
+        },
+        {
+          "title": "Chuẩn bị dữ liệu",
+          "text": "Làm sạch, gộp, biến đổi"
+        },
+        {
+          "title": "Mô hình hóa",
+          "text": "Phân tích hoặc xây mô hình"
+        },
+        {
+          "title": "Đánh giá",
+          "text": "Kết quả có trả lời câu hỏi không?"
+        },
+        {
+          "title": "Triển khai",
+          "text": "Đưa vào dùng thật"
+        }
+      ],
+      "steps": true,
+      "source": "Mở rộng · Wikipedia: CRISP-DM, Major phases",
+      "notes": "Thứ tự các pha không cứng nhắc: thường phải quay lại pha trước, ví dụ đang mô hình hóa thì phát hiện dữ liệu bẩn, phải quay về chuẩn bị dữ liệu. Sau khi triển khai, bài học rút ra lại sinh câu hỏi mới, nên quy trình là một vòng tròn."
+    },
+    {
+      "type": "palace",
+      "id": "crisp",
+      "title": "CRISP-DM:\nmột vòng quanh nhà",
+      "subtitle": "Sáu pha, sáu chỗ quen thuộc, như nấu một bữa cơm cho khách",
+      "stations": [
+        {
+          "place": "Cửa chính",
+          "item": "Hiểu bài toán",
+          "hook": "Khách gõ cửa và hỏi: tối nay ăn gì? Chưa hiểu câu hỏi thì chưa đi chợ.",
+          "icon": "ph:door-open-duotone"
+        },
+        {
+          "place": "Phòng khách",
+          "item": "Hiểu dữ liệu",
+          "hook": "Mở tủ lạnh đặt giữa phòng khách: có những gì, còn tươi không?",
+          "icon": "ph:magnifying-glass-duotone"
+        },
+        {
+          "place": "Bồn rửa",
+          "item": "Chuẩn bị dữ liệu",
+          "hook": "Rửa rau, nhặt sạn, thái thịt: phần việc lâu nhất của bữa cơm.",
+          "icon": "ph:drop-duotone"
+        },
+        {
+          "place": "Bếp lò",
+          "item": "Mô hình hóa",
+          "hook": "Nấu theo công thức, lửa bập bùng dưới nồi.",
+          "icon": "ph:cooking-pot-duotone"
+        },
+        {
+          "place": "Bàn ăn",
+          "item": "Đánh giá",
+          "hook": "Nếm thử: đúng vị khách muốn chưa? Chưa thì quay lại bếp.",
+          "icon": "ph:fork-knife-duotone"
+        },
+        {
+          "place": "Ban công",
+          "item": "Triển khai",
+          "hook": "Bưng mâm ra ban công mời cả xóm cùng ăn.",
+          "icon": "ph:users-three-duotone"
+        }
+      ],
+      "source": "Mở rộng · Wikipedia: CRISP-DM, Major phases",
+      "notes": "Đi chậm qua từng chỗ trong nhà bạn và hình dung cảnh đó thật rõ. Nhớ: nếm thử thấy chưa đạt thì quay lại bếp, cũng như dự án dữ liệu thường phải quay lại pha trước."
+    },
+    {
+      "type": "split",
+      "title": "Công cụ: notebook",
+      "text": "Một notebook là chuỗi **ô (cell)** chạy trong trình duyệt.\n\n- **Ô code**: viết Python, bấm chạy, kết quả hiện ngay bên dưới\n- **Ô chữ**: ghi chú bằng Markdown\n- Lưu thành file **.ipynb**\n\nKhóa này dùng **Google Colab**: không cần cài gì.",
+      "icon": "ph:notebook-duotone",
+      "source": "Mở rộng · Wikipedia: Project Jupyter, Jupyter Notebook",
+      "notes": "Mở colab.research.google.com, chọn New notebook. Gõ 1 + 1 vào ô đầu tiên rồi bấm nút chạy hình tam giác (hoặc Shift + Enter). Kết quả 2 hiện ngay dưới ô. File notebook thật ra là một file JSON đuôi .ipynb chứa các ô và output của chúng."
+    },
+    {
+      "type": "section",
+      "title": "Những dòng Python đầu tiên",
+      "subtitle": "Biến, kiểu dữ liệu, phép tính, chuỗi",
+      "icon": "ph:terminal-window-duotone"
+    },
+    {
+      "type": "analogy",
+      "title": "Biến giống một chiếc hộp có dán nhãn",
+      "known": {
+        "label": "Hộp có nhãn",
+        "icon": "ph:package-duotone"
+      },
+      "concept": {
+        "label": "Biến Python",
+        "icon": "ph:tag-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Nhãn dán trên hộp",
+          "concept": "Tên biến, ví dụ tuoi"
+        },
+        {
+          "known": "Đồ bỏ vào hộp",
+          "concept": "Giá trị, ví dụ 20"
+        },
+        {
+          "known": "Bỏ đồ mới vào thì đồ cũ ra ngoài",
+          "concept": "Gán lại: tuoi = 21 thay giá trị cũ"
+        },
+        {
+          "known": "Hộp chưa dán nhãn thì không tìm được",
+          "concept": "Dùng biến chưa gán sẽ báo lỗi NameError"
+        }
+      ],
+      "limit": "Thực ra biến giống nhãn dán lên đồ vật hơn là cái hộp: hai nhãn có thể dán lên cùng một đồ vật. Bài 2 sẽ gặp lại điều này với list.",
+      "source": "Khóa học · Python Tutorial 3.1.1",
+      "notes": "Dấu = trong Python không có nghĩa là bằng nhau như trong toán. Nó có nghĩa là: lấy giá trị bên phải, dán tên bên trái lên đó."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Bốn kiểu dữ liệu đầu tiên",
+      "title": "Gán giá trị cho biến",
+      "file": "../code/m1_examples.py",
+      "lines": "3-7",
+      "filename": "m1_examples.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "Dòng bắt đầu bằng **#** là chú thích: Python bỏ qua, chỉ để người đọc hiểu."
+        },
+        {
+          "lines": "2",
+          "text": "**str**: chuỗi chữ, đặt trong dấu nháy."
+        },
+        {
+          "lines": "3",
+          "text": "**int**: số nguyên."
+        },
+        {
+          "lines": "4",
+          "text": "**float**: số có phần thập phân, dùng dấu chấm."
+        },
+        {
+          "lines": "5",
+          "text": "**bool**: chỉ có True hoặc False."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1, 3.1.2",
+      "notes": "Kiểm tra kiểu của bất kỳ giá trị nào bằng type(). Chạy type(ten), type(tuoi), type(chieu_cao) sẽ in ra <class 'str'> <class 'int'> <class 'float'>."
+    },
+    {
+      "type": "table",
+      "title": "Python như một chiếc máy tính",
+      "headers": [
+        "Phép",
+        "Ý nghĩa",
+        "Ví dụ",
+        "Kết quả"
+      ],
+      "rows": [
+        [
+          "+  -  *",
+          "Cộng, trừ, nhân",
+          "50 - 5 * 6",
+          "20"
+        ],
+        [
+          "/",
+          "Chia, ra float",
+          "8 / 5",
+          "1.6"
+        ],
+        [
+          "//",
+          "Chia lấy phần nguyên",
+          "7 // 2",
+          "3"
+        ],
+        [
+          "%",
+          "Chia lấy phần dư",
+          "17 % 3",
+          "2"
+        ],
+        [
+          "**",
+          "Lũy thừa",
+          "2 ** 7",
+          "128"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1",
+      "notes": "Thứ tự ưu tiên giống toán: nhân chia trước, cộng trừ sau, dùng ngoặc để đổi thứ tự. Lưu ý quan trọng nhất: phép / cho ra số thực (float) kể cả khi chia hết, ví dụ 6 / 3 cho 2.0."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Chia thường và chia lấy phần nguyên",
+      "question": "Dòng này in ra gì?",
+      "file": "../code/m1_examples.py",
+      "lines": "51",
+      "filename": "m1_examples.py",
+      "command": "python -c \"print(7 / 2, 7 // 2)\"",
+      "output": "3.5 3",
+      "explain": "Phép **/** cho ra float nên 7 / 2 là **3.5**. Muốn bỏ phần thập phân thì dùng **//**: 7 // 2 là **3**.",
+      "hints": [
+        "Một trong hai phép giữ lại phần thập phân."
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1 · kết quả chạy thật m1_examples.py",
+      "notes": "Ghi dự đoán ra giấy trước rồi mới bấm chạy. Đoán sai thì ghi vào Sổ lỗi: điều mình nghĩ, kết quả thật, quy tắc rút ra."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Nối chuỗi và lấy ký tự",
+      "question": "Dòng này in ra gì?",
+      "file": "../code/m1_examples.py",
+      "lines": "52",
+      "filename": "m1_examples.py",
+      "command": "python -c \"print('data' + 'science', 'data'[0])\"",
+      "output": "datascience d",
+      "explain": "Dấu **+** nối hai chuỗi, không tự thêm dấu cách. **'data'[0]** lấy ký tự ở vị trí 0, tức ký tự **đầu tiên**: Python đếm từ 0.",
+      "hints": [
+        "Python bắt đầu đếm vị trí từ số mấy?"
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.2 · kết quả chạy thật m1_examples.py",
+      "notes": "Chuỗi không sửa được: 'data'[0] = 'D' sẽ báo lỗi. Muốn đổi thì tạo chuỗi mới, ví dụ 'D' + 'data'[1:]."
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Data science",
+        {
+          "term": "Data science",
+          "def": "rút tri thức từ dữ liệu để giải quyết vấn đề thật"
+        },
+        {
+          "term": "CRISP-DM",
+          "def": "hiểu bài toán, hiểu dữ liệu, chuẩn bị, mô hình, đánh giá, triển khai (lặp vòng)"
+        },
+        "# Python",
+        "biến = giá trị  (gán, không phải bằng nhau)",
+        "int 20 · float 1.68 · str \"An\" · bool True",
+        "! / ra float, // lấy phần nguyên",
+        "! Vị trí trong chuỗi đếm từ 0"
+      ],
+      "source": "Khóa học · Python Tutorial 3.1"
+    },
+    {
+      "type": "quiz",
+      "question": "7 / 2 trong Python cho ra gì?",
+      "options": [
+        "3",
+        "3.5",
+        "4",
+        "Báo lỗi vì không chia hết"
+      ],
+      "answer": 1,
+      "explanation": "Phép / cho ra float: 3.5. Đáp án 3 là kết quả của 7 // 2, dễ nhầm nếu quen phép chia nguyên của ngôn ngữ khác.",
+      "source": "Khóa học · Python Tutorial 3.1.1"
+    },
+    {
+      "type": "quiz",
+      "question": "Chạy `print(diem_tb)` khi chưa từng gán `diem_tb` thì sao?",
+      "options": [
+        "In ra 0",
+        "In ra dòng trống",
+        "Báo lỗi NameError",
+        "In ra None"
+      ],
+      "answer": 2,
+      "explanation": "Biến chưa được gán thì Python không biết tên đó là gì và báo NameError. Python không tự cho biến giá trị mặc định.",
+      "source": "Khóa học · Python Tutorial 3.1.1"
+    },
+    {
+      "type": "exercise",
+      "title": "Khởi động trong Colab",
+      "level": "easy",
+      "problem": "**Trước khi chạy**, ghi ra giấy kết quả và kiểu của:\n\n`7 / 2` · `7 // 2` · `'data' + 'science'` · `'data'[0]` · `list(range(3))`\n\nRồi chạy từng dòng trong Colab để so.",
+      "time": 300,
+      "hints": [
+        "Dùng type(...) để xem kiểu của kết quả."
+      ],
+      "solution": [
+        "3.5 (float) · 3 (int)",
+        "'datascience' (str) · 'd' (str)",
+        "[0, 1, 2] (list): bài 2 sẽ giải thích range"
+      ],
+      "answer": "Đoán sai chỗ nào: ghi một dòng vào Sổ lỗi.",
+      "source": "Khóa học · kết quả chạy thật m1_examples.py"
+    },
+    {
+      "type": "palace",
+      "from": "crisp",
+      "mode": "recall",
+      "title": "Đi lại vòng quanh nhà",
+      "subtitle": "Mỗi chỗ dừng: nói ra pha của CRISP-DM trước khi lật"
+    },
+    {
+      "type": "flashcards",
+      "title": "Ôn nhanh",
+      "cards": [
+        {
+          "front": "Kiểu của 1.68?",
+          "back": "float"
+        },
+        {
+          "front": "Kiểu của \"An\"?",
+          "back": "str"
+        },
+        {
+          "front": "Dấu # dùng để làm gì?",
+          "back": "Viết chú thích, Python bỏ qua"
+        },
+        {
+          "front": "Dấu = nghĩa là gì?",
+          "back": "Gán giá trị bên phải cho tên bên trái"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Data science rút tri thức từ dữ liệu để giải quyết vấn đề",
+        "Dự án đi theo vòng CRISP-DM và thường quay lại pha trước",
+        "Notebook gồm ô code và ô chữ, chạy ngay trong trình duyệt",
+        "Biến là tên gán cho một giá trị bằng dấu =",
+        "Bốn kiểu đầu tiên: int, float, str, bool",
+        "/ ra float, // lấy phần nguyên, chuỗi đếm từ 0"
+      ],
+      "notes": "Bài tiếp theo: gom nhiều giá trị bằng list và dict, ra quyết định bằng if, lặp bằng for và đóng gói thành hàm."
+    }
+  ]
+}

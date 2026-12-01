@@ -1,0 +1,183 @@
+{
+  "title": "Data Science từ số 0",
+  "subtitle": "Từ chưa biết lập trình đến tự làm trọn một dự án dữ liệu: Python, pandas, SQL, thống kê, machine learning.",
+  "theme": "midnight",
+  "lessons": [
+    {
+      "title": "Data Science là gì và Python đầu tiên",
+      "summary": "Nghề dữ liệu làm gì, notebook, biến, kiểu số, chuỗi.",
+      "dir": "01-m1-nhap-mon-data-science-la-gi-va-python-can-ban-a",
+      "theme": "aurora",
+      "icon": "ph:compass-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "Python: list, dict, if, for và hàm",
+      "summary": "Gom dữ liệu, ra quyết định, lặp và đóng gói thành hàm.",
+      "dir": "02-m1-nhap-mon-data-science-la-gi-va-python-can-ban-b",
+      "theme": "daylight",
+      "icon": "ph:code-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "NumPy 1: mảng và broadcasting",
+      "summary": "Tính cả mảng một lần thay vì từng số.",
+      "dir": "03-m2-numpy-tinh-toan-tren-ca-mang-a",
+      "theme": "titanium",
+      "icon": "ph:grid-four-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "NumPy 2: thực hành",
+      "summary": "Bỏ vòng for, đo tốc độ.",
+      "dir": "04-m2-numpy-tinh-toan-tren-ca-mang-b",
+      "theme": "ocean",
+      "icon": "ph:lightning-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "pandas 1: DataFrame",
+      "summary": "Đọc, chọn, lọc, xử lý giá trị thiếu.",
+      "dir": "05-m3-pandas-lam-viec-voi-bang-du-lieu-a",
+      "theme": "sunset",
+      "icon": "ph:table-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "pandas 2: groupby và merge",
+      "summary": "Tổng hợp và gộp bảng.",
+      "dir": "06-m3-pandas-lam-viec-voi-bang-du-lieu-b",
+      "theme": "forest",
+      "icon": "ph:stack-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "Trực quan hóa 1: chọn biểu đồ",
+      "summary": "Câu hỏi nào, biểu đồ nấy.",
+      "dir": "07-m4-truc-quan-hoa-chon-dung-bieu-do-a",
+      "theme": "paper",
+      "icon": "ph:chart-bar-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "Trực quan hóa 2: thực hành",
+      "summary": "Vẽ đúng, ghi chú rõ.",
+      "dir": "08-m4-truc-quan-hoa-chon-dung-bieu-do-b",
+      "theme": "liquid",
+      "icon": "ph:chart-line-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "Thống kê 1: mô tả dữ liệu",
+      "summary": "Trung bình, trung vị, độ lệch chuẩn.",
+      "dir": "09-m5-thong-ke-cho-data-science-a",
+      "theme": "aurora",
+      "icon": "ph:function-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "Thống kê 2: khoảng tin cậy và p-value",
+      "summary": "Khác biệt thật hay may rủi?",
+      "dir": "10-m5-thong-ke-cho-data-science-b",
+      "theme": "daylight",
+      "icon": "ph:scales-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "SQL 1: SELECT và WHERE",
+      "summary": "Hỏi cơ sở dữ liệu.",
+      "dir": "11-m6-sql-hoi-co-so-du-lieu-a",
+      "theme": "titanium",
+      "icon": "ph:database-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "SQL 2: GROUP BY và JOIN",
+      "summary": "Tổng hợp và nối bảng.",
+      "dir": "12-m6-sql-hoi-co-so-du-lieu-b",
+      "theme": "ocean",
+      "icon": "ph:git-merge-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "EDA 1: hiểu dữ liệu",
+      "summary": "Đặt câu hỏi trước khi mở dữ liệu.",
+      "dir": "13-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-a",
+      "theme": "sunset",
+      "icon": "ph:magnifying-glass-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "EDA 2: làm sạch và kể chuyện",
+      "summary": "Từ dữ liệu bẩn đến ba phát hiện.",
+      "dir": "14-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-b",
+      "theme": "forest",
+      "icon": "ph:broom-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "ML 1: hồi quy và train/test",
+      "summary": "Học từ dữ liệu cũ, đánh giá trung thực.",
+      "dir": "15-m8-machine-learning-1-hoi-quy-va-train-test-a",
+      "theme": "paper",
+      "icon": "ph:trend-up-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "ML 1: thực hành dự đoán giá",
+      "summary": "Baseline, MAE, overfit.",
+      "dir": "16-m8-machine-learning-1-hoi-quy-va-train-test-b",
+      "theme": "liquid",
+      "icon": "ph:house-line-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "ML 2: phân loại",
+      "summary": "Precision, recall, cross-validation.",
+      "dir": "17-m9-machine-learning-2-phan-loai-va-danh-gia-a",
+      "theme": "aurora",
+      "icon": "ph:target-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "ML 2: thực hành khách rời bỏ",
+      "summary": "So sánh mô hình đúng cách.",
+      "dir": "18-m9-machine-learning-2-phan-loai-va-danh-gia-b",
+      "theme": "daylight",
+      "icon": "ph:user-minus-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "Pipeline và rò rỉ dữ liệu",
+      "summary": "Vì sao mô hình đẹp trên notebook lại tệ ngoài đời.",
+      "dir": "19-m10-pipeline-dac-trung-va-ro-ri-du-lieu-a",
+      "theme": "titanium",
+      "icon": "ph:flow-arrow-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "Pipeline: thực hành",
+      "summary": "ColumnTransformer và cross_val_score.",
+      "dir": "20-m10-pipeline-dac-trung-va-ro-ri-du-lieu-b",
+      "theme": "ocean",
+      "icon": "ph:pipe-duotone",
+      "minutes": 25
+    },
+    {
+      "title": "Phân cụm với k-means",
+      "summary": "Tìm nhóm khi không có nhãn.",
+      "dir": "21-m11-hoc-khong-giam-sat-phan-cum-a",
+      "theme": "sunset",
+      "icon": "ph:circles-three-duotone",
+      "minutes": 20
+    },
+    {
+      "title": "Phân cụm: thực hành khách hàng",
+      "summary": "Đặt tên cụm bằng ngôn ngữ kinh doanh.",
+      "dir": "22-m11-hoc-khong-giam-sat-phan-cum-b",
+      "theme": "forest",
+      "icon": "ph:users-three-duotone",
+      "minutes": 25
+    }
+  ]
+}

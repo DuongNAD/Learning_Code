@@ -1,0 +1,311 @@
+{
+  "title": "pandas 2: groupby và merge",
+  "subtitle": "Bài 6 · Module 3",
+  "lang": "vi",
+  "scene": "network",
+  "slides": [
+    {
+      "type": "title",
+      "title": "groupby và merge:\n++hỏi câu hỏi thật++",
+      "subtitle": "Doanh thu theo danh mục, theo thành phố: hai thao tác là đủ.",
+      "icon": "ph:stack-duotone",
+      "notes": "Dùng tiếp bảng bán hàng tự soạn (mô phỏng) ở bài 5: code/data/don_hang.csv và code/data/khach_hang.csv."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại bài 5",
+      "cards": [
+        {
+          "front": "df[\"cột\"] trả về gì?",
+          "back": "Một Series"
+        },
+        {
+          "front": "Lọc hàng có so_luong từ 8?",
+          "back": "df[df[\"so_luong\"] >= 8]"
+        },
+        {
+          "front": "mean() xử lý ô trống thế nào?",
+          "back": "Bỏ qua ô trống"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "groupby = tách, áp, gộp",
+      "items": [
+        {
+          "title": "Tách",
+          "text": "Chia bảng thành nhóm theo một cột, ví dụ ma_kh"
+        },
+        {
+          "title": "Áp",
+          "text": "Tính một hàm cho từng nhóm: count, sum, mean"
+        },
+        {
+          "title": "Gộp",
+          "text": "Ghép kết quả các nhóm thành một Series"
+        }
+      ],
+      "steps": true,
+      "source": "Khóa học · 10 minutes to pandas, Grouping",
+      "notes": "Cách đọc một dòng groupby: df.groupby(\"cột nhóm\")[\"cột tính\"].hàm(). Ví dụ: với mỗi ma_kh, đếm số ma_don."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đếm theo nhóm",
+      "title": "Mỗi khách đặt bao nhiêu đơn?",
+      "file": "../code/m3_examples.py",
+      "lines": "28-31",
+      "filename": "m3_examples.py",
+      "steps": [
+        {
+          "lines": "3",
+          "text": "**Tách** theo ma_kh, **áp** count lên cột ma_don, **gộp** thành Series có index là ma_kh."
+        },
+        {
+          "lines": "4",
+          "text": "**sort_values(ascending=False)**: sắp xếp giảm dần, khách nhiều đơn nhất lên đầu."
+        }
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Grouping, Viewing data"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ba khách đặt nhiều đơn nhất",
+      "question": "so_don_theo_khach(df).head(3) in ra gì?",
+      "file": "../code/m3_examples.py",
+      "lines": "40",
+      "filename": "m3_examples.py",
+      "command": "python m3_examples.py",
+      "output": "ma_kh\nK01    4\nK02    3\nK03    3\nName: ma_don, dtype: int64",
+      "explain": "K01 có 4 đơn, K02 và K03 mỗi khách 3 đơn. Kết quả là một **Series**: index là cột dùng để nhóm (ma_kh), tên là cột được tính (ma_don).",
+      "source": "Khóa học · 10 minutes to pandas, Grouping · kết quả chạy thật"
+    },
+    {
+      "type": "anchors",
+      "title": "Ba hình ảnh để nhớ",
+      "items": [
+        {
+          "term": "groupby",
+          "hook": "Giỏ quần áo chia ba đống theo màu",
+          "meaning": "Tách theo nhóm, giặt từng đống (áp hàm), xếp lại chung một tủ (gộp)",
+          "icon": "ph:t-shirt-duotone"
+        },
+        {
+          "term": "merge inner",
+          "hook": "Hai danh sách lớp, chỉ giữ bạn có tên ở cả hai",
+          "meaning": "Chỉ giữ khóa có mặt ở cả hai bảng",
+          "icon": "ph:users-three-duotone"
+        },
+        {
+          "term": "len() trước và sau merge",
+          "hook": "Đếm số khách lúc lên xe và lúc xuống xe",
+          "meaning": "Số hàng đổi bất ngờ là dấu hiệu khóa thiếu hoặc trùng",
+          "icon": "ph:bus-duotone"
+        }
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Grouping · pandas: Merge types"
+    },
+    {
+      "type": "section",
+      "title": "Ghép hai bảng",
+      "subtitle": "merge và bốn kiểu how",
+      "icon": "ph:git-merge-duotone"
+    },
+    {
+      "type": "table",
+      "title": "merge: tham số how giữ khóa nào?",
+      "headers": [
+        "how",
+        "Giữ khóa",
+        "SQL tương đương"
+      ],
+      "rows": [
+        [
+          "inner",
+          "Giao: có ở cả hai bảng",
+          "INNER JOIN"
+        ],
+        [
+          "left",
+          "Mọi khóa của bảng trái",
+          "LEFT OUTER JOIN"
+        ],
+        [
+          "right",
+          "Mọi khóa của bảng phải",
+          "RIGHT OUTER JOIN"
+        ],
+        [
+          "outer",
+          "Hợp: có ở ít nhất một bảng",
+          "FULL OUTER JOIN"
+        ]
+      ],
+      "source": "Khóa học · pandas: Merge, join, concatenate, Merge types",
+      "notes": "Khóa nào thiếu ở một bên thì các cột của bên đó là NA. Bạn sẽ gặp lại đúng bốn kiểu này ở Module 6 (SQL JOIN)."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "merge inner mất mấy đơn?",
+      "question": "Bảng khách hàng không có K07, mà K07 có một đơn. Hai dòng này in ra gì?",
+      "file": "../code/m3_examples.py",
+      "lines": "41-42",
+      "filename": "m3_examples.py",
+      "command": "python m3_examples.py",
+      "output": "16 15",
+      "explain": "**inner** chỉ giữ khóa có ở cả hai bảng, nên đơn D13 của K07 bị rơi mất: 16 còn 15. Khách K08 không có đơn nào cũng không xuất hiện. Nếu dùng how=\"left\" thì đủ 16 đơn, D13 có thanh_pho trống.",
+      "hints": [
+        "Khóa phải có mặt ở bảng nào thì hàng mới được giữ?"
+      ],
+      "source": "Khóa học · pandas: Merge types · kết quả chạy thật (dòng cuối của output; how=\"left\" đã chạy thử cho 16 hàng)",
+      "notes": "Luôn in len() trước và sau mỗi lần merge. Số hàng đổi bất ngờ là dấu hiệu khóa bị thiếu hoặc bị trùng."
+    },
+    {
+      "type": "quiz",
+      "question": "Với cùng dữ liệu, `df.merge(kh, on=\"ma_kh\", how=\"outer\")` có bao nhiêu hàng?",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "outer lấy hợp khóa: 16 đơn (kể cả D13 của K07) cộng thêm một hàng cho khách K08 không có đơn: 17. Chọn 15 là nhầm với inner, 16 là nhầm với left.",
+      "source": "Khóa học · pandas: Merge types · đã chạy thử"
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Tổng hợp và ghép bảng",
+        "df.groupby(\"nhóm\")[\"cột\"].sum(): tách, áp, gộp",
+        ".sort_values(ascending=False): lớn nhất lên đầu",
+        "a.merge(b, on=\"khóa\", how=\"inner\")",
+        {
+          "term": "how",
+          "def": "inner giao · left giữ trái · right giữ phải · outer hợp"
+        },
+        "! In len() trước và sau mỗi lần merge"
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Grouping · pandas: Merge types"
+    },
+    {
+      "type": "section",
+      "title": "Thực hành",
+      "subtitle": "Năm bài, test là người chấm",
+      "icon": "ph:flask-duotone"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 1: thêm cột doanh thu",
+      "level": "easy",
+      "problem": "Trong **code/m3_exercises.py**, viết `them_doanh_thu`: trả về bản sao có thêm cột doanh_thu.",
+      "code": {
+        "file": "../code/m3_exercises.py",
+        "lines": "10-16",
+        "filename": "m3_exercises.py"
+      },
+      "time": 300,
+      "hints": [
+        "Phép nhân hai cột là nhân từng cặp, giống NumPy.",
+        "Tạo cột mới: bang2[\"doanh_thu\"] = ...",
+        "Test kiểm bảng gốc không bị thêm cột: nhớ copy()."
+      ],
+      "answer": "Xong khi `test_bai1_them_doanh_thu` báo **PASSED**.",
+      "source": "Khóa học · code/m3_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 2 và 3: lọc và đếm ô trống",
+      "level": "easy",
+      "problem": "**Bài 2** `loc_danh_muc(bang, ten)`: các hàng có danh_muc bằng ten.\n\n**Bài 3** `ti_le_thieu(bang)`: tỉ lệ ô trống của mỗi cột, từ 0 đến 1.",
+      "time": 420,
+      "hints": [
+        "Bài 2 giống hàm mua_nhieu, chỉ đổi phép so sánh.",
+        "Bài 3: trung bình của một cột True/False chính là tỉ lệ True."
+      ],
+      "answer": "Xong khi `test_bai2_loc_danh_muc` và `test_bai3_ti_le_thieu` báo **PASSED**.",
+      "source": "Khóa học · code/m3_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 4: doanh thu theo danh mục",
+      "level": "medium",
+      "problem": "Viết `dt_theo_danh_muc`: tổng doanh thu mỗi danh mục, giảm dần.\n\nMẫu cần theo là hàm `so_don_theo_khach` ở slide \"Mỗi khách đặt bao nhiêu đơn?\".",
+      "time": 600,
+      "hints": [
+        "Đây là ví dụ so_don_theo_khach: đổi cột nhóm, cột tính và hàm.",
+        "Doanh thu cần sum, không phải count."
+      ],
+      "answer": "Xong khi `test_bai4_dt_theo_danh_muc` báo **PASSED**: Điện tử đứng đầu.",
+      "source": "Khóa học · code/m3_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 5: doanh thu theo thành phố",
+      "level": "hard",
+      "problem": "Viết `dt_theo_thanh_pho(don, kh)` trong **code/m3_exercises.py**:\n\n1. Gộp hai bảng, chỉ giữ đơn có khách trong kh\n2. Tính doanh thu\n3. Tổng doanh thu mỗi thành phố, giảm dần",
+      "time": 900,
+      "hints": [
+        "\"Chỉ giữ đơn có khách trong kh\" là kiểu how nào?",
+        "Dùng lại hàm bài 1 sau khi merge.",
+        "Kiểm số hàng trước và sau merge."
+      ],
+      "answer": "Xong khi `test_bai5_dt_theo_thanh_pho` báo **PASSED**: Hà Nội đứng đầu, Huế không có mặt.",
+      "source": "Khóa học · code/m3_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử thách: những hàng biến mất",
+      "level": "hard",
+      "problem": "Sau bài 5, viết một đoạn ngắn (3-4 câu) trả lời: tổng doanh thu theo thành phố nhỏ hơn tổng doanh thu của cả bảng đơn hàng bao nhiêu, **đơn nào** gây ra chênh lệch, và báo cáo cho sếp thì nên xử lý thế nào.",
+      "time": 900,
+      "hints": [
+        "So sánh len() trước và sau merge.",
+        "Thử how=\"left\" rồi lọc hàng có thanh_pho trống."
+      ],
+      "answer": "Đoạn giải thích có con số chênh lệch, mã đơn gây ra nó và đề xuất xử lý (báo thiếu dữ liệu khách, hoặc gộp vào nhóm \"Chưa rõ\").",
+      "source": "Khóa học · ROADMAP.md, M3 Thử thách"
+    },
+    {
+      "type": "anchors",
+      "recall": true,
+      "title": "Ba hình ảnh, nhớ lại ý nghĩa",
+      "items": [
+        {
+          "term": "groupby",
+          "hook": "Giỏ quần áo chia ba đống theo màu",
+          "meaning": "Tách, áp, gộp",
+          "icon": "ph:t-shirt-duotone"
+        },
+        {
+          "term": "merge inner",
+          "hook": "Hai danh sách lớp, chỉ giữ bạn có tên ở cả hai",
+          "meaning": "Giao khóa của hai bảng",
+          "icon": "ph:users-three-duotone"
+        },
+        {
+          "term": "len() trước và sau merge",
+          "hook": "Đếm số khách lúc lên xe và lúc xuống xe",
+          "meaning": "Phát hiện hàng bị mất hay bị nhân đôi",
+          "icon": "ph:bus-duotone"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Checkpoint Module 3",
+      "items": [
+        "groupby: tách theo nhóm, áp hàm, gộp kết quả",
+        "sort_values để đưa nhóm lớn nhất lên đầu",
+        "merge với how: inner, left, right, outer",
+        "Kiểm số hàng trước và sau mỗi lần merge",
+        "5 bài trong m3_exercises.py qua test"
+      ],
+      "notes": "Module tiếp theo: trực quan hóa, biến các bảng tổng hợp này thành biểu đồ."
+    }
+  ]
+}
