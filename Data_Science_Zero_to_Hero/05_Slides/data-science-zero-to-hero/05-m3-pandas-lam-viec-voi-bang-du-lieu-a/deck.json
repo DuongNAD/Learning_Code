@@ -89,6 +89,30 @@
       "notes": "Trong Colab: tải thư mục data lên, rồi đọc bằng pd.read_csv(\"data/don_hang.csv\"). Dữ liệu này do khóa tự soạn để học, không phải số liệu bán hàng thật."
     },
     {
+      "type": "code",
+      "eyebrow": "Dữ liệu của bài",
+      "title": "File gốc: 16 đơn hàng",
+      "file": "../code/data/don_hang.csv",
+      "lines": "1-17",
+      "filename": "data/don_hang.csv",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "Dòng đầu là **tên 7 cột**, ngăn nhau bằng dấu phẩy."
+        },
+        {
+          "lines": "7",
+          "text": "D06 bỏ trống so_luong: **hai dấu phẩy liền nhau**."
+        },
+        {
+          "lines": "12",
+          "text": "D11 bỏ trống don_gia: **dấu phẩy ở cuối dòng**."
+        }
+      ],
+      "source": "Khóa học · code/data/don_hang.csv (dữ liệu mô phỏng)",
+      "notes": "Đây là file CSV thô, đúng như read_csv nhìn thấy. Các câu đoán sau đều dựa trên file này: quay lại slide này khi cần."
+    },
+    {
       "type": "predict",
       "eyebrow": "Đoán trước khi chạy",
       "title": "Xem nhanh một bảng",
@@ -175,7 +199,7 @@
       "type": "predict",
       "eyebrow": "Đoán trước khi chạy",
       "title": "Những đơn mua từ 8 cái",
-      "question": "Có bao nhiêu đơn có so_luong từ 8 trở lên, và index của chúng là gì?",
+      "question": "so_luong từ index 0 đến 15: 10, 5, 1, 2, 3, trống, 1, 1, 8, 1, 2, 1, 4, 20, 1, 2. Dòng này giữ những đơn nào, index là gì?",
       "file": "../code/m3_examples.py",
       "lines": "37",
       "filename": "m3_examples.py",
@@ -221,7 +245,7 @@
       "type": "predict",
       "eyebrow": "Đoán trước khi chạy",
       "title": "Đếm ô trống mỗi cột",
-      "question": "df.isna().sum() in ra gì?",
+      "question": "so_luong và don_gia mỗi cột trống một ô (D06 và D11), năm cột còn lại đủ. df.isna().sum() in ra gì?",
       "file": "../code/m3_examples.py",
       "lines": "38",
       "filename": "m3_examples.py",
@@ -338,16 +362,17 @@
     },
     {
       "type": "quiz",
-      "question": "Bảng có 30% hàng thiếu thu nhập, phần lớn là khách lớn tuổi. Cách nào hợp lý nhất?",
+      "question": "Cột thu_nhap trống 30%, phần lớn là khách trên 60 tuổi. Sau khi dropna(), thu nhập trung bình còn lại nói về ai?",
       "options": [
-        "dropna(): cứ bỏ hết cho sạch",
-        "fillna(0): coi như thu nhập bằng 0",
-        "Xem lý do thiếu, rồi chọn cách điền có lý do và ghi lại",
-        "Bỏ cả cột thu nhập"
+        "Toàn bộ khách: còn 70% hàng là đủ đại diện",
+        "Toàn bộ khách: dropna() chỉ xóa ô trống, giữ phần còn lại của hàng",
+        "Chủ yếu khách dưới 60 tuổi, nên con số bị lệch",
+        "Toàn bộ khách: dropna() điền số vào ô trống trước khi tính"
       ],
       "answer": 2,
-      "explanation": "Bỏ 30% hàng sẽ mất gần hết khách lớn tuổi và làm lệch kết quả. Điền 0 là bịa ra số liệu sai. dropna không phải cách đúng cho mọi trường hợp.",
-      "source": "Khóa học · ROADMAP.md M3, hiểu lầm về dropna"
+      "explanation": "dropna() bỏ **cả hàng** có ô trống, không điền gì cả (điền là việc của fillna). 30% hàng bị bỏ và phần lớn là khách lớn tuổi, nên trung bình còn lại chủ yếu nói về khách trẻ hơn. Còn nhiều hàng chưa chắc đã đại diện: trước khi bỏ hay điền, xem **ai** đang thiếu.",
+      "source": "Khóa học · ROADMAP.md M3 · Working with missing data",
+      "notes": "Nếu bắt buộc phải báo cáo con số này, ghi rõ nó chỉ tính trên 70% khách có khai thu nhập, và nhóm trên 60 tuổi bị thiếu nhiều. Không dùng fillna(0): khách không khai thu nhập không có nghĩa là thu nhập bằng 0."
     },
     {
       "type": "quiz",

@@ -1,0 +1,657 @@
+ma_don,ngay,ma_kh,san_pham,danh_muc,so_luong,don_gia
+D0001,2025-01-01,K028,Bút dạ quang,Văn phòng phẩm,8,12
+D0002,2025-01-01,K083,Mũ lưỡi trai,Thời trang,3,90
+D0003,2025-01-02,K106,Bình nước,Gia dụng,3,120
+D0004,2025-01-02,K111,Bút bi,Văn phòng phẩm,3,5
+D0005,2025-01-03,K090,Bút bi,Văn phòng phẩm,7,5
+D0006,2025-01-04,K017,Áo thun,Thời trang,2,150
+D0007,2025-01-05,K034,Quần jean,Thời trang,1,450
+D0008,2025-01-05,K042,Sạc dự phòng,Điện tử,2,480
+D0009,2025-01-07,K017,Áo thun,Thời trang,2,150
+D0010,2025-01-07,K025,Nồi chiên,Gia dụng,2,1450
+D0011,2025-01-08,K035,Đèn bàn,Gia dụng,5,280
+D0012,2025-01-09,K022,Truyện tranh,Sách,7,30
+D0013,2025-01-11,K079,Dây nhảy,Thể thao,2,60
+D0014,2025-01-12,K115,Thảm yoga,Thể thao,2,320
+D0015,2025-01-13,K001,Sạc dự phòng,Điện tử,1,480
+D0016,2025-01-13,K055,Áo thun,Thời trang,2,150
+D0017,2025-01-15,K041,Áo khoác,Thời trang,1,520
+D0018,2025-01-15,K083,Chuột máy tính,Điện tử,5,220
+D0019,2025-01-16,K021,Sách kỹ năng,Sách,3,95
+D0020,2025-01-16,K037,Chuột máy tính,Điện tử,2,220
+D0021,2025-01-17,K062,Sổ tay,Văn phòng phẩm,10,35
+D0022,2025-01-18,K060,Truyện tranh,Sách,4,30
+D0023,2025-01-19,K025,Mũ lưỡi trai,Thời trang,3,90
+D0024,2025-01-19,K049,Bút bi,Văn phòng phẩm,6,5
+D0025,2025-01-19,K069,Bút bi,Văn phòng phẩm,22,5
+D0026,2025-01-20,K083,Áo thun,Thời trang,3,150
+D0027,2025-01-21,K007,Sổ tay,Văn phòng phẩm,24,35
+D0028,2025-01-21,K039,Bình nước,Gia dụng,2,120
+D0029,2025-01-21,K045,Áo khoác,Thời trang,2,520
+D0030,2025-01-22,K046,Bàn phím,Điện tử,1,650
+D0031,2025-01-23,K040,Đèn bàn,Gia dụng,3,280
+D0032,2025-01-24,K025,Chuột máy tính,Điện tử,4,220
+D0033,2025-01-24,K104,Bút dạ quang,Văn phòng phẩm,24,12
+D0034,2025-01-25,K008,Bình nước,Gia dụng,4,120
+D0035,2025-01-25,K056,Truyện tranh,Sách,8,30
+D0036,2025-01-26,K036,Mũ lưỡi trai,Thời trang,3,90
+D0037,2025-01-26,K045,Sạc dự phòng,Điện tử,2,480
+D0038,2025-01-26,K060,Truyện tranh,Sách,15,30
+D0039,2025-01-27,K021,Loa bluetooth,Điện tử,1,890
+D0040,2025-01-27,K115,Bút dạ quang,Văn phòng phẩm,21,12
+D0041,2025-01-29,K043,Thảm yoga,Thể thao,2,320
+D0042,2025-01-29,K116,Áo khoác,Thời trang,2,520
+D0043,2025-01-30,K001,Dây nhảy,Thể thao,2,60
+D0044,2025-01-30,K066,Bút dạ quang,Văn phòng phẩm,10,12
+D0045,2025-01-30,K086,Nồi chiên,Gia dụng,2,1450
+D0046,2025-01-30,K096,Bàn phím,Điện tử,1,650
+D0047,2025-01-31,K002,Đèn bàn,Gia dụng,2,280
+D0048,2025-01-31,K047,Truyện tranh,Sách,3,30
+D0049,2025-01-31,K053,Vở 200 trang,Văn phòng phẩm,7,18
+D0050,2025-01-31,K067,Mũ lưỡi trai,Thời trang,5,90
+D0051,2025-02-01,K016,Loa bluetooth,Điện tử,1,890
+D0052,2025-02-01,K114,Sạc dự phòng,Điện tử,1,480
+D0053,2025-02-02,K023,Sạc dự phòng,Điện tử,1,480
+D0054,2025-02-02,K033,Dây nhảy,Thể thao,2,60
+D0055,2025-02-03,K062,Bút dạ quang,Văn phòng phẩm,8,12
+D0056,2025-02-05,K103,Nồi chiên,Gia dụng,1,1450
+D0057,2025-02-08,K029,Sách kỹ năng,Sách,1,95
+D0058,2025-02-08,K056,Thảm yoga,Thể thao,1,320
+D0059,2025-02-08,K091,Loa bluetooth,Điện tử,2,890
+D0060,2025-02-09,K052,Bình nước,Gia dụng,4,120
+D0061,2025-02-09,K112,Áo khoác,Thời trang,1,520
+D0062,2025-02-10,K096,Sách kỹ năng,Sách,1,95
+D0063,2025-02-11,K117,Vở 200 trang,Văn phòng phẩm,6,18
+D0064,2025-02-12,K054,Mũ lưỡi trai,Thời trang,5,90
+D0065,2025-02-13,K026,Áo khoác,Thời trang,1,520
+D0066,2025-02-13,K076,Áo khoác,Thời trang,1,520
+D0067,2025-02-14,K003,Bút bi,Văn phòng phẩm,23,5
+D0068,2025-02-14,K047,Sách kỹ năng,Sách,5,95
+D0069,2025-02-14,K066,Bút bi,Văn phòng phẩm,18,5
+D0070,2025-02-15,K102,Bàn phím,Điện tử,2,650
+D0071,2025-02-16,K106,Bóng đá,Thể thao,5,250
+D0072,2025-02-17,K033,Vở 200 trang,Văn phòng phẩm,8,18
+D0073,2025-02-17,K035,Sách kỹ năng,Sách,3,95
+D0074,2025-02-18,K048,Tai nghe,Điện tử,1,350
+D0075,2025-02-19,K106,Sổ tay,Văn phòng phẩm,12,35
+D0076,2025-02-20,K085,Quần jean,Thời trang,1,450
+D0077,2025-02-22,K075,Đèn bàn,Gia dụng,1,280
+D0078,2025-02-23,K012,Vở 200 trang,Văn phòng phẩm,14,18
+D0079,2025-02-24,K059,Áo thun,Thời trang,1,150
+D0080,2025-02-26,K081,Sổ tay,Văn phòng phẩm,4,35
+D0081,2025-02-26,K109,Vở 200 trang,Văn phòng phẩm,3,18
+D0082,2025-02-28,K016,Truyện tranh,Sách,15,30
+D0083,2025-02-28,K079,Vở 200 trang,Văn phòng phẩm,16,18
+D0084,2025-02-28,K092,Loa bluetooth,Điện tử,2,890
+D0085,2025-03-01,K052,Sổ tay,Văn phòng phẩm,23,35
+D0086,2025-03-01,K120,Sạc dự phòng,Điện tử,1,480
+D0087,2025-03-02,K069,Bút dạ quang,Văn phòng phẩm,14,12
+D0088,2025-03-03,K077,Sách kỹ năng,Sách,5,95
+D0089,2025-03-04,K027,Chuột máy tính,Điện tử,2,220
+D0090,2025-03-04,K069,Bút dạ quang,Văn phòng phẩm,14,12
+D0091,2025-03-05,K004,Quần jean,Thời trang,1,450
+D0092,2025-03-05,K082,Áo thun,Thời trang,2,150
+D0093,2025-03-06,K047,Bút dạ quang,Văn phòng phẩm,21,12
+D0094,2025-03-07,K055,Thảm yoga,Thể thao,1,320
+D0095,2025-03-07,K095,Áo thun,Thời trang,4,150
+D0096,2025-03-08,K021,Loa bluetooth,Điện tử,2,890
+D0097,2025-03-08,K026,Sách kỹ năng,Sách,4,95
+D0098,2025-03-08,K099,Bút bi,Văn phòng phẩm,8,5
+D0099,2025-03-09,K050,Áo khoác,Thời trang,2,520
+D0100,2025-03-09,K063,Đèn bàn,Gia dụng,1,280
+D0101,2025-03-10,K013,Thảm yoga,Thể thao,2,320
+D0102,2025-03-13,K093,Bình nước,Gia dụng,5,120
+D0103,2025-03-14,K022,Áo khoác,Thời trang,1,520
+D0104,2025-03-15,K047,Áo thun,Thời trang,3,150
+D0105,2025-03-15,K104,Nồi chiên,Gia dụng,2,1450
+D0106,2025-03-16,K086,Bút bi,Văn phòng phẩm,6,5
+D0107,2025-03-17,K015,Sổ tay,Văn phòng phẩm,13,35
+D0108,2025-03-19,K012,Vở 200 trang,Văn phòng phẩm,17,18
+D0109,2025-03-20,K014,Vở 200 trang,Văn phòng phẩm,17,18
+D0110,2025-03-20,K074,Chuột máy tính,Điện tử,3,220
+D0111,2025-03-22,K031,Chuột máy tính,Điện tử,3,220
+D0112,2025-03-22,K079,Vở 200 trang,Văn phòng phẩm,8,18
+D0113,2025-03-23,K051,Loa bluetooth,Điện tử,1,890
+D0114,2025-03-23,K056,Truyện tranh,Sách,20,30
+D0115,2025-03-25,K004,Truyện tranh,Sách,24,30
+D0116,2025-03-25,K033,Đèn bàn,Gia dụng,5,280
+D0117,2025-03-25,K080,Mũ lưỡi trai,Thời trang,5,90
+D0118,2025-03-25,K096,Loa bluetooth,Điện tử,2,890
+D0119,2025-03-26,K006,Đèn bàn,Gia dụng,1,280
+D0120,2025-03-26,K047,Áo khoác,Thời trang,1,520
+D0121,2025-03-26,K090,Sổ tay,Văn phòng phẩm,7,35
+D0122,2025-03-27,K107,Áo khoác,Thời trang,1,520
+D0123,2025-03-28,K016,Mũ lưỡi trai,Thời trang,3,90
+D0124,2025-03-28,K023,Tai nghe,Điện tử,1,350
+D0125,2025-03-28,K046,Thảm yoga,Thể thao,2,320
+D0126,2025-03-28,K110,Mũ lưỡi trai,Thời trang,4,90
+D0127,2025-03-29,K022,Đèn bàn,Gia dụng,2,280
+D0128,2025-03-30,K008,Bình nước,Gia dụng,4,120
+D0129,2025-03-31,K003,Chuột máy tính,Điện tử,4,220
+D0130,2025-04-01,K029,Chuột máy tính,Điện tử,5,220
+D0131,2025-04-01,K039,Vở 200 trang,Văn phòng phẩm,11,18
+D0132,2025-04-02,K051,Mũ lưỡi trai,Thời trang,1,90
+D0133,2025-04-04,K022,Sách kỹ năng,Sách,4,95
+D0134,2025-04-04,K030,Quần jean,Thời trang,1,450
+D0135,2025-04-04,K070,Bút bi,Văn phòng phẩm,23,5
+D0136,2025-04-05,K071,Nồi chiên,Gia dụng,2,1450
+D0137,2025-04-06,K022,Mũ lưỡi trai,Thời trang,2,90
+D0138,2025-04-07,K120,Vở 200 trang,Văn phòng phẩm,16,18
+D0139,2025-04-08,K028,Bút dạ quang,Văn phòng phẩm,17,12
+D0140,2025-04-09,K007,Vở 200 trang,Văn phòng phẩm,5,18
+D0141,2025-04-09,K011,Bút bi,Văn phòng phẩm,20,5
+D0142,2025-04-09,K067,Áo khoác,Thời trang,1,520
+D0143,2025-04-10,K018,Sách kỹ năng,Sách,3,95
+D0144,2025-04-10,K036,Sạc dự phòng,Điện tử,2,480
+D0145,2025-04-11,K022,Sổ tay,Văn phòng phẩm,11,35
+D0146,2025-04-11,K028,Tai nghe,Điện tử,2,350
+D0147,2025-04-11,K061,Tai nghe,Điện tử,1,350
+D0148,2025-04-12,K029,Truyện tranh,Sách,24,30
+D0149,2025-04-12,K120,Sạc dự phòng,Điện tử,1,480
+D0150,2025-04-13,K063,Vở 200 trang,Văn phòng phẩm,21,18
+D0151,2025-04-14,K035,Bút dạ quang,Văn phòng phẩm,19,12
+D0152,2025-04-15,K078,Sách kỹ năng,Sách,3,95
+D0153,2025-04-16,K063,Bàn phím,Điện tử,1,650
+D0154,2025-04-18,K019,Thảm yoga,Thể thao,1,320
+D0155,2025-04-18,K029,Áo khoác,Thời trang,2,520
+D0156,2025-04-18,K056,Tai nghe,Điện tử,2,350
+D0157,2025-04-18,K078,Chuột máy tính,Điện tử,5,220
+D0158,2025-04-20,K025,Bình nước,Gia dụng,3,120
+D0159,2025-04-22,K012,Thảm yoga,Thể thao,1,320
+D0160,2025-04-22,K065,Đèn bàn,Gia dụng,5,280
+D0161,2025-04-23,K021,Bóng đá,Thể thao,3,250
+D0162,2025-04-24,K030,Truyện tranh,Sách,8,30
+D0163,2025-04-24,K094,Sách kỹ năng,Sách,3,95
+D0164,2025-04-25,K092,Sổ tay,Văn phòng phẩm,10,35
+D0165,2025-04-25,K112,Truyện tranh,Sách,12,30
+D0166,2025-04-25,K118,Sách kỹ năng,Sách,4,95
+D0167,2025-04-26,K070,Chuột máy tính,Điện tử,5,220
+D0168,2025-04-27,K019,Bút dạ quang,Văn phòng phẩm,16,12
+D0169,2025-04-27,K046,Bút dạ quang,Văn phòng phẩm,11,12
+D0170,2025-04-27,K116,Sách kỹ năng,Sách,2,95
+D0171,2025-04-28,K032,Dây nhảy,Thể thao,2,60
+D0172,2025-04-28,K089,Truyện tranh,Sách,5,30
+D0173,2025-04-30,K017,Truyện tranh,Sách,15,30
+D0174,2025-04-30,K040,Vở 200 trang,Văn phòng phẩm,7,18
+D0175,2025-04-30,K063,Áo khoác,Thời trang,2,520
+D0176,2025-05-01,K065,Nồi chiên,Gia dụng,2,1450
+D0177,2025-05-01,K067,Áo thun,Thời trang,2,150
+D0178,2025-05-01,K115,Bàn phím,Điện tử,2,650
+D0179,2025-05-02,K047,Quần jean,Thời trang,1,450
+D0180,2025-05-03,K022,Quần jean,Thời trang,2,450
+D0181,2025-05-03,K109,Đèn bàn,Gia dụng,1,280
+D0182,2025-05-06,K017,Áo khoác,Thời trang,2,520
+D0183,2025-05-06,K029,Chuột máy tính,Điện tử,5,220
+D0184,2025-05-06,K058,Bút dạ quang,Văn phòng phẩm,21,12
+D0185,2025-05-06,K113,Chuột máy tính,Điện tử,4,220
+D0186,2025-05-07,K056,Sạc dự phòng,Điện tử,2,480
+D0187,2025-05-08,K064,Bút dạ quang,Văn phòng phẩm,8,12
+D0188,2025-05-09,K047,Chuột máy tính,Điện tử,4,220
+D0189,2025-05-10,K002,Truyện tranh,Sách,16,30
+D0190,2025-05-10,K080,Vở 200 trang,Văn phòng phẩm,20,18
+D0191,2025-05-11,K091,Áo khoác,Thời trang,2,520
+D0192,2025-05-12,K040,Dây nhảy,Thể thao,5,60
+D0193,2025-05-12,K106,Sạc dự phòng,Điện tử,1,480
+D0194,2025-05-13,K066,Bình nước,Gia dụng,2,120
+D0195,2025-05-13,K074,Mũ lưỡi trai,Thời trang,1,90
+D0196,2025-05-13,K100,Đèn bàn,Gia dụng,5,280
+D0197,2025-05-14,K091,Bút dạ quang,Văn phòng phẩm,7,12
+D0198,2025-05-14,K108,Chuột máy tính,Điện tử,1,220
+D0199,2025-05-15,K040,Tai nghe,Điện tử,2,350
+D0200,2025-05-15,K049,Dây nhảy,Thể thao,5,60
+D0201,2025-05-15,K094,Sách kỹ năng,Sách,5,95
+D0202,2025-05-15,K113,Dây nhảy,Thể thao,3,60
+D0203,2025-05-16,K018,Loa bluetooth,Điện tử,1,890
+D0204,2025-05-17,K031,Dây nhảy,Thể thao,1,60
+D0205,2025-05-17,K039,Quần jean,Thời trang,1,450
+D0206,2025-05-18,K026,Sổ tay,Văn phòng phẩm,6,35
+D0207,2025-05-18,K027,Sách kỹ năng,Sách,3,95
+D0208,2025-05-18,K044,Sách kỹ năng,Sách,3,95
+D0209,2025-05-19,K010,Quần jean,Thời trang,2,450
+D0210,2025-05-19,K109,Sách kỹ năng,Sách,4,95
+D0211,2025-05-20,K029,Bút bi,Văn phòng phẩm,3,5
+D0212,2025-05-20,K099,Áo thun,Thời trang,2,150
+D0213,2025-05-21,K039,Quần jean,Thời trang,1,450
+D0214,2025-05-22,K046,Nồi chiên,Gia dụng,1,1450
+D0215,2025-05-23,K054,Bút dạ quang,Văn phòng phẩm,15,12
+D0216,2025-05-24,K046,Chuột máy tính,Điện tử,1,220
+D0217,2025-05-25,K078,Áo thun,Thời trang,1,150
+D0218,2025-05-25,K094,Sạc dự phòng,Điện tử,2,480
+D0219,2025-05-26,K098,Áo khoác,Thời trang,1,520
+D0220,2025-05-27,K046,Sổ tay,Văn phòng phẩm,12,35
+D0221,2025-05-31,K039,Quần jean,Thời trang,1,450
+D0222,2025-05-31,K093,Vở 200 trang,Văn phòng phẩm,7,18
+D0223,2025-05-31,K113,Chuột máy tính,Điện tử,5,220
+D0224,2025-06-01,K010,Mũ lưỡi trai,Thời trang,4,90
+D0225,2025-06-01,K060,Chuột máy tính,Điện tử,1,220
+D0226,2025-06-01,K101,Dây nhảy,Thể thao,1,60
+D0227,2025-06-01,K118,Sách kỹ năng,Sách,3,95
+D0228,2025-06-02,K088,Bàn phím,Điện tử,1,650
+D0229,2025-06-02,K093,Chuột máy tính,Điện tử,3,220
+D0230,2025-06-02,K093,Bút dạ quang,Văn phòng phẩm,4,12
+D0231,2025-06-03,K023,Bàn phím,Điện tử,1,650
+D0232,2025-06-04,K023,Nồi chiên,Gia dụng,2,1450
+D0233,2025-06-06,K021,Bút dạ quang,Văn phòng phẩm,18,12
+D0234,2025-06-07,K012,Bút dạ quang,Văn phòng phẩm,10,12
+D0235,2025-06-09,K060,Tai nghe,Điện tử,1,350
+D0236,2025-06-09,K072,Đèn bàn,Gia dụng,1,280
+D0237,2025-06-10,K093,Mũ lưỡi trai,Thời trang,3,90
+D0238,2025-06-11,K002,Sổ tay,Văn phòng phẩm,2,35
+D0239,2025-06-12,K045,Thảm yoga,Thể thao,2,320
+D0240,2025-06-13,K112,Truyện tranh,Sách,2,30
+D0241,2025-06-14,K113,Chuột máy tính,Điện tử,3,220
+D0242,2025-06-15,K007,Chuột máy tính,Điện tử,1,220
+D0243,2025-06-15,K038,Truyện tranh,Sách,10,30
+D0244,2025-06-15,K082,Mũ lưỡi trai,Thời trang,5,90
+D0245,2025-06-16,K001,Loa bluetooth,Điện tử,1,890
+D0246,2025-06-16,K004,Chuột máy tính,Điện tử,2,220
+D0247,2025-06-16,K022,Dây nhảy,Thể thao,4,60
+D0248,2025-06-16,K040,Chuột máy tính,Điện tử,5,220
+D0249,2025-06-17,K007,Sạc dự phòng,Điện tử,2,480
+D0250,2025-06-17,K029,Bóng đá,Thể thao,1,250
+D0251,2025-06-18,K008,Sách kỹ năng,Sách,5,95
+D0252,2025-06-18,K060,Quần jean,Thời trang,1,450
+D0253,2025-06-18,K112,Nồi chiên,Gia dụng,2,1450
+D0254,2025-06-19,K027,Áo thun,Thời trang,2,150
+D0255,2025-06-20,K097,Tai nghe,Điện tử,1,350
+D0256,2025-06-21,K005,Áo thun,Thời trang,3,150
+D0257,2025-06-21,K082,Vở 200 trang,Văn phòng phẩm,15,18
+D0258,2025-06-22,K007,Sách kỹ năng,Sách,4,95
+D0259,2025-06-22,K065,Áo khoác,Thời trang,2,520
+D0260,2025-06-23,K007,Quần jean,Thời trang,1,450
+D0261,2025-06-23,K073,Vở 200 trang,Văn phòng phẩm,4,18
+D0262,2025-06-24,K089,Bút dạ quang,Văn phòng phẩm,17,12
+D0263,2025-06-24,K108,Đèn bàn,Gia dụng,3,280
+D0264,2025-06-25,K016,Vở 200 trang,Văn phòng phẩm,7,18
+D0265,2025-06-25,K077,Sách kỹ năng,Sách,1,95
+D0266,2025-06-25,K103,Sạc dự phòng,Điện tử,2,480
+D0267,2025-06-26,K030,Bóng đá,Thể thao,5,250
+D0268,2025-06-26,K066,Mũ lưỡi trai,Thời trang,1,90
+D0269,2025-06-27,K119,Bàn phím,Điện tử,2,650
+D0270,2025-06-28,K055,Thảm yoga,Thể thao,1,320
+D0271,2025-06-28,K110,Sạc dự phòng,Điện tử,2,480
+D0272,2025-06-30,K081,Thảm yoga,Thể thao,1,320
+D0273,2025-06-30,K105,Bàn phím,Điện tử,2,650
+D0274,2025-07-01,K063,Sách kỹ năng,Sách,2,95
+D0275,2025-07-02,K013,Bình nước,Gia dụng,2,120
+D0276,2025-07-02,K013,Nồi chiên,Gia dụng,2,1450
+D0277,2025-07-03,K072,Sạc dự phòng,Điện tử,2,480
+D0278,2025-07-03,K120,Bút bi,Văn phòng phẩm,17,5
+D0279,2025-07-04,K024,Sổ tay,Văn phòng phẩm,11,35
+D0280,2025-07-05,K002,Chuột máy tính,Điện tử,2,220
+D0281,2025-07-05,K104,Quần jean,Thời trang,2,450
+D0282,2025-07-06,K039,Sách kỹ năng,Sách,3,95
+D0283,2025-07-06,K066,Sách kỹ năng,Sách,4,95
+D0284,2025-07-06,K083,Bình nước,Gia dụng,4,120
+D0285,2025-07-07,K035,Loa bluetooth,Điện tử,2,890
+D0286,2025-07-07,K055,Quần jean,Thời trang,1,450
+D0287,2025-07-07,K055,Sổ tay,Văn phòng phẩm,7,35
+D0288,2025-07-07,K081,Thảm yoga,Thể thao,2,320
+D0289,2025-07-08,K073,Bóng đá,Thể thao,2,250
+D0290,2025-07-08,K085,Sổ tay,Văn phòng phẩm,10,35
+D0291,2025-07-09,K043,Bàn phím,Điện tử,1,650
+D0292,2025-07-11,K078,Truyện tranh,Sách,5,30
+D0293,2025-07-11,K115,Vở 200 trang,Văn phòng phẩm,6,18
+D0294,2025-07-12,K005,Thảm yoga,Thể thao,2,320
+D0295,2025-07-12,K118,Truyện tranh,Sách,6,30
+D0296,2025-07-13,K075,Bút bi,Văn phòng phẩm,20,5
+D0297,2025-07-14,K042,Bình nước,Gia dụng,1,120
+D0298,2025-07-14,K048,Dây nhảy,Thể thao,4,60
+D0299,2025-07-14,K100,Sổ tay,Văn phòng phẩm,12,35
+D0300,2025-07-14,K117,Dây nhảy,Thể thao,2,60
+D0301,2025-07-15,K003,Đèn bàn,Gia dụng,3,280
+D0302,2025-07-15,K013,Áo khoác,Thời trang,1,520
+D0303,2025-07-15,K076,Đèn bàn,Gia dụng,3,280
+D0304,2025-07-15,K110,Bình nước,Gia dụng,5,120
+D0305,2025-07-16,K004,Bóng đá,Thể thao,5,250
+D0306,2025-07-16,K061,Sách kỹ năng,Sách,5,95
+D0307,2025-07-19,K104,Chuột máy tính,Điện tử,2,220
+D0308,2025-07-19,K107,Sổ tay,Văn phòng phẩm,22,35
+D0309,2025-07-19,K108,Bóng đá,Thể thao,1,250
+D0310,2025-07-19,K109,Sạc dự phòng,Điện tử,2,480
+D0311,2025-07-20,K014,Tai nghe,Điện tử,2,350
+D0312,2025-07-20,K072,Áo thun,Thời trang,2,150
+D0313,2025-07-22,K005,Loa bluetooth,Điện tử,2,890
+D0314,2025-07-22,K046,Bàn phím,Điện tử,1,650
+D0315,2025-07-22,K090,Vở 200 trang,Văn phòng phẩm,16,18
+D0316,2025-07-23,K030,Truyện tranh,Sách,2,30
+D0317,2025-07-23,K061,Sách kỹ năng,Sách,1,95
+D0318,2025-07-23,K082,Bình nước,Gia dụng,5,120
+D0319,2025-07-24,K004,Thảm yoga,Thể thao,2,320
+D0320,2025-07-24,K106,Loa bluetooth,Điện tử,2,890
+D0321,2025-07-25,K023,Sổ tay,Văn phòng phẩm,11,35
+D0322,2025-07-25,K118,Bút bi,Văn phòng phẩm,6,5
+D0323,2025-07-27,K025,Sách kỹ năng,Sách,4,95
+D0324,2025-07-30,K117,Chuột máy tính,Điện tử,4,220
+D0325,2025-07-31,K093,Áo khoác,Thời trang,2,520
+D0326,2025-08-01,K030,Quần jean,Thời trang,2,450
+D0327,2025-08-03,K013,Áo thun,Thời trang,1,150
+D0328,2025-08-03,K020,Loa bluetooth,Điện tử,2,890
+D0329,2025-08-03,K033,Truyện tranh,Sách,7,30
+D0330,2025-08-03,K079,Nồi chiên,Gia dụng,2,1450
+D0331,2025-08-03,K114,Bút bi,Văn phòng phẩm,23,5
+D0332,2025-08-04,K046,Bút bi,Văn phòng phẩm,3,5
+D0333,2025-08-04,K113,Dây nhảy,Thể thao,4,60
+D0334,2025-08-05,K062,Vở 200 trang,Văn phòng phẩm,19,18
+D0335,2025-08-06,K084,Loa bluetooth,Điện tử,2,890
+D0336,2025-08-07,K030,Quần jean,Thời trang,2,450
+D0337,2025-08-07,K110,Loa bluetooth,Điện tử,2,890
+D0338,2025-08-09,K024,Đèn bàn,Gia dụng,3,280
+D0339,2025-08-09,K118,Loa bluetooth,Điện tử,2,890
+D0340,2025-08-10,K018,Áo khoác,Thời trang,2,520
+D0341,2025-08-10,K029,Quần jean,Thời trang,1,450
+D0342,2025-08-10,K030,Bàn phím,Điện tử,1,650
+D0343,2025-08-10,K050,Loa bluetooth,Điện tử,1,890
+D0344,2025-08-10,K075,Bút bi,Văn phòng phẩm,14,5
+D0345,2025-08-10,K083,Sạc dự phòng,Điện tử,1,480
+D0346,2025-08-10,K106,Bút dạ quang,Văn phòng phẩm,14,12
+D0347,2025-08-11,K015,Vở 200 trang,Văn phòng phẩm,8,18
+D0348,2025-08-11,K047,Sạc dự phòng,Điện tử,1,480
+D0349,2025-08-12,K041,Sách kỹ năng,Sách,2,95
+D0350,2025-08-12,K074,Vở 200 trang,Văn phòng phẩm,22,18
+D0351,2025-08-12,K093,Bóng đá,Thể thao,1,250
+D0352,2025-08-12,K108,Sách kỹ năng,Sách,5,95
+D0353,2025-08-13,K050,Nồi chiên,Gia dụng,1,1450
+D0354,2025-08-14,K043,Truyện tranh,Sách,19,30
+D0355,2025-08-15,K024,Quần jean,Thời trang,1,450
+D0356,2025-08-15,K034,Loa bluetooth,Điện tử,1,890
+D0357,2025-08-16,K119,Truyện tranh,Sách,7,30
+D0358,2025-08-17,K025,Áo thun,Thời trang,2,150
+D0359,2025-08-18,K012,Bàn phím,Điện tử,2,650
+D0360,2025-08-18,K043,Mũ lưỡi trai,Thời trang,3,90
+D0361,2025-08-18,K068,Mũ lưỡi trai,Thời trang,4,90
+D0362,2025-08-19,K067,Bình nước,Gia dụng,1,120
+D0363,2025-08-19,K072,Bút dạ quang,Văn phòng phẩm,16,12
+D0364,2025-08-21,K028,Bóng đá,Thể thao,1,250
+D0365,2025-08-21,K061,Sạc dự phòng,Điện tử,1,480
+D0366,2025-08-21,K068,Sách kỹ năng,Sách,2,95
+D0367,2025-08-22,K009,Bút dạ quang,Văn phòng phẩm,16,12
+D0368,2025-08-23,K060,Bàn phím,Điện tử,2,650
+D0369,2025-08-24,K066,Mũ lưỡi trai,Thời trang,2,90
+D0370,2025-08-24,K086,Áo khoác,Thời trang,2,520
+D0371,2025-08-24,K089,Bút dạ quang,Văn phòng phẩm,14,12
+D0372,2025-08-24,K099,Đèn bàn,Gia dụng,4,280
+D0373,2025-08-24,K114,Truyện tranh,Sách,20,30
+D0374,2025-08-26,K021,Sổ tay,Văn phòng phẩm,11,35
+D0375,2025-08-28,K059,Tai nghe,Điện tử,1,350
+D0376,2025-08-29,K007,Sạc dự phòng,Điện tử,1,480
+D0377,2025-08-29,K009,Sạc dự phòng,Điện tử,1,480
+D0378,2025-08-29,K088,Áo khoác,Thời trang,1,520
+D0379,2025-08-30,K008,Bóng đá,Thể thao,3,250
+D0380,2025-08-30,K079,Sổ tay,Văn phòng phẩm,18,35
+D0381,2025-08-31,K015,Quần jean,Thời trang,1,450
+D0382,2025-08-31,K084,Truyện tranh,Sách,13,30
+D0383,2025-08-31,K098,Vở 200 trang,Văn phòng phẩm,17,18
+D0384,2025-09-01,K038,Bóng đá,Thể thao,2,250
+D0385,2025-09-01,K042,Bàn phím,Điện tử,2,650
+D0386,2025-09-02,K010,Nồi chiên,Gia dụng,2,1450
+D0387,2025-09-02,K059,Bút dạ quang,Văn phòng phẩm,10,12
+D0388,2025-09-03,K020,Bút dạ quang,Văn phòng phẩm,11,12
+D0389,2025-09-03,K026,Bàn phím,Điện tử,1,650
+D0390,2025-09-03,K041,Truyện tranh,Sách,17,30
+D0391,2025-09-04,K089,Sổ tay,Văn phòng phẩm,11,35
+D0392,2025-09-04,K116,Sạc dự phòng,Điện tử,2,480
+D0393,2025-09-05,K018,Chuột máy tính,Điện tử,4,220
+D0394,2025-09-05,K032,Mũ lưỡi trai,Thời trang,1,90
+D0395,2025-09-08,K039,Loa bluetooth,Điện tử,2,890
+D0396,2025-09-09,K086,Chuột máy tính,Điện tử,3,220
+D0397,2025-09-10,K037,Sách kỹ năng,Sách,3,95
+D0398,2025-09-10,K051,Bút dạ quang,Văn phòng phẩm,11,12
+D0399,2025-09-10,K118,Bàn phím,Điện tử,1,650
+D0400,2025-09-11,K055,Bút bi,Văn phòng phẩm,3,5
+D0401,2025-09-11,K077,Đèn bàn,Gia dụng,4,280
+D0402,2025-09-12,K037,Truyện tranh,Sách,10,30
+D0403,2025-09-13,K021,Tai nghe,Điện tử,1,350
+D0404,2025-09-13,K053,Mũ lưỡi trai,Thời trang,1,90
+D0405,2025-09-13,K103,Vở 200 trang,Văn phòng phẩm,22,18
+D0406,2025-09-13,K103,Mũ lưỡi trai,Thời trang,2,90
+D0407,2025-09-13,K116,Đèn bàn,Gia dụng,3,280
+D0408,2025-09-14,K017,Mũ lưỡi trai,Thời trang,4,90
+D0409,2025-09-14,K025,Áo thun,Thời trang,2,150
+D0410,2025-09-15,K106,Quần jean,Thời trang,1,450
+D0411,2025-09-16,K007,Chuột máy tính,Điện tử,2,220
+D0412,2025-09-17,K009,Mũ lưỡi trai,Thời trang,4,90
+D0413,2025-09-17,K033,Vở 200 trang,Văn phòng phẩm,3,18
+D0414,2025-09-17,K044,Truyện tranh,Sách,7,30
+D0415,2025-09-17,K062,Sổ tay,Văn phòng phẩm,19,35
+D0416,2025-09-18,K049,Dây nhảy,Thể thao,2,60
+D0417,2025-09-18,K075,Sạc dự phòng,Điện tử,1,480
+D0418,2025-09-19,K065,Sổ tay,Văn phòng phẩm,9,35
+D0419,2025-09-20,K068,Áo khoác,Thời trang,1,520
+D0420,2025-09-21,K036,Truyện tranh,Sách,9,30
+D0421,2025-09-21,K063,Tai nghe,Điện tử,1,350
+D0422,2025-09-21,K087,Đèn bàn,Gia dụng,5,280
+D0423,2025-09-22,K006,Đèn bàn,Gia dụng,2,280
+D0424,2025-09-22,K023,Dây nhảy,Thể thao,5,60
+D0425,2025-09-22,K023,Áo thun,Thời trang,4,150
+D0426,2025-09-23,K048,Sổ tay,Văn phòng phẩm,4,35
+D0427,2025-09-23,K084,Truyện tranh,Sách,20,30
+D0428,2025-09-24,K098,Bút dạ quang,Văn phòng phẩm,16,12
+D0429,2025-09-24,K101,Sổ tay,Văn phòng phẩm,11,35
+D0430,2025-09-25,K115,Dây nhảy,Thể thao,1,60
+D0431,2025-09-26,K015,Bút dạ quang,Văn phòng phẩm,19,12
+D0432,2025-09-26,K043,Sổ tay,Văn phòng phẩm,13,35
+D0433,2025-09-26,K069,Bút bi,Văn phòng phẩm,3,5
+D0434,2025-09-27,K023,Truyện tranh,Sách,13,30
+D0435,2025-09-27,K076,Sách kỹ năng,Sách,5,95
+D0436,2025-09-27,K113,Sách kỹ năng,Sách,1,95
+D0437,2025-09-29,K003,Nồi chiên,Gia dụng,2,1450
+D0438,2025-09-29,K031,Vở 200 trang,Văn phòng phẩm,8,18
+D0439,2025-09-29,K036,Truyện tranh,Sách,14,30
+D0440,2025-09-29,K054,Truyện tranh,Sách,15,30
+D0441,2025-09-29,K070,Vở 200 trang,Văn phòng phẩm,9,18
+D0442,2025-09-29,K096,Bút dạ quang,Văn phòng phẩm,20,12
+D0443,2025-09-30,K113,Vở 200 trang,Văn phòng phẩm,4,18
+D0444,2025-10-01,K106,Nồi chiên,Gia dụng,2,1450
+D0445,2025-10-02,K004,Mũ lưỡi trai,Thời trang,4,90
+D0446,2025-10-02,K071,Bút bi,Văn phòng phẩm,8,5
+D0447,2025-10-02,K073,Quần jean,Thời trang,1,450
+D0448,2025-10-02,K090,Bút dạ quang,Văn phòng phẩm,7,12
+D0449,2025-10-03,K091,Dây nhảy,Thể thao,5,60
+D0450,2025-10-04,K116,Áo khoác,Thời trang,1,520
+D0451,2025-10-05,K048,Bình nước,Gia dụng,4,120
+D0452,2025-10-05,K060,Bình nước,Gia dụng,4,120
+D0453,2025-10-05,K069,Đèn bàn,Gia dụng,1,280
+D0454,2025-10-06,K016,Sổ tay,Văn phòng phẩm,5,35
+D0455,2025-10-06,K101,Loa bluetooth,Điện tử,2,890
+D0456,2025-10-07,K006,Truyện tranh,Sách,11,30
+D0457,2025-10-07,K022,Sách kỹ năng,Sách,4,95
+D0458,2025-10-07,K112,Bình nước,Gia dụng,5,120
+D0459,2025-10-08,K004,Bình nước,Gia dụng,1,120
+D0460,2025-10-10,K055,Sạc dự phòng,Điện tử,2,480
+D0461,2025-10-11,K045,Sách kỹ năng,Sách,1,95
+D0462,2025-10-11,K052,Áo thun,Thời trang,5,150
+D0463,2025-10-11,K057,Thảm yoga,Thể thao,2,320
+D0464,2025-10-11,K081,Vở 200 trang,Văn phòng phẩm,11,18
+D0465,2025-10-12,K102,Bóng đá,Thể thao,4,250
+D0466,2025-10-13,K001,Nồi chiên,Gia dụng,1,1450
+D0467,2025-10-13,K107,Thảm yoga,Thể thao,1,320
+D0468,2025-10-13,K108,Áo khoác,Thời trang,2,520
+D0469,2025-10-13,K113,Sách kỹ năng,Sách,5,95
+D0470,2025-10-15,K014,Bút bi,Văn phòng phẩm,20,5
+D0471,2025-10-15,K046,Chuột máy tính,Điện tử,2,220
+D0472,2025-10-15,K059,Loa bluetooth,Điện tử,2,890
+D0473,2025-10-16,K011,Bóng đá,Thể thao,2,250
+D0474,2025-10-17,K013,Bàn phím,Điện tử,2,650
+D0475,2025-10-17,K108,Áo thun,Thời trang,2,150
+D0476,2025-10-18,K006,Đèn bàn,Gia dụng,4,280
+D0477,2025-10-19,K076,Tai nghe,Điện tử,1,350
+D0478,2025-10-20,K009,Sạc dự phòng,Điện tử,1,480
+D0479,2025-10-20,K106,Mũ lưỡi trai,Thời trang,1,90
+D0480,2025-10-21,K074,Sách kỹ năng,Sách,3,95
+D0481,2025-10-22,K114,Đèn bàn,Gia dụng,2,280
+D0482,2025-10-23,K018,Truyện tranh,Sách,18,30
+D0483,2025-10-23,K059,Truyện tranh,Sách,15,30
+D0484,2025-10-23,K069,Thảm yoga,Thể thao,2,320
+D0485,2025-10-24,K091,Vở 200 trang,Văn phòng phẩm,7,18
+D0486,2025-10-25,K060,Quần jean,Thời trang,2,450
+D0487,2025-10-26,K013,Quần jean,Thời trang,2,450
+D0488,2025-10-27,K035,Áo thun,Thời trang,3,150
+D0489,2025-10-27,K063,Dây nhảy,Thể thao,2,60
+D0490,2025-10-27,K082,Mũ lưỡi trai,Thời trang,3,90
+D0491,2025-10-27,K092,Đèn bàn,Gia dụng,5,280
+D0492,2025-10-28,K001,Truyện tranh,Sách,19,30
+D0493,2025-10-28,K027,Sách kỹ năng,Sách,4,95
+D0494,2025-10-28,K058,Chuột máy tính,Điện tử,2,220
+D0495,2025-10-29,K047,Chuột máy tính,Điện tử,3,220
+D0496,2025-10-29,K085,Áo thun,Thời trang,3,150
+D0497,2025-10-30,K067,Áo khoác,Thời trang,2,520
+D0498,2025-10-30,K090,Tai nghe,Điện tử,2,350
+D0499,2025-11-01,K088,Dây nhảy,Thể thao,4,60
+D0500,2025-11-02,K052,Nồi chiên,Gia dụng,1,1450
+D0501,2025-11-02,K064,Mũ lưỡi trai,Thời trang,5,90
+D0502,2025-11-02,K079,Vở 200 trang,Văn phòng phẩm,13,18
+D0503,2025-11-04,K008,Chuột máy tính,Điện tử,5,220
+D0504,2025-11-04,K119,Tai nghe,Điện tử,1,350
+D0505,2025-11-05,K035,Bàn phím,Điện tử,2,650
+D0506,2025-11-05,K066,Truyện tranh,Sách,5,30
+D0507,2025-11-06,K051,Bút dạ quang,Văn phòng phẩm,3,12
+D0508,2025-11-07,K027,Bút bi,Văn phòng phẩm,8,5
+D0509,2025-11-07,K068,Tai nghe,Điện tử,2,350
+D0510,2025-11-08,K025,Tai nghe,Điện tử,2,350
+D0511,2025-11-08,K044,Chuột máy tính,Điện tử,2,220
+D0512,2025-11-08,K062,Áo khoác,Thời trang,2,520
+D0513,2025-11-08,K071,Sạc dự phòng,Điện tử,2,480
+D0514,2025-11-09,K051,Áo thun,Thời trang,4,150
+D0515,2025-11-09,K075,Bút bi,Văn phòng phẩm,4,5
+D0516,2025-11-09,K103,Bình nước,Gia dụng,3,120
+D0517,2025-11-09,K116,Chuột máy tính,Điện tử,3,220
+D0518,2025-11-11,K050,Dây nhảy,Thể thao,1,60
+D0519,2025-11-11,K063,Sách kỹ năng,Sách,4,95
+D0520,2025-11-11,K080,Thảm yoga,Thể thao,2,320
+D0521,2025-11-11,K101,Bàn phím,Điện tử,1,650
+D0522,2025-11-12,K001,Sổ tay,Văn phòng phẩm,9,35
+D0523,2025-11-12,K005,Đèn bàn,Gia dụng,4,280
+D0524,2025-11-12,K033,Bàn phím,Điện tử,1,650
+D0525,2025-11-12,K051,Bóng đá,Thể thao,2,250
+D0526,2025-11-12,K115,Áo khoác,Thời trang,2,520
+D0527,2025-11-13,K028,Bàn phím,Điện tử,2,650
+D0528,2025-11-14,K019,Vở 200 trang,Văn phòng phẩm,18,18
+D0529,2025-11-14,K022,Bút dạ quang,Văn phòng phẩm,9,12
+D0530,2025-11-14,K040,Nồi chiên,Gia dụng,1,1450
+D0531,2025-11-14,K052,Sách kỹ năng,Sách,4,95
+D0532,2025-11-14,K084,Sạc dự phòng,Điện tử,2,480
+D0533,2025-11-15,K008,Nồi chiên,Gia dụng,2,1450
+D0534,2025-11-16,K077,Bút bi,Văn phòng phẩm,8,5
+D0535,2025-11-16,K083,Bóng đá,Thể thao,4,250
+D0536,2025-11-17,K003,Bóng đá,Thể thao,3,250
+D0537,2025-11-17,K010,Bàn phím,Điện tử,2,650
+D0538,2025-11-17,K039,Sách kỹ năng,Sách,2,95
+D0539,2025-11-17,K103,Mũ lưỡi trai,Thời trang,4,90
+D0540,2025-11-18,K056,Truyện tranh,Sách,11,30
+D0541,2025-11-18,K098,Truyện tranh,Sách,22,30
+D0542,2025-11-19,K010,Tai nghe,Điện tử,1,350
+D0543,2025-11-19,K015,Mũ lưỡi trai,Thời trang,1,90
+D0544,2025-11-19,K064,Thảm yoga,Thể thao,1,320
+D0545,2025-11-20,K051,Nồi chiên,Gia dụng,2,1450
+D0546,2025-11-21,K042,Áo thun,Thời trang,1,150
+D0547,2025-11-22,K003,Truyện tranh,Sách,14,30
+D0548,2025-11-22,K049,Vở 200 trang,Văn phòng phẩm,10,18
+D0549,2025-11-22,K053,Sách kỹ năng,Sách,3,95
+D0550,2025-11-22,K068,Quần jean,Thời trang,2,450
+D0551,2025-11-24,K002,Bút dạ quang,Văn phòng phẩm,15,12
+D0552,2025-11-24,K040,Loa bluetooth,Điện tử,2,890
+D0553,2025-11-24,K070,Bàn phím,Điện tử,1,650
+D0554,2025-11-25,K050,Loa bluetooth,Điện tử,1,890
+D0555,2025-11-25,K056,Truyện tranh,Sách,2,30
+D0556,2025-11-26,K071,Dây nhảy,Thể thao,3,60
+D0557,2025-11-27,K047,Nồi chiên,Gia dụng,2,1450
+D0558,2025-11-27,K062,Truyện tranh,Sách,20,30
+D0559,2025-11-27,K068,Bút dạ quang,Văn phòng phẩm,18,12
+D0560,2025-11-27,K086,Quần jean,Thời trang,2,450
+D0561,2025-11-27,K096,Thảm yoga,Thể thao,2,320
+D0562,2025-11-28,K039,Truyện tranh,Sách,10,30
+D0563,2025-11-28,K048,Bàn phím,Điện tử,2,650
+D0564,2025-11-28,K075,Đèn bàn,Gia dụng,5,280
+D0565,2025-11-29,K017,Thảm yoga,Thể thao,1,320
+D0566,2025-11-29,K022,Sách kỹ năng,Sách,4,95
+D0567,2025-11-29,K043,Bút dạ quang,Văn phòng phẩm,20,12
+D0568,2025-11-29,K082,Sách kỹ năng,Sách,3,95
+D0569,2025-11-29,K088,Quần jean,Thời trang,2,450
+D0570,2025-11-30,K009,Truyện tranh,Sách,17,30
+D0571,2025-11-30,K019,Áo khoác,Thời trang,1,520
+D0572,2025-11-30,K037,Thảm yoga,Thể thao,1,320
+D0573,2025-11-30,K062,Dây nhảy,Thể thao,5,60
+D0574,2025-11-30,K085,Thảm yoga,Thể thao,2,320
+D0575,2025-12-01,K028,Bình nước,Gia dụng,3,120
+D0576,2025-12-01,K028,Truyện tranh,Sách,17,30
+D0577,2025-12-01,K120,Áo thun,Thời trang,5,150
+D0578,2025-12-01,K120,Bút dạ quang,Văn phòng phẩm,17,12
+D0579,2025-12-02,K035,Sạc dự phòng,Điện tử,2,480
+D0580,2025-12-02,K060,Truyện tranh,Sách,6,30
+D0581,2025-12-03,K075,Bóng đá,Thể thao,4,250
+D0582,2025-12-03,K120,Sổ tay,Văn phòng phẩm,10,35
+D0583,2025-12-04,K004,Tai nghe,Điện tử,2,350
+D0584,2025-12-04,K031,Bút bi,Văn phòng phẩm,11,5
+D0585,2025-12-04,K054,Áo khoác,Thời trang,1,520
+D0586,2025-12-04,K096,Áo khoác,Thời trang,1,520
+D0587,2025-12-04,K099,Bình nước,Gia dụng,3,120
+D0588,2025-12-06,K040,Thảm yoga,Thể thao,1,320
+D0589,2025-12-07,K113,Áo khoác,Thời trang,1,520
+D0590,2025-12-07,K119,Truyện tranh,Sách,8,30
+D0591,2025-12-08,K106,Bóng đá,Thể thao,4,250
+D0592,2025-12-09,K005,Mũ lưỡi trai,Thời trang,5,90
+D0593,2025-12-09,K019,Tai nghe,Điện tử,1,350
+D0594,2025-12-09,K086,Mũ lưỡi trai,Thời trang,3,90
+D0595,2025-12-09,K098,Bút dạ quang,Văn phòng phẩm,2,12
+D0596,2025-12-10,K035,Áo khoác,Thời trang,1,520
+D0597,2025-12-10,K089,Sổ tay,Văn phòng phẩm,9,35
+D0598,2025-12-11,K016,Loa bluetooth,Điện tử,1,890
+D0599,2025-12-11,K035,Bóng đá,Thể thao,3,250
+D0600,2025-12-11,K054,Bút dạ quang,Văn phòng phẩm,7,12
+D0601,2025-12-11,K072,Thảm yoga,Thể thao,2,320
+D0602,2025-12-11,K115,Sổ tay,Văn phòng phẩm,15,35
+D0603,2025-12-12,K011,Sổ tay,Văn phòng phẩm,20,35
+D0604,2025-12-12,K064,Áo khoác,Thời trang,2,520
+D0605,2025-12-12,K087,Sách kỹ năng,Sách,5,95
+D0606,2025-12-13,K027,Thảm yoga,Thể thao,2,320
+D0607,2025-12-13,K029,Tai nghe,Điện tử,1,350
+D0608,2025-12-14,K005,Quần jean,Thời trang,2,450
+D0609,2025-12-14,K120,Sổ tay,Văn phòng phẩm,19,35
+D0610,2025-12-15,K034,Vở 200 trang,Văn phòng phẩm,12,18
+D0611,2025-12-15,K059,Sổ tay,Văn phòng phẩm,11,35
+D0612,2025-12-15,K086,Sổ tay,Văn phòng phẩm,7,35
+D0613,2025-12-16,K030,Sách kỹ năng,Sách,4,95
+D0614,2025-12-16,K051,Dây nhảy,Thể thao,4,60
+D0615,2025-12-16,K058,Truyện tranh,Sách,12,30
+D0616,2025-12-16,K115,Sách kỹ năng,Sách,4,95
+D0617,2025-12-17,K016,Loa bluetooth,Điện tử,1,890
+D0618,2025-12-17,K021,Tai nghe,Điện tử,1,350
+D0619,2025-12-17,K056,Sạc dự phòng,Điện tử,2,480
+D0620,2025-12-17,K077,Áo thun,Thời trang,5,150
+D0621,2025-12-17,K087,Áo khoác,Thời trang,1,520
+D0622,2025-12-17,K114,Mũ lưỡi trai,Thời trang,2,90
+D0623,2025-12-18,K025,Sách kỹ năng,Sách,1,95
+D0624,2025-12-18,K026,Bóng đá,Thể thao,1,250
+D0625,2025-12-18,K053,Áo thun,Thời trang,4,150
+D0626,2025-12-18,K064,Tai nghe,Điện tử,1,350
+D0627,2025-12-19,K001,Mũ lưỡi trai,Thời trang,3,90
+D0628,2025-12-19,K005,Áo thun,Thời trang,1,150
+D0629,2025-12-20,K023,Bút dạ quang,Văn phòng phẩm,9,12
+D0630,2025-12-20,K047,Nồi chiên,Gia dụng,2,1450
+D0631,2025-12-20,K051,Quần jean,Thời trang,1,450
+D0632,2025-12-20,K094,Nồi chiên,Gia dụng,2,1450
+D0633,2025-12-21,K038,Thảm yoga,Thể thao,2,320
+D0634,2025-12-21,K075,Áo khoác,Thời trang,2,520
+D0635,2025-12-22,K010,Thảm yoga,Thể thao,2,320
+D0636,2025-12-22,K093,Bình nước,Gia dụng,4,120
+D0637,2025-12-22,K100,Truyện tranh,Sách,9,30
+D0638,2025-12-23,K054,Sách kỹ năng,Sách,3,95
+D0639,2025-12-23,K073,Bút dạ quang,Văn phòng phẩm,11,12
+D0640,2025-12-24,K014,Tai nghe,Điện tử,2,350
+D0641,2025-12-24,K047,Vở 200 trang,Văn phòng phẩm,9,18
+D0642,2025-12-24,K095,Nồi chiên,Gia dụng,2,1450
+D0643,2025-12-25,K029,Bàn phím,Điện tử,2,650
+D0644,2025-12-25,K037,Bóng đá,Thể thao,4,250
+D0645,2025-12-25,K088,Áo khoác,Thời trang,2,520
+D0646,2025-12-26,K045,Bóng đá,Thể thao,4,250
+D0647,2025-12-26,K056,Chuột máy tính,Điện tử,5,220
+D0648,2025-12-26,K058,Áo thun,Thời trang,3,150
+D0649,2025-12-27,K004,Quần jean,Thời trang,2,450
+D0650,2025-12-27,K083,Sạc dự phòng,Điện tử,2,480
+D0651,2025-12-27,K096,Truyện tranh,Sách,20,30
+D0652,2025-12-28,K017,Bàn phím,Điện tử,2,650
+D0653,2025-12-28,K033,Sổ tay,Văn phòng phẩm,18,35
+D0654,2025-12-28,K056,Bóng đá,Thể thao,3,250
+D0655,2025-12-30,K052,Áo khoác,Thời trang,1,520
+D0656,2025-12-31,K006,Vở 200 trang,Văn phòng phẩm,4,18

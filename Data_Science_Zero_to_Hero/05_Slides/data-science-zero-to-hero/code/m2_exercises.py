@@ -13,6 +13,9 @@ def c_sang_f(mang_c):
     >>> c_sang_f(np.array([0.0, 100.0]))
     array([ 32., 212.])
     """
+    new_numpy = np.array(mang_c)
+    new_numpy = new_numpy * 9 /5 +32
+    return new_numpy
     # TODO: một phép tính trên cả mảng
     raise NotImplementedError
 
@@ -24,6 +27,9 @@ def ngay_nong(mang_c, nguong=30):
     array([31, 30])
     """
     # TODO: lọc bằng điều kiện
+    new_numpy = np.array(mang_c)
+    new_numpy = new_numpy[new_numpy >= nguong]
+    return new_numpy
     raise NotImplementedError
 
 
@@ -34,6 +40,9 @@ def so_ngay_nong(mang_c, nguong=30):
     2
     """
     # TODO: trả về int
+    new_numpy = np.array(mang_c)
+    n = len(new_numpy[new_numpy >= nguong])
+    return n
     raise NotImplementedError
 
 
@@ -45,6 +54,9 @@ def tb_theo_tuan(bang):
     array([1., 1.])
     """
     # TODO: mean với axis phù hợp
+    new_numpy = np.array(bang)
+    new_array = new_numpy.mean(axis=1)
+    return new_array
     raise NotImplementedError
 
 
@@ -53,4 +65,6 @@ def chuan_hoa(mang):
     Kết quả có trung bình 0, độ lệch 1.
     """
     # TODO: dùng mean() và std()
+    arr = np.asarray(mang, dtype=float)
+    return (arr - arr.mean()) / arr.std()
     raise NotImplementedError

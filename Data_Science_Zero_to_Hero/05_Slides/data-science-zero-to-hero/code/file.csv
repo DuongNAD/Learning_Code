@@ -1,0 +1,51 @@
+ma_don,ma_kh,khu_vuc,danh_muc,san_pham,so_luong,don_gia,giam_gia,ngay_mua,trang_thai
+D01,KH01,Ha Noi,Thoi trang,Ao thun,10,150000,0.05,2026-01-02,Hoan thanh
+D02,KH02,TP HCM,Thoi trang,Quan jean,2,350000,0.0,2026-01-03,Hoan thanh
+D03,KH01,Ha Noi,Phu kien,Giay sneaker,1,850000,0.1,2026-01-05,Hoan thanh
+D04,KH03,Da Nang,Dien tu,Tai nghe Bluetooth,3,450000,0.05,2026-01-06,Hoan thanh
+D05,KH04,Ha Noi,Gia dung,Binh giu nhiet,5,220000,0.0,2026-01-07,Da huy
+D06,KH03,Da Nang,Thoi trang,Quan short,,250000,0.0,2026-01-08,Hoan thanh
+D07,KH05,TP HCM,Dien tu,Chuot khong day,4,320000,0.1,2026-01-09,Hoan thanh
+D08,KH02,TP HCM,Phu kien,Mu luoi trai,8,90000,0.0,2026-01-10,Hoan thanh
+D09,KH06,Hai Phong,Gia dung,Den ban LED,2,280000,0.05,2026-01-12,Hoan thanh
+D10,KH01,Ha Noi,Dien tu,Ban phim co,1,1200000,0.15,2026-01-14,Hoan thanh
+D11,KH07,Can Tho,Thoi trang,Ao khoac,3,480000,0.1,2026-01-15,Dang giao
+D12,KH04,Ha Noi,Phu kien,Balo laptop,2,550000,0.05,2026-01-16,Hoan thanh
+D13,KH08,TP HCM,Gia dung,Quat mini,6,180000,0.0,2026-01-18,Hoan thanh
+D14,KH05,TP HCM,Dien tu,Cap sac Type-C,15,85000,0.05,2026-01-19,Hoan thanh
+D15,KH09,Da Nang,Thoi trang,Ao so mi,4,320000,0.0,2026-01-20,Da huy
+D16,KH02,TP HCM,Dien tu,Loa Bluetooth,2,650000,0.1,2026-01-22,Hoan thanh
+D17,KH10,Ha Noi,Gia dung,Am sieu toc,1,390000,0.0,2026-01-23,Hoan thanh
+D18,KH06,Hai Phong,Phu kien,Kinh ram,3,210000,0.05,2026-01-25,Hoan thanh
+D19,KH03,Da Nang,Dien tu,USB 64GB,10,160000,0.1,2026-01-26,Hoan thanh
+D20,KH11,TP HCM,Thoi trang,Ao thun,12,150000,0.1,2026-01-28,Hoan thanh
+D21,KH07,Can Tho,Gia dung,Binh giu nhiet,,220000,0.0,2026-02-01,Hoan thanh
+D22,KH01,Ha Noi,Phu kien,Tat co cao,20,35000,0.0,2026-02-02,Hoan thanh
+D23,KH12,Hai Phong,Dien tu,Sac du phong,3,490000,0.1,2026-02-04,Hoan thanh
+D24,KH08,TP HCM,Thoi trang,Quan jean,4,350000,0.05,2026-02-05,Hoan thanh
+D25,KH04,Ha Noi,Dien tu,Chuot khong day,2,320000,0.0,2026-02-06,Hoan thanh
+D26,KH09,Da Nang,Phu kien,Vi da,1,420000,0.05,2026-02-08,Hoan thanh
+D27,KH05,TP HCM,Gia dung,May say toc,2,310000,0.0,2026-02-09,Da huy
+D28,KH13,Ha Noi,Thoi trang,Ao hoodie,3,450000,0.15,2026-02-10,Hoan thanh
+D29,KH10,Ha Noi,Dien tu,Tai nghe Bluetooth,5,,0.1,2026-02-12,Hoan thanh
+D30,KH02,TP HCM,Gia dung,Den ban LED,4,280000,0.05,2026-02-14,Hoan thanh
+D31,KH14,Da Nang,Phu kien,Giay sneaker,2,850000,0.1,2026-02-15,Hoan thanh
+D32,KH11,TP HCM,Dien tu,Ban phim co,2,1200000,0.2,2026-02-17,Hoan thanh
+D33,KH06,Hai Phong,Thoi trang,Ao so mi,6,320000,0.05,2026-02-18,Hoan thanh
+D34,KH15,Can Tho,Gia dung,Quat mini,10,180000,0.1,2026-02-20,Dang giao
+D35,KH01,Ha Noi,Thoi trang,Quan short,5,250000,0.0,2026-02-21,Hoan thanh
+D36,KH07,Can Tho,Dien tu,Cap sac Type-C,8,85000,0.0,2026-02-22,Hoan thanh
+D37,KH12,Hai Phong,Phu kien,Balo laptop,1,550000,0.05,2026-02-24,Hoan thanh
+D38,KH03,Da Nang,Gia dung,Am sieu toc,3,390000,0.05,2026-02-25,Hoan thanh
+D39,KH08,TP HCM,Dien tu,Loa Bluetooth,1,650000,0.0,2026-02-27,Hoan thanh
+D40,KH13,Ha Noi,Phu kien,Mu luoi trai,,90000,0.0,2026-03-01,Hoan thanh
+D41,KH04,Ha Noi,Thoi trang,Ao thun,15,150000,0.15,2026-03-02,Hoan thanh
+D42,KH14,Da Nang,Dien tu,Sac du phong,4,490000,0.1,2026-03-04,Hoan thanh
+D43,KH09,Da Nang,Gia dung,May say toc,1,310000,0.0,2026-03-05,Hoan thanh
+D44,KH05,TP HCM,Phu kien,Kinh ram,5,210000,0.05,2026-03-06,Hoan thanh
+D45,KH15,Can Tho,Thoi trang,Ao khoac,2,480000,0.05,2026-03-08,Hoan thanh
+D46,KH10,Ha Noi,Dien tu,USB 64GB,12,160000,0.1,2026-03-09,Hoan thanh
+D47,KH11,TP HCM,Gia dung,Binh giu nhiet,7,220000,0.05,2026-03-10,Da huy
+D48,KH12,Hai Phong,Thoi trang,Ao hoodie,2,450000,0.1,2026-03-12,Hoan thanh
+D49,KH02,TP HCM,Phu kien,Vi da,3,420000,0.05,2026-03-14,Dang giao
+D50,KH01,Ha Noi,Dien tu,Chuot khong day,6,320000,0.1,2026-03-15,Hoan thanh
