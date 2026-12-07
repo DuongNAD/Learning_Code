@@ -63,15 +63,10 @@
       "type": "exercise",
       "title": "Bài 1: độ C sang độ F",
       "level": "easy",
-      "problem": "Viết thân hàm `c_sang_f` bằng **một** phép tính trên cả mảng.",
-      "code": {
-        "file": "../code/m2_exercises.py",
-        "lines": "9-17",
-        "filename": "m2_exercises.py"
-      },
+      "problem": "Viết thân hàm `c_sang_f(mang_c)` trong **code/m2_exercises.py** bằng **một** phép tính trên cả mảng.\n\nCông thức: F = C × 9 / 5 + 32. Ví dụ: [0, 100] thành [32, 212].",
       "time": 300,
       "hints": [
-        "Công thức đã có trong docstring.",
+        "Không cần vòng for: viết công thức y như với một số.",
         "Broadcasting: mảng nhân một số, rồi cộng một số."
       ],
       "answer": "Xong khi `test_bai1_c_sang_f` báo **PASSED**.",
@@ -81,12 +76,7 @@
       "type": "exercise",
       "title": "Bài 2: lọc ngày nóng",
       "level": "easy",
-      "problem": "Viết thân hàm `ngay_nong`: trả về các nhiệt độ từ `nguong` trở lên.",
-      "code": {
-        "file": "../code/m2_exercises.py",
-        "lines": "20-27",
-        "filename": "m2_exercises.py"
-      },
+      "problem": "Viết thân hàm `ngay_nong(mang_c, nguong=30)`: trả về các nhiệt độ từ `nguong` trở lên.\n\nVí dụ: [28, 31, 30] thành [31, 30].",
       "time": 300,
       "hints": [
         "Xem lại slide \"Lọc bằng điều kiện\" của bài 3.",
@@ -113,12 +103,7 @@
       "type": "exercise",
       "title": "Bài 4: trung bình mỗi tuần",
       "level": "medium",
-      "problem": "`bang` có shape (số tuần, 7). Trả về nhiệt độ trung bình của **mỗi tuần**.",
-      "code": {
-        "file": "../code/m2_exercises.py",
-        "lines": "40-48",
-        "filename": "m2_exercises.py"
-      },
+      "problem": "Viết `tb_theo_tuan(bang)`: `bang` có shape (số tuần, 7). Trả về nhiệt độ trung bình của **mỗi tuần**.\n\nVí dụ: bảng toàn số 1, shape (2, 7), thành [1, 1].",
       "time": 420,
       "hints": [
         "Mỗi tuần là một hàng. Bạn muốn mỗi hàng còn một số.",
@@ -164,7 +149,7 @@
     },
     {
       "type": "quiz",
-      "question": "Bài 4: với `bang` shape (4, 7), bạn muốn mỗi tuần một số. Gọi `bang.mean(...)` với gì?",
+      "question": "Bài 4: bang có shape (4, 7), mỗi hàng là một tuần, mỗi cột là một ngày. Muốn mỗi tuần một số, gọi bang.mean(...) với gì?",
       "options": [
         "axis=0",
         "axis=1",
@@ -173,11 +158,7 @@
       ],
       "answer": 1,
       "explanation": "Mỗi tuần là một hàng; muốn mỗi hàng còn một số thì ép dẹp chiều 7 ngày, tức axis=1. axis=0 cho 7 số (mỗi thứ trong tuần một số); không truyền axis cho một số cho cả bảng.",
-      "source": "Khóa học · NumPy: More useful array operations",
-      "code": {
-        "file": "../code/m2_exercises.py",
-        "lines": "40-47"
-      }
+      "source": "Khóa học · NumPy: More useful array operations"
     },
     {
       "type": "notebook",

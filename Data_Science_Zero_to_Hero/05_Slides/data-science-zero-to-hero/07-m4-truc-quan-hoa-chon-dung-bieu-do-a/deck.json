@@ -1,0 +1,457 @@
+{
+  "title": "Trực quan hóa 1: chọn biểu đồ",
+  "subtitle": "Bài 7 · Module 4",
+  "lang": "vi",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Biểu đồ:\n++chọn theo câu hỏi++",
+      "subtitle": "Bốn kiểu câu hỏi, năm loại biểu đồ, và một Figure chứa các Axes.",
+      "icon": "ph:chart-bar-duotone",
+      "notes": "Dữ liệu của bài: code/data/ban_hang.csv, 656 đơn hàng MÔ PHỎNG của cả năm 2025 (sinh bằng code/data/tao_ban_hang.py, seed cố định), đơn giá tính bằng nghìn đồng. Không phải số liệu thật. Mọi biểu đồ trong slide là ảnh chạy thật của code/m4_examples.py (Matplotlib 3.10)."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại bài 6",
+      "cards": [
+        {
+          "front": "Ba bước của groupby?",
+          "back": "Tách nhóm, áp hàm, gộp kết quả"
+        },
+        {
+          "front": "Đưa nhóm lớn nhất lên đầu?",
+          "back": ".sort_values(ascending=False)"
+        },
+        {
+          "front": "merge inner giữ khóa nào?",
+          "back": "Khóa có ở cả hai bảng"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "kicker": "Quy tắc của bài",
+      "text": "Một biểu đồ tốt ==trả lời một câu hỏi==. Chọn loại biểu đồ ++theo câu hỏi++, không theo sở thích.",
+      "source": "Khóa học · ROADMAP.md M4, Đầu ra",
+      "notes": "Trước khi viết dòng code vẽ nào, viết câu hỏi ra giấy. Câu hỏi quyết định loại biểu đồ, và câu trả lời sẽ thành tiêu đề."
+    },
+    {
+      "type": "table",
+      "title": "Câu hỏi nào, biểu đồ nấy",
+      "headers": [
+        "Kiểu câu hỏi",
+        "Ví dụ trong bộ dữ liệu",
+        "Biểu đồ"
+      ],
+      "rows": [
+        [
+          "Phân phối",
+          "Một đơn thường đáng bao nhiêu tiền?",
+          "Histogram, hộp"
+        ],
+        [
+          "So sánh nhóm",
+          "Danh mục nào nhiều đơn nhất?",
+          "Cột, đã sắp xếp"
+        ],
+        [
+          "Xu hướng theo thời gian",
+          "Số đơn đổi thế nào qua các tháng?",
+          "Đường"
+        ],
+        [
+          "Quan hệ hai biến số",
+          "Hàng càng đắt thì mua càng ít?",
+          "Phân tán"
+        ]
+      ],
+      "source": "Khóa học · ROADMAP.md M4, Đầu ra · ví dụ: Mở rộng",
+      "notes": "Tên tiếng Anh để tra tài liệu: histogram, box plot (hộp), bar chart (cột), line chart (đường), scatter plot (phân tán)."
+    },
+    {
+      "type": "section",
+      "title": "Figure và Axes",
+      "subtitle": "Khung hình và vùng vẽ",
+      "icon": "ph:frame-corners-duotone"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Hai khái niệm nền",
+      "title": "Một Figure chứa các Axes",
+      "text": "**Figure** là cả khung hình. Mỗi **Axes** là một vùng vẽ có hệ trục riêng, nằm trong Figure. Cách đơn giản nhất để có cả hai: `fig, ax = plt.subplots()`.",
+      "items": [
+        "Vẽ, đặt tiêu đề, nhãn trục: gọi trên ax",
+        "Lưu ảnh: gọi trên fig, fig.savefig(\"hinh.png\")"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380' font-family='system-ui, sans-serif'><rect x='8' y='8' width='624' height='364' rx='20' fill='currentColor' fill-opacity='0.04' stroke='currentColor' stroke-width='3'/><text x='32' y='50' font-size='26' font-weight='700' fill='currentColor'>Figure</text><text x='130' y='50' font-size='20' fill='currentColor' fill-opacity='0.7'>cả khung hình</text><rect x='36' y='78' width='270' height='262' rx='12' fill='#3b82f6' fill-opacity='0.12' stroke='#3b82f6' stroke-width='2.5'/><line x1='70' y1='292' x2='286' y2='292' stroke='currentColor' stroke-width='2'/><line x1='70' y1='292' x2='70' y2='104' stroke='currentColor' stroke-width='2'/><rect x='94' y='196' width='34' height='96' fill='#3b82f6'/><rect x='148' y='144' width='34' height='148' fill='#3b82f6'/><rect x='202' y='232' width='34' height='60' fill='#3b82f6'/><text x='171' y='326' font-size='20' font-weight='600' text-anchor='middle' fill='#3b82f6'>axs[0]: một Axes</text><rect x='334' y='78' width='270' height='262' rx='12' fill='#f59e0b' fill-opacity='0.12' stroke='#f59e0b' stroke-width='2.5'/><line x1='368' y1='292' x2='584' y2='292' stroke='currentColor' stroke-width='2'/><line x1='368' y1='292' x2='368' y2='104' stroke='currentColor' stroke-width='2'/><polyline points='384,262 424,230 464,244 504,184 544,150 576,126' fill='none' stroke='#f59e0b' stroke-width='4' stroke-linejoin='round'/><text x='469' y='326' font-size='20' font-weight='600' text-anchor='middle' fill='#f59e0b'>axs[1]: Axes thứ hai</text></svg>",
+        "alt": "Một khung Figure chứa hai vùng vẽ Axes: bên trái là biểu đồ cột, bên phải là biểu đồ đường",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Khóa học · Matplotlib Quick start guide, A simple example",
+      "notes": "Nhầm phổ biến: Axes không phải là \"trục\" (trục là Axis, số ít). Axes là cả vùng vẽ, gồm hai trục, các cột hay đường, tiêu đề và nhãn. plt.subplots(1, 2) tạo một Figure có hai Axes trên một hàng.",
+      "scene": "none"
+    },
+    {
+      "type": "analogy",
+      "title": "Figure giống một khung ảnh ghép",
+      "known": {
+        "label": "Khung ảnh ghép treo tường",
+        "icon": "ph:frame-corners-duotone"
+      },
+      "concept": {
+        "label": "Figure và các Axes",
+        "icon": "ph:chart-bar-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Cả cái khung",
+          "concept": "Figure"
+        },
+        {
+          "known": "Mỗi ô ảnh trong khung",
+          "concept": "Một Axes"
+        },
+        {
+          "known": "Khung 1 hàng 2 ô",
+          "concept": "plt.subplots(1, 2)"
+        },
+        {
+          "known": "Mang cả khung đi treo",
+          "concept": "fig.savefig(...) lưu cả hình"
+        }
+      ],
+      "limit": "Ô ảnh chỉ chứa một tấm ảnh; còn Axes có hệ trục, tiêu đề, nhãn riêng, và bạn vẽ được nhiều thứ chồng lên nhau trong cùng một Axes.",
+      "source": "Khóa học · Matplotlib Quick start guide, Parts of a Figure"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Biểu đồ đầu tiên",
+      "title": "Vẽ cột trên một Axes",
+      "file": "../code/m4_examples.py",
+      "lines": "18-28",
+      "filename": "m4_examples.py",
+      "steps": [
+        {
+          "lines": "20-21",
+          "text": "Chuẩn bị số liệu bằng pandas như bài 6: đếm đơn mỗi danh mục, sắp xếp giảm dần."
+        },
+        {
+          "lines": "22",
+          "text": "**ax.bar(nhãn, chiều cao)**: vẽ mỗi danh mục thành một cột trên vùng vẽ ax."
+        },
+        {
+          "lines": "23-24",
+          "text": "Tiêu đề là **câu trả lời**, lấy từ chính số liệu: chuỗi f\"...{dau}...\" ghép giá trị vào chữ."
+        },
+        {
+          "lines": "25-26",
+          "text": "Nhãn hai trục: trục x là gì, trục y đếm cái gì."
+        },
+        {
+          "lines": "27",
+          "text": "Tên danh mục dài: xoay chữ 30 độ cho khỏi chồng nhau."
+        }
+      ],
+      "source": "Khóa học · Matplotlib Quick start guide, Coding styles · code/m4_examples.py",
+      "notes": "Hàm nhận ax từ bên ngoài thay vì tự tạo hình: nhờ vậy cùng một hàm vẽ được vào hình riêng hay vào một ô của hình ghép. Chuỗi f\"...\" (f-string) thay {tên_biến} bằng giá trị của biến; {giua:.0f} là làm tròn tới 0 chữ số sau dấu phẩy."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Kết quả chạy thật",
+      "title": "Cột đã sắp xếp: đọc từ trái sang phải",
+      "text": "Điện tử 141 đơn, Văn phòng phẩm 140: chỉ hơn **một đơn**. Tiêu đề ghi rõ con số để người xem không tưởng là bỏ xa.",
+      "image": {
+        "src": "images/so-don-255614.png",
+        "alt": "Biểu đồ cột số đơn theo danh mục, giảm dần từ Điện tử 141 tới Gia dụng 73",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right",
+      "source": "Khóa học · ảnh chạy thật m4_examples.py (dữ liệu mô phỏng)",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Mấy vùng vẽ, mấy cột?",
+      "question": "ve_phan_phoi vẽ histogram với bins=20. Dòng 2 và 3 của output là gì?",
+      "file": "../code/m4_examples.py",
+      "lines": "118-124",
+      "filename": "m4_examples.py",
+      "command": "python m4_examples.py",
+      "output": "(656, 8)\n(2,)\n20\nMột nửa số đơn dưới 450 nghìn đồng",
+      "explain": "**(2,)**: 1 hàng, 2 cột, tức **hai Axes** trong một mảng một chiều: axs[0], axs[1]. **20**: bins=20 chia trục x thành 20 khoảng, mỗi khoảng là một cột (patch).",
+      "source": "Khóa học · Matplotlib Quick start guide · kết quả chạy thật m4_examples.py",
+      "notes": "Dòng 1: 656 đơn, 7 cột gốc thêm cột doanh_thu. Dòng 4: tiêu đề tính từ trung vị doanh thu, xem slide sau.",
+      "scene": "none"
+    },
+    {
+      "type": "section",
+      "title": "Năm loại biểu đồ",
+      "subtitle": "Mỗi loại trả lời một kiểu câu hỏi",
+      "icon": "ph:chart-pie-slice-duotone"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Phân phối",
+      "title": "Histogram: một đơn thường đáng bao nhiêu?",
+      "text": "Trục x chia thành **20 khoảng**, mỗi cột đếm số đơn rơi vào khoảng đó. **Một nửa** số đơn dưới 450 nghìn đồng; khoảng 15% từ 1 triệu trở lên, kéo đuôi sang phải.",
+      "image": {
+        "src": "images/phan-phoi-c262b6.png",
+        "alt": "Histogram doanh thu mỗi đơn, dồn về bên trái, đuôi dài sang phải tới gần 3000 nghìn đồng",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm ve_phan_phoi (dữ liệu mô phỏng)",
+      "notes": "Histogram trông giống biểu đồ cột nhưng khác hẳn: trục x là một biến số chia thành khoảng liên tiếp (không có khe giữa các cột), còn cột của bar chart là các nhóm rời nhau. Tổng chiều cao các cột của histogram bằng số đơn: 656.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "Muốn xem chiều cao của 1000 người phân bố thế nào, dùng biểu đồ gì?",
+      "options": [
+        "Đường nối 1000 điểm theo thứ tự trong bảng",
+        "Histogram",
+        "Tròn 1000 lát",
+        "Cột, mỗi người một cột"
+      ],
+      "answer": 1,
+      "explanation": "Histogram gom chiều cao vào các khoảng và đếm số người mỗi khoảng. Thứ tự trong bảng không phải thời gian nên đường không có ý nghĩa; 1000 lát tròn hay 1000 cột thì không đọc được. Box plot cũng dùng được.",
+      "source": "Khóa học · ROADMAP.md M4, Tự kiểm tra"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Xu hướng theo thời gian",
+      "title": "Đường: số đơn qua 12 tháng",
+      "text": "Trục x là **thời gian, theo thứ tự**; nối các điểm để thấy hướng đi. Tháng 2 thấp nhất (34 đơn), tháng 11 và 12 vọt lên 76 và 82.",
+      "image": {
+        "src": "images/xu-huong-f5d673.png",
+        "alt": "Biểu đồ đường số đơn theo tháng, thấp nhất tháng 2, tăng mạnh tháng 11 và 12",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "left",
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm ve_xu_huong (dữ liệu mô phỏng)",
+      "notes": "Dữ liệu mô phỏng được soạn có mùa Tết (tháng 2 ít đơn) và mùa sale cuối năm. bang[\"ngay\"].str[5:7] cắt ký tự 5 và 6 của chuỗi ngày \"2025-03-14\", tức \"03\": cách nhanh để lấy tháng khi cột ngày còn là chữ.",
+      "scene": "none"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Quan hệ hai biến số",
+      "title": "Phân tán: đắt thì mua ít?",
+      "text": "Mỗi chấm là **một đơn**: x là đơn giá, y là số lượng. Hàng dưới 50 nghìn mua 2 đến 24 cái; hàng từ 300 nghìn trở lên chỉ 1 hoặc 2 cái.",
+      "image": {
+        "src": "images/quan-he-0896e2.png",
+        "alt": "Biểu đồ phân tán đơn giá và số lượng: chấm dồn ở góc trái trên và dải thấp bên phải",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm ve_quan_he (dữ liệu mô phỏng)",
+      "notes": "alpha=0.4 làm chấm trong suốt: chỗ nhiều chấm chồng lên nhau sẽ đậm hơn. Quan hệ không có nghĩa là nguyên nhân; ở đây là do cách dữ liệu được soạn.",
+      "scene": "none"
+    },
+    {
+      "type": "hotspots",
+      "eyebrow": "So sánh phân phối giữa nhóm",
+      "title": "Đọc một biểu đồ hộp",
+      "image": {
+        "src": "images/hop-814bdb.png",
+        "alt": "Box plot số lượng mỗi đơn theo 6 danh mục, Văn phòng phẩm cao nhất",
+        "fit": "contain"
+      },
+      "points": [
+        {
+          "x": 17,
+          "y": 37,
+          "label": "Hộp",
+          "text": "Chứa một nửa ở giữa của dữ liệu: Văn phòng phẩm từ 7 đến 17 cái mỗi đơn."
+        },
+        {
+          "x": 21.5,
+          "y": 46,
+          "label": "Trung vị",
+          "text": "Vạch cam: một nửa số đơn dưới 11 cái, một nửa trên."
+        },
+        {
+          "x": 17,
+          "y": 18,
+          "label": "Râu",
+          "text": "Kéo tới điểm xa nhất còn trong 1,5 lần chiều cao hộp."
+        },
+        {
+          "x": 61.5,
+          "y": 62.7,
+          "label": "Điểm xa bất thường",
+          "text": "Điện tử thường 1-2 cái, vài đơn 4-5 cái nằm ngoài râu."
+        }
+      ],
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm ve_hop (dữ liệu mô phỏng) · Matplotlib boxplot, whis=1.5",
+      "notes": "Một hộp tóm tắt cả một histogram bằng vài con số, nên đặt được 6 nhóm cạnh nhau. Trung vị: Văn phòng phẩm 11, Sách 5, bốn danh mục còn lại 2. Hàng rẻ thì mỗi đơn mua nhiều cái hơn.",
+      "scene": "none"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Hiểu lầm hay gặp",
+      "title": "Tròn hay cột?",
+      "text": "Cùng số đơn của 6 danh mục. Nhìn hình tròn, bạn có biết Điện tử (141) hay Văn phòng phẩm (140) nhiều hơn? Mắt người so **độ dài** tốt hơn **góc**.",
+      "image": {
+        "src": "images/tron-va-cot-4b7dbe.png",
+        "alt": "Bên trái biểu đồ tròn 6 lát gần bằng nhau, bên phải biểu đồ cột sắp xếp của cùng số liệu",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "source": "Khóa học · ROADMAP.md M4, Hiểu lầm · ảnh chạy thật m4_examples.py, hàm tron_va_cot",
+      "notes": "Hình này cũng là ví dụ của một Figure có hai Axes: axs[0] vẽ tròn, axs[1] vẽ cột. Biểu đồ tròn chỉ tạm ổn khi có 2-3 phần và chênh nhau rõ.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "Bạn cần cho sếp thấy doanh thu của 6 danh mục, danh mục nào lớn nhất. Biểu đồ nào hợp nhất?",
+      "options": [
+        "Tròn: thấy ngay mỗi danh mục chiếm bao nhiêu phần",
+        "Đường nối 6 danh mục",
+        "Cột, sắp xếp từ lớn đến nhỏ",
+        "Phân tán, mỗi danh mục một chấm"
+      ],
+      "answer": 2,
+      "explanation": "Mắt so độ dài tốt hơn góc, nên cột sắp xếp cho thấy ngay thứ tự. Tròn với 6 lát gần nhau rất khó so. Đường dành cho thời gian; 6 danh mục không có thứ tự nên nối chúng là sai. Phân tán cần hai biến số.",
+      "source": "Khóa học · ROADMAP.md M4, Hiểu lầm"
+    },
+    {
+      "type": "sort",
+      "eyebrow": "Khởi động",
+      "title": "Chọn biểu đồ cho từng câu hỏi",
+      "subtitle": "Nói lý do trước khi kiểm tra",
+      "groups": [
+        {
+          "label": "Histogram hoặc hộp",
+          "icon": "ph:chart-bar-duotone",
+          "items": [
+            "Chiều cao của 1000 người phân bố thế nào?",
+            "Điểm thi của lớp dồn về đâu?"
+          ]
+        },
+        {
+          "label": "Cột",
+          "icon": "ph:chart-bar-horizontal-duotone",
+          "items": [
+            "Chi nhánh nào bán nhiều nhất?",
+            "Lớp nào có điểm trung bình cao nhất?"
+          ]
+        },
+        {
+          "label": "Đường",
+          "icon": "ph:chart-line-duotone",
+          "items": [
+            "Lượt truy cập web thay đổi theo ngày ra sao?",
+            "Giá xăng 12 tháng qua lên xuống thế nào?"
+          ]
+        },
+        {
+          "label": "Phân tán",
+          "icon": "ph:chart-scatter-duotone",
+          "items": [
+            "Học nhiều giờ hơn thì điểm có cao hơn?",
+            "Diện tích nhà và giá nhà liên quan thế nào?"
+          ]
+        }
+      ],
+      "explanation": "Phân bố, dồn về đâu: **phân phối**. Nhiều nhất, cao nhất giữa các nhóm: **so sánh**. Theo ngày, theo tháng: **xu hướng**. Hai con số đi cùng nhau: **quan hệ**.",
+      "source": "Khóa học · ROADMAP.md M4, Khởi động"
+    },
+    {
+      "type": "palace",
+      "id": "bd",
+      "title": "Biểu đồ:\nmột vòng quanh nhà",
+      "subtitle": "Sáu chỗ dừng, sáu ý chính",
+      "stations": [
+        {
+          "place": "Bức tường phòng khách",
+          "item": "Figure và Axes",
+          "hook": "Khung ảnh ghép: cả khung là Figure, mỗi ô ảnh là một Axes.",
+          "icon": "ph:frame-corners-duotone"
+        },
+        {
+          "place": "Cầu thang",
+          "item": "Histogram: phân phối",
+          "hook": "Cả nhà đứng trên các bậc theo chiều cao: bậc đông người nhất là cột cao nhất.",
+          "icon": "ph:stairs-duotone"
+        },
+        {
+          "place": "Giá sách",
+          "item": "Cột: so sánh nhóm",
+          "hook": "Sách xếp từ cao xuống thấp: liếc qua là biết cuốn nào cao nhất.",
+          "icon": "ph:books-duotone"
+        },
+        {
+          "place": "Dây phơi đồ",
+          "item": "Đường: xu hướng",
+          "hook": "12 cái kẹp cho 12 tháng, sợi dây võng xuống tháng 2 rồi vút lên cuối năm.",
+          "icon": "ph:t-shirt-duotone"
+        },
+        {
+          "place": "Bàn ăn",
+          "item": "Phân tán: quan hệ",
+          "hook": "Vụn bánh rơi trên bàn: mỗi vụn một chấm, đống vụn nghiêng cho thấy quan hệ.",
+          "icon": "ph:bread-duotone"
+        },
+        {
+          "place": "Tủ lạnh",
+          "item": "Hộp: so phân phối",
+          "hook": "Hộp đựng cơm: nửa giữa nằm trong hộp, hai chiếc đũa thò ra là râu.",
+          "icon": "ph:package-duotone"
+        }
+      ],
+      "source": "Khóa học · ROADMAP.md M4 · Matplotlib Quick start guide"
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Chọn biểu đồ theo câu hỏi",
+        {
+          "term": "Phân phối",
+          "def": "histogram, hộp"
+        },
+        {
+          "term": "So sánh nhóm",
+          "def": "cột, sắp xếp theo giá trị"
+        },
+        {
+          "term": "Xu hướng thời gian",
+          "def": "đường"
+        },
+        {
+          "term": "Quan hệ hai biến số",
+          "def": "phân tán"
+        },
+        "fig, ax = plt.subplots(): một Figure chứa các Axes",
+        "! Tiêu đề là câu trả lời; nhãn trục có đơn vị",
+        "! So nhiều nhóm: dùng cột, không dùng tròn"
+      ],
+      "source": "Khóa học · ROADMAP.md M4 · Matplotlib Quick start guide"
+    },
+    {
+      "type": "palace",
+      "from": "bd",
+      "mode": "recall",
+      "title": "Đi lại vòng quanh nhà",
+      "subtitle": "Mỗi chỗ dừng: nói ra loại biểu đồ trước khi lật"
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Chọn biểu đồ theo câu hỏi: phân phối, so sánh, xu hướng, quan hệ",
+        "Một Figure chứa các Axes; fig, ax = plt.subplots()",
+        "Vẽ và ghi nhãn trên ax, lưu ảnh bằng fig.savefig",
+        "Tiêu đề là câu trả lời, nhãn trục có đơn vị",
+        "So nhiều nhóm: cột sắp xếp, không dùng tròn"
+      ],
+      "notes": "Bài 8: tự vẽ năm biểu đồ trên cùng bộ dữ liệu, test là người chấm. Đọc trước code/m4_examples.py: mỗi bài tập có một hàm mẫu gần giống."
+    }
+  ]
+}

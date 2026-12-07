@@ -73,7 +73,7 @@
       "type": "predict",
       "eyebrow": "Đoán trước khi chạy",
       "title": "Ba khách đặt nhiều đơn nhất",
-      "question": "so_don_theo_khach(df).head(3) in ra gì?",
+      "question": "Số đơn mỗi khách: K01 4, K02 3, K03 3, K04 2, K05 2, K06 1, K07 1. so_don_theo_khach(df).head(3) in ra gì?",
       "file": "../code/m3_examples.py",
       "lines": "40",
       "filename": "m3_examples.py",
@@ -147,10 +147,44 @@
       "notes": "Khóa nào thiếu ở một bên thì các cột của bên đó là NA. Bạn sẽ gặp lại đúng bốn kiểu này ở Module 6 (SQL JOIN)."
     },
     {
+      "type": "table",
+      "eyebrow": "Trước khi merge",
+      "title": "Hai bảng sắp ghép, nhìn theo ma_kh",
+      "headers": [
+        "ma_kh",
+        "Trong df (đơn hàng)",
+        "Trong kh (khách hàng)"
+      ],
+      "rows": [
+        [
+          "K01 đến K06",
+          "15 đơn",
+          "Có, kèm thanh_pho"
+        ],
+        [
+          "K07",
+          "1 đơn (D13)",
+          "**Không có**"
+        ],
+        [
+          "K08",
+          "**0 đơn**",
+          "Có (Huế)"
+        ],
+        [
+          "Tổng",
+          "16 đơn",
+          "7 khách"
+        ]
+      ],
+      "source": "Khóa học · code/data/don_hang.csv, khach_hang.csv (dữ liệu mô phỏng)",
+      "notes": "df đọc từ don_hang.csv, kh đọc từ khach_hang.csv, khóa ghép là cột ma_kh. Hai khóa lệch nhau: K07 có đơn nhưng không có trong bảng khách; K08 có trong bảng khách nhưng chưa đặt đơn nào. Chính hai khóa này quyết định số hàng sau merge."
+    },
+    {
       "type": "predict",
       "eyebrow": "Đoán trước khi chạy",
       "title": "merge inner mất mấy đơn?",
-      "question": "Bảng khách hàng không có K07, mà K07 có một đơn. Hai dòng này in ra gì?",
+      "question": "Ghép hai bảng ở slide trước bằng how=\"inner\". Hai dòng này in ra gì?",
       "file": "../code/m3_examples.py",
       "lines": "41-42",
       "filename": "m3_examples.py",
@@ -165,7 +199,7 @@
     },
     {
       "type": "quiz",
-      "question": "Với cùng dữ liệu, `df.merge(kh, on=\"ma_kh\", how=\"outer\")` có bao nhiêu hàng?",
+      "question": "Vẫn hai bảng đó, ghép bằng how=\"outer\" thì được bao nhiêu hàng?",
       "options": [
         "15",
         "16",
@@ -173,8 +207,8 @@
         "7"
       ],
       "answer": 2,
-      "explanation": "outer lấy hợp khóa: 16 đơn (kể cả D13 của K07) cộng thêm một hàng cho khách K08 không có đơn: 17. Chọn 15 là nhầm với inner, 16 là nhầm với left.",
-      "source": "Khóa học · pandas: Merge types · đã chạy thử"
+      "explanation": "outer lấy hợp khóa: 15 đơn khớp, cộng đơn D13 của K07 (thanh_pho trống), cộng một hàng cho K08 chưa có đơn (các cột đơn hàng trống): 17. Chọn 15 là nhầm với inner, 16 là nhầm với left hoặc right, 7 là số khách của kh.",
+      "source": "Khóa học · pandas: Merge types · kết quả chạy thật: inner 15, left 16, right 16, outer 17"
     },
     {
       "type": "notebook",
@@ -202,12 +236,7 @@
       "type": "exercise",
       "title": "Bài 1: thêm cột doanh thu",
       "level": "easy",
-      "problem": "Trong **code/m3_exercises.py**, viết `them_doanh_thu`: trả về bản sao có thêm cột doanh_thu.",
-      "code": {
-        "file": "../code/m3_exercises.py",
-        "lines": "10-16",
-        "filename": "m3_exercises.py"
-      },
+      "problem": "Trong **code/m3_exercises.py**, viết `them_doanh_thu(bang)`: trả về **bản sao** có thêm cột doanh_thu = so_luong × don_gia.\n\nKhông sửa bảng gốc.",
       "time": 300,
       "hints": [
         "Phép nhân hai cột là nhân từng cặp, giống NumPy.",
