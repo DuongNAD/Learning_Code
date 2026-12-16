@@ -1,0 +1,109 @@
+client -> {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "soi", "version": "0.1"}}}
+server <- {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "listChanged": false,
+        "subscribe": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "protocolVersion": "2025-06-18",
+    "serverInfo": {
+      "name": "so-diem",
+      "version": ""
+    }
+  }
+} 
+
+client -> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+client -> {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+server <- {
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "description": "Liệt kê mọi mã sinh viên có trong sổ.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "title": "danh_sach_maArguments"
+        },
+        "name": "danh_sach_ma",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Result",
+              "type": "array"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "danh_sach_maOutput"
+        }
+      },
+      {
+        "description": "Tên và điểm trung bình của sinh viên theo mã, vd SV01.",
+        "inputSchema": {
+          "properties": {
+            "ma_sv": {
+              "title": "Ma Sv",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ma_sv"
+          ],
+          "type": "object",
+          "title": "tra_diemArguments"
+        },
+        "name": "tra_diem"
+      }
+    ]
+  }
+} 
+
+client -> {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "tra_diem", "arguments": {"ma_sv": "SV01"}}}
+server <- {
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"ma_sv\": \"SV01\",\n  \"ten\": \"An\",\n  \"trung_binh\": 6.83\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false
+  }
+} 
+
+client -> {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "tra_diem", "arguments": {"ma_sv": "SV09"}}}
+server <- {
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "text": "Error executing tool tra_diem: Không có mã 'SV09'. Mã hợp lệ: SV01, SV02",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+} 
+

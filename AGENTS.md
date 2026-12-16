@@ -37,6 +37,9 @@ For any question about the content of an active course (concepts, slides, lectur
 3. Write it under `## Today's Dynamic Goal` in `ACTIVE_LEARNING.md` (`Date`, `Subject`, `Target`, `Definition of Done (DoD)`, `Status: In Progress`) and state it briefly to the learner.
 4. At the end: check the DoD, set `Status: Completed`, update the subject's `Checkpoint` and `Next Action` in `ACTIVE_LEARNING.md` and `INDEX.md`, then ask a retention question.
 
+## Learn a whole subject from zero ("học X từ số 0", "tạo lộ trình X")
+Follow `.claude/skills/learn-from-zero/SKILL.md` (every agent, not only Claude): Sirius deadline check and WIP check, a short interview, Polaris brief, sources, facts and a gated roadmap, schedule only against real slots, then Aurora, Orion, Mira per lesson and Vega and Sirius for review and the daily loop. Learner quickstart: `Roadmaps/HOC_TU_SO_0.md`. Example built this way: `Machine_Learning/10_Inference_Systems/`.
+
 ## New topic, assignment, or lab
 1. Find materials with `smart-drive search`, never a recursive scan.
 2. Create a folder (`Topic_Y/`, `Lab_Z/`) with `data/`, `notebooks/`, `scripts/`.

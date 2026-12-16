@@ -1,0 +1,25 @@
+== tools/list ==
+- danh_sach_ma: Liệt kê mọi mã sinh viên có trong sổ.
+  inputSchema: {"type": "object", "properties": {}, "title": "danh_sach_maArguments"}
+- tra_diem: Tên và điểm trung bình của sinh viên theo mã, vd SV01.
+  inputSchema: {"type": "object", "properties": {"ma_sv": {"title": "Ma Sv", "type": "string"}}, "required": ["ma_sv"], "title": "tra_diemArguments"}
+
+== tools/call tra_diem {'ma_sv': 'SV01'} ==
+isError: False
+{
+  "ma_sv": "SV01",
+  "ten": "An",
+  "trung_binh": 6.83
+}
+[12/08/26 17:54:15] INFO     Tool 'tra_diem' failed: "Error       server.py:444
+                             executing tool tra_diem: Kh�ng c� m�              
+                             'SV09'. M� h\u1ee3p l\u1ec7: SV01, SV02"                    
+== tools/list ==
+- danh_sach_ma: Liệt kê mọi mã sinh viên có trong sổ.
+  inputSchema: {"type": "object", "properties": {}, "title": "danh_sach_maArguments"}
+- tra_diem: Tên và điểm trung bình của sinh viên theo mã, vd SV01.
+  inputSchema: {"type": "object", "properties": {"ma_sv": {"title": "Ma Sv", "type": "string"}}, "required": ["ma_sv"], "title": "tra_diemArguments"}
+
+== tools/call tra_diem {'ma_sv': 'SV09'} ==
+isError: True
+Error executing tool tra_diem: Không có mã 'SV09'. Mã hợp lệ: SV01, SV02

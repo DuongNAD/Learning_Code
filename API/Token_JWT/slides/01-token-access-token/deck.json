@@ -1,0 +1,672 @@
+{
+  "title": "Token và Access Token",
+  "subtitle": "Server nhận ra bạn bằng cách nào",
+  "lang": "vi",
+  "slides": [
+    {
+      "type": "title",
+      "id": "mo-dau",
+      "title": "Token:\n++tấm vé++ để gọi API",
+      "subtitle": "HTTP không nhớ bạn là ai. Vậy sau khi đăng nhập, server nhận ra bạn bằng cách nào?",
+      "icon": "ph:ticket-duotone",
+      "scene": "network",
+      "notes": "Bài này trả lời một câu hỏi: sau khi bạn đăng nhập ở POST /api/auth/login, vì sao request tiếp theo (GET /api/auth/me) server vẫn biết đó là bạn? Câu trả lời là access token. Bài sau (JWT) mới mổ xẻ bên trong tấm vé đó."
+    },
+    {
+      "type": "agenda"
+    },
+    {
+      "type": "section",
+      "title": "Vì sao cần token",
+      "subtitle": "Một giao thức không có trí nhớ",
+      "icon": "ph:question-duotone"
+    },
+    {
+      "type": "statement",
+      "id": "stateless",
+      "kicker": "Điểm xuất phát",
+      "text": "HTTP ++không nhớ++ bạn: mỗi request được hiểu ==độc lập== với request trước nó.",
+      "source": "Mở rộng · RFC 9110 §3.3 (HTTP là giao thức stateless)",
+      "notes": "Stateless (phi trạng thái) nghĩa là ý nghĩa của mỗi request phải tự đủ, không dựa vào request trước. Bạn vừa đăng nhập thành công ở request 1, nhưng request 2 đến server như một người lạ. Vì vậy client phải tự mang theo một bằng chứng ở mỗi request. Bằng chứng đó có thể là session id trong cookie, hoặc một token."
+    },
+    {
+      "type": "section",
+      "title": "Cookie và session",
+      "subtitle": "Cách đầu tiên để server nhớ bạn"
+    },
+    {
+      "type": "definition",
+      "term": "Cookie",
+      "kind": "danh từ · HTTP",
+      "definition": "Một cặp tên=giá trị server gửi trong header Set-Cookie; client lưu lại và tự gửi về cùng server trong header Cookie ở các request sau.",
+      "example": "Set-Cookie: sid=8f26...; HttpOnly   rồi   Cookie: sid=8f26...",
+      "related": [
+        "Set-Cookie",
+        "Session id",
+        "HttpOnly",
+        "SameSite",
+        "CSRF"
+      ],
+      "icon": "ph:cookie-duotone",
+      "source": "Mở rộng · RFC 6265 §4.1, §4.2",
+      "notes": "Cookie là cách HTTP vận một mẩu trạng thái qua các request vốn không nhớ nhau. Server nói 'hãy giữ cái này' bằng header Set-Cookie (RFC 6265 §4.1); từ đó client gửi lại trong header Cookie (§4.2). Cách dùng phổ biến nhất là session id: giống vé gửi xe. Bãi xe (server) giữ xe (dữ liệu phiên), bạn chỉ cầm tấm vé có số (sid). Mỗi lần vào, bạn đưa vé. Ai nhặt được vé cũng lấy được xe, nên lộ cookie là bị chiếm phiên, y như bearer token."
+    },
+    {
+      "type": "diagram",
+      "title": "Cookie đi một vòng",
+      "subtitle": "Server giữ phiên, client giữ mã phiên",
+      "code": "sequenceDiagram\n  participant C as Client (hũ cookie)\n  participant S as Server\n  participant M as Bảng phiên\n  C->>S: POST /login (email, mật khẩu)\n  S->>M: lưu sid 8f26... là alice\n  S-->>C: 200 + Set-Cookie: sid=8f26...\n  Note over C: lưu cookie vào hũ\n  C->>S: GET /me + Cookie: sid=8f26...\n  S->>M: tra sid 8f26...\n  M-->>S: alice\n  S-->>C: 200 hello alice",
+      "steps": true,
+      "source": "Mở rộng · RFC 6265 §4.1, §4.2; theo đúng luồng của CookieDemo.java",
+      "notes": "Mật khẩu chỉ đi một lần lúc đăng nhập. Từ đó mỗi request chỉ mang sid, và server phải tra bảng phiên để biết sid đó là ai. Đây là cột trái của slide so sánh sắp tới: server giữ trí nhớ. Demo Java có đúng ba vai này: HttpClient kèm CookieManager làm client, HttpServer của JDK làm server, và Map SESSIONS làm bảng phiên."
+    },
+    {
+      "type": "code",
+      "title": "Đăng nhập: server phát cookie",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/CookieDemo.java",
+      "lines": "23-29",
+      "steps": [
+        {
+          "lines": "24",
+          "text": "`UUID.randomUUID()` tạo một session id ngẫu nhiên, khó đoán."
+        },
+        {
+          "lines": "25",
+          "text": "Ghi vào bảng phiên: sid này là **alice**. Trạng thái nằm ở server."
+        },
+        {
+          "lines": "26-27",
+          "text": "Header **Set-Cookie** bảo client lưu `sid`, kèm `HttpOnly` và `SameSite=Lax`."
+        },
+        {
+          "lines": "28",
+          "text": "Trả 200. Từ giờ client chỉ cần mang `sid` theo."
+        }
+      ],
+      "source": "Demo · API/Token_JWT/java/CookieDemo.java dòng 23-29 (HttpServer của JDK, không cần thư viện)",
+      "notes": "Theo Javadoc, UUID.randomUUID() dùng bộ sinh số ngẫu nhiên mạnh về mật mã, nên sid khó đoán. Bảng phiên ở đây là một Map trong RAM: server khởi động lại là mọi phiên biến mất. Demo không đặt Secure vì chạy trên http://localhost; trên máy thật chạy HTTPS thì thêm Secure. Servlet và Spring có sẵn cơ chế này với cookie tên JSESSIONID (nguồn ngoài)."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Dự đoán",
+      "title": "Ba request, một hũ cookie",
+      "question": "Client có CookieManager gọi `GET /me`, rồi `POST /login`, rồi `GET /me`. Hai lần `GET /me` trả gì?",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/CookieDemo.java",
+      "lines": "31-44",
+      "command": ".\\run.ps1 CookieDemo.java",
+      "output": "GET /me -> 401 no session cookie\nPOST /login -> 200 logged in\n  Set-Cookie: sid=8f267faa-4300-4014-a9ea-e26acf65608d; HttpOnly; SameSite=Lax\nGET /me -> 200 hello alice",
+      "explain": "Lần đầu chưa có cookie nên **401**. Login lưu sid vào bảng phiên và gửi Set-Cookie. CookieManager giữ cookie rồi tự gắn header Cookie vào lần sau, nên server tra ra alice: **200**. Code client không có dòng nào gửi cookie.",
+      "source": "Chạy thật · API/Token_JWT/java/CookieDemo.java, 2026-12-09 (Java 25); sid đổi mỗi lần chạy"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Theo dấu",
+      "title": "Hai lần GET /me đi qua me()",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/CookieDemo.java",
+      "lines": "31-44",
+      "steps": [
+        {
+          "lines": "32-36",
+          "text": "Lần 1: chưa có header **Cookie**, `c` là null. Trả **401** `no session cookie`."
+        },
+        {
+          "lines": "32-34,38-39,43",
+          "text": "Lần 2: CookieManager gắn `Cookie: sid=...`. Bảng phiên trả **alice**, nên **200**."
+        },
+        {
+          "lines": "38-41",
+          "text": "Không chạy trong demo: có `sid` nhưng bảng phiên không biết (sid giả, hoặc server vừa khởi động lại). Trả **401**."
+        }
+      ],
+      "source": "Chạy thật · CookieDemo.java, 2026-12-09: mỗi nhánh trả một body riêng, nên output cho biết nhánh nào đã chạy",
+      "notes": "Hai bước đầu là đường đi thật của hai lần GET /me: body 'no session cookie' chỉ đến từ dòng 35, 'hello alice' chỉ đến từ dòng 43. Bước 3 là nhánh không chạy trong lần chạy này. Dòng 34 cố ý đơn giản: header Cookie thật có thể chứa nhiều cookie (a=1; sid=...), nên code thật phải tách từng cặp, ví dụ bằng request.getCookies() của Servlet (nguồn ngoài). So với check() của BearerGate: ở đây server phải tra bảng phiên; còn JWT thì tự chứa thông tin, chỉ cần kiểm chữ ký."
+    },
+    {
+      "type": "table",
+      "title": "Thuộc tính đi kèm Set-Cookie",
+      "headers": [
+        "Thuộc tính",
+        "Tác dụng",
+        "Chống gì"
+      ],
+      "rows": [
+        [
+          "Expires / Max-Age",
+          "Hạn sống; thiếu cả hai thì mất khi hết phiên trình duyệt",
+          "Cookie sống quá lâu"
+        ],
+        [
+          "Domain (bỏ trống)",
+          "Chỉ gửi về đúng host đã phát",
+          "Gửi nhầm sang host khác"
+        ],
+        [
+          "Secure",
+          "Chỉ gửi qua kênh an toàn (HTTPS)",
+          "Nghe lén trên HTTP"
+        ],
+        [
+          "HttpOnly",
+          "Script trong trang không đọc được",
+          "XSS lấy trộm cookie"
+        ],
+        [
+          "SameSite=Lax/Strict",
+          "Hạn chế gửi khi request đến từ site khác",
+          "CSRF"
+        ]
+      ],
+      "source": "Mở rộng · RFC 6265 §4.1.2.2, §4.1.2.3, §4.1.2.5, §4.1.2.6; SameSite: bản nháp RFC 6265bis §4.1.2.7, §5.6.7",
+      "notes": "Thiếu cả Expires lẫn Max-Age thì client giữ cookie tới khi 'phiên hiện tại kết thúc', do trình duyệt tự định nghĩa (RFC 6265 §4.1.2.2): đó là 'session cookie' theo nghĩa trình duyệt, đừng nhầm với cookie chứa session id. Không ghi Domain thì cookie chỉ về đúng server đã phát (§4.1.2.3). SameSite chưa có trong RFC 6265 mà nằm trong bản nháp RFC 6265bis: Strict không gửi cookie khi request đến từ site khác, Lax vẫn gửi khi người dùng bấm link chuyển trang bằng phương thức an toàn như GET. Cookie của demo có HttpOnly và SameSite=Lax."
+    },
+    {
+      "type": "notebook",
+      "title": "Cookie và session",
+      "page": "Token, JWT, API · Bài 1",
+      "lines": [
+        {
+          "term": "Set-Cookie",
+          "def": "header server gửi để client lưu một cookie"
+        },
+        {
+          "term": "Cookie",
+          "def": "header client tự gửi lại ở các request sau"
+        },
+        "Session id: mã ngẫu nhiên, server tra bảng phiên để biết bạn là ai",
+        "HttpOnly: script không đọc được. Secure: chỉ đi qua HTTPS",
+        "SameSite=Lax/Strict: hạn chế gửi cookie khi request đến từ site khác",
+        "! Cookie tự đi kèm request, nên phải chống CSRF",
+        "@ Vé gửi xe: bãi giữ xe, bạn giữ vé, ai cầm vé là lấy được xe"
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Hai cách để server nhận ra bạn",
+      "vs": true,
+      "columns": [
+        {
+          "title": "Session + cookie",
+          "subtitle": "Server giữ trí nhớ",
+          "icon": "solar:server-bold-duotone",
+          "items": [
+            "Server lưu phiên đăng nhập (RAM hoặc DB)",
+            "Client chỉ giữ một session id",
+            "Mỗi request: server tra lại phiên"
+          ]
+        },
+        {
+          "title": "Token tự chứa (JWT)",
+          "subtitle": "Client mang theo bằng chứng",
+          "icon": "ph:ticket-duotone",
+          "highlight": true,
+          "items": [
+            "Server không lưu phiên",
+            "Client giữ token có chữ ký",
+            "Mỗi request: server kiểm chữ ký và hạn dùng"
+          ]
+        }
+      ],
+      "source": "Mở rộng · tổng hợp; demo Java của bài đi theo cột phải",
+      "notes": "Demo Java của bài này (java/BearerGate.java) đi theo cột phải: mỗi request chỉ kiểm chữ ký và hạn của token, không tra bảng phiên nào. Lưu ý: không phải token nào cũng tự chứa. Có loại token mờ (opaque token) chỉ là chuỗi ngẫu nhiên, server vẫn phải tra DB giống session id. JWT là loại tự chứa, sẽ học ở bài 2."
+    },
+    {
+      "type": "analogy",
+      "id": "the-khach",
+      "title": "Access token giống thẻ khách ở một tòa nhà",
+      "known": {
+        "label": "Thẻ khách tòa nhà",
+        "icon": "ph:identification-card-duotone"
+      },
+      "concept": {
+        "label": "Access token",
+        "icon": "ph:ticket-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Lễ tân xem CCCD một lần",
+          "concept": "Đăng nhập bằng email và mật khẩu",
+          "note": "POST /api/auth/login"
+        },
+        {
+          "known": "Thẻ in giờ hết hạn",
+          "concept": "Token có hạn dùng",
+          "note": "Demo Java: setExpiration(now + 3_600_000), tức 1 giờ"
+        },
+        {
+          "known": "Quẹt thẻ ở mỗi cổng",
+          "concept": "Gửi token kèm mỗi request"
+        },
+        {
+          "known": "Bảo vệ chỉ nhìn thẻ, không hỏi lại CCCD",
+          "concept": "Server kiểm token, không cần mật khẩu nữa"
+        },
+        {
+          "known": "Thẻ tầng 3 không mở được tầng 10",
+          "concept": "Có token nhưng thiếu quyền: 403"
+        }
+      ],
+      "limit": "Thẻ khách có ảnh nên người khác khó dùng; bearer token thì ai cầm cũng dùng được. Lễ tân thu hồi thẻ ngay được, còn JWT đã cấp thường vẫn hợp lệ tới khi hết hạn nếu server không lưu danh sách thu hồi.",
+      "source": "Ví dụ minh họa"
+    },
+    {
+      "type": "section",
+      "title": "Access token hoạt động thế nào",
+      "subtitle": "Từ lúc đăng nhập tới lúc nhận dữ liệu",
+      "icon": "ph:key-duotone"
+    },
+    {
+      "type": "definition",
+      "term": "Access token",
+      "kind": "danh từ · OAuth 2.0",
+      "definition": "Chứng chỉ (credential) để truy cập tài nguyên được bảo vệ: một chuỗi đại diện cho quyền đã cấp cho client, thường có phạm vi và thời hạn.",
+      "example": "Authorization: Bearer eyJhbGciOiJIUzI1NiIs...",
+      "related": [
+        "Bearer token",
+        "Refresh token",
+        "JWT",
+        "scope",
+        "exp"
+      ],
+      "icon": "ph:key-duotone",
+      "source": "Mở rộng · RFC 6749 §1.4",
+      "notes": "RFC 6749 (OAuth 2.0) định nghĩa access token là credential dùng để truy cập tài nguyên được bảo vệ, là một chuỗi đại diện cho authorization đã cấp cho client. Với client, chuỗi đó thường là mờ (opaque): client không cần hiểu bên trong, chỉ cần gửi đi. JWT là một định dạng cụ thể để viết access token."
+    },
+    {
+      "type": "diagram",
+      "title": "Một vòng đời ngắn của access token",
+      "subtitle": "Đăng nhập một lần, rồi gọi API được bảo vệ",
+      "code": "sequenceDiagram\n  participant C as Client\n  participant S as Server API\n  C->>S: POST /api/auth/login (email, mật khẩu)\n  S-->>C: 200 + token\n  C->>S: GET /api/auth/me kèm Bearer token\n  S->>S: verify chữ ký và hạn dùng\n  S-->>C: 200 + dữ liệu, hoặc 401",
+      "steps": true,
+      "source": "Mở rộng · RFC 6749 §1.4, RFC 6750 §2.1",
+      "notes": "Mật khẩu chỉ đi qua mạng một lần, ở bước đăng nhập. Server so khớp mật khẩu (thường bằng bcrypt), rồi ký một token chứa userId và role. Từ đó mọi request được bảo vệ chỉ mang token. Trong Spring Boot, bước verify thường nằm trong một filter chạy trước controller (nguồn ngoài); bài 4 sẽ làm phần đó."
+    },
+    {
+      "type": "code",
+      "title": "Người gác cổng viết bằng Java",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/BearerGate.java",
+      "lines": "11-24",
+      "steps": [
+        {
+          "lines": "11",
+          "text": "Nhận giá trị header **Authorization** của request."
+        },
+        {
+          "lines": "12-15",
+          "text": "Thiếu header hoặc không bắt đầu bằng `Bearer ` thì trả **401** ngay."
+        },
+        {
+          "lines": "16",
+          "text": "`substring(7)` cắt bỏ 7 ký tự `Bearer `, còn lại là token."
+        },
+        {
+          "lines": "17-20",
+          "text": "`parseClaimsJws` kiểm chữ ký và hạn; qua được thì trả **200**."
+        },
+        {
+          "lines": "21-23",
+          "text": "Sai chữ ký, hết hạn, sai định dạng đều là `JwtException`: trả **401**."
+        }
+      ],
+      "source": "Demo · API/Token_JWT/java/BearerGate.java dòng 11-24 (jjwt 0.11.5)",
+      "notes": "Đây là phiên bản Java thuần, không có Spring, của việc một JWT filter làm cho mỗi request. Hàm trả về mã HTTP thay vì ghi response để dễ quan sát. Trong Spring Boot (bài 4), thay vì return 200, filter sẽ đặt thông tin người dùng vào SecurityContext rồi cho request đi tiếp. Hàm này không biết gì về role: 403 là việc của bước kiểm quyền phía sau."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Dự đoán",
+      "title": "Bốn request gõ cửa",
+      "question": "Gọi check() với `null`, `Token abc123`, `Bearer abc.def.ghi` rồi `Bearer ` + token ký đúng. Bốn mã trả về là gì?",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/BearerGate.java",
+      "lines": "11-24",
+      "command": ".\\run.ps1 BearerGate.java",
+      "output": "401\n401\n401\n200",
+      "explain": "`null` và `Token abc123` không có tiền tố `Bearer ` nên bị chặn ngay. `abc.def.ghi` có đủ ba phần nhưng không phải JSON hợp lệ: jjwt ném **MalformedJwtException** (một JwtException) nên cũng 401. Chỉ token ký đúng mới được **200**.",
+      "source": "Chạy thật · API/Token_JWT/java/BearerGate.java, 2026-12-09 (Java 25, jjwt 0.11.5)"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Theo dấu",
+      "title": "Bốn request đi qua check()",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/BearerGate.java",
+      "lines": "11-24",
+      "steps": [
+        {
+          "lines": "12,14",
+          "text": "`check(null)`: `authHeader == null` đúng nên `||` dừng luôn, không gọi `startsWith` trên null. Trả **401**."
+        },
+        {
+          "lines": "13-14",
+          "text": "`Token abc123`: không null, nhưng không bắt đầu bằng `Bearer `. Trả **401**."
+        },
+        {
+          "lines": "16,18-19,21-22",
+          "text": "`Bearer abc.def.ghi`: token là `abc.def.ghi`. Dòng 19 ném **MalformedJwtException**, nhảy sang catch: **401**. Dòng 20 bị bỏ qua."
+        },
+        {
+          "lines": "16,18-20",
+          "text": "Token ký đúng: dòng 19 chạy êm, tới dòng 20 trả **200**."
+        }
+      ],
+      "source": "Chạy thật · API/Token_JWT/java/BearerGateTrace.java, 2026-12-09 (Java 25, jjwt 0.11.5)",
+      "notes": "Mỗi bước tô các dòng mà một request thực sự chạy qua. Đường đi này lấy từ lần chạy thật của BearerGateTrace.java: cùng hàm check() nhưng có thêm lệnh in ở mỗi nhánh. Tự xem bằng lệnh .\\run.ps1 BearerGateTrace.java trong thư mục API/Token_JWT/java. Điểm đáng nhớ ở bước 1: toán tử || dừng ngay khi vế trái đúng, nên thứ tự \"== null trước, startsWith sau\" giúp tránh NullPointerException. Đảo hai vế thì check(null) sẽ nổ thay vì trả 401. Ở bước 3, ngoại lệ ném ra từ dòng 19 làm Java bỏ qua dòng 20 và nhảy thẳng vào catch. Muốn đi từng dòng như này trong IDE: đặt breakpoint ở dòng 12 của BearerGate.java, chạy Debug, rồi bấm Step Over (F8 trong IntelliJ, F10 trong VS Code)."
+    },
+    {
+      "type": "statement",
+      "id": "bearer",
+      "kicker": "Bearer token",
+      "text": "++Ai cầm++ token thì người đó dùng được: server ==không hỏi== bạn có phải chủ của nó không.",
+      "source": "Mở rộng · RFC 6750 §1.2",
+      "notes": "Bearer nghĩa là người cầm. RFC 6750 định nghĩa bearer token là token mà bất kỳ ai đang giữ nó đều dùng được như chủ của nó. Hệ quả: lộ token cũng nguy hiểm gần như lộ mật khẩu trong thời gian token còn hạn. Vì vậy phải gửi qua HTTPS và giữ hạn dùng ngắn."
+    },
+    {
+      "type": "quiz",
+      "question": "Vì sao request mang bearer token bắt buộc phải đi qua HTTPS?",
+      "icon": "ph:lock-duotone",
+      "options": [
+        {
+          "text": "Ai chặn được token trên đường truyền là dùng được ngay như bạn",
+          "explain": "Đúng: bearer token không gắn với người gửi."
+        },
+        {
+          "text": "Vì token được mã hóa, HTTPS cần để giải mã nó",
+          "explain": "Token (JWT thường gặp) chỉ được ký, không mã hóa; bài 2 sẽ chứng minh."
+        },
+        {
+          "text": "Vì HTTP thường không cho gửi header Authorization",
+          "explain": "HTTP thường vẫn gửi được header này, chỉ là gửi dạng rõ."
+        },
+        {
+          "text": "Vì server chỉ verify được chữ ký khi request đi qua HTTPS",
+          "explain": "Verify chỉ cần token và secret, không phụ thuộc giao thức truyền."
+        }
+      ],
+      "answer": 0,
+      "explanation": "RFC 6750 §5.3 yêu cầu client luôn dùng TLS (https) khi gửi bearer token. Lý do: không có HTTPS, kẻ nghe lén lấy được token và giả làm bạn cho tới khi token hết hạn.",
+      "source": "Mở rộng · RFC 6750 §5.3"
+    },
+    {
+      "type": "compare",
+      "title": "Để token ở đâu?",
+      "vs": true,
+      "columns": [
+        {
+          "title": "Cookie HttpOnly",
+          "subtitle": "Trình duyệt tự gửi",
+          "icon": "ph:cookie-duotone",
+          "items": [
+            "Script trong trang không đọc được: XSS khó lấy trộm",
+            "Tự đi kèm request tới site: phải chống CSRF",
+            "Hợp với web app chạy trong trình duyệt"
+          ]
+        },
+        {
+          "title": "Authorization: Bearer",
+          "subtitle": "Client tự gắn vào header",
+          "icon": "ph:code-duotone",
+          "items": [
+            "Không tự gửi: không có CSRF kiểu cookie",
+            "Token nằm trong bộ nhớ JS: XSS đọc được",
+            "Hợp với mobile, CLI, server gọi server"
+          ]
+        }
+      ],
+      "source": "Mở rộng · RFC 6265 §4.1.2.6, §8.2; RFC 6750 §2.1; tổng hợp",
+      "notes": "Không có cột nào an toàn tuyệt đối, mỗi cách đổi rủi ro này lấy rủi ro kia. HttpOnly khiến script không đọc được cookie (RFC 6265 §4.1.2.6), nhưng vì trình duyệt tự gắn cookie vào request, một trang lạ có thể khiến trình duyệt gửi request kèm cookie của bạn: đó là CSRF, RFC 6265 §8.2 gọi là 'ambient authority'. Token trong header Authorization không tự đi kèm, nên không có CSRF kiểu này, nhưng code JS phải giữ token, nên nếu trang bị XSS thì token bị đọc. Demo BearerGate.java và bài 4 (Spring Boot) dùng cột phải."
+    },
+    {
+      "type": "table",
+      "title": "Access token và refresh token",
+      "headers": [
+        "",
+        "Access token",
+        "Refresh token"
+      ],
+      "rows": [
+        [
+          "Dùng để",
+          "Gọi API lấy tài nguyên",
+          "Xin access token mới"
+        ],
+        [
+          "Gửi tới",
+          "Resource server (API)",
+          "Chỉ authorization server"
+        ],
+        [
+          "Thời hạn",
+          "Ngắn",
+          "Dài hơn"
+        ],
+        [
+          "Gửi kèm mọi request",
+          true,
+          false
+        ],
+        [
+          "Có trong demo bài này",
+          true,
+          false
+        ]
+      ],
+      "highlight": 1,
+      "source": "Mở rộng · RFC 6749 §1.4, §1.5",
+      "notes": "Refresh token chỉ được gửi tới máy chủ cấp token, không bao giờ gửi tới resource server (RFC 6749 §1.5). Nhờ có refresh token, access token có thể để hạn ngắn mà người dùng không phải đăng nhập lại liên tục. Demo Java của bài chỉ có access token hạn 1 giờ. RFC không quy định con số cụ thể cho 'ngắn' hay 'dài'."
+    },
+    {
+      "type": "palace",
+      "id": "nha-token",
+      "title": "Vòng đời token:\nmột vòng quanh nhà",
+      "subtitle": "Sáu bước, sáu chỗ quen thuộc trong nhà bạn",
+      "stations": [
+        {
+          "place": "Cửa ra vào",
+          "item": "Đăng nhập: email + mật khẩu",
+          "hook": "Ổ khóa cửa bắt bạn hét to mật khẩu, nhưng chỉ đúng một lần lúc bước vào",
+          "icon": "ph:door-duotone"
+        },
+        {
+          "place": "Kệ giày",
+          "item": "Server cấp access token",
+          "hook": "Kệ giày nhả ra một tấm vé vàng in tên bạn và giờ hết hạn",
+          "icon": "ph:ticket-duotone"
+        },
+        {
+          "place": "Ghế sofa",
+          "item": "Client cất token",
+          "hook": "Bạn nhét tấm vé vàng dưới đệm sofa; ai lật đệm lên là lấy được",
+          "icon": "ph:couch-duotone"
+        },
+        {
+          "place": "Tivi",
+          "item": "Gửi Authorization: Bearer <token>",
+          "hook": "Mỗi lần đổi kênh, bạn phải giơ tấm vé lên trước màn hình tivi",
+          "icon": "ph:television-duotone"
+        },
+        {
+          "place": "Bàn ăn",
+          "item": "Server verify chữ ký và hạn",
+          "hook": "Mẹ soi tấm vé dưới đèn bàn ăn: có bị tẩy xóa, có quá giờ không",
+          "icon": "ph:magnifying-glass-duotone"
+        },
+        {
+          "place": "Tủ lạnh",
+          "item": "Hợp lệ: 200; sai hoặc hết hạn: 401",
+          "hook": "Vé thật thì tủ lạnh mở đầy đồ ăn; vé giả thì tủ khóa lại và kêu 401",
+          "icon": "ph:shield-check-duotone"
+        }
+      ],
+      "notes": "Đi lại vòng này vài lần trong đầu: cửa, kệ giày, sofa, tivi, bàn ăn, tủ lạnh. Mỗi chỗ giữ một bước. Cuối bài bạn sẽ đi lại vòng này với nội dung bị che."
+    },
+    {
+      "type": "notebook",
+      "title": "Token và access token",
+      "page": "Token, JWT, API · Bài 1",
+      "lines": [
+        "# Vì sao cần token",
+        "HTTP stateless: server không tự nhớ request trước",
+        {
+          "term": "Access token",
+          "def": "chuỗi đại diện cho quyền đã cấp, gửi kèm để gọi API"
+        },
+        "Header gửi token: Authorization: Bearer <token>",
+        {
+          "term": "Refresh token",
+          "def": "chỉ dùng để xin access token mới, không gửi tới API"
+        },
+        "! 401: chưa xác thực được; 403: biết bạn là ai nhưng thiếu quyền",
+        "! Bearer: ai cầm là dùng được, nên luôn HTTPS và hạn ngắn",
+        "@ Thẻ khách tòa nhà = access token: quẹt mỗi cổng, có giờ hết hạn"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Thực hành",
+      "subtitle": "Đọc code của chính bạn và đoán server trả gì",
+      "icon": "ph:list-checks-duotone"
+    },
+    {
+      "type": "quiz",
+      "question": "Token có chữ ký đúng nhưng đã hết hạn. `check(\"Bearer \" + token)` trả về gì?",
+      "code": {
+        "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/BearerGate.java",
+        "lines": "11-24"
+      },
+      "options": [
+        {
+          "text": "401",
+          "explain": "Đúng: parseClaimsJws ném ExpiredJwtException, một lớp con của JwtException, nên rơi vào catch."
+        },
+        {
+          "text": "200, vì chữ ký vẫn đúng",
+          "explain": "parseClaimsJws kiểm cả chữ ký lẫn hạn dùng; đúng chữ ký chưa đủ."
+        },
+        {
+          "text": "403",
+          "explain": "403 dành cho trường hợp đã xác thực nhưng thiếu quyền; hàm này không bao giờ trả 403."
+        },
+        {
+          "text": "Exception lọt ra ngoài, server trả 500",
+          "explain": "catch (JwtException e) bắt được nó, vì ExpiredJwtException kế thừa JwtException."
+        }
+      ],
+      "answer": 0,
+      "explanation": "Hết hạn là một dạng token không hợp lệ: server chưa xác thực được bạn, nên là **401**. Bài 2 có slide chạy thật cho đúng trường hợp ExpiredJwtException.",
+      "source": "Demo · BearerGate.java; ExpiredJwtException là JwtException: đã chạy thử với jjwt 0.11.5"
+    },
+    {
+      "type": "quiz",
+      "question": "Chạy `java CookieDemo.java nojar`: client không có CookieManager. Lần `GET /me` thứ hai trả gì?",
+      "code": {
+        "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/CookieDemo.java",
+        "lines": "62-67"
+      },
+      "options": [
+        {
+          "text": "200 hello alice",
+          "explain": "Server vẫn gửi Set-Cookie, nhưng không có hũ cookie thì không ai lưu và gửi lại nó."
+        },
+        {
+          "text": "401 no session cookie",
+          "explain": "Đúng: request thứ hai không có header Cookie, me() dừng ở nhánh đầu tiên."
+        },
+        {
+          "text": "401 unknown session",
+          "explain": "Nhánh này cần có cookie sid mà bảng phiên không biết; ở đây cookie còn chưa được gửi."
+        },
+        {
+          "text": "POST /login lỗi vì không lưu được cookie",
+          "explain": "Login vẫn trả 200 kèm Set-Cookie; lưu cookie là việc của client."
+        }
+      ],
+      "answer": 1,
+      "explanation": "Server chỉ **đề nghị** lưu cookie bằng Set-Cookie. Phải có trình duyệt (hoặc CookieManager) lưu lại và gửi về trong header Cookie thì server mới nhận ra bạn.",
+      "source": "Chạy thật · API/Token_JWT/java/CookieDemo.java với tham số nojar, 2026-12-09 (Java 25)"
+    },
+    {
+      "type": "sort",
+      "eyebrow": "Phân loại",
+      "title": "API thư viện trả mã nào?",
+      "subtitle": "API thư viện sách: GET /api/books công khai; thêm, sửa, xóa sách cần role admin",
+      "groups": [
+        {
+          "label": "Đi qua (2xx)",
+          "icon": "ph:check-circle-duotone",
+          "items": [
+            "GET /api/books, không gửi token",
+            "POST /api/books, token admin còn hạn"
+          ]
+        },
+        {
+          "label": "401 Unauthorized",
+          "icon": "ph:lock-duotone",
+          "items": [
+            "GET /api/auth/me, không có header Authorization",
+            "Header là Basic abc123",
+            "Token đúng chữ ký nhưng đã hết hạn"
+          ]
+        },
+        {
+          "label": "403 Forbidden",
+          "icon": "ph:prohibit-duotone",
+          "items": [
+            "POST /api/books, token role user còn hạn",
+            "DELETE /api/books/:id, token role user"
+          ]
+        }
+      ],
+      "explanation": "GET /api/books là route công khai nên không cần token. Thiếu, sai hoặc hết hạn token thì bước gác cổng (như BearerGate.check) trả 401. Token hợp lệ nhưng role khác admin thì bước kiểm quyền trả 403.",
+      "source": "Ví dụ API thư viện; quy tắc 401 và 403: RFC 9110 §15.5.2, §15.5.4"
+    },
+    {
+      "type": "match",
+      "eyebrow": "Nối cặp",
+      "title": "Thuật ngữ và ý nghĩa",
+      "pairs": [
+        {
+          "left": "Stateless",
+          "right": "Mỗi request được hiểu độc lập"
+        },
+        {
+          "left": "Access token",
+          "right": "Bằng chứng để gọi tài nguyên được bảo vệ"
+        },
+        {
+          "left": "Bearer",
+          "right": "Ai cầm token là dùng được"
+        },
+        {
+          "left": "Refresh token",
+          "right": "Dùng để xin access token mới"
+        },
+        {
+          "left": "401",
+          "right": "Thiếu hoặc sai thông tin xác thực"
+        },
+        {
+          "left": "403",
+          "right": "Đã xác thực nhưng không đủ quyền"
+        }
+      ],
+      "explanation": "Cặp dễ nhầm nhất là 401 và 403: 401 là server chưa biết bạn là ai, 403 là đã biết nhưng không cho phép.",
+      "source": "Mở rộng · RFC 9110 §15.5.2, §15.5.4; RFC 6749 §1.4-1.5; RFC 6750 §1.2"
+    },
+    {
+      "type": "palace",
+      "from": "nha-token",
+      "mode": "recall",
+      "title": "Đi lại vòng quanh nhà"
+    },
+    {
+      "type": "summary",
+      "title": "Ghi nhớ",
+      "items": [
+        "HTTP không nhớ ai, nên mỗi request phải tự mang bằng chứng",
+        "Cookie: server gửi Set-Cookie, client tự gửi lại trong header Cookie",
+        "Access token là bằng chứng đó, gửi trong Authorization: Bearer",
+        "Bearer: ai cầm là dùng được, nên HTTPS và hạn ngắn",
+        "Refresh token chỉ để xin access token mới",
+        "401 là chưa xác thực; 403 là thiếu quyền"
+      ]
+    }
+  ],
+  "scene": "network"
+}

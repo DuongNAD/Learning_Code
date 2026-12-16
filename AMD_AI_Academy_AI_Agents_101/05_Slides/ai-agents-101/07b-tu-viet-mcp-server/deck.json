@@ -1,0 +1,408 @@
+{
+  "title": "Tự viết MCP server",
+  "theme": "ocean",
+  "lang": "vi",
+  "scene": "circuit",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Tự viết\n++MCP server++",
+      "subtitle": "Ngày 3/3: một tool chỉ đọc, lỗi có cấu trúc, test xanh",
+      "icon": "ph:code-duotone",
+      "source": "ROADMAP Module 4, Thực hành Thử thách · SDK Python chính thức (mcp 2.x)",
+      "notes": "Buổi 3 trong lộ trình MCP 3 ngày. Code mẫu vi_du_server.py cùng khuôn nhưng khác nội dung với bài thử thách, nên không phải lời giải. Mọi output trong bài chạy thật ngày 08/12/2026 với mcp 2.2.0."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Ngày 2",
+      "cards": [
+        {
+          "front": "Trong SDK Python, hàm nào gửi tools/list?",
+          "back": "client.list_tools()"
+        },
+        {
+          "front": "get_current_time với Asia/Hanoi trả gì?",
+          "back": "result có isError: true, vì Asia/Hanoi không phải tên IANA"
+        },
+        {
+          "front": "Server stdio chạy với quyền của ai?",
+          "back": "Của bạn: nó là tiến trình con của bạn"
+        },
+        {
+          "front": "mcp-server-time 2026.12.5 có mấy tool?",
+          "back": "3: get_current_time, convert_time, get_time_ago"
+        }
+      ],
+      "source": "Bài Ngày 2: Thực hành time server"
+    },
+    {
+      "type": "statement",
+      "kicker": "Ý chính",
+      "text": "Server MCP bằng Python cần một **MCPServer** cùng các hàm có **type hint và docstring** gắn **@server.tool()** lên trên.",
+      "source": "Khóa học · 03_Materials_Code/mcp/vi_du_server.py"
+    },
+    {
+      "type": "code",
+      "title": "Server mẫu, phần 1: khai báo",
+      "file": "../../../03_Materials_Code/mcp/vi_du_server.py",
+      "lines": "8-22",
+      "steps": [
+        {
+          "lines": "8-9",
+          "text": "mcp 2.x: lớp chính là **MCPServer**; **ToolError** dùng cho lỗi bạn đã lường trước."
+        },
+        {
+          "lines": "11",
+          "text": "Tên server; nó hiện trong serverInfo khi chào hỏi."
+        },
+        {
+          "lines": "19",
+          "text": "**@server.tool()** đăng ký hàm thành tool. Phải có cặp ngoặc."
+        },
+        {
+          "lines": "20-21",
+          "text": "Tên hàm thành **name**, docstring thành **description**, type hint trả về thành outputSchema."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/vi_du_server.py"
+    },
+    {
+      "type": "code",
+      "title": "Server mẫu, phần 2: tool có tham số",
+      "file": "../../../03_Materials_Code/mcp/vi_du_server.py",
+      "lines": "25-39",
+      "steps": [
+        {
+          "lines": "26",
+          "text": "`ma_sv: str` không có mặc định, nên inputSchema ghi kiểu string và **required**."
+        },
+        {
+          "lines": "29-32",
+          "text": "Mã không có: **raise ToolError** kèm danh sách mã hợp lệ, để mô hình tự sửa."
+        },
+        {
+          "lines": "33-35",
+          "text": "Trả dict; SDK đổi thành JSON trong content."
+        },
+        {
+          "lines": "38-39",
+          "text": "**server.run()** mặc định dùng stdio."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/vi_du_server.py"
+    },
+    {
+      "type": "trace",
+      "id": "trace-tra-diem",
+      "eyebrow": "Dò code chạy thật",
+      "title": "Tool tra_diem chạy thế nào",
+      "player": "mira/tra-diem/index.html",
+      "caption": "4 điểm dừng với tra_diem(\" sv01 \"). Esc để trả bàn phím cho slide.",
+      "source": "Mira ghi vết tra_diem trong vi_du_server.py, 08/12/2026"
+    },
+    {
+      "type": "predict",
+      "id": "p-schema",
+      "title": "Type hint thành inputSchema",
+      "question": "Chạy xem_server.py với server mẫu. inputSchema của tra_diem có thuộc tính nào, kiểu gì, và cái nào nằm trong required?",
+      "file": "../../../03_Materials_Code/mcp/vi_du_server.py",
+      "lines": "25-27",
+      "command": "python xem_server.py vi_du_server.py",
+      "output": "- tra_diem: Tên và điểm trung bình của sinh viên theo mã, vd SV01.\n  inputSchema: {\"type\": \"object\", \"properties\": {\"ma_sv\": {\"title\": \"Ma Sv\", \"type\": \"string\"}}, \"required\": [\"ma_sv\"], \"title\": \"tra_diemArguments\"}",
+      "explain": "Một thuộc tính **ma_sv** kiểu **string**, nằm trong **required** vì không có giá trị mặc định. Description là docstring nguyên văn. Bạn không viết JSON schema bằng tay.",
+      "source": "Chạy thật 08/12/2026, ket_qua_vi_du.txt dòng 4-5"
+    },
+    {
+      "type": "compare",
+      "title": "Báo lỗi: ValueError hay ToolError?",
+      "vs": true,
+      "columns": [
+        {
+          "title": "raise ValueError(...)",
+          "tone": "bad",
+          "items": [
+            "Mô hình chỉ thấy: \"Error executing tool tra_diem\"",
+            "Lý do bị giữ lại trên server",
+            "Server in traceback dài, coi là sập"
+          ]
+        },
+        {
+          "title": "raise ToolError(...)",
+          "tone": "good",
+          "items": [
+            "Mô hình thấy: \"... Không có mã 'SV09'. Mã hợp lệ: SV01, SV02\"",
+            "Mô hình đủ thông tin để gọi lại đúng",
+            "Server chỉ ghi một dòng INFO"
+          ]
+        }
+      ],
+      "source": "Chạy thật cả hai cách ngày 08/12/2026 (mcp 2.2.0); docstring của ToolError trong SDK",
+      "notes": "Trong mcp 2.x, mọi exception khác ToolError (trừ MCPError) được coi là crash: nội dung lỗi bị giữ trên server để không lộ thông tin. Lỗi bạn đã lường trước thì phải dùng ToolError."
+    },
+    {
+      "type": "quiz",
+      "id": "q-fastmcp",
+      "question": "Bạn chép code trên mạng bắt đầu bằng from mcp.server.fastmcp import FastMCP. Máy bạn cài mcp 2.x. Chuyện gì xảy ra?",
+      "options": [
+        "Chạy bình thường, FastMCP vẫn còn",
+        "ModuleNotFoundError, kèm gợi ý đổi sang MCPServer hoặc ghim mcp<2",
+        "Chạy được nhưng tools/list rỗng",
+        "Chỉ hiện cảnh báo deprecated"
+      ],
+      "answer": 1,
+      "explanation": "mcp 2 đổi tên FastMCP thành MCPServer (from mcp.server.mcpserver import MCPServer). Module fastmcp chỉ còn để báo lỗi kèm link hướng dẫn chuyển đổi. Phần lớn hướng dẫn cũ trên mạng là mcp 1.x.",
+      "source": "Chạy thật 08/12/2026 với mcp 2.2.0"
+    },
+    {
+      "type": "quiz",
+      "id": "q-decorator",
+      "question": "Viết @server.tool (thiếu cặp ngoặc) trên một hàm. Chuyện gì xảy ra?",
+      "options": [
+        "Vẫn đăng ký tool như thường",
+        "TypeError ngay khi nạp file: \"Did you forget to call it? Use @tool() instead of @tool\"",
+        "Tool được đăng ký nhưng không có description",
+        "Lỗi chỉ hiện khi mô hình gọi tool"
+      ],
+      "answer": 1,
+      "explanation": "server.tool là hàm tạo decorator, phải gọi nó trước. SDK tự phát hiện và báo TypeError ngay khi Python chạy tới dòng decorator.",
+      "source": "Chạy thật 08/12/2026 với mcp 2.2.0"
+    },
+    {
+      "type": "notebook",
+      "title": "Khung một MCP server (mcp 2.x)",
+      "page": "AMD · Ngày 3",
+      "lines": [
+        "# Bốn mảnh",
+        "server = MCPServer(\"ten-server\")",
+        "@server.tool() trên hàm có type hint và docstring",
+        "raise ToolError(\"lý do\") cho lỗi đã lường trước",
+        "server.run(): mặc định stdio",
+        "# Hai bẫy",
+        "! Code dùng FastMCP là mcp 1.x: đổi sang MCPServer",
+        "! @server.tool phải có ngoặc"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Thử thách",
+      "subtitle": "count_open_tasks: đếm task chưa xong, không bao giờ đọc ngoài sandbox"
+    },
+    {
+      "type": "table",
+      "title": "Đề bài qua ví dụ",
+      "headers": [
+        "Gọi",
+        "Kết quả đúng"
+      ],
+      "rows": [
+        [
+          "count_open_tasks(\"GCI\")",
+          "3"
+        ],
+        [
+          "count_open_tasks(\"ML\")",
+          "0"
+        ],
+        [
+          "count_open_tasks(\"XYZ\")",
+          "isError, câu lỗi liệt kê GCI, ML"
+        ],
+        [
+          "count_open_tasks(\"../../..\")",
+          "isError, không đọc file nào ngoài sandbox/"
+        ]
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/task_server.py (docstring) và test_task_server.py",
+      "notes": "Thư mục ../../.. tính từ sandbox/ là gốc khóa AMD, nơi có TASKS.md thật. Test cuối bắt đúng lỗi này."
+    },
+    {
+      "type": "code",
+      "title": "Dữ liệu: dòng nào là task mở?",
+      "file": "../../../03_Materials_Code/mcp/sandbox/GCI/TASKS.md",
+      "lines": "1-10",
+      "lang": "markdown",
+      "steps": [
+        {
+          "lines": "4",
+          "text": "Bắt đầu bằng `- [ ]`: task mở."
+        },
+        {
+          "lines": "5",
+          "text": "`- [x]`: đã xong, không đếm."
+        },
+        {
+          "lines": "7",
+          "text": "Thụt đầu dòng vẫn là task mở: bỏ khoảng trắng đầu dòng rồi mới xét."
+        },
+        {
+          "lines": "8",
+          "text": "`- [X]` viết hoa cũng là xong."
+        },
+        {
+          "lines": "10",
+          "text": "Có chữ `- [ ]` ở giữa câu nhưng không ở đầu dòng: không đếm."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/sandbox/GCI/TASKS.md (bản sao luyện tập)"
+    },
+    {
+      "type": "sort",
+      "id": "s-task-mo",
+      "title": "Dòng nào được đếm?",
+      "subtitle": "Xếp mỗi dòng của TASKS.md vào đúng nhóm",
+      "groups": [
+        {
+          "label": "Đếm là task mở",
+          "icon": "ph:check-square-duotone",
+          "items": [
+            "- [ ] Nộp HW6",
+            "  - [ ] Làm lại notebook 08",
+            "- [ ] [Priority: P1] Ôn feature engineering"
+          ]
+        },
+        {
+          "label": "Không đếm",
+          "icon": "ph:x-square-duotone",
+          "items": [
+            "- [x] Nộp HW5",
+            "- [X] Xem lại bài giảng 07",
+            "Ghi chú: task mở viết \"- [ ]\"",
+            "## Tuần này"
+          ]
+        }
+      ],
+      "explanation": "Quy tắc: bỏ khoảng trắng đầu dòng, rồi xem dòng có bắt đầu bằng \"- [ ]\" không. Vì vậy GCI có 3 task mở.",
+      "source": "Khóa học · sandbox/GCI/TASKS.md"
+    },
+    {
+      "type": "code",
+      "title": "File khung bạn sẽ điền",
+      "file": "../../../03_Materials_Code/mcp/task_server.py",
+      "lines": "18-35",
+      "steps": [
+        {
+          "lines": "23",
+          "text": "**SANDBOX**: thư mục duy nhất server được đọc."
+        },
+        {
+          "lines": "28-29",
+          "text": "Hàm chưa được đăng ký thành tool: tools/list hiện đang rỗng."
+        },
+        {
+          "lines": "30-31",
+          "text": "Thay docstring TODO và phần thân hàm."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/task_server.py (khung, chưa có lời giải)"
+    },
+    {
+      "type": "quiz",
+      "id": "q-path-tuyet-doi",
+      "question": "Nếu viết SANDBOX / project / \"TASKS.md\" mà không kiểm project, gọi với project = \"C:\\\\Users\" thì đường dẫn thành gì?",
+      "options": [
+        "...\\sandbox\\C:\\Users\\TASKS.md, nên không tìm thấy file",
+        "C:\\Users\\TASKS.md: phần sandbox bị bỏ",
+        "Python báo lỗi vì tên thư mục có dấu hai chấm",
+        "Đường dẫn rỗng"
+      ],
+      "answer": 1,
+      "explanation": "Chạy thật: Path('D:/kho/sandbox') / 'C:\\\\Users' / 'TASKS.md' cho C:\\Users\\TASKS.md. Ghép với một đường dẫn tuyệt đối thì pathlib bỏ phần bên trái. Cùng với ../../.., đây là lý do phải kiểm project theo danh sách thư mục có thật trong sandbox.",
+      "source": "Chạy thật 08/12/2026, Python 3.11.9"
+    },
+    {
+      "type": "exercise",
+      "id": "ex-count-open-tasks",
+      "title": "Thử thách: count_open_tasks",
+      "level": "hard",
+      "problem": "Điền `task_server.py`. Tool `count_open_tasks(project)` đếm task chưa xong trong `sandbox/<project>/TASKS.md`. Project không hợp lệ thì raise ToolError liệt kê project hợp lệ, và không bao giờ đọc file ngoài sandbox. Kiểm bằng `python -m pytest test_task_server.py`.",
+      "time": 1800,
+      "hints": [
+        "Đăng ký tool giống tra_diem, và viết docstring thật thay cho dòng TODO.",
+        "Project hợp lệ là những gì? Nhìn vào các thư mục con của SANDBOX, đừng kiểm chuỗi '..'.",
+        "Các API có thể dùng: Path.iterdir(), Path.is_dir(), Path.read_text(encoding=\"utf-8\"), str.splitlines(), str.lstrip(), str.startswith()."
+      ],
+      "answer": "Đạt khi pytest báo **5 passed**. Ba bất biến: chỉ đọc file của project nằm trong danh sách thư mục thật; mọi lỗi đã lường trước đi qua ToolError; đếm đúng quy tắc \"- [ ]\" sau khi bỏ khoảng trắng đầu dòng.",
+      "source": "ROADMAP M4, Thử thách (DoD: hiện trong Inspector; input sai trả lỗi có cấu trúc). Test kiểm bằng lời giải riêng ngày 08/12/2026: 5/5 qua; file khung hiện 5/5 trượt."
+    },
+    {
+      "type": "exercise",
+      "title": "Bài nối: gọi server của bạn từ client",
+      "level": "medium",
+      "problem": "Sau khi test xanh, chạy `python xem_server.py task_server.py count_open_tasks project=GCI`, rồi lần nữa với `project=XYZ`. Trước mỗi lần, viết ra giấy: isError bằng gì và content là gì?",
+      "time": 300,
+      "hints": [
+        "tools/list phải hiện count_open_tasks với docstring của bạn.",
+        "Giá trị trả về là int; content là văn bản của số đó."
+      ],
+      "answer": "GCI: isError False, content \"3\". XYZ: isError True, câu lỗi của bạn có GCI và ML. Nếu đã cập nhật Node, thử thêm bằng Inspector để đạt DoD của lộ trình.",
+      "source": "Khóa học · xem_server.py, test_task_server.py"
+    },
+    {
+      "type": "anchors",
+      "title": "Ba hình ảnh của Ngày 3",
+      "items": [
+        {
+          "term": "@server.tool()",
+          "hook": "Dán nhãn giá lên món hàng thì mới được bày lên kệ",
+          "meaning": "Chỉ hàm được đăng ký mới hiện trong tools/list",
+          "icon": "ph:tag-duotone"
+        },
+        {
+          "term": "ToolError",
+          "hook": "Phiếu trả hàng ghi rõ lý do, không phải cánh cửa đóng sầm",
+          "meaning": "Lỗi đã lường trước: mô hình đọc được lý do để tự sửa",
+          "icon": "ph:receipt-duotone"
+        },
+        {
+          "term": "Danh sách trắng",
+          "hook": "Bảo vệ cầm danh sách khách mời, không ngồi đoán ai là kẻ gian",
+          "meaning": "Chỉ nhận project là thư mục có thật trong sandbox",
+          "icon": "ph:clipboard-text-duotone"
+        }
+      ]
+    },
+    {
+      "type": "anchors",
+      "recall": true,
+      "title": "Nhớ lại cả 3 ngày",
+      "items": [
+        {
+          "term": "Host và client",
+          "hook": "Tòa nhà, mỗi phòng ban một đường dây riêng",
+          "meaning": "Host chứa client; mỗi client nối đúng một server",
+          "icon": "ph:building-office-duotone"
+        },
+        {
+          "term": "tools/list",
+          "hook": "Thực đơn hôm nay có món mới",
+          "meaning": "Nguồn sự thật về tool là server đang chạy",
+          "icon": "ph:list-checks-duotone"
+        },
+        {
+          "term": "ToolError",
+          "hook": "Phiếu trả hàng ghi rõ lý do",
+          "meaning": "result có isError kèm lý do cho mô hình đọc",
+          "icon": "ph:receipt-duotone"
+        },
+        {
+          "term": "Danh sách trắng",
+          "hook": "Bảo vệ cầm danh sách khách mời",
+          "meaning": "Không bao giờ đọc ngoài sandbox",
+          "icon": "ph:clipboard-text-duotone"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Hết 3 ngày MCP",
+      "items": [
+        "MCPServer + @server.tool() + type hint + docstring = một tool",
+        "inputSchema và description sinh tự động từ hàm Python",
+        "Lỗi đã lường trước: ToolError, để mô hình đọc được lý do",
+        "Kiểm đầu vào bằng danh sách trắng, không bằng dò chuỗi",
+        "mcp 2.x đổi FastMCP thành MCPServer",
+        "Tiếp theo (tùy chọn): lab PydanticAI + Ollama + MCP, Module 6"
+      ]
+    }
+  ]
+}

@@ -50,21 +50,28 @@ GCI_World_2026_September/
 |   `-- 18_Slides_Master_Hub (.url & .webloc)
 |-- 03_Materials/                # Tai lieu chinh thuc tu giang vien (PDF, Notebooks)
 |   |-- 00_Preparatory/          # GCI Basic Learning Materials (PDF/DOCX), Pre-lecture slides & notebooks
-|   |-- 01_Orientation/          # lec1_slides.pdf, TA_Lecturer_Self-Introduction.pdf
+|   |-- 01_Orientation/          # lec1_slides.pdf, TA_Lecturer_Self-Introduction.pdf, Student Guide PDFs
 |   |-- 02_NumPy/                # lec2_slides.pdf, lec2_notebook.ipynb, lec2_notebook_answer.ipynb, HW1 for Session2.ipynb
 |   |-- 03_Pandas/               # lec3_slides.pdf, lec3_notebook.ipynb, lec3_notebook_answer.ipynb, HW2 for Session3.ipynb
 |   |-- 04_Visualization/        # lec4_slides.pdf, lec4_notebook.ipynb, lec4_notebook_answer.ipynb, HW3 for Session4.ipynb
 |   |-- 05_Supervised_Learning/  # lec5_slides.pdf, lec5-1/5-2 notebooks (+answers), HW4 for Session5.ipynb
-|   |-- 06_Model_Evaluation/     # lec6_slides.pdf, lec6_notebook.ipynb, HW5 for Session6.ipynb
-|   `-- 07_Supplementary_Office_Hours/ # Rie, Talitha & Satomi Office Hours (PDF, HTML, Notebooks)
+|   |-- 06_Model_Evaluation/     # lec6_slides.pdf, lec6_notebook.ipynb, lec6_notebook_answer.ipynb, HW5 for Session6.ipynb
+|   |-- 07_Supplementary_Office_Hours/ # Rie, Talitha, Satomi, Jeronimo, Yui, Warut & Ibtissam Office Hours
+|   |-- 07_Tutorial_Competition_FA/    # Session 7 Final Assignment Tutorial & competition_strategy.pdf
+|   |-- 08_Feature_Engineering/        # lec8_slides.pdf, lec8_notebook (+answer), HW6 for Session8.ipynb
+|   |-- 09_Marketing_and_Data_Science/ # lec9-1/9-2 notebooks (+answers), Hotel_bookings.ipynb, HW7 for Session9.ipynb
+|   `-- 10_SQL/                        # lec10_slides.pdf, lec10_notebook.ipynb, HW8 for Session10.ipynb
 |-- 04_Assignments/              # Thuc hanh, bai tap hang tuan (HW1..HW8) & Final Assignment
 |   |-- Homework_Session_2/      # HW1: NumPy (3.0/3.0)
 |   |-- Homework_Session_3/      # HW2: Pandas (3.0/3.0)
 |   |-- Homework_Session_4/      # HW3: Pareto Analysis (3.0/3.0)
 |   |-- Homework_Session_5/      # HW4: Simple Linear Regression & R-squared (due 2026-10-30)
-|   |-- Homework_Session_6/      # HW5: Pipeline & k-Fold Cross-Validation (due 2026-11-05)
-|   `-- Final_Assignment/        # Telecom Company A PoC Proposal (due 2026-11-28 11:30 UTC)
-|-- 05_Competition/              # Home Credit Default Risk Competition (due 2026-11-20 01:00 UTC)
+|   |-- Homework_Session_6/      # HW5: Pipeline & k-Fold Cross-Validation (due 2026-11-06)
+|   |-- Homework_Session_8/      # HW6: Feature Engineering (due 2026-11-19 08:00 VN)
+|   |-- Homework_Session_9/      # HW7: Marketing & Decile Analysis (due 2026-11-26 08:00 VN)
+|   |-- Homework_Session_10/     # HW8: SQL Quiz submission.csv (due 2026-12-03 08:00 VN)
+|   `-- Final_Assignment/        # Telecom Company A PoC Proposal + Sample_Slides/ (due 2026-11-28 18:30 VN)
+|-- 05_Competition/              # Home Credit Default Risk Competition + Advanced_Techniques/ (due 2026-11-20 01:00 UTC)
 |-- 06_Notes_Transcripts/        # Ban boc bang YouTube Session 1 & 2 (JSON + full.md)
 |-- explorable/                  # He thong hoc lieu tuong tac ThreeUI Explorable
 |-- roadmap/                     # ROADMAP.md = lo trinh v2 (bat dau tu day); micro roadmap & matrix cu

@@ -2,6 +2,35 @@
 
 > Một trang để điều phối 5 khóa đang học song song: khóa nào ưu tiên, mỗi tuần bao nhiêu giờ, ngày nào học khóa nào, khóa nào hỗ trợ khóa nào, và mỗi ngày chọn việc ra sao. Nội dung chi tiết nằm trong lộ trình riêng của từng khóa (mục 9). Khi ngày học gợi ý trong lộ trình riêng trùng nhau, theo bảng tuần ở mục 4 của file này.
 
+## 0. Cập nhật 2026-11-29: ngân sách thật 3-5 giờ/tuần
+
+Mục này thay mục 1-4 ở mọi chỗ mâu thuẫn. Lịch cũ giả định 14-16 giờ/tuần; thực tế người học giữ đều được 3-5 giờ/tuần, nên ngày 2026-11-29 bảng còn 3 khóa đang học.
+
+| Khóa | Trạng thái | Giờ/tuần đến 17/12 | Giờ/tuần từ 21/12 |
+| :--- | :--- | :--- | :--- |
+| GCI World 2026 September | Đang học (P0), HW1-HW7, Competition và Final Assignment đã nộp; còn HW8 (hạn 03/12 08:00) và các buổi cuối | 2 | 0 (kết thúc 17/12) |
+| Machine Learning | Đang học (P1); thêm Module 10 AI Inference Systems tại `Machine_Learning/10_Inference_Systems` | 2 (lõi ML) | 2 (lõi ML) + 2 (Module 10) |
+| Python Master | Duy trì nhẹ, 2 bài/tuần | 0,5 | 0,5-1 |
+| Quantum Computing | Tạm dừng có chủ đích 2026-11-29 | 0 | 0 |
+| AMD AI Academy - AI Agents 101 | Tạm dừng có chủ đích 2026-11-29 | 0 | 0 |
+
+Tuần mẫu (người học chọn ngày 2026-11-29: tối Thứ Hai, Thứ Tư, Thứ Sáu 60 phút, Thứ Bảy 90 phút; tổng 4,5 giờ):
+
+| Buổi | Đến 17/12 | Từ 21/12 |
+| :--- | :--- | :--- |
+| Thứ Hai 60 phút | GCI (HW8, buổi cuối) | Machine Learning cốt lõi |
+| Thứ Tư 60 phút | Machine Learning cốt lõi (02/12 dành cho HW8) | Module 10 Inference |
+| Thứ Sáu 60 phút | Machine Learning cốt lõi | Machine Learning cốt lõi |
+| Thứ Bảy 90 phút | 60 phút GCI + 30 phút Python Master | 60 phút Module 10 Inference + 30 phút Python Master |
+
+Lịch chi tiết của Module 10 do Polaris xếp chỉ trên hai buổi Thứ Tư và Thứ Bảy: `Machine_Learning/10_Inference_Systems/polaris/schedule.json`, M1 xong 02/01/2027, M9 xong 05/06/2027, sau đó là dự án tổng hợp. Hồ sơ Polaris (`polaris_profile`) lưu cả bốn buổi. Từ bản Polaris sửa ngày 2026-11-29, xếp lại lịch Module 10 bằng `polaris_schedule { subject_dir, days: ["Wed", "Sat"] }`; Polaris tự giới hạn mỗi tuần theo `hoursPerWeek` của brief (2 giờ), không cần sửa hồ sơ.
+
+Quy tắc mới:
+1. Hạn chót trước tiên, như cũ.
+2. Mỗi tuần tối đa 3 buổi học thật, mỗi buổi 60-90 phút; không xếp bù khi lỡ buổi.
+3. Mở lại Quantum hoặc AMD chỉ khi GCI đã xong và Module 10 xong ít nhất M3, hoặc khi người học tăng được ngân sách giờ.
+4. Cuối mỗi Chủ Nhật cập nhật `ACTIVE_LEARNING.md` (tick việc đã xong, sửa `Next Action`); bảng cũ một tháng không ai sửa là lý do chính khiến lịch trước trôi.
+
 ## 1. Năm khóa và vai trò
 
 | Khóa | Ưu tiên | Vai trò | Hạn cứng đã biết |

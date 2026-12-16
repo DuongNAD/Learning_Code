@@ -1,0 +1,1455 @@
+{
+  "title": "AI Inference Systems - Module 10 của Machine Learning",
+  "theme": "midnight",
+  "version": "1.0",
+  "updated": "2026-11-29",
+  "goalQuote": "Hiểu và đo được chi phí phục vụ một LLM, rồi tự tay giảm độ trễ và chi phí trên chính máy của mình (Apple M5 32 GB, PC RTX 5060 Ti 16 GB), kết thúc bằng một báo cáo benchmark tái lập được.",
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Giải thích được prefill và decode khác nhau thế nào và tính tay kích thước KV cache cùng cường độ tính toán của một mô hình cụ thể.",
+      "check": "Bảng tính KV cache cho một mô hình GGUF chạy trên máy, sai khác dưới 10% so với dung lượng KV cache mà llama.cpp in ra khi nạp mô hình."
+    },
+    {
+      "id": "O2",
+      "text": "Đo đúng phương pháp TTFT, ITL, tốc độ prefill và decode trên máy mình và giải thích kết quả bằng mô hình roofline.",
+      "check": "Notebook benchmark có ít nhất 3 lần lặp cho mỗi cấu hình, ghi phiên bản phần mềm và phần cứng, và một đoạn giải thích tốc độ decode bằng băng thông bộ nhớ."
+    },
+    {
+      "id": "O3",
+      "text": "Tự cài đặt từ đầu bằng NumPy các cơ chế cốt lõi: vòng decode có KV cache, attention theo khối với online softmax, và speculative sampling.",
+      "check": "Bộ pytest so khớp với cài đặt tham chiếu: sai số tuyệt đối dưới 1e-5 cho attention, và output của vòng decode có KV cache trùng khớp token với vòng decode không cache."
+    },
+    {
+      "id": "O4",
+      "text": "Chọn được mức lượng tử hóa và cấu hình serving dựa trên số đo chất lượng, tốc độ và bộ nhớ.",
+      "check": "Bảng so sánh ít nhất 3 mức lượng tử hóa của cùng một mô hình theo perplexity, tokens/s và bộ nhớ, kèm kết luận chọn mức nào cho máy 32 GB."
+    },
+    {
+      "id": "O5",
+      "text": "Dựng một AI gateway nhỏ đứng trước llama-server với routing, fallback, rate limit, cache và đo TTFT/ITL.",
+      "check": "Test chaos tắt backend chính trong lúc chạy tải mà mọi request vẫn trả lời qua fallback, và gateway xuất được phân vị p50/p95 của TTFT và ITL."
+    },
+    {
+      "id": "O6",
+      "text": "Công bố một báo cáo benchmark và phân tích chi phí trên mỗi token cho hệ thống tự dựng, dùng làm portfolio.",
+      "check": "README công khai có phương pháp đo, lệnh tái lập, bảng kết quả và phép tính chi phí trên một triệu token."
+    }
+  ],
+  "prerequisites": {
+    "summary": "Python và NumPy vững (shape, broadcasting, matmul), hiểu causal self-attention ở mức Stage 02 của 09_LLM_From_Scratch, biết chạy lệnh trong terminal. Chưa cần CUDA: phần GPU NVIDIA chỉ xuất hiện ở bài Thử thách của M7 và M8.",
+    "quickSelfTest": [
+      {
+        "q": "Q có shape (B, T, d), K có shape (B, T, d). Q @ K.transpose(-2, -1) có shape gì?",
+        "answer": "(B, T, T)"
+      },
+      {
+        "q": "softmax([0, 0]) bằng bao nhiêu?",
+        "answer": "[0.5, 0.5]"
+      },
+      {
+        "q": "Một mảng float16 có 1024 x 1024 phần tử chiếm bao nhiêu byte?",
+        "answer": "1024 * 1024 * 2 = 2 097 152 byte, tức 2 MiB."
+      }
+    ]
+  },
+  "timeBudget": {
+    "hoursPerWeek": 2,
+    "totalHours": 46,
+    "notes": "Ngân sách tổng của người học là 3-5 giờ/tuần (Roadmaps/MASTER_ROADMAP.md mục 0). Module 10 dùng khoảng 2 giờ/tuần từ 2026-12-21, sau khi GCI kết thúc; phần còn lại dành cho Machine Learning cốt lõi và Python Master."
+  },
+  "status": {
+    "current": "Chưa bắt đầu. Khởi động 2026-12-21 với M1; trước đó chỉ cần cài sẵn llama.cpp (đã có llama-bench và llama-server trên Mac) và chọn một mô hình GGUF nhỏ.",
+    "weeklySchedule": [
+      {
+        "week": 1,
+        "sessions": "Tư 12-23 (60'), Bảy 12-26 (60')",
+        "module": "M1",
+        "dod": "test_attention.py pass; đồ thị thời gian theo n có dạng gần bậc hai và có 3 câu giải thích trong notes.md.",
+        "deadline": ""
+      },
+      {
+        "week": 2,
+        "sessions": "Tư 12-30 (60'), Bảy 2027-01-02 (60')",
+        "module": "M1",
+        "dod": "test_attention.py pass; đồ thị thời gian theo n có dạng gần bậc hai và có 3 câu giải thích trong notes.md.",
+        "deadline": "2027-01-02 (M1)"
+      },
+      {
+        "week": 3,
+        "sessions": "Tư 2027-01-06 (60'), Bảy 2027-01-09 (60')",
+        "module": "M2",
+        "dod": "Bảng pp và tg kèm độ lệch chuẩn, phiên bản llama.cpp, cấu hình máy, và đoạn so sánh với con số dự đoán ở phần Khởi động.",
+        "deadline": ""
+      },
+      {
+        "week": 4,
+        "sessions": "Tư 2027-01-13 (60'), Bảy 2027-01-16 (60')",
+        "module": "Ôn xen kẽ 1; M2",
+        "dod": "Bảng pp và tg kèm độ lệch chuẩn, phiên bản llama.cpp, cấu hình máy, và đoạn so sánh với con số dự đoán ở phần Khởi động.",
+        "deadline": ""
+      },
+      {
+        "week": 5,
+        "sessions": "Tư 2027-01-20 (60'), Bảy 2027-01-23 (60')",
+        "module": "M2; M3",
+        "dod": "Bảng pp và tg kèm độ lệch chuẩn, phiên bản llama.cpp, cấu hình máy, và đoạn so sánh với con số dự đoán ở phần Khởi động.",
+        "deadline": "2027-01-20 (M2)"
+      },
+      {
+        "week": 6,
+        "sessions": "Tư 2027-01-27 (60'), Bảy 2027-01-30 (60')",
+        "module": "M3",
+        "dod": "64 token sinh ra trùng khớp giữa hai hàm; đồ thị thời gian theo n cho thấy bản có cache gần tuyến tính.",
+        "deadline": ""
+      },
+      {
+        "week": 7,
+        "sessions": "Tư 2027-02-03 (60'), Bảy 2027-02-06 (60')",
+        "module": "M3",
+        "dod": "64 token sinh ra trùng khớp giữa hai hàm; đồ thị thời gian theo n cho thấy bản có cache gần tuyến tính.",
+        "deadline": "2027-02-06 (M3)"
+      },
+      {
+        "week": 8,
+        "sessions": "Tư 2027-02-10 (60'), Bảy 2027-02-13 (60')",
+        "module": "Ôn xen kẽ 2; M4",
+        "dod": "pytest kiểm sai số mỗi phần tử không vượt quá nửa scale; bảng MSE bốn cấu hình và một đoạn giải thích tác động của outlier.",
+        "deadline": ""
+      },
+      {
+        "week": 9,
+        "sessions": "Tư 2027-02-17 (60'), Bảy 2027-02-20 (60')",
+        "module": "M4",
+        "dod": "pytest kiểm sai số mỗi phần tử không vượt quá nửa scale; bảng MSE bốn cấu hình và một đoạn giải thích tác động của outlier.",
+        "deadline": ""
+      },
+      {
+        "week": 10,
+        "sessions": "Tư 2027-02-24 (60'), Bảy 2027-02-27 (60')",
+        "module": "M4",
+        "dod": "pytest kiểm sai số mỗi phần tử không vượt quá nửa scale; bảng MSE bốn cấu hình và một đoạn giải thích tác động của outlier.",
+        "deadline": "2027-02-27 (M4)"
+      },
+      {
+        "week": 11,
+        "sessions": "Tư 2027-03-03 (60'), Bảy 2027-03-06 (60')",
+        "module": "M5",
+        "dod": "pytest kiểm cấp phát, giải phóng và chia sẻ tiền tố đúng; bảng lãng phí hai cách cấp phát.",
+        "deadline": ""
+      },
+      {
+        "week": 12,
+        "sessions": "Tư 2027-03-10 (60'), Bảy 2027-03-13 (60')",
+        "module": "Ôn xen kẽ 3; M5",
+        "dod": "pytest kiểm cấp phát, giải phóng và chia sẻ tiền tố đúng; bảng lãng phí hai cách cấp phát.",
+        "deadline": ""
+      },
+      {
+        "week": 13,
+        "sessions": "Tư 2027-03-17 (60'), Bảy 2027-03-20 (60')",
+        "module": "M5",
+        "dod": "pytest kiểm cấp phát, giải phóng và chia sẻ tiền tố đúng; bảng lãng phí hai cách cấp phát.",
+        "deadline": ""
+      },
+      {
+        "week": 14,
+        "sessions": "Tư 2027-03-24 (60'), Bảy 2027-03-27 (60')",
+        "module": "M5; M6",
+        "dod": "pytest kiểm cấp phát, giải phóng và chia sẻ tiền tố đúng; bảng lãng phí hai cách cấp phát.",
+        "deadline": "2027-03-24 (M5)"
+      },
+      {
+        "week": 15,
+        "sessions": "Tư 2027-03-31 (60'), Bảy 2027-04-03 (60')",
+        "module": "M6",
+        "dod": "pytest kiểm tần suất lệch p_target dưới 0.01 cho mọi token.",
+        "deadline": ""
+      },
+      {
+        "week": 16,
+        "sessions": "Tư 2027-04-07 (60'), Bảy 2027-04-10 (60')",
+        "module": "Ôn xen kẽ 4; M6",
+        "dod": "pytest kiểm tần suất lệch p_target dưới 0.01 cho mọi token.",
+        "deadline": "2027-04-10 (M6)"
+      },
+      {
+        "week": 17,
+        "sessions": "Tư 2027-04-14 (60'), Bảy 2027-04-17 (60')",
+        "module": "M7",
+        "dod": "pytest pass với atol 1e-5; bảng số lần đọc theo kích thước khối.",
+        "deadline": ""
+      },
+      {
+        "week": 18,
+        "sessions": "Tư 2027-04-21 (60'), Bảy 2027-04-24 (60')",
+        "module": "M7",
+        "dod": "pytest pass với atol 1e-5; bảng số lần đọc theo kích thước khối.",
+        "deadline": ""
+      },
+      {
+        "week": 19,
+        "sessions": "Tư 2027-04-28 (60'), Bảy 2027-05-01 (60')",
+        "module": "M7",
+        "dod": "pytest pass với atol 1e-5; bảng số lần đọc theo kích thước khối.",
+        "deadline": "2027-05-01 (M7)"
+      },
+      {
+        "week": 20,
+        "sessions": "Tư 2027-05-05 (60'), Bảy 2027-05-08 (60')",
+        "module": "Ôn xen kẽ 5; M8",
+        "dod": "pytest pass với atol 1e-6.",
+        "deadline": ""
+      },
+      {
+        "week": 21,
+        "sessions": "Tư 2027-05-12 (60'), Bảy 2027-05-15 (60')",
+        "module": "M8",
+        "dod": "pytest pass với atol 1e-6.",
+        "deadline": "2027-05-15 (M8)"
+      },
+      {
+        "week": 22,
+        "sessions": "Tư 2027-05-19 (60'), Bảy 2027-05-22 (60')",
+        "module": "M9",
+        "dod": "Test chaos pass (mọi request trả lời qua fallback); gateway in p50/p95 của TTFT và ITL.",
+        "deadline": ""
+      },
+      {
+        "week": 23,
+        "sessions": "Tư 2027-05-26 (60'), Bảy 2027-05-29 (60')",
+        "module": "M9",
+        "dod": "Test chaos pass (mọi request trả lời qua fallback); gateway in p50/p95 của TTFT và ITL.",
+        "deadline": ""
+      },
+      {
+        "week": 24,
+        "sessions": "Tư 2027-06-02 (60'), Bảy 2027-06-05 (60')",
+        "module": "Ôn xen kẽ 6; M9",
+        "dod": "Test chaos pass (mọi request trả lời qua fallback); gateway in p50/p95 của TTFT và ITL.",
+        "deadline": "2027-06-05 (M9)"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "title": "M1 - Transformer nhìn từ phía inference: prefill và decode",
+      "hours": 4,
+      "depends": [],
+      "why": "Mọi kỹ thuật tối ưu inference phía sau đều xuất phát từ hai sự thật: sinh văn bản là tuần tự từng token, và hai pha prefill, decode dùng phần cứng rất khác nhau. Hiểu chúng trên chính code attention của khóa ML thì các module sau chỉ là hệ quả.",
+      "outputs": [
+        "[O1] Giải thích bằng lời và bằng số đo vì sao prefill dùng nhiều compute còn decode thì không, trên code attention của Stage 02.",
+        "[O3] Chỉ ra chỗ chi phí bậc hai khi sinh văn bản không có cache bằng một đồ thị thời gian theo số token sinh ra."
+      ],
+      "core": [
+        {
+          "text": "Causal self-attention tính q @ k^T chia cho căn bậc hai của head_size, che tương lai bằng ma trận tam giác dưới, softmax rồi nhân với V; ma trận trọng số có shape (B, T, T).",
+          "facts": [
+            "F1"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Một request gồm prefill (xử lý cả prompt, sinh token đầu) và decode (sinh từng token); giải mã K token cần K lần chạy mô hình nối tiếp.",
+          "facts": [
+            "F2",
+            "F21"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Prefill làm bão hòa compute, decode dùng compute thấp vì mỗi request chỉ xử lý một token mỗi lượt, nên batching đặc biệt có lợi cho decode.",
+          "facts": [
+            "F3"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Thời gian và bộ nhớ của attention tăng theo bình phương độ dài chuỗi.",
+          "facts": [
+            "F24"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Sinh không cache phải chạy lại cả tiền tố nên câu trả lời n token tốn O(n^2); vì key và value cũ không đổi, giữ chúng lại đưa chi phí về O(n).",
+          "facts": [
+            "F4"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Prefill và decode giống nhau, chỉ khác số token.",
+          "why": "Nhìn code chỉ thấy cùng một hàm forward.",
+          "fix": "Prefill đưa cả prompt vào một lượt song song nên nặng về tính toán; decode mỗi lượt một token nên nặng về đọc bộ nhớ. Vì vậy hai pha cần đo và tối ưu riêng."
+        },
+        {
+          "wrong": "Ở bước decode chỉ cần đưa token mới vào Head.forward là đủ.",
+          "why": "Quên rằng k và v trong Head.forward được tính từ chính x đầu vào.",
+          "fix": "Nếu chỉ đưa token mới mà không có cache, token đó không nhìn thấy các token trước; phải đưa cả tiền tố hoặc dùng KV cache."
+        }
+      ],
+      "materials": [
+        {
+          "title": "src/models/attention.py - Head.forward",
+          "source": "S3",
+          "path": "09_LLM_From_Scratch/00_Reference_Original/src/models/attention.py",
+          "minutes": 20,
+          "note": "Đọc dòng 38-61, ghi shape từng biến vào vở"
+        },
+        {
+          "title": "Sarathi-Serve - Abstract và Sec. 2 (prefill vs decode)",
+          "source": "S10",
+          "url": "https://arxiv.org/abs/2403.02310",
+          "minutes": 25,
+          "note": "Chỉ đọc phần mô tả hai pha"
+        },
+        {
+          "title": "FlashAttention - Abstract và Sec. 2.2 (attention chuẩn)",
+          "source": "S5",
+          "url": "https://arxiv.org/abs/2205.14135",
+          "minutes": 25,
+          "note": "Để thấy vì sao attention bậc hai theo độ dài"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Trước khi chạy test_attention.py của Stage 02, ghi vào vở shape của attn_weights khi T = 1 và khi T = 512, và đoán số phép nhân của q @ k^T trong mỗi trường hợp.",
+          "minutes": 15,
+          "dod": "Bảng dự đoán ghi trước khi chạy; mọi chênh lệch với kết quả thật được ghi vào Sổ lỗi."
+        },
+        "core": {
+          "task": "Hoàn thành exercise_attention.py của Stage_02_Attention cho tới khi test_attention.py pass, rồi viết bench_nocache.py đo thời gian sinh greedy không cache với mô hình nhỏ của khóa cho n = 32, 64, 128, 256 token.",
+          "minutes": 120,
+          "dod": "test_attention.py pass; đồ thị thời gian theo n có dạng gần bậc hai và có 3 câu giải thích trong notes.md."
+        },
+        "challenge": {
+          "task": "Tính tay FLOPs của một lượt prefill T token so với T lượt decode một token (không cache và có cache), rồi kiểm bằng số đo của bench_nocache.py.",
+          "minutes": 45,
+          "dod": "Bảng công thức FLOPs ba trường hợp và một đoạn so sánh với số đo."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Ở bước decode, nếu đưa vào Head.forward một x có shape (1, 1, C) chỉ gồm token mới và không có cache, attn_weights có shape gì và vì sao kết quả sai?",
+          "level": "predict",
+          "answer": "Shape (1, 1, 1). Token mới chỉ attend vào chính nó vì k và v được tính từ x hiện tại, nên nó không thấy ngữ cảnh trước đó."
+        },
+        {
+          "q": "Vì sao prefill bão hòa compute còn decode thì không?",
+          "level": "explain",
+          "answer": "Prefill xử lý mọi token của prompt song song nên mỗi lần đọc trọng số được dùng cho rất nhiều phép tính; decode chỉ xử lý một token mỗi request mỗi lượt nên lượng tính trên mỗi byte đọc rất thấp."
+        },
+        {
+          "q": "Không dùng speculative decoding, sinh 200 token sau prompt cần bao nhiêu lượt chạy mô hình nối tiếp ở pha decode?",
+          "level": "apply",
+          "answer": "Khoảng 200 lượt (token đầu tiên ra từ lượt prefill, nên chính xác là 199 lượt decode sau prefill). Mỗi token phụ thuộc token trước nên không chạy song song được."
+        },
+        {
+          "q": "Vì sao sinh n token không cache tốn O(n^2)?",
+          "level": "explain",
+          "answer": "Ở bước t phải chạy lại cả t token của tiền tố; cộng từ 1 đến n cho tổng cỡ n^2/2 lượt xử lý token."
+        }
+      ],
+      "checkpoint": [
+        "test_attention.py của Stage 02 pass",
+        "Đồ thị thời gian sinh không cache theo n và 3 câu giải thích",
+        "Đạt ít nhất 3/4 câu tự kiểm tra không mở tài liệu"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "M2 - Đo trước, tối ưu sau: roofline và benchmark trên Apple M5",
+      "hours": 4,
+      "depends": [
+        "M1"
+      ],
+      "why": "Tối ưu mà không đo là đoán mò. Roofline cho biết trần lý thuyết, llama-bench và llama-server cho biết thực tế; khoảng cách giữa hai con số là chỗ để làm việc.",
+      "outputs": [
+        "[O2] Chạy llama-bench cho prompt processing và text generation với ít nhất 3 lần lặp, ghi phiên bản phần mềm và phần cứng.",
+        "[O1] Tính cường độ tính toán của một bước decode và đặt nó lên roofline của Apple M5 để giải thích tốc độ decode."
+      ],
+      "core": [
+        {
+          "text": "Cường độ tính toán I là FLOPs chia cho số byte di chuyển.",
+          "facts": [
+            "F10"
+          ],
+          "label": "extension"
+        },
+        {
+          "text": "Roofline: hiệu năng đạt được bằng min(hiệu năng đỉnh, băng thông đỉnh nhân I); kernel bị giới hạn bởi bộ nhớ khi I nhỏ hơn điểm ridge.",
+          "facts": [
+            "F11"
+          ],
+          "label": "extension"
+        },
+        {
+          "text": "Mỗi bước decode phải đọc toàn bộ tham số mô hình từ bộ nhớ, nên tốc độ decode chủ yếu do băng thông bộ nhớ quyết định.",
+          "facts": [
+            "F9"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "llama-bench đo riêng pp (prefill) và tg (decode), lặp lại nhiều lần và báo trung bình kèm độ lệch chuẩn; mặc định `-r 5`, `-p 512`, `-n 128`.",
+          "facts": [
+            "F12",
+            "F13"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "TTFT đo pha prefill, TPOT (hay ITL) đo pha decode; ứng dụng thường đặt yêu cầu riêng cho từng pha.",
+          "facts": [
+            "F27"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Một con số tokens/s là đủ để mô tả tốc độ của mô hình.",
+          "why": "Nhiều bài benchmark chỉ in một con số.",
+          "fix": "Báo cáo riêng pp và tg, vì chúng đo hai pha có nút thắt khác nhau."
+        },
+        {
+          "wrong": "Chạy benchmark một lần là đủ tin.",
+          "why": "Bỏ qua nhiễu nhiệt độ, tiến trình nền và khởi động nguội.",
+          "fix": "Lặp lại (cờ -r), báo độ lệch chuẩn, ghi phiên bản llama.cpp và trạng thái máy (cắm sạc, không chạy app nặng)."
+        }
+      ],
+      "materials": [
+        {
+          "title": "llama-bench README",
+          "source": "S15",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md",
+          "minutes": 30,
+          "note": "Đọc Syntax, mục pp/tg và Output formats"
+        },
+        {
+          "title": "Wikipedia: Roofline model",
+          "source": "S14",
+          "url": "https://en.wikipedia.org/wiki/Roofline_model",
+          "minutes": 25,
+          "note": "Đọc Arithmetic intensity và Naive Roofline"
+        },
+        {
+          "title": "DistServe - Abstract và Sec. 2 (TTFT, TPOT)",
+          "source": "S11",
+          "url": "https://arxiv.org/abs/2401.09670",
+          "minutes": 20,
+          "note": "Định nghĩa hai chỉ số độ trễ"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Tra băng thông bộ nhớ của Apple M5 trên trang thông số của Apple (ghi link nguồn), rồi ước lượng trần tg tokens/s bằng băng thông chia cho kích thước file GGUF bạn sẽ dùng. Ghi con số trước khi đo.",
+          "minutes": 15,
+          "dod": "Con số dự đoán và nguồn băng thông ghi trong vở trước khi chạy llama-bench."
+        },
+        "core": {
+          "task": "Chọn một mô hình GGUF nhỏ, đặt trong 01_AI_Models/GGUF. Chạy llama-bench với -p 512 -n 128 -r 5 -o json cho 2 mức lượng tử hóa của cùng mô hình; tạo notebook bench_m5.ipynb đọc JSON và vẽ bảng.",
+          "minutes": 120,
+          "dod": "Bảng pp và tg kèm độ lệch chuẩn, phiên bản llama.cpp, cấu hình máy, và đoạn so sánh với con số dự đoán ở phần Khởi động."
+        },
+        "challenge": {
+          "task": "Viết ttft_itl.py bằng thư viện chuẩn (http.client) gửi 20 request streaming tới llama-server, đo TTFT và khoảng cách giữa các token, tính p50 và p95.",
+          "minutes": 60,
+          "dod": "Script chạy được và bảng p50/p95 của TTFT và ITL."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Vì sao decode thường bị giới hạn bởi băng thông bộ nhớ?",
+          "level": "explain",
+          "answer": "Mỗi bước decode đọc toàn bộ trọng số nhưng chỉ dùng chúng cho một token mỗi request, nên FLOPs trên byte rất thấp, nằm bên trái điểm ridge của roofline."
+        },
+        {
+          "q": "Một kernel có I nhỏ hơn hiệu năng đỉnh chia băng thông đỉnh. Hiệu năng tối đa của nó là gì?",
+          "level": "apply",
+          "answer": "Băng thông đỉnh nhân I: kernel bị giới hạn bởi bộ nhớ."
+        },
+        {
+          "q": "Đổi mô hình từ Q8_0 sang Q4_K_M (file nhỏ gần một nửa). Dự đoán tg và pp đổi thế nào trước khi chạy llama-bench?",
+          "level": "predict",
+          "answer": "tg dự kiến tăng đáng kể vì decode đọc ít byte hơn; pp tăng ít hoặc không tăng vì prefill nặng về tính toán và còn tốn thêm công giải lượng tử. Kiểm lại bằng số đo."
+        },
+        {
+          "q": "TTFT đo pha nào, TPOT đo pha nào?",
+          "level": "remember",
+          "answer": "TTFT đo prefill (tới token đầu tiên), TPOT đo decode (thời gian mỗi token tiếp theo)."
+        }
+      ],
+      "checkpoint": [
+        "bench_m5.ipynb có bảng pp/tg kèm độ lệch chuẩn và phiên bản phần mềm",
+        "Có một đoạn giải thích tg bằng băng thông bộ nhớ",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "M3 - KV cache: kích thước, GQA và vòng decode có cache",
+      "hours": 5,
+      "depends": [
+        "M1"
+      ],
+      "why": "KV cache là thứ ăn bộ nhớ nhiều nhất khi phục vụ LLM và quyết định bao nhiêu request chạy cùng lúc được. Biết tính nó bằng tay là kỹ năng nền của mọi người làm inference.",
+      "outputs": [
+        "[O1] Tính KV cache bằng công thức và khớp dưới 10% với số llama.cpp in ra khi nạp mô hình.",
+        "[O3] Tự cài vòng decode có KV cache bằng NumPy, sinh ra đúng các token như vòng không cache."
+      ],
+      "core": [
+        {
+          "text": "Key và value của token cũ không đổi nên được giữ lại; nhờ đó sinh n token chỉ còn O(n).",
+          "facts": [
+            "F4"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "KV cache là chi phí bộ nhớ chính khi phục vụ LLM; GQA và MLA ra đời để giảm phần lưu cho mỗi token.",
+          "facts": [
+            "F5"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Bộ nhớ mỗi token bằng n_layers nhân n_kv_heads nhân (k_dim + v_dim) nhân số byte mỗi phần tử.",
+          "facts": [
+            "F6"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "n_kv_head cho nhiều query head dùng chung một KV head; một KV head là multi-query attention.",
+          "facts": [
+            "F7"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "MQA nhanh nhưng có thể giảm chất lượng; GQA với số KV head trung gian cho chất lượng gần multi-head và tốc độ gần MQA.",
+          "facts": [
+            "F8"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "KV cache tỉ lệ với số tham số của mô hình.",
+          "why": "Nhầm KV cache với trọng số.",
+          "fix": "KV cache phụ thuộc số lớp, số KV head, head_dim, kiểu dữ liệu, số token và batch; kích thước FFN không ảnh hưởng."
+        },
+        {
+          "wrong": "GQA giảm số query head.",
+          "why": "Tên gọi dễ gây nhầm.",
+          "fix": "GQA giữ nguyên số query head và giảm số key/value head; mỗi nhóm query head dùng chung một KV head."
+        }
+      ],
+      "materials": [
+        {
+          "title": "modern/kv_cache.py",
+          "source": "S1",
+          "path": "09_LLM_From_Scratch/00_Reference_Original/src/models/modern/kv_cache.py",
+          "minutes": 20,
+          "note": "Đọc cả file, đặc biệt update và bytes_per_token"
+        },
+        {
+          "title": "modern/config.py - n_kv_head",
+          "source": "S2",
+          "path": "09_LLM_From_Scratch/00_Reference_Original/src/models/modern/config.py",
+          "minutes": 10,
+          "note": "Dòng 1-50 và kv_heads"
+        },
+        {
+          "title": "GQA - Abstract và Sec. 2",
+          "source": "S13",
+          "url": "https://arxiv.org/abs/2305.13245",
+          "minutes": 25,
+          "note": "Hình so sánh MHA, GQA, MQA"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Tính tay bytes mỗi token theo công thức cho cấu hình mặc định trong modern/config.py với n_kv_head để trống, bằng 4 và bằng 1, rồi mới gọi KVCache.bytes_per_token() để kiểm.",
+          "minutes": 20,
+          "dod": "Ba con số tính tay khớp với bytes_per_token()."
+        },
+        "core": {
+          "task": "Viết kv_decode.py bằng NumPy: một khối attention một lớp với trọng số ngẫu nhiên cố định seed, hai hàm generate_no_cache và generate_with_cache dùng greedy; viết test_kv_decode.py bằng pytest.",
+          "minutes": 150,
+          "dod": "64 token sinh ra trùng khớp giữa hai hàm; đồ thị thời gian theo n cho thấy bản có cache gần tuyến tính."
+        },
+        "challenge": {
+          "task": "Nạp mô hình GGUF ở M2 bằng llama-cli hoặc llama-server với -c 4096 và -c 8192, đọc dòng log báo kích thước KV cache, so với công thức dùng thông số trong metadata GGUF.",
+          "minutes": 60,
+          "dod": "Sai khác dưới 10% và một đoạn giải thích chênh lệch (kiểu dữ liệu của KV, làm tròn)."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Mô hình 32 lớp, 8 KV head, head_dim 128, KV kiểu fp16, ngữ cảnh 8192 token. KV cache của một request là bao nhiêu?",
+          "level": "apply",
+          "answer": "32 x 8 x (128 + 128) x 2 byte = 131072 byte = 128 KiB mỗi token; nhân 8192 token được 1 GiB."
+        },
+        {
+          "q": "Đổi n_kv_head từ bằng n_head = 32 xuống 8. Dự đoán bytes_per_token() giảm bao nhiêu lần?",
+          "level": "predict",
+          "answer": "Giảm 4 lần, vì bytes mỗi token tỉ lệ thuận với số KV head."
+        },
+        {
+          "q": "Vì sao cache K và V mà không cache Q?",
+          "level": "explain",
+          "answer": "Ở bước mới chỉ query của token mới được dùng để attend vào mọi key cũ; query của token cũ không còn cần nữa."
+        },
+        {
+          "q": "Đánh đổi giữa MQA và GQA là gì?",
+          "level": "explain",
+          "answer": "MQA giảm KV cache nhiều nhất nhưng có thể giảm chất lượng; GQA giảm ít hơn nhưng chất lượng gần multi-head."
+        }
+      ],
+      "checkpoint": [
+        "test_kv_decode.py pass",
+        "Bảng KV cache tính tay khớp llama.cpp dưới 10%",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "M4 - Lượng tử hóa: INT8, INT4, GPTQ, AWQ và GGUF",
+      "hours": 5,
+      "depends": [
+        "M2"
+      ],
+      "why": "Trên máy 32 GB, lượng tử hóa quyết định mô hình nào chạy được và chạy nhanh đến đâu. Chọn sai mức thì hoặc chậm, hoặc chất lượng tụt mà không biết.",
+      "outputs": [
+        "[O4] Bảng so sánh ít nhất 3 mức lượng tử hóa của cùng một mô hình theo perplexity, tokens/s và bộ nhớ, kèm lựa chọn có lý do.",
+        "[O3] Tự cài lượng tử hóa đối xứng INT8 và INT4 per-tensor và per-channel bằng NumPy và đo sai số."
+      ],
+      "core": [
+        {
+          "text": "GPTQ lượng tử hóa trọng số một lần dựa trên thông tin bậc hai xấp xỉ, giảm số bit rất thấp mà độ chính xác giảm không đáng kể.",
+          "facts": [
+            "F14"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "AWQ bảo vệ một phần nhỏ kênh trọng số nổi bật, chọn theo phân phối activation, bằng cách nhân scale thay vì dùng mixed precision.",
+          "facts": [
+            "F15"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Vì decode phải đọc toàn bộ trọng số mỗi bước, giảm số byte trọng số giúp decode nhanh hơn.",
+          "facts": [
+            "F9"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Bit càng thấp thì mọi thứ đều nhanh hơn.",
+          "why": "Chỉ nghĩ tới dung lượng file.",
+          "fix": "Decode nhanh hơn vì đọc ít byte; prefill nặng về tính toán và tốn thêm công giải lượng tử nên có thể không nhanh hơn. Phải đo cả pp và tg."
+        },
+        {
+          "wrong": "Trọng số quan trọng là trọng số có độ lớn lớn nhất.",
+          "why": "Trực giác từ pruning theo độ lớn.",
+          "fix": "AWQ chọn kênh nổi bật theo phân phối activation chứ không theo trọng số."
+        }
+      ],
+      "materials": [
+        {
+          "title": "GPTQ - Abstract và Sec. 3",
+          "source": "S7",
+          "url": "https://arxiv.org/abs/2210.17323",
+          "minutes": 30,
+          "note": "Đọc ý tưởng, bỏ qua chứng minh"
+        },
+        {
+          "title": "AWQ - Abstract và Sec. 3",
+          "source": "S8",
+          "url": "https://arxiv.org/abs/2306.00978",
+          "minutes": 30,
+          "note": "Phần quan sát về kênh nổi bật"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Lượng tử hóa tay vector [0.1, -0.5, 2.0, 0.03] sang INT8 đối xứng: tính scale, giá trị nguyên và sai số từng phần tử, trước khi viết code.",
+          "minutes": 15,
+          "dod": "Bảng tính tay trong vở và giải thích phần tử nào mất chính xác nhiều nhất."
+        },
+        "core": {
+          "task": "Viết quant_lab.py bằng NumPy: lượng tử hóa đối xứng INT8 và INT4 theo per-tensor và per-channel cho một ma trận W có vài kênh outlier; đo MSE của X @ W so với bản float32; viết test_quant_lab.py.",
+          "minutes": 120,
+          "dod": "pytest kiểm sai số mỗi phần tử không vượt quá nửa scale; bảng MSE bốn cấu hình và một đoạn giải thích tác động của outlier."
+        },
+        "challenge": {
+          "task": "Dùng llama-quantize đưa cùng một mô hình về Q8_0, Q5_K_M và Q4_K_M; đo llama-perplexity trên cùng một file văn bản và llama-bench cho cả ba.",
+          "minutes": 90,
+          "dod": "Bảng perplexity, pp, tg, dung lượng file cho ba mức và kết luận chọn mức nào cho máy 32 GB."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Lượng tử hóa đối xứng INT8 cho một tensor có max |x| = 2.0. Scale là bao nhiêu?",
+          "level": "apply",
+          "answer": "scale = 2.0 / 127, giá trị nguyên là round(x / scale) trong khoảng [-127, 127]."
+        },
+        {
+          "q": "Vì sao per-channel thường tốt hơn per-tensor khi có kênh outlier?",
+          "level": "explain",
+          "answer": "Với per-tensor, outlier kéo scale lên cho cả tensor nên các kênh nhỏ mất gần hết độ phân giải; per-channel cho mỗi kênh scale riêng."
+        },
+        {
+          "q": "Chạy quant_lab.py với INT4 per-tensor trên W có một kênh outlier lớn. Dự đoán MSE so với INT4 per-channel trước khi chạy.",
+          "level": "predict",
+          "answer": "MSE của per-tensor dự kiến lớn hơn nhiều, vì scale bị outlier chi phối; kiểm bằng bảng kết quả."
+        },
+        {
+          "q": "AWQ dựa vào gì để chọn kênh cần bảo vệ?",
+          "level": "remember",
+          "answer": "Dựa vào phân phối activation, không dựa vào độ lớn trọng số."
+        }
+      ],
+      "checkpoint": [
+        "test_quant_lab.py pass",
+        "Bảng ba mức lượng tử hóa có perplexity, tốc độ và dung lượng",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "M5 - Serving: batching, PagedAttention, prefix caching, chunked prefill",
+      "hours": 6,
+      "depends": [
+        "M3"
+      ],
+      "why": "Một mô hình phục vụ một người thì dễ; phục vụ nhiều người cùng lúc mà không lãng phí bộ nhớ là chỗ vLLM, SGLang và llama-server cạnh tranh. Đây là phần cốt lõi của nghề inference engineer.",
+      "outputs": [
+        "[O3] Tự cài bộ cấp phát KV cache theo block kiểu PagedAttention và đo lãng phí so với cấp phát liền khối.",
+        "[O4] Đo throughput và p95 ITL của llama-server theo số slot song song và chọn cấu hình theo một yêu cầu độ trễ."
+      ],
+      "core": [
+        {
+          "text": "Throughput cao đòi hỏi gộp nhiều request vào một batch; decode hưởng lợi nhiều nhất từ batching.",
+          "facts": [
+            "F28",
+            "F3"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "KV cache mỗi request lớn và tăng giảm động; phân mảnh và nhân bản làm lãng phí bộ nhớ và giới hạn batch size.",
+          "facts": [
+            "F16"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "PagedAttention quản lý KV cache theo trang như bộ nhớ ảo của hệ điều hành, cho lãng phí gần bằng không và chia sẻ KV cache trong và giữa các request.",
+          "facts": [
+            "F17"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "RadixAttention của SGLang tái sử dụng KV cache giữa các lời gọi; máy trạng thái hữu hạn nén giúp giải mã output có cấu trúc nhanh hơn.",
+          "facts": [
+            "F18"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Chunked prefill chia prefill thành các khúc và chèn vào batch mà không dừng các decode đang chạy.",
+          "facts": [
+            "F19"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Tăng số request song song chỉ có lợi.",
+          "why": "Chỉ nhìn throughput tổng.",
+          "fix": "Throughput tăng nhưng TTFT và ITL của từng người có thể tăng; chọn số slot theo yêu cầu độ trễ, không theo throughput tối đa."
+        },
+        {
+          "wrong": "Prefix caching chỉ có ích khi hai người hỏi cùng một câu.",
+          "why": "Nghĩ cache ở mức câu trả lời.",
+          "fix": "Cache ở mức KV của tiền tố: system prompt dùng chung và lịch sử hội thoại nhiều lượt đều được tái sử dụng."
+        }
+      ],
+      "materials": [
+        {
+          "title": "vLLM PagedAttention - Abstract, Sec. 3 và Sec. 4",
+          "source": "S4",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "minutes": 45,
+          "note": "Hình block table và copy-on-write"
+        },
+        {
+          "title": "Sarathi-Serve - Sec. 3 và Sec. 4",
+          "source": "S10",
+          "url": "https://arxiv.org/abs/2403.02310",
+          "minutes": 30,
+          "note": "Chunked prefill và stall-free batching"
+        },
+        {
+          "title": "SGLang - Sec. RadixAttention",
+          "source": "S9",
+          "url": "https://arxiv.org/abs/2312.07104",
+          "minutes": 25,
+          "note": "Cây radix cho tiền tố dùng chung"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Ước lượng tay số slot KV bị bỏ trống khi cấp phát liền khối 2048 token cho 8 request có độ dài thật lần lượt 100, 150, 220, 300, 350, 420, 500, 600, rồi làm lại với block 16 token.",
+          "minutes": 20,
+          "dod": "Hai con số lãng phí và tỉ lệ lãng phí ghi trong vở."
+        },
+        "core": {
+          "task": "Viết paged_kv.py: bộ cấp phát block (block_size 16), block table cho từng request, free list, và chia sẻ tiền tố bằng reference count; so sánh bộ nhớ dùng với cấp phát liền khối trên cùng tải; viết test_paged_kv.py.",
+          "minutes": 180,
+          "dod": "pytest kiểm cấp phát, giải phóng và chia sẻ tiền tố đúng; bảng lãng phí hai cách cấp phát."
+        },
+        "challenge": {
+          "task": "Chạy llama-server với --parallel 1, 4 và 8; dùng script tải đồng thời đo tokens/s tổng và p95 ITL; bật và tắt prefix cache với 8 request cùng system prompt dài để so TTFT.",
+          "minutes": 90,
+          "dod": "Đồ thị throughput theo p95 ITL và bảng TTFT có và không có prefix cache."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "PagedAttention giải quyết vấn đề gì của KV cache?",
+          "level": "explain",
+          "answer": "Lãng phí do phân mảnh khi cấp phát liền khối theo độ dài tối đa, và nhân bản khi nhiều chuỗi dùng chung tiền tố; nhờ đó batch lớn hơn."
+        },
+        {
+          "q": "Block 16 token, một request dài 100 token chiếm bao nhiêu block và bỏ trống bao nhiêu slot?",
+          "level": "apply",
+          "answer": "7 block (112 slot), bỏ trống 12 slot ở block cuối."
+        },
+        {
+          "q": "Gửi 8 request cùng một system prompt dài khi prefix cache bật. Dự đoán TTFT của các request sau request đầu thay đổi thế nào?",
+          "level": "predict",
+          "answer": "Giảm, vì phần prefill của tiền tố chung đã có KV trong cache nên chỉ còn prefill phần riêng."
+        },
+        {
+          "q": "Vì sao chunked prefill làm decode của request khác đỡ bị khựng?",
+          "level": "explain",
+          "answer": "Một prefill dài không chiếm trọn một lượt; nó được chia khúc và ghép cùng các decode đang chạy nên các decode không phải chờ."
+        }
+      ],
+      "checkpoint": [
+        "test_paged_kv.py pass",
+        "Đồ thị throughput theo p95 ITL của llama-server",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "M6 - Speculative decoding: sinh nhiều token mỗi lượt",
+      "hours": 4,
+      "depends": [
+        "M3"
+      ],
+      "why": "Khi decode bị giới hạn bởi băng thông, kiểm nhiều token trong một lượt tốn gần như kiểm một token. Speculative decoding khai thác đúng chỗ đó mà không đổi phân phối output.",
+      "outputs": [
+        "[O3] Tự cài quy tắc chấp nhận và lấy mẫu lại của speculative sampling, kiểm bằng mô phỏng rằng phân phối output khớp mô hình đích.",
+        "[O2] Đo tăng tốc thật của llama.cpp khi có draft model so với không có."
+      ],
+      "core": [
+        {
+          "text": "Giải mã K token cần K lượt chạy nối tiếp; đây là giới hạn mà speculative decoding nhắm vào.",
+          "facts": [
+            "F21"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Speculative decoding chạy mô hình lớn song song trên output của mô hình nhỏ, có thể sinh nhiều token mỗi lượt mà không đổi phân phối output và không cần huấn luyện lại.",
+          "facts": [
+            "F20"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Mỗi bước decode phải đọc toàn bộ tham số, nên kiểm nhiều token một lượt tận dụng được cùng một lần đọc.",
+          "facts": [
+            "F9"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Medusa thêm các decoding head phụ và attention dạng cây để kiểm nhiều ứng viên, không cần draft model riêng.",
+          "facts": [
+            "F22"
+          ],
+          "label": "extension"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Speculative decoding đổi chất lượng lấy tốc độ.",
+          "why": "Nghĩ mô hình nhỏ quyết định output.",
+          "fix": "Quy tắc chấp nhận và lấy mẫu lại đảm bảo phân phối output đúng bằng mô hình đích; mô hình nhỏ chỉ đề xuất."
+        },
+        {
+          "wrong": "Draft model càng lớn càng tốt.",
+          "why": "Chỉ nghĩ tới tỉ lệ chấp nhận.",
+          "fix": "Draft chậm thì mất lợi ích; cần draft rẻ và tỉ lệ chấp nhận đủ cao, phải đo cả hai."
+        }
+      ],
+      "materials": [
+        {
+          "title": "Speculative Decoding - Sec. 2 và Sec. 3",
+          "source": "S6",
+          "url": "https://arxiv.org/abs/2211.17192",
+          "minutes": 40,
+          "note": "Thuật toán speculative sampling và phân tích tăng tốc"
+        },
+        {
+          "title": "Medusa - Abstract và Sec. 2",
+          "source": "S16",
+          "url": "https://arxiv.org/abs/2401.10774",
+          "minutes": 20,
+          "note": "Ý tưởng nhiều decoding head"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Với p_target = [0.6, 0.4] và q_draft = [0.9, 0.1], tính tay xác suất chấp nhận khi draft đề xuất token 0 và phân phối lấy mẫu lại khi bị từ chối.",
+          "minutes": 15,
+          "dod": "Hai kết quả tính tay trong vở trước khi code."
+        },
+        "core": {
+          "task": "Viết spec_sampling.py bằng NumPy theo thuật toán trong paper; mô phỏng 100000 lần với vài cặp phân phối và so tần suất token với p_target; viết test_spec_sampling.py.",
+          "minutes": 120,
+          "dod": "pytest kiểm tần suất lệch p_target dưới 0.01 cho mọi token."
+        },
+        "challenge": {
+          "task": "Chạy llama-server với --model-draft (cặp mô hình cùng tokenizer) hoặc llama-speculative; đo tokens/s và tỉ lệ chấp nhận so với không có draft trên cùng prompt.",
+          "minutes": 60,
+          "dod": "Bảng tokens/s và tỉ lệ chấp nhận có và không có draft, kèm giải thích."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Draft đề xuất token x với q(x) = 0.9, mô hình đích có p(x) = 0.6. Xác suất chấp nhận là bao nhiêu?",
+          "level": "apply",
+          "answer": "min(1, p(x)/q(x)) = 0.6 / 0.9 = 2/3."
+        },
+        {
+          "q": "Khi bị từ chối, lấy mẫu lại từ phân phối nào?",
+          "level": "remember",
+          "answer": "Từ max(0, p - q) đã chuẩn hóa lại cho tổng bằng 1."
+        },
+        {
+          "q": "Nếu tỉ lệ chấp nhận gần bằng 0, dự đoán tốc độ so với không có draft?",
+          "level": "predict",
+          "answer": "Chậm hơn, vì vẫn tốn thời gian chạy draft mà gần như mỗi lượt chỉ được một token."
+        },
+        {
+          "q": "Vì sao speculative decoding giúp được khi decode bị giới hạn bởi bộ nhớ?",
+          "level": "explain",
+          "answer": "Kiểm K token đề xuất trong một lượt chỉ đọc trọng số một lần, nên chi phí gần bằng một bước decode."
+        }
+      ],
+      "checkpoint": [
+        "test_spec_sampling.py pass",
+        "Bảng tăng tốc thật trên llama.cpp",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "M7 - Kernel: FlashAttention, online softmax và Triton",
+      "hours": 6,
+      "depends": [
+        "M1",
+        "M3"
+      ],
+      "why": "Ở tầng thấp nhất, tốc độ là chuyện di chuyển dữ liệu giữa các tầng bộ nhớ. FlashAttention là ví dụ kinh điển: cùng kết quả, ít truy cập bộ nhớ hơn.",
+      "outputs": [
+        "[O3] Tự cài attention theo khối với online softmax bằng NumPy, khớp attention chuẩn với sai số dưới 1e-5.",
+        "[O2] Viết một kernel Triton trên RTX 5060 Ti và đo băng thông đạt được so với đỉnh."
+      ],
+      "core": [
+        {
+          "text": "Attention chuẩn tốn thời gian và bộ nhớ bậc hai theo độ dài; các phương pháp xấp xỉ thường không nhanh hơn về thời gian thực.",
+          "facts": [
+            "F24"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "FlashAttention là attention chính xác, IO-aware, dùng tiling để giảm đọc ghi giữa HBM và SRAM trên chip.",
+          "facts": [
+            "F23"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Công thức attention trong code của khóa là điểm so khớp cho bản theo khối.",
+          "facts": [
+            "F1"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Roofline cho biết kernel đang bị giới hạn bởi bộ nhớ hay tính toán, từ đó chọn hướng tối ưu.",
+          "facts": [
+            "F11"
+          ],
+          "label": "extension"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "FlashAttention là attention xấp xỉ.",
+          "why": "Nhầm với các phương pháp sparse hay low-rank.",
+          "fix": "FlashAttention cho kết quả chính xác như attention chuẩn, chỉ đổi thứ tự tính và nơi lưu dữ liệu."
+        },
+        {
+          "wrong": "Muốn nhanh thì phải giảm FLOPs.",
+          "why": "Quen phân tích độ phức tạp theo phép tính.",
+          "fix": "Với kernel bị giới hạn bởi bộ nhớ, giảm số byte đọc ghi mới là chỗ thắng; FlashAttention còn tính lại một phần trong pass ngược mà vẫn nhanh hơn."
+        }
+      ],
+      "materials": [
+        {
+          "title": "FlashAttention - Sec. 3.1 (thuật toán)",
+          "source": "S5",
+          "url": "https://arxiv.org/abs/2205.14135",
+          "minutes": 50,
+          "note": "Algorithm 1, chép tay các biến m và l"
+        },
+        {
+          "title": "Wikipedia: Roofline model - Naive Roofline",
+          "source": "S14",
+          "url": "https://en.wikipedia.org/wiki/Roofline_model",
+          "minutes": 10,
+          "note": "Ôn lại trước bài Triton"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Làm online softmax trên giấy cho [1, 3, 2] chia làm hai khối [1, 3] và [2]: cập nhật max m và tổng l sau mỗi khối, so với softmax tính một lần.",
+          "minutes": 20,
+          "dod": "Kết quả hai cách trùng nhau trong vở."
+        },
+        "core": {
+          "task": "Viết flash_numpy.py: attention forward theo khối Br x Bc với causal mask và online softmax, đếm số lần đọc khối từ mảng lớn; viết test_flash_numpy.py so với attention chuẩn cho T từ 1 đến 513.",
+          "minutes": 180,
+          "dod": "pytest pass với atol 1e-5; bảng số lần đọc theo kích thước khối."
+        },
+        "challenge": {
+          "task": "Trên PC Windows có RTX 5060 Ti (có thể gửi việc qua OxideSwarm), làm theo tutorial fused softmax chính thức của Triton, đo GB/s so với torch.softmax theo độ dài hàng.",
+          "minutes": 120,
+          "dod": "Bảng GB/s của hai bản và tỉ lệ so với băng thông đỉnh của card (ghi nguồn thông số)."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Online softmax giữ những đại lượng nào khi đi qua từng khối?",
+          "level": "remember",
+          "answer": "Giá trị lớn nhất m đến hiện tại và tổng l của exp(x - m), cùng đầu ra tích lũy được scale lại khi m thay đổi."
+        },
+        {
+          "q": "Vì sao attention chuẩn truy cập HBM nhiều?",
+          "level": "explain",
+          "answer": "Nó ghi ma trận điểm T x T ra HBM rồi đọc lại để softmax và nhân V; FlashAttention giữ các khối trong SRAM nên không ghi ma trận đó."
+        },
+        {
+          "q": "Tăng kích thước khối Bc trong flash_numpy.py. Dự đoán kết quả số và số lần đọc thay đổi thế nào?",
+          "level": "predict",
+          "answer": "Kết quả không đổi ngoài sai số làm tròn; số lần đọc khối giảm."
+        },
+        {
+          "q": "Vì sao kernel fused softmax có cường độ tính toán cao hơn chuỗi kernel rời?",
+          "level": "explain",
+          "answer": "Nó đọc dữ liệu một lần và ghi kết quả một lần, thay vì ghi ra và đọc lại kết quả trung gian giữa các kernel."
+        }
+      ],
+      "checkpoint": [
+        "test_flash_numpy.py pass",
+        "Bảng băng thông kernel Triton (nếu dùng PC)",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "M8 - Song song hóa và tách prefill/decode",
+      "hours": 3,
+      "depends": [
+        "M5"
+      ],
+      "why": "Mô hình lớn hơn một máy thì phải chia; cụm lớn thì phải chia cả hai pha. Ở mức này bạn cần hiểu đúng khái niệm và đo được trên hai máy mình có.",
+      "outputs": [
+        "[O3] Mô phỏng tensor parallelism cho một khối MLP trên hai shard bằng NumPy, khớp kết quả với bản một máy.",
+        "[O2] Đo tokens/s khi chia lớp của mô hình giữa Mac và PC qua mạng LAN và giải thích bằng băng thông."
+      ],
+      "core": [
+        {
+          "text": "Tensor parallelism chia phép tính trong một lớp và chỉ cần chèn vài phép giao tiếp; nó bổ sung cho pipeline parallelism.",
+          "facts": [
+            "F25"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Đặt chung prefill và decode gây nhiễu lẫn nhau; tách chúng ra GPU khác nhau cho phép tối ưu riêng theo TTFT và TPOT.",
+          "facts": [
+            "F26",
+            "F27"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Tensor parallel và pipeline parallel loại trừ nhau.",
+          "why": "Thấy chúng là hai chiến lược khác nhau.",
+          "fix": "Hai cách bổ sung cho nhau và thường dùng cùng lúc: tensor trong một node, pipeline giữa các node."
+        },
+        {
+          "wrong": "Tách prefill và decode chỉ để tăng throughput.",
+          "why": "Đọc lướt kết quả benchmark.",
+          "fix": "Mục tiêu là đáp ứng cùng lúc yêu cầu TTFT và TPOT mà không phải cấp dư tài nguyên."
+        }
+      ],
+      "materials": [
+        {
+          "title": "Megatron-LM - Sec. 3 (MLP và attention song song)",
+          "source": "S12",
+          "url": "https://arxiv.org/abs/1909.08053",
+          "minutes": 30,
+          "note": "Hình chia cột rồi chia hàng"
+        },
+        {
+          "title": "DistServe - Sec. 2 và Sec. 3",
+          "source": "S11",
+          "url": "https://arxiv.org/abs/2401.09670",
+          "minutes": 30,
+          "note": "Vì sao tách hai pha"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Vẽ sơ đồ Mermaid chia W1 theo cột và W2 theo hàng của MLP cho hai thiết bị, đánh dấu chỗ cần all-reduce.",
+          "minutes": 15,
+          "dod": "Sơ đồ trong notes.md chỉ đúng một chỗ all-reduce trong forward."
+        },
+        "core": {
+          "task": "Viết tp_mlp.py: chia MLP hai lớp thành hai shard theo cách Megatron, cộng kết quả làm all-reduce; viết test_tp_mlp.py so với bản một máy.",
+          "minutes": 75,
+          "dod": "pytest pass với atol 1e-6."
+        },
+        "challenge": {
+          "task": "Dùng backend RPC của llama.cpp chia lớp mô hình giữa Mac và PC trong LAN; đo tokens/s so với một máy và ước lượng lưu lượng mạng mỗi token.",
+          "minutes": 60,
+          "dod": "Bảng một máy và hai máy kèm giải thích bằng băng thông mạng."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Trong MLP kiểu Megatron, vì sao chia W1 theo cột và W2 theo hàng?",
+          "level": "explain",
+          "answer": "Để mỗi shard áp hàm kích hoạt độc lập trên phần của mình và chỉ cần một lần all-reduce sau W2."
+        },
+        {
+          "q": "Chạy test_tp_mlp.py nhưng chia W1 theo hàng. Dự đoán điều gì xảy ra?",
+          "level": "predict",
+          "answer": "Kết quả sai vì hàm kích hoạt phi tuyến bị áp lên tổng riêng phần, trừ khi thêm all-reduce trước hàm kích hoạt."
+        },
+        {
+          "q": "Vì sao chia mô hình qua LAN thường làm decode chậm hơn một máy nếu mô hình vừa một máy?",
+          "level": "explain",
+          "answer": "Mỗi token phải truyền activation qua mạng có độ trễ và băng thông kém xa bộ nhớ trong máy."
+        },
+        {
+          "q": "DistServe tối ưu theo hai chỉ số nào?",
+          "level": "remember",
+          "answer": "TTFT cho prefill và TPOT cho decode."
+        }
+      ],
+      "checkpoint": [
+        "test_tp_mlp.py pass",
+        "Bảng đo một máy và hai máy",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    },
+    {
+      "id": "M9",
+      "title": "M9 - AI gateway, quan sát và chi phí trên mỗi token",
+      "hours": 5,
+      "depends": [
+        "M2",
+        "M5"
+      ],
+      "why": "Doanh nghiệp không mua tokens/s, họ mua độ trễ ổn định và hóa đơn thấp. Gateway là nơi định tuyến, chịu lỗi, giới hạn tải và đo đạc; chi phí trên mỗi token là con số nói chuyện với người trả tiền.",
+      "outputs": [
+        "[O5] Gateway bằng asyncio thư viện chuẩn đứng trước llama-server với routing, fallback qua circuit breaker, token bucket, cache khớp chính xác và đo TTFT/ITL p50/p95.",
+        "[O6] Phép tính chi phí trên một triệu token từ số đo của chính hệ thống."
+      ],
+      "core": [
+        {
+          "text": "Token bucket giới hạn tốc độ trung bình bằng tốc độ thêm token và độ bùng nổ bằng độ sâu của xô.",
+          "facts": [
+            "F29"
+          ],
+          "label": "extension"
+        },
+        {
+          "text": "Circuit breaker đếm lỗi và ngắt khi vượt ngưỡng, để lời gọi sau trả lỗi ngay hoặc chuyển sang backend dự phòng.",
+          "facts": [
+            "F30"
+          ],
+          "label": "extension"
+        },
+        {
+          "text": "TTFT và TPOT là hai chỉ số độ trễ cần theo dõi riêng; throughput cao cần batch đủ lớn, nên gateway phải cân giữa hai mục tiêu.",
+          "facts": [
+            "F27",
+            "F28"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Độ trễ trung bình là đủ để theo dõi dịch vụ.",
+          "why": "Trung bình dễ tính và trông đẹp.",
+          "fix": "Theo dõi p95 và p99; người dùng cảm nhận những request chậm nhất."
+        },
+        {
+          "wrong": "Semantic cache an toàn cho mọi câu hỏi giống nhau về nghĩa.",
+          "why": "Nghĩ độ tương đồng cao nghĩa là cùng đáp án.",
+          "fix": "Hai câu gần nghĩa có thể cần câu trả lời khác; bắt đầu bằng cache khớp chính xác, đặt ngưỡng chặt, không cache câu có dữ liệu cá nhân."
+        }
+      ],
+      "materials": [
+        {
+          "title": "Wikipedia: Token bucket",
+          "source": "S17",
+          "url": "https://en.wikipedia.org/wiki/Token_bucket",
+          "minutes": 15,
+          "note": "Phần Overview và Algorithm"
+        },
+        {
+          "title": "Martin Fowler: CircuitBreaker",
+          "source": "S18",
+          "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
+          "minutes": 15,
+          "note": "Ý tưởng và ví dụ"
+        },
+        {
+          "title": "DistServe - Abstract (SLO theo TTFT và TPOT)",
+          "source": "S11",
+          "url": "https://arxiv.org/abs/2401.09670",
+          "minutes": 10,
+          "note": "Ôn lại khái niệm goodput"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Với giá thuê GPU giả định theo giờ và tokens/s đo ở M5, viết công thức và tính chi phí cho một triệu token; làm lại cho máy Mac với giá điện và công suất ước lượng (ghi rõ giả định).",
+          "minutes": 20,
+          "dod": "Hai phép tính có đơn vị đầy đủ và danh sách giả định."
+        },
+        "core": {
+          "task": "Viết gateway.py bằng asyncio thư viện chuẩn: hai backend llama-server, routing theo model, circuit breaker và fallback, token bucket theo client, cache khớp chính xác, ghi TTFT và ITL; viết test_gateway.py có test chaos tắt backend chính giữa lúc chạy tải.",
+          "minutes": 180,
+          "dod": "Test chaos pass (mọi request trả lời qua fallback); gateway in p50/p95 của TTFT và ITL."
+        },
+        "challenge": {
+          "task": "Thêm semantic cache dùng embedding từ llama-server với ngưỡng cosine; đo tỉ lệ trúng cache và số câu trả lời sai trên một bộ câu hỏi tự soạn.",
+          "minutes": 60,
+          "dod": "Bảng tỉ lệ trúng và tỉ lệ sai theo ba ngưỡng, kèm lựa chọn ngưỡng."
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Token bucket có tốc độ 10 token/giây và độ sâu 20. Một client im lặng lâu rồi gửi dồn 30 request cùng lúc. Bao nhiêu request qua ngay?",
+          "level": "apply",
+          "answer": "20 request qua ngay vì xô đầy 20 token; 10 request còn lại phải chờ hoặc bị từ chối."
+        },
+        {
+          "q": "Khi circuit breaker đang ngắt, gateway nên làm gì với request mới?",
+          "level": "explain",
+          "answer": "Không gọi backend lỗi nữa; chuyển sang backend dự phòng hoặc trả lỗi nhanh, rồi định kỳ thử lại để đóng mạch khi backend hồi phục."
+        },
+        {
+          "q": "Chạy test chaos nhưng quên đặt timeout cho lời gọi backend. Dự đoán điều gì xảy ra với p95 TTFT?",
+          "level": "predict",
+          "answer": "p95 TTFT tăng vọt vì request treo chờ backend chết cho tới timeout mặc định trước khi breaker kịp đếm lỗi."
+        },
+        {
+          "q": "Vì sao phải báo p95 chứ không chỉ trung bình?",
+          "level": "explain",
+          "answer": "Trung bình che các request chậm; p95 cho biết 5% người dùng chậm nhất đang chịu bao lâu."
+        }
+      ],
+      "checkpoint": [
+        "test_gateway.py pass gồm test chaos",
+        "Bảng p50/p95 TTFT và ITL",
+        "Phép tính chi phí trên một triệu token",
+        "Đạt ít nhất 3/4 câu tự kiểm tra"
+      ]
+    }
+  ],
+  "capstone": {
+    "title": "Báo cáo benchmark inference trên Apple M5 và RTX 5060 Ti",
+    "description": "Gom số đo của M2, M4, M5, M6 và M9 thành một repo công khai: phương pháp đo, lệnh tái lập, bảng kết quả, đồ thị, chi phí trên một triệu token, và một bài viết kỹ thuật kể lại các tối ưu đã thử và cái nào không hiệu quả.",
+    "dod": "README công khai có phương pháp đo, lệnh tái lập, bảng kết quả và phép tính chi phí trên một triệu token; một người khác chạy lại được ít nhất một bảng.",
+    "scope": [
+      "10_Inference_Systems",
+      "01_AI_Models/GGUF",
+      "teamwork_projects/OxideSwarm (tùy chọn)"
+    ],
+    "minHours": 4
+  },
+  "review": {
+    "schedule": [
+      {
+        "module": "M1",
+        "date": "2027-01-02",
+        "d1": "01-03",
+        "d3": "01-05",
+        "d7": "01-09",
+        "d21": "01-23"
+      },
+      {
+        "module": "M2",
+        "date": "2027-01-20",
+        "d1": "01-21",
+        "d3": "01-23",
+        "d7": "01-27",
+        "d21": "02-10"
+      },
+      {
+        "module": "M3",
+        "date": "2027-02-06",
+        "d1": "02-07",
+        "d3": "02-09",
+        "d7": "02-13",
+        "d21": "02-27"
+      },
+      {
+        "module": "M4",
+        "date": "2027-02-27",
+        "d1": "02-28",
+        "d3": "03-02",
+        "d7": "03-06",
+        "d21": "03-20"
+      },
+      {
+        "module": "M5",
+        "date": "2027-03-24",
+        "d1": "03-25",
+        "d3": "03-27",
+        "d7": "03-31",
+        "d21": "04-14"
+      },
+      {
+        "module": "M6",
+        "date": "2027-04-10",
+        "d1": "04-11",
+        "d3": "04-13",
+        "d7": "04-17",
+        "d21": "05-01"
+      },
+      {
+        "module": "M7",
+        "date": "2027-05-01",
+        "d1": "05-02",
+        "d3": "05-04",
+        "d7": "05-08",
+        "d21": "05-22"
+      },
+      {
+        "module": "M8",
+        "date": "2027-05-15",
+        "d1": "05-16",
+        "d3": "05-18",
+        "d7": "05-22",
+        "d21": "06-05"
+      },
+      {
+        "module": "M9",
+        "date": "2027-06-05",
+        "d1": "06-06",
+        "d3": "06-08",
+        "d7": "06-12",
+        "d21": "06-26"
+      }
+    ],
+    "interleaved": [
+      {
+        "name": "Ôn xen kẽ 1 (M1)",
+        "date": "2027-01-13",
+        "focus": "Ôn tập, trả lời lại câu hỏi tự kiểm tra và kiểm tra Sổ lỗi cho các module hoàn thành trước đó."
+      },
+      {
+        "name": "Ôn xen kẽ 2 (M1, M2, M3)",
+        "date": "2027-02-10",
+        "focus": "Ôn tập, trả lời lại câu hỏi tự kiểm tra và kiểm tra Sổ lỗi cho các module hoàn thành trước đó."
+      },
+      {
+        "name": "Ôn xen kẽ 3 (M1, M2, M3, M4)",
+        "date": "2027-03-10",
+        "focus": "Ôn tập, trả lời lại câu hỏi tự kiểm tra và kiểm tra Sổ lỗi cho các module hoàn thành trước đó."
+      },
+      {
+        "name": "Ôn xen kẽ 4 (M1, M2, M3, M4, M5)",
+        "date": "2027-04-07",
+        "focus": "Ôn tập, trả lời lại câu hỏi tự kiểm tra và kiểm tra Sổ lỗi cho các module hoàn thành trước đó."
+      },
+      {
+        "name": "Ôn xen kẽ 5 (M1, M2, M3, M4, M5, M6, M7)",
+        "date": "2027-05-05",
+        "focus": "Ôn tập, trả lời lại câu hỏi tự kiểm tra và kiểm tra Sổ lỗi cho các module hoàn thành trước đó."
+      },
+      {
+        "name": "Ôn xen kẽ 6 (M1, M2, M3, M4, M5, M6, M7, M8)",
+        "date": "2027-06-02",
+        "focus": "Ôn tập, trả lời lại câu hỏi tự kiểm tra và kiểm tra Sổ lỗi cho các module hoàn thành trước đó."
+      }
+    ]
+  },
+  "olderMaterial": [
+    {
+      "file": "09_LLM_From_Scratch/00_Reference_Original/src/models/modern/kv_cache.py",
+      "usable": "KV cache tham chiếu bằng PyTorch",
+      "purpose": "Đối chiếu với kv_decode.py ở M3"
+    },
+    {
+      "file": "07_Model_Deployment_API/server.py",
+      "usable": "API phục vụ mô hình scikit-learn",
+      "purpose": "Ví dụ đơn giản về serving trước khi lên LLM"
+    }
+  ],
+  "progressTracking": [
+    "M1 Prefill và decode: Stage 02 pass và đồ thị không cache",
+    "M2 Roofline và benchmark: bench_m5.ipynb",
+    "M3 KV cache: test_kv_decode.py pass",
+    "M4 Lượng tử hóa: bảng ba mức",
+    "M5 Serving: test_paged_kv.py pass và đồ thị llama-server",
+    "M6 Speculative decoding: test_spec_sampling.py pass",
+    "M7 Kernel: test_flash_numpy.py pass",
+    "M8 Song song hóa: test_tp_mlp.py pass",
+    "M9 Gateway: test_gateway.py pass",
+    "Capstone: báo cáo benchmark công khai"
+  ]
+}

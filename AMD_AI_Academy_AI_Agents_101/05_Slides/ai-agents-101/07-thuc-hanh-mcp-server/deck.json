@@ -1,0 +1,417 @@
+{
+  "title": "Thực hành MCP: time server thật",
+  "theme": "aurora",
+  "lang": "vi",
+  "scene": "circuit",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Thực hành:\n++Time server thật++",
+      "subtitle": "Ngày 2/3: cài server, đọc tools/list, gọi tool, soi bằng Inspector",
+      "icon": "ph:clock-duotone",
+      "source": "ROADMAP Module 4, Thực hành Cốt lõi · chạy thật ngày 08/12/2026",
+      "notes": "Buổi 2 trong lộ trình MCP 3 ngày. Mọi output trong bài đều chạy thật trên máy này ngày 08/12/2026 (Windows, Python 3.11.9, mcp 2.3.0, mcp-server-time 2026.12.5). Giờ và ngày trong output sẽ khác khi bạn chạy."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Ngày 1",
+      "cards": [
+        {
+          "front": "Host nối 3 MCP server thì có mấy client?",
+          "back": "3: mỗi client một kết nối riêng tới đúng một server"
+        },
+        {
+          "front": "stdio hợp với loại server nào?",
+          "back": "Server cục bộ, chạy như tiến trình con, nói qua stdin/stdout"
+        },
+        {
+          "front": "tools/list trả ba trường nào cho mỗi tool?",
+          "back": "name, description, inputSchema"
+        },
+        {
+          "front": "Tool chạy lỗi thì server trả gì?",
+          "back": "Một result có isError: true, câu báo lỗi nằm trong content"
+        }
+      ],
+      "source": "Bài Ngày 1: Giao thức MCP"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Chuẩn bị",
+      "title": "Cài time server vào venv riêng",
+      "lang": "powershell",
+      "filename": "PowerShell",
+      "code": "python -m venv C:\\venvs\\mcp\n$py = \"C:\\venvs\\mcp\\Scripts\\python.exe\"\n& $py -m pip install mcp-server-time\n\ncd D:\\02_Learning_Knowledge\\AMD_AI_Academy_AI_Agents_101\ncd 03_Materials_Code\\mcp\n$env:PYTHONUTF8 = \"1\"\n& $py xem_server.py -m mcp_server_time",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "venv đặt trên ổ **C:** theo lộ trình, không đặt trên SSD D:."
+        },
+        {
+          "lines": "2-3",
+          "text": "Gọi thẳng python của venv, khỏi cần Activate (tránh lỗi execution policy). pip kéo theo SDK **mcp**."
+        },
+        {
+          "lines": "5-7",
+          "text": "Vào thư mục code của khóa, bật UTF-8 cho tiếng Việt."
+        },
+        {
+          "lines": "8",
+          "text": "Client nhỏ của khóa mở server như tiến trình con và in tools/list."
+        }
+      ],
+      "source": "ROADMAP M4 (venv trên C:); cài thử ngày 08/12/2026: pip kéo mcp 2.3.0, mcp-server-time 2026.12.5, tzdata 2026.6"
+    },
+    {
+      "type": "diagram",
+      "title": "Khi bạn chạy xem_server.py",
+      "code": "sequenceDiagram\n  participant P as PowerShell\n  participant X as xem_server.py\n  participant S as mcp_server_time\n  P->>X: chạy lệnh\n  X->>S: mở tiến trình con (stdio)\n  X->>S: initialize\n  X->>S: tools/list\n  S-->>X: 3 tool\n  X->>S: tools/call get_current_time\n  S-->>X: result, isError false\n  X->>S: đóng stdin, server tắt",
+      "steps": true,
+      "text": "xem_server.py vừa là host vừa là client. Server chỉ sống trong lúc client cần nó.",
+      "side": "right",
+      "source": "Khóa học · xem_server.py; chạy thật 08/12/2026"
+    },
+    {
+      "type": "code",
+      "title": "Client tự viết: mở server và hỏi tools/list",
+      "file": "../../../03_Materials_Code/mcp/xem_server.py",
+      "lines": "29-43",
+      "steps": [
+        {
+          "lines": "30-33",
+          "text": "Server là một module (`-m mcp_server_time`) hay một file .py."
+        },
+        {
+          "lines": "34-35",
+          "text": "**StdioServerParameters**: lệnh để client tự mở server thành tiến trình con."
+        },
+        {
+          "lines": "37",
+          "text": "**Client(...)** mở tiến trình và chào hỏi; ra khỏi khối `async with` thì tắt server."
+        },
+        {
+          "lines": "39-43",
+          "text": "**list_tools()** chính là tools/list: in tên, mô tả, inputSchema."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/xem_server.py (SDK mcp 2.x)"
+    },
+    {
+      "type": "code",
+      "title": "Gọi tool và đọc kết quả",
+      "file": "../../../03_Materials_Code/mcp/xem_server.py",
+      "lines": "45-52",
+      "steps": [
+        {
+          "lines": "46-47",
+          "text": "Phần còn lại của dòng lệnh: tên tool, rồi các cặp `ten=gia_tri`."
+        },
+        {
+          "lines": "49",
+          "text": "**call_tool** chính là tools/call."
+        },
+        {
+          "lines": "50-52",
+          "text": "Luôn xem **is_error** trước, rồi mới đọc content."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/xem_server.py"
+    },
+    {
+      "type": "trace",
+      "id": "trace-doc-tham-so",
+      "eyebrow": "Dò code chạy thật",
+      "title": "Đọc tham số ten=gia_tri",
+      "player": "mira/doc-tham-so/index.html",
+      "caption": "4 điểm dừng: vì sao 09:00 vẫn là chuỗi, còn 2 thành số? Esc để trả bàn phím cho slide.",
+      "source": "Mira ghi vết doc_tham_so trong xem_server.py, 08/12/2026"
+    },
+    {
+      "type": "notebook",
+      "title": "Chạy một MCP server thật",
+      "page": "AMD · Ngày 2",
+      "lines": [
+        "# Cài và mở",
+        "Cài server vào venv riêng trên C:, gọi thẳng python.exe của venv",
+        {
+          "term": "StdioServerParameters",
+          "def": "lệnh để client tự mở server làm tiến trình con"
+        },
+        {
+          "term": "list_tools / call_tool",
+          "def": "tools/list và tools/call trong SDK Python"
+        },
+        "# Khi gọi tool",
+        "! Nguồn sự thật: tools/list của bản đang chạy",
+        "Tên múi giờ phải là tên IANA: Asia/Ho_Chi_Minh",
+        "Tham số sai: result có isError, kèm lý do"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Hỏi time server",
+      "subtitle": "Dự đoán trước, chạy sau"
+    },
+    {
+      "type": "predict",
+      "id": "p-so-tool",
+      "title": "Time server có mấy tool?",
+      "question": "Lộ trình (theo notebook AMD) liệt kê get_current_time và convert_time. Bản bạn vừa cài trả mấy tool trong tools/list?",
+      "lang": "powershell",
+      "code": "& $py xem_server.py -m mcp_server_time",
+      "command": "& $py xem_server.py -m mcp_server_time",
+      "output": "== tools/list ==\n- get_current_time: Get current time in a\n  specific timezone\n- convert_time: Convert time between timezones\n- get_time_ago: Get the time a given number of\n  days, hours, minutes and seconds ago in a\n  specific timezone",
+      "explain": "Bản 2026.12.5 có **3 tool**, thêm get_time_ago. Server thay đổi theo phiên bản, nên nguồn sự thật là **tools/list** của bản đang chạy, không phải tài liệu cũ.",
+      "source": "Chạy thật 08/12/2026, ket_qua_time.txt dòng 1-6 (đã lược dòng inputSchema, ngắt dòng mô tả dài)"
+    },
+    {
+      "type": "table",
+      "title": "Ba tool, đọc từ inputSchema",
+      "headers": [
+        "Tool",
+        "Tham số",
+        "Bắt buộc"
+      ],
+      "rows": [
+        [
+          "get_current_time",
+          "timezone (mặc định: múi giờ của máy)",
+          "không"
+        ],
+        [
+          "convert_time",
+          "source_timezone, time dạng HH:MM, target_timezone",
+          "time"
+        ],
+        [
+          "get_time_ago",
+          "timezone, days_ago, hours_ago, minutes_ago, seconds_ago (số nguyên ≥ 0)",
+          "không"
+        ]
+      ],
+      "source": "inputSchema thật trong ket_qua_time.txt, 08/12/2026",
+      "notes": "Trên máy này mô tả ghi mặc định là 'Asia/Bangkok': server lấy múi giờ của chính máy chạy nó (UTC+7)."
+    },
+    {
+      "type": "predict",
+      "id": "p-hcm",
+      "title": "Giờ hiện tại ở TP.HCM",
+      "question": "Gọi get_current_time với timezone=Asia/Ho_Chi_Minh. Phần đuôi của datetime là gì, và is_dst bằng gì?",
+      "lang": "powershell",
+      "code": "& $py xem_server.py -m mcp_server_time `\n  get_current_time timezone=Asia/Ho_Chi_Minh",
+      "command": "& $py xem_server.py -m mcp_server_time get_current_time timezone=Asia/Ho_Chi_Minh",
+      "output": "== tools/call get_current_time {'timezone': 'Asia/Ho_Chi_Minh'} ==\nisError: False\n{\n  \"timezone\": \"Asia/Ho_Chi_Minh\",\n  \"datetime\": \"2026-12-08T17:54:17+07:00\",\n  \"day_of_week\": \"Tuesday\",\n  \"is_dst\": false\n}",
+      "explain": "Đuôi **+07:00**: Việt Nam là UTC+7. Việt Nam không dùng giờ mùa hè nên **is_dst: false**. Giờ và ngày sẽ khác khi bạn chạy.",
+      "source": "Chạy thật 08/12/2026, ket_qua_time.txt dòng 9-16"
+    },
+    {
+      "type": "quiz",
+      "id": "q-hanoi",
+      "question": "Giờ gọi get_current_time với timezone=Asia/Hanoi. Server trả gì?",
+      "options": [
+        "Giống hệt Asia/Ho_Chi_Minh, vì cùng UTC+7",
+        "result có isError: true, báo Asia/Hanoi không phải tên IANA",
+        "error -32602 của JSON-RPC",
+        "Giờ Asia/Bangkok, vì rơi về mặc định"
+      ],
+      "answer": 1,
+      "explanation": "Chạy thật: \"Invalid timezone: 'Asia/Hanoi' is not a known IANA timezone name\". tzdata 2026.6 không có tên này; Việt Nam dùng Asia/Ho_Chi_Minh. Mô hình đọc câu lỗi và có thể tự gọi lại với tên đúng.",
+      "source": "Chạy thật 08/12/2026, ket_qua_time.txt dòng 26-28"
+    },
+    {
+      "type": "predict",
+      "id": "p-tokyo",
+      "title": "Đổi giờ sang Tokyo",
+      "question": "9 giờ sáng ở TP.HCM là mấy giờ ở Tokyo? Trường time_difference ghi gì?",
+      "lang": "powershell",
+      "code": "& $py xem_server.py -m mcp_server_time convert_time `\n  source_timezone=Asia/Ho_Chi_Minh time=09:00 `\n  target_timezone=Asia/Tokyo",
+      "command": "& $py xem_server.py -m mcp_server_time convert_time source_timezone=Asia/Ho_Chi_Minh time=09:00 target_timezone=Asia/Tokyo",
+      "output": "isError: False\n{\n  \"source\": {\n    \"timezone\": \"Asia/Ho_Chi_Minh\",\n    \"datetime\": \"2026-12-08T09:00:00+07:00\", ...\n  },\n  \"target\": {\n    \"timezone\": \"Asia/Tokyo\",\n    \"datetime\": \"2026-12-08T11:00:00+09:00\", ...\n  },\n  \"time_difference\": \"+2.0h\",\n  \"later_occurrence\": null\n}",
+      "explain": "Tokyo là UTC+9, nhanh hơn UTC+7 hai giờ: **11:00**, `time_difference` là **\"+2.0h\"**. Tool tính thay mô hình, nên mô hình không phải tự cộng trừ giờ.",
+      "source": "Chạy thật 08/12/2026, ket_qua_time.txt dòng 38-54 (đã lược day_of_week, is_dst)"
+    },
+    {
+      "type": "bullets",
+      "title": "Server tự chặn tham số sai",
+      "items": [
+        {
+          "text": "days_ago=-1 bị từ chối: phải ≥ 0",
+          "icon": "ph:shield-check-duotone",
+          "detail": "isError: \"Input should be greater than or equal to 0\" (kiểm theo schema)."
+        },
+        {
+          "text": "time=9h bị từ chối: phải HH:MM",
+          "icon": "ph:clock-duotone",
+          "detail": "isError: \"Invalid time format. Expected HH:MM [24-hour format]\"."
+        },
+        {
+          "text": "Cả hai đều là result có isError, không sập server",
+          "icon": "ph:chat-text-duotone",
+          "detail": "Câu lỗi rõ ràng để mô hình tự sửa. Ngày 3 bạn sẽ viết lỗi kiểu này cho server của mình."
+        }
+      ],
+      "source": "Chạy thử trên máy ngày 08/12/2026, mcp-server-time 2026.12.5"
+    },
+    {
+      "type": "section",
+      "title": "MCP Inspector",
+      "subtitle": "Công cụ chính thức để thử server, không cần viết client"
+    },
+    {
+      "type": "bullets",
+      "title": "Trước khi mở Inspector",
+      "items": [
+        {
+          "text": "Cần Node ^22.23.4, ^24.22.1 hoặc từ 26.12.1",
+          "icon": "ph:warning-duotone",
+          "detail": "Máy bạn đang là Node 22.23.2, thấp hơn yêu cầu: cập nhật Node trước."
+        },
+        {
+          "text": "Có giao diện web và chế độ --cli",
+          "icon": "ph:terminal-window-duotone",
+          "detail": "CLI hợp để chụp JSON tools/list cho DoD."
+        },
+        {
+          "text": "Server stdio không thừa hưởng biến môi trường",
+          "icon": "ph:key-duotone",
+          "detail": "Chỉ có bộ an toàn như PATH; biến khác truyền bằng -e KEY=VALUE."
+        },
+        {
+          "text": "Secret được lưu trong keychain của hệ điều hành",
+          "icon": "ph:lock-duotone",
+          "detail": "Gồm token OAuth và giá trị env của server stdio."
+        }
+      ],
+      "source": "README và docs/mcp-server-configuration.md của modelcontextprotocol/inspector, đọc ngày 08/12/2026"
+    },
+    {
+      "type": "code",
+      "title": "Lệnh Inspector cho time server",
+      "lang": "powershell",
+      "filename": "PowerShell",
+      "code": "$srv = \"C:\\venvs\\mcp\\Scripts\\mcp-server-time.exe\"\n\n# Giao diện web\nnpx @modelcontextprotocol/inspector $srv\n\n# CLI: liệt kê tool\nnpx @modelcontextprotocol/inspector --cli $srv `\n  --method tools/list --format json\n\n# CLI: gọi một tool\nnpx @modelcontextprotocol/inspector --cli $srv `\n  --method tools/call --tool-name get_current_time `\n  --tool-arg timezone=Asia/Ho_Chi_Minh --format json",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "pip đã tạo sẵn **mcp-server-time.exe** trong venv. Dùng file này thì không phải truyền cờ -m cho Python."
+        },
+        {
+          "lines": "4",
+          "text": "Mở giao diện web: bấm List Tools, chọn tool, điền tham số, chạy."
+        },
+        {
+          "lines": "7-8",
+          "text": "Chế độ CLI in JSON tools/list, dùng làm bằng chứng cho DoD."
+        },
+        {
+          "lines": "11-13",
+          "text": "Gọi tool với `--tool-arg ten=gia_tri`."
+        }
+      ],
+      "source": "Dạng lệnh theo docs Inspector (cli-smoke-testing.md, mcp-server-configuration.md); chưa chạy thử trên máy bạn vì Node chưa đủ phiên bản",
+      "notes": "Docs Inspector ghi dạng tổng quát: inspector + lệnh khởi động server. Dòng lệnh cụ thể cho mcp-server-time.exe là áp dụng dạng đó, hãy kiểm lại khi chạy. Nếu Inspector không chạy được, xem_server.py đã cho đủ bằng chứng tools/list và tools/call."
+    },
+    {
+      "type": "quiz",
+      "id": "q-quyen-stdio",
+      "question": "Bạn cắm một MCP server stdio tải từ mạng vào agent. Server đó chạy với quyền gì?",
+      "options": [
+        "Quyền riêng của Inspector, bị cô lập",
+        "Quyền tài khoản Windows của bạn: đọc được file của bạn",
+        "Không có quyền gì cho tới khi mô hình gọi tool",
+        "Chỉ đọc được thư mục của chính nó"
+      ],
+      "answer": 1,
+      "explanation": "Server stdio là tiến trình con của bạn, chạy với quyền của bạn ngay khi được mở. Mô tả và output tool cũng có thể chứa chỉ thị độc (học ở Module 9). Chỉ cắm server có nguồn rõ ràng.",
+      "source": "ROADMAP M4, mục Tin cậy"
+    },
+    {
+      "type": "anchors",
+      "title": "Ba hình ảnh của Ngày 2",
+      "items": [
+        {
+          "term": "venv riêng trên C:",
+          "hook": "Mỗi thợ một hộp đồ nghề riêng, không lẫn cờ lê của người khác",
+          "meaning": "Cài server vào venv riêng, gọi thẳng python.exe của venv",
+          "icon": "ph:toolbox-duotone"
+        },
+        {
+          "term": "tools/list là sự thật",
+          "hook": "Thực đơn hôm nay có món mới mà tờ rơi cũ không ghi",
+          "meaning": "Hỏi server đang chạy, đừng tin tài liệu cũ: bản mới có 3 tool",
+          "icon": "ph:list-checks-duotone"
+        },
+        {
+          "term": "Tên múi giờ IANA",
+          "hook": "Phong bì ghi sai địa chỉ bị bưu điện trả lại kèm lý do",
+          "meaning": "Asia/Ho_Chi_Minh đúng, Asia/Hanoi bị trả isError",
+          "icon": "ph:envelope-duotone"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 1: Bằng chứng cho DoD",
+      "level": "easy",
+      "problem": "Tạo `ghi_chu_ngay2.md` trong `03_Materials_Code\\mcp`. Dán vào: output tools/list của time server và kết quả hai lời gọi get_current_time với Asia/Ho_Chi_Minh và Asia/Hanoi. Viết một câu giải thích vì sao hai kết quả khác nhau.",
+      "time": 600,
+      "hints": [
+        "Dùng xem_server.py hoặc Inspector --cli.",
+        "Nhìn trường isError của từng lời gọi."
+      ],
+      "answer": "Đạt khi file có 3 tool, một kết quả +07:00 với isError False, một kết quả isError True, và câu giải thích: Asia/Hanoi không phải tên IANA trong tzdata.",
+      "source": "ROADMAP M4, Thực hành Cốt lõi (DoD: JSON tools/list và kết quả 2 lời gọi)"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 2: Dùng tool thứ ba",
+      "level": "medium",
+      "problem": "Không chạy trước, viết ra giấy: gọi get_time_ago với timezone=Asia/Tokyo, days_ago=2, hours_ago=3 thì kết quả là thời điểm nào và đuôi múi giờ gì? Rồi chạy để đối chiếu. Cuối cùng thử days_ago=-1 và đoán trước server trả gì.",
+      "time": 420,
+      "hints": [
+        "Lấy giờ Tokyo lúc này (nhanh hơn Việt Nam 2 giờ), lùi 2 ngày 3 giờ.",
+        "inputSchema ghi minimum 0 cho days_ago."
+      ],
+      "answer": "Thời điểm = giờ Tokyo hiện tại lùi 2 ngày 3 giờ, đuôi +09:00. days_ago=-1 nhận isError với lỗi kiểm tham số \"greater than or equal to 0\".",
+      "source": "Chạy thử 08/12/2026: get_time_ago trả 2026-12-06T17:00:47+09:00 lúc 18:00 giờ Việt Nam"
+    },
+    {
+      "type": "anchors",
+      "recall": true,
+      "title": "Nhớ lại: ba hình ảnh của Ngày 2",
+      "items": [
+        {
+          "term": "venv riêng trên C:",
+          "hook": "Mỗi thợ một hộp đồ nghề riêng",
+          "meaning": "Cài server vào venv riêng, gọi thẳng python.exe của venv",
+          "icon": "ph:toolbox-duotone"
+        },
+        {
+          "term": "tools/list là sự thật",
+          "hook": "Thực đơn hôm nay có món mới",
+          "meaning": "Hỏi server đang chạy, đừng tin tài liệu cũ",
+          "icon": "ph:list-checks-duotone"
+        },
+        {
+          "term": "Tên múi giờ IANA",
+          "hook": "Phong bì sai địa chỉ bị trả lại kèm lý do",
+          "meaning": "Asia/Ho_Chi_Minh đúng, Asia/Hanoi bị trả isError",
+          "icon": "ph:envelope-duotone"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Ngày 2: điều cần mang theo",
+      "items": [
+        "Cài server vào venv riêng, gọi thẳng python.exe của venv",
+        "Client mở server stdio thành tiến trình con: StdioServerParameters + Client",
+        "list_tools là tools/list, call_tool là tools/call",
+        "Nguồn sự thật là tools/list của bản đang chạy",
+        "Tham số sai trả isError kèm lý do, server không sập",
+        "Server stdio chạy với quyền của bạn: chỉ cắm nguồn tin cậy",
+        "Ngày 3: tự viết một MCP server"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,659 @@
+{
+  "startDate": "2026-12-21",
+  "interleaveEvery": 4,
+  "weeks": [
+    {
+      "week": 1,
+      "from": "2026-12-21",
+      "to": "2026-12-27",
+      "sessions": [
+        {
+          "date": "2026-12-23",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M1",
+          "activity": "Module M1: M1 - Transformer nhìn từ phía inference: prefill và decode",
+          "when": "Tuần 1 · Thứ Tư 23/12"
+        },
+        {
+          "date": "2026-12-26",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M1",
+          "activity": "Module M1: M1 - Transformer nhìn từ phía inference: prefill và decode",
+          "when": "Tuần 1 · Thứ Bảy 26/12"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "sessions": [
+        {
+          "date": "2026-12-30",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M1",
+          "activity": "Module M1: M1 - Transformer nhìn từ phía inference: prefill và decode",
+          "when": "Tuần 2 · Thứ Tư 30/12"
+        },
+        {
+          "date": "2027-01-02",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M1",
+          "activity": "Module M1: M1 - Transformer nhìn từ phía inference: prefill và decode",
+          "when": "Tuần 2 · Thứ Bảy 02/01/2027"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "from": "2027-01-04",
+      "to": "2027-01-10",
+      "sessions": [
+        {
+          "date": "2027-01-06",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M2",
+          "activity": "Module M2: M2 - Đo trước, tối ưu sau: roofline và benchmark trên Apple M5",
+          "when": "Tuần 3 · Thứ Tư 06/01/2027"
+        },
+        {
+          "date": "2027-01-09",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M2",
+          "activity": "Module M2: M2 - Đo trước, tối ưu sau: roofline và benchmark trên Apple M5",
+          "when": "Tuần 3 · Thứ Bảy 09/01/2027"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "from": "2027-01-11",
+      "to": "2027-01-17",
+      "sessions": [
+        {
+          "date": "2027-01-13",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "Review",
+          "activity": "Ôn xen kẽ 1 (M1)",
+          "when": "Tuần 4 · Thứ Tư 13/01/2027"
+        },
+        {
+          "date": "2027-01-16",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M2",
+          "activity": "Module M2: M2 - Đo trước, tối ưu sau: roofline và benchmark trên Apple M5",
+          "when": "Tuần 4 · Thứ Bảy 16/01/2027"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "from": "2027-01-18",
+      "to": "2027-01-24",
+      "sessions": [
+        {
+          "date": "2027-01-20",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M2",
+          "activity": "Module M2: M2 - Đo trước, tối ưu sau: roofline và benchmark trên Apple M5",
+          "when": "Tuần 5 · Thứ Tư 20/01/2027"
+        },
+        {
+          "date": "2027-01-23",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M3",
+          "activity": "Module M3: M3 - KV cache: kích thước, GQA và vòng decode có cache",
+          "when": "Tuần 5 · Thứ Bảy 23/01/2027"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "from": "2027-01-25",
+      "to": "2027-01-31",
+      "sessions": [
+        {
+          "date": "2027-01-27",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M3",
+          "activity": "Module M3: M3 - KV cache: kích thước, GQA và vòng decode có cache",
+          "when": "Tuần 6 · Thứ Tư 27/01/2027"
+        },
+        {
+          "date": "2027-01-30",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M3",
+          "activity": "Module M3: M3 - KV cache: kích thước, GQA và vòng decode có cache",
+          "when": "Tuần 6 · Thứ Bảy 30/01/2027"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "from": "2027-02-01",
+      "to": "2027-02-07",
+      "sessions": [
+        {
+          "date": "2027-02-03",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M3",
+          "activity": "Module M3: M3 - KV cache: kích thước, GQA và vòng decode có cache",
+          "when": "Tuần 7 · Thứ Tư 03/02/2027"
+        },
+        {
+          "date": "2027-02-06",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M3",
+          "activity": "Module M3: M3 - KV cache: kích thước, GQA và vòng decode có cache",
+          "when": "Tuần 7 · Thứ Bảy 06/02/2027"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "from": "2027-02-08",
+      "to": "2027-02-14",
+      "sessions": [
+        {
+          "date": "2027-02-10",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "Review",
+          "activity": "Ôn xen kẽ 2 (M1, M2, M3)",
+          "when": "Tuần 8 · Thứ Tư 10/02/2027"
+        },
+        {
+          "date": "2027-02-13",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M4",
+          "activity": "Module M4: M4 - Lượng tử hóa: INT8, INT4, GPTQ, AWQ và GGUF",
+          "when": "Tuần 8 · Thứ Bảy 13/02/2027"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "from": "2027-02-15",
+      "to": "2027-02-21",
+      "sessions": [
+        {
+          "date": "2027-02-17",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M4",
+          "activity": "Module M4: M4 - Lượng tử hóa: INT8, INT4, GPTQ, AWQ và GGUF",
+          "when": "Tuần 9 · Thứ Tư 17/02/2027"
+        },
+        {
+          "date": "2027-02-20",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M4",
+          "activity": "Module M4: M4 - Lượng tử hóa: INT8, INT4, GPTQ, AWQ và GGUF",
+          "when": "Tuần 9 · Thứ Bảy 20/02/2027"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "from": "2027-02-22",
+      "to": "2027-02-28",
+      "sessions": [
+        {
+          "date": "2027-02-24",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M4",
+          "activity": "Module M4: M4 - Lượng tử hóa: INT8, INT4, GPTQ, AWQ và GGUF",
+          "when": "Tuần 10 · Thứ Tư 24/02/2027"
+        },
+        {
+          "date": "2027-02-27",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M4",
+          "activity": "Module M4: M4 - Lượng tử hóa: INT8, INT4, GPTQ, AWQ và GGUF",
+          "when": "Tuần 10 · Thứ Bảy 27/02/2027"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "from": "2027-03-01",
+      "to": "2027-03-07",
+      "sessions": [
+        {
+          "date": "2027-03-03",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M5",
+          "activity": "Module M5: M5 - Serving: batching, PagedAttention, prefix caching, chunked prefill",
+          "when": "Tuần 11 · Thứ Tư 03/03/2027"
+        },
+        {
+          "date": "2027-03-06",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M5",
+          "activity": "Module M5: M5 - Serving: batching, PagedAttention, prefix caching, chunked prefill",
+          "when": "Tuần 11 · Thứ Bảy 06/03/2027"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "from": "2027-03-08",
+      "to": "2027-03-14",
+      "sessions": [
+        {
+          "date": "2027-03-10",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "Review",
+          "activity": "Ôn xen kẽ 3 (M1, M2, M3, M4)",
+          "when": "Tuần 12 · Thứ Tư 10/03/2027"
+        },
+        {
+          "date": "2027-03-13",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M5",
+          "activity": "Module M5: M5 - Serving: batching, PagedAttention, prefix caching, chunked prefill",
+          "when": "Tuần 12 · Thứ Bảy 13/03/2027"
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "from": "2027-03-15",
+      "to": "2027-03-21",
+      "sessions": [
+        {
+          "date": "2027-03-17",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M5",
+          "activity": "Module M5: M5 - Serving: batching, PagedAttention, prefix caching, chunked prefill",
+          "when": "Tuần 13 · Thứ Tư 17/03/2027"
+        },
+        {
+          "date": "2027-03-20",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M5",
+          "activity": "Module M5: M5 - Serving: batching, PagedAttention, prefix caching, chunked prefill",
+          "when": "Tuần 13 · Thứ Bảy 20/03/2027"
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "from": "2027-03-22",
+      "to": "2027-03-28",
+      "sessions": [
+        {
+          "date": "2027-03-24",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M5",
+          "activity": "Module M5: M5 - Serving: batching, PagedAttention, prefix caching, chunked prefill",
+          "when": "Tuần 14 · Thứ Tư 24/03/2027"
+        },
+        {
+          "date": "2027-03-27",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M6",
+          "activity": "Module M6: M6 - Speculative decoding: sinh nhiều token mỗi lượt",
+          "when": "Tuần 14 · Thứ Bảy 27/03/2027"
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "from": "2027-03-29",
+      "to": "2027-04-04",
+      "sessions": [
+        {
+          "date": "2027-03-31",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M6",
+          "activity": "Module M6: M6 - Speculative decoding: sinh nhiều token mỗi lượt",
+          "when": "Tuần 15 · Thứ Tư 31/03/2027"
+        },
+        {
+          "date": "2027-04-03",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M6",
+          "activity": "Module M6: M6 - Speculative decoding: sinh nhiều token mỗi lượt",
+          "when": "Tuần 15 · Thứ Bảy 03/04/2027"
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "from": "2027-04-05",
+      "to": "2027-04-11",
+      "sessions": [
+        {
+          "date": "2027-04-07",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "Review",
+          "activity": "Ôn xen kẽ 4 (M1, M2, M3, M4, M5)",
+          "when": "Tuần 16 · Thứ Tư 07/04/2027"
+        },
+        {
+          "date": "2027-04-10",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M6",
+          "activity": "Module M6: M6 - Speculative decoding: sinh nhiều token mỗi lượt",
+          "when": "Tuần 16 · Thứ Bảy 10/04/2027"
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "from": "2027-04-12",
+      "to": "2027-04-18",
+      "sessions": [
+        {
+          "date": "2027-04-14",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M7",
+          "activity": "Module M7: M7 - Kernel: FlashAttention, online softmax và Triton",
+          "when": "Tuần 17 · Thứ Tư 14/04/2027"
+        },
+        {
+          "date": "2027-04-17",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M7",
+          "activity": "Module M7: M7 - Kernel: FlashAttention, online softmax và Triton",
+          "when": "Tuần 17 · Thứ Bảy 17/04/2027"
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "from": "2027-04-19",
+      "to": "2027-04-25",
+      "sessions": [
+        {
+          "date": "2027-04-21",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M7",
+          "activity": "Module M7: M7 - Kernel: FlashAttention, online softmax và Triton",
+          "when": "Tuần 18 · Thứ Tư 21/04/2027"
+        },
+        {
+          "date": "2027-04-24",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M7",
+          "activity": "Module M7: M7 - Kernel: FlashAttention, online softmax và Triton",
+          "when": "Tuần 18 · Thứ Bảy 24/04/2027"
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "from": "2027-04-26",
+      "to": "2027-05-02",
+      "sessions": [
+        {
+          "date": "2027-04-28",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M7",
+          "activity": "Module M7: M7 - Kernel: FlashAttention, online softmax và Triton",
+          "when": "Tuần 19 · Thứ Tư 28/04/2027"
+        },
+        {
+          "date": "2027-05-01",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M7",
+          "activity": "Module M7: M7 - Kernel: FlashAttention, online softmax và Triton",
+          "when": "Tuần 19 · Thứ Bảy 01/05/2027"
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "from": "2027-05-03",
+      "to": "2027-05-09",
+      "sessions": [
+        {
+          "date": "2027-05-05",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "Review",
+          "activity": "Ôn xen kẽ 5 (M1, M2, M3, M4, M5, M6, M7)",
+          "when": "Tuần 20 · Thứ Tư 05/05/2027"
+        },
+        {
+          "date": "2027-05-08",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M8",
+          "activity": "Module M8: M8 - Song song hóa và tách prefill/decode",
+          "when": "Tuần 20 · Thứ Bảy 08/05/2027"
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "from": "2027-05-10",
+      "to": "2027-05-16",
+      "sessions": [
+        {
+          "date": "2027-05-12",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M8",
+          "activity": "Module M8: M8 - Song song hóa và tách prefill/decode",
+          "when": "Tuần 21 · Thứ Tư 12/05/2027"
+        },
+        {
+          "date": "2027-05-15",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M8",
+          "activity": "Module M8: M8 - Song song hóa và tách prefill/decode",
+          "when": "Tuần 21 · Thứ Bảy 15/05/2027"
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "from": "2027-05-17",
+      "to": "2027-05-23",
+      "sessions": [
+        {
+          "date": "2027-05-19",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M9",
+          "activity": "Module M9: M9 - AI gateway, quan sát và chi phí trên mỗi token",
+          "when": "Tuần 22 · Thứ Tư 19/05/2027"
+        },
+        {
+          "date": "2027-05-22",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M9",
+          "activity": "Module M9: M9 - AI gateway, quan sát và chi phí trên mỗi token",
+          "when": "Tuần 22 · Thứ Bảy 22/05/2027"
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "from": "2027-05-24",
+      "to": "2027-05-30",
+      "sessions": [
+        {
+          "date": "2027-05-26",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "M9",
+          "activity": "Module M9: M9 - AI gateway, quan sát và chi phí trên mỗi token",
+          "when": "Tuần 23 · Thứ Tư 26/05/2027"
+        },
+        {
+          "date": "2027-05-29",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M9",
+          "activity": "Module M9: M9 - AI gateway, quan sát và chi phí trên mỗi token",
+          "when": "Tuần 23 · Thứ Bảy 29/05/2027"
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "from": "2027-05-31",
+      "to": "2027-06-06",
+      "sessions": [
+        {
+          "date": "2027-06-02",
+          "day": "Thứ Tư",
+          "minutes": 60,
+          "module": "Review",
+          "activity": "Ôn xen kẽ 6 (M1, M2, M3, M4, M5, M6, M7, M8)",
+          "when": "Tuần 24 · Thứ Tư 02/06/2027"
+        },
+        {
+          "date": "2027-06-05",
+          "day": "Thứ Bảy",
+          "minutes": 60,
+          "module": "M9",
+          "activity": "Module M9: M9 - AI gateway, quan sát và chi phí trên mỗi token",
+          "when": "Tuần 24 · Thứ Bảy 05/06/2027"
+        }
+      ]
+    }
+  ],
+  "moduleCompletion": {
+    "M1": {
+      "completedDate": "2027-01-02",
+      "lastSession": "Tuần 2 · Thứ Bảy 02/01/2027"
+    },
+    "M2": {
+      "completedDate": "2027-01-20",
+      "lastSession": "Tuần 5 · Thứ Tư 20/01/2027"
+    },
+    "M3": {
+      "completedDate": "2027-02-06",
+      "lastSession": "Tuần 7 · Thứ Bảy 06/02/2027"
+    },
+    "M4": {
+      "completedDate": "2027-02-27",
+      "lastSession": "Tuần 10 · Thứ Bảy 27/02/2027"
+    },
+    "M5": {
+      "completedDate": "2027-03-24",
+      "lastSession": "Tuần 14 · Thứ Tư 24/03/2027"
+    },
+    "M6": {
+      "completedDate": "2027-04-10",
+      "lastSession": "Tuần 16 · Thứ Bảy 10/04/2027"
+    },
+    "M7": {
+      "completedDate": "2027-05-01",
+      "lastSession": "Tuần 19 · Thứ Bảy 01/05/2027"
+    },
+    "M8": {
+      "completedDate": "2027-05-15",
+      "lastSession": "Tuần 21 · Thứ Bảy 15/05/2027"
+    },
+    "M9": {
+      "completedDate": "2027-06-05",
+      "lastSession": "Tuần 24 · Thứ Bảy 05/06/2027"
+    }
+  },
+  "lessonWhenMap": {
+    "M1_0": "Tuần 1 · Thứ Tư 23/12",
+    "M1": "Tuần 1 · Thứ Tư 23/12",
+    "M1_1": "Tuần 1 · Thứ Bảy 26/12",
+    "M1_2": "Tuần 2 · Thứ Tư 30/12",
+    "M1_3": "Tuần 2 · Thứ Bảy 02/01/2027",
+    "M2_0": "Tuần 3 · Thứ Tư 06/01/2027",
+    "M2": "Tuần 3 · Thứ Tư 06/01/2027",
+    "M2_1": "Tuần 3 · Thứ Bảy 09/01/2027",
+    "M2_2": "Tuần 4 · Thứ Bảy 16/01/2027",
+    "M2_3": "Tuần 5 · Thứ Tư 20/01/2027",
+    "M3_0": "Tuần 5 · Thứ Bảy 23/01/2027",
+    "M3": "Tuần 5 · Thứ Bảy 23/01/2027",
+    "M3_1": "Tuần 6 · Thứ Tư 27/01/2027",
+    "M3_2": "Tuần 6 · Thứ Bảy 30/01/2027",
+    "M3_3": "Tuần 7 · Thứ Tư 03/02/2027",
+    "M3_4": "Tuần 7 · Thứ Bảy 06/02/2027",
+    "M4_0": "Tuần 8 · Thứ Bảy 13/02/2027",
+    "M4": "Tuần 8 · Thứ Bảy 13/02/2027",
+    "M4_1": "Tuần 9 · Thứ Tư 17/02/2027",
+    "M4_2": "Tuần 9 · Thứ Bảy 20/02/2027",
+    "M4_3": "Tuần 10 · Thứ Tư 24/02/2027",
+    "M4_4": "Tuần 10 · Thứ Bảy 27/02/2027",
+    "M5_0": "Tuần 11 · Thứ Tư 03/03/2027",
+    "M5": "Tuần 11 · Thứ Tư 03/03/2027",
+    "M5_1": "Tuần 11 · Thứ Bảy 06/03/2027",
+    "M5_2": "Tuần 12 · Thứ Bảy 13/03/2027",
+    "M5_3": "Tuần 13 · Thứ Tư 17/03/2027",
+    "M5_4": "Tuần 13 · Thứ Bảy 20/03/2027",
+    "M5_5": "Tuần 14 · Thứ Tư 24/03/2027",
+    "M6_0": "Tuần 14 · Thứ Bảy 27/03/2027",
+    "M6": "Tuần 14 · Thứ Bảy 27/03/2027",
+    "M6_1": "Tuần 15 · Thứ Tư 31/03/2027",
+    "M6_2": "Tuần 15 · Thứ Bảy 03/04/2027",
+    "M6_3": "Tuần 16 · Thứ Bảy 10/04/2027",
+    "M7_0": "Tuần 17 · Thứ Tư 14/04/2027",
+    "M7": "Tuần 17 · Thứ Tư 14/04/2027",
+    "M7_1": "Tuần 17 · Thứ Bảy 17/04/2027",
+    "M7_2": "Tuần 18 · Thứ Tư 21/04/2027",
+    "M7_3": "Tuần 18 · Thứ Bảy 24/04/2027",
+    "M7_4": "Tuần 19 · Thứ Tư 28/04/2027",
+    "M7_5": "Tuần 19 · Thứ Bảy 01/05/2027",
+    "M8_0": "Tuần 20 · Thứ Bảy 08/05/2027",
+    "M8": "Tuần 20 · Thứ Bảy 08/05/2027",
+    "M8_1": "Tuần 21 · Thứ Tư 12/05/2027",
+    "M8_2": "Tuần 21 · Thứ Bảy 15/05/2027",
+    "M9_0": "Tuần 22 · Thứ Tư 19/05/2027",
+    "M9": "Tuần 22 · Thứ Tư 19/05/2027",
+    "M9_1": "Tuần 22 · Thứ Bảy 22/05/2027",
+    "M9_2": "Tuần 23 · Thứ Tư 26/05/2027",
+    "M9_3": "Tuần 23 · Thứ Bảy 29/05/2027",
+    "M9_4": "Tuần 24 · Thứ Bảy 05/06/2027"
+  },
+  "blockedDates": [
+    {
+      "date": "2026-12-03",
+      "reason": "P0 Deadline: GCI World: Nộp HW8 Session 10 (SQL Quiz `submission.csv`) trên Omnicampus (Hạn chót 2026-12-03 08:00)."
+    },
+    {
+      "date": "2026-12-02",
+      "reason": "Day before P0 deadline (2026-12-03): GCI World: Nộp HW8 Session 10 (SQL Quiz `submission.csv`) trên Omnicampus (Hạn chót 2026-12-03 08:00)."
+    }
+  ]
+}

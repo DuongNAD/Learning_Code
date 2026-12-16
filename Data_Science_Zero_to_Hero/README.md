@@ -8,7 +8,8 @@ Khóa học cho người chưa biết lập trình hay thống kê. Học xong, 
 2. Học từng bài theo thứ tự. Phím → hoặc Space để đi tiếp, N để mở ghi chú chi tiết của slide.
 3. Gặp slide "Chép vào vở" thì chép tay các dòng đó vào vở giấy.
 4. Gặp slide "Đoán trước khi chạy" thì ghi dự đoán ra giấy trước rồi mới xem kết quả. Đoán sai thì ghi vào Sổ lỗi: điều mình nghĩ, kết quả thật, quy tắc rút ra.
-5. Làm bài tập rồi chạy test. Test là người chấm, khóa không kèm lời giải mẫu.
+5. Gặp slide "Dò code" thì bấm vào trình phát: code thật chạy từng dòng, đến mỗi điểm dừng bạn gõ dự đoán rồi mới được xem tiếp. Bấm Esc để trả bàn phím về cho slide.
+6. Làm bài tập rồi chạy test. Test là người chấm, khóa không kèm lời giải mẫu.
 
 Lộ trình đầy đủ (11 module, khoảng 51 giờ, kèm nguồn tài liệu cho từng ý): [ROADMAP.md](ROADMAP.md).
 
@@ -30,8 +31,10 @@ Chạy test trên máy:
 
 ```bash
 cd 05_Slides/data-science-zero-to-hero/code
-python -m pytest test_m1_exercises.py test_m2_exercises.py test_m3_exercises.py
+python -m pytest test_m1_exercises.py
 ```
+
+Đổi `m1` thành số module bạn đang học (`m2` đến `m6`). Module 6 (SQL) dùng SQLite có sẵn trong Python, không cần cài thêm.
 
 Trong Colab: tải hai file `m1_exercises.py` và `test_m1_exercises.py` lên, sửa code trong file, rồi chạy ô `!python -m pytest test_m1_exercises.py`.
 
@@ -40,7 +43,7 @@ Xong Module 1 khi cả 5 test báo PASSED.
 ## Trạng thái
 
 - Lộ trình 11 module: xong, đạt kiểm tra chất lượng (21 nguồn mở, 47 dữ kiện có trích dẫn).
-- Slide: Module 1 (bài 1-2), Module 2 NumPy (bài 3-4) và Module 3 pandas (bài 5-6) đã làm. Các module sau có đề cương trong `polaris/lessons/`, slide làm từng đợt.
+- Slide: Module 1 đến Module 6 (bài 1-12) đã làm: Python, NumPy, pandas, trực quan hóa, thống kê, SQL. Các module sau có đề cương trong `polaris/lessons/`, slide làm từng đợt.
 
 ## Nguồn
 

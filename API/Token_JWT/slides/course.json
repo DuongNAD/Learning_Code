@@ -1,0 +1,39 @@
+{
+  "title": "Token, JWT và API",
+  "subtitle": "Server biết bạn là ai bằng cách nào, và vì sao không ai giả mạo được tấm vé của bạn. Code bằng Java.",
+  "theme": "midnight",
+  "lessons": [
+    {
+      "title": "Token và Access Token",
+      "summary": "HTTP không nhớ ai: cookie và session, rồi access token, Bearer, 401 và 403.",
+      "theme": "midnight",
+      "icon": "ph:ticket-duotone",
+      "minutes": 35,
+      "dir": "01-token-access-token"
+    },
+    {
+      "title": "JWT: ba phần và một chữ ký",
+      "summary": "Header.Payload.Signature, base64url, HS256, claim exp và iat, jjwt parseClaimsJws.",
+      "theme": "titanium",
+      "icon": "ph:signature-duotone",
+      "minutes": 25,
+      "dir": "02-jwt"
+    },
+    {
+      "title": "API và REST (sắp có)",
+      "summary": "Request, method, status code, JSON: hợp đồng giữa client và server.",
+      "theme": "ocean",
+      "icon": "solar:server-bold-duotone",
+      "minutes": 20,
+      "dir": "03-api-rest"
+    },
+    {
+      "title": "Bảo vệ API bằng JWT trong Spring Boot (sắp có)",
+      "summary": "Filter kiểm JWT, SecurityContext, 401 và 403 với Spring Security.",
+      "theme": "aurora",
+      "icon": "ph:shield-check-duotone",
+      "minutes": 25,
+      "dir": "04-bao-ve-api-spring-boot"
+    }
+  ]
+}

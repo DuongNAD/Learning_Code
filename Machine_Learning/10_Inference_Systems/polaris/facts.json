@@ -1,0 +1,312 @@
+[
+  {
+    "id": "F1",
+    "claim": "Causal self-attention tính q @ k^T rồi chia cho căn bậc hai của head_size, che các vị trí tương lai bằng ma trận tam giác dưới, lấy softmax rồi nhân với V; ma trận trọng số attention có shape (B, T, T).",
+    "source": "S3",
+    "locator": "lines 48-61",
+    "label": "course",
+    "modules": [
+      "M1",
+      "M7"
+    ]
+  },
+  {
+    "id": "F2",
+    "claim": "Mỗi request đi qua hai pha: prefill xử lý toàn bộ prompt và sinh token đầu tiên, decode sinh các token còn lại từng token một.",
+    "source": "S10",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M1",
+      "M5"
+    ]
+  },
+  {
+    "id": "F3",
+    "claim": "Lượt prefill có độ trễ cao nhưng làm bão hòa compute của GPU; lượt decode độ trễ thấp nhưng dùng compute thấp vì mỗi request chỉ xử lý một token, nên batching rất hiệu quả cho decode.",
+    "source": "S10",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M1",
+      "M2",
+      "M5"
+    ]
+  },
+  {
+    "id": "F4",
+    "claim": "Không có cache, sinh token thứ t phải chạy lại cả tiền tố qua mọi lớp nên câu trả lời n token tốn O(n^2); vì attention là causal, key và value của token cũ không đổi, giữ lại chúng khiến việc sinh chỉ còn O(n).",
+    "source": "S1",
+    "locator": "lines 4-7",
+    "label": "course",
+    "modules": [
+      "M1",
+      "M3"
+    ]
+  },
+  {
+    "id": "F5",
+    "claim": "KV cache là chi phí bộ nhớ chính khi phục vụ LLM; grouped-query attention và multi-head latent attention ra đời để thu nhỏ phần phải lưu cho mỗi token.",
+    "source": "S1",
+    "locator": "lines 9-11",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F6",
+    "claim": "Dung lượng KV cache cho một token trên mọi lớp bằng n_layers nhân n_kv_heads nhân (k_dim + v_dim) nhân số byte của một phần tử.",
+    "source": "S1",
+    "locator": "lines 60-64",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F7",
+    "claim": "Tham số n_kv_head bật grouped-query attention: nhiều query head dùng chung một key/value head; để trống là multi-head thường, đặt bằng một là multi-query.",
+    "source": "S2",
+    "locator": "lines 10, 45",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F8",
+    "claim": "Multi-query attention chỉ dùng một key-value head nên tăng tốc inference của decoder nhưng có thể giảm chất lượng; GQA dùng số key-value head trung gian và cho chất lượng gần multi-head với tốc độ gần MQA.",
+    "source": "S13",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F9",
+    "claim": "Decode tự hồi quy là tuần tự và mỗi bước phải chuyển toàn bộ tham số mô hình từ bộ nhớ HBM vào cache của bộ tăng tốc, đây là nút thắt.",
+    "source": "S16",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M2",
+      "M6"
+    ]
+  },
+  {
+    "id": "F10",
+    "claim": "Cường độ tính toán (arithmetic intensity) I là tỉ số giữa khối lượng tính toán W và lượng dữ liệu di chuyển Q, tính bằng FLOPs trên byte.",
+    "source": "S14",
+    "locator": "Sec. Arithmetic intensity",
+    "label": "extension",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F11",
+    "claim": "Mô hình roofline đơn giản cho hiệu năng đạt được P = min(π, β × I) với π là hiệu năng đỉnh và β là băng thông đỉnh; kernel bị giới hạn bởi bộ nhớ khi I ≤ π/β và bởi tính toán khi I ≥ π/β.",
+    "source": "S14",
+    "locator": "Sec. Naive Roofline",
+    "label": "extension",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F12",
+    "claim": "llama-bench đo prompt processing (pp, cờ -p) và text generation (tg, cờ -n); mỗi test lặp lại theo cờ -r và báo cáo trung bình tokens/s kèm độ lệch chuẩn.",
+    "source": "S15",
+    "locator": "lines 109-117",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F13",
+    "claim": "Giá trị mặc định của llama-bench là `-r 5`, `-p 512`, `-n 128`.",
+    "source": "S15",
+    "locator": "lines 47, 70-71",
+    "label": "course",
+    "modules": [
+      "M2"
+    ]
+  },
+  {
+    "id": "F14",
+    "claim": "GPTQ là phương pháp lượng tử hóa trọng số một lần (one-shot) dựa trên thông tin bậc hai xấp xỉ, giảm số bit mỗi trọng số xuống rất thấp mà độ chính xác giảm không đáng kể so với bản gốc.",
+    "source": "S7",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "id": "F15",
+    "claim": "AWQ cho rằng không phải trọng số nào cũng quan trọng như nhau: chỉ cần bảo vệ một phần rất nhỏ trọng số nổi bật là giảm mạnh lỗi lượng tử; kênh nổi bật được chọn theo phân phối activation chứ không theo trọng số, và được bảo vệ bằng cách nhân scale thay vì dùng mixed precision.",
+    "source": "S8",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "id": "F16",
+    "claim": "KV cache của mỗi request rất lớn và tăng giảm động; quản lý kém sẽ lãng phí bộ nhớ do phân mảnh và nhân bản dư thừa, làm giới hạn batch size.",
+    "source": "S4",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F17",
+    "claim": "PagedAttention lấy cảm hứng từ bộ nhớ ảo và phân trang của hệ điều hành; vLLM xây trên nó để lãng phí KV cache gần bằng không và chia sẻ KV cache trong cùng request cũng như giữa các request.",
+    "source": "S4",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F18",
+    "claim": "Runtime của SGLang dùng RadixAttention để tái sử dụng KV cache và dùng máy trạng thái hữu hạn nén để giải mã output có cấu trúc nhanh hơn.",
+    "source": "S9",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F19",
+    "claim": "Chunked prefill chia một prefill thành các khúc gần bằng nhau; lịch stall-free thêm request mới vào batch mà không dừng các decode đang chạy.",
+    "source": "S10",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M5"
+    ]
+  },
+  {
+    "id": "F20",
+    "claim": "Speculative decoding chạy mô hình lớn song song trên output của mô hình xấp xỉ rẻ hơn, có thể sinh nhiều token mỗi lượt mà không đổi phân phối output và không cần huấn luyện lại hay đổi kiến trúc.",
+    "source": "S6",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M6"
+    ]
+  },
+  {
+    "id": "F21",
+    "claim": "Với mô hình tự hồi quy, giải mã K token cần K lần chạy mô hình nối tiếp nhau.",
+    "source": "S6",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M1",
+      "M6"
+    ]
+  },
+  {
+    "id": "F22",
+    "claim": "Medusa thêm các decoding head phụ để dự đoán nhiều token tiếp theo, dùng attention dạng cây để kiểm tra nhiều phương án cùng lúc, nhờ đó không phải duy trì một draft model riêng.",
+    "source": "S16",
+    "locator": "Abstract",
+    "label": "extension",
+    "modules": [
+      "M6"
+    ]
+  },
+  {
+    "id": "F23",
+    "claim": "FlashAttention là thuật toán attention chính xác (không xấp xỉ), IO-aware, dùng tiling để giảm số lần đọc ghi giữa HBM và SRAM trên chip, và cần ít truy cập HBM hơn attention chuẩn.",
+    "source": "S5",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M7"
+    ]
+  },
+  {
+    "id": "F24",
+    "claim": "Thời gian và bộ nhớ của self-attention tăng theo bình phương độ dài chuỗi; các phương pháp attention xấp xỉ đánh đổi chất lượng nhưng thường không nhanh hơn về thời gian thực.",
+    "source": "S5",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M1",
+      "M7"
+    ]
+  },
+  {
+    "id": "F25",
+    "claim": "Megatron-LM cài song song trong lớp (intra-layer, tức tensor parallelism) chỉ bằng cách chèn vài phép giao tiếp trong PyTorch, và cách này bổ sung cho pipeline parallelism.",
+    "source": "S12",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M8"
+    ]
+  },
+  {
+    "id": "F26",
+    "claim": "Đặt chung prefill và decode trên cùng GPU gây nhiễu lẫn nhau và buộc hai pha dùng chung kế hoạch tài nguyên; DistServe tách hai pha ra GPU khác nhau, tối ưu riêng theo yêu cầu TTFT và TPOT, và đặt chúng theo băng thông của cụm.",
+    "source": "S11",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M8"
+    ]
+  },
+  {
+    "id": "F27",
+    "claim": "TTFT (time to first token) là độ trễ của pha prefill, TPOT (time per output token) là độ trễ mỗi token của pha decode; ứng dụng LLM thường đặt yêu cầu riêng cho từng pha.",
+    "source": "S11",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M2",
+      "M9"
+    ]
+  },
+  {
+    "id": "F28",
+    "claim": "Phục vụ LLM với throughput cao đòi hỏi gộp đủ nhiều request vào cùng một batch.",
+    "source": "S4",
+    "locator": "Abstract",
+    "label": "course",
+    "modules": [
+      "M5",
+      "M9"
+    ]
+  },
+  {
+    "id": "F29",
+    "claim": "Token bucket thêm token vào một xô có sức chứa cố định với tốc độ cố định; mỗi yêu cầu phù hợp sẽ tiêu token, nên luồng hợp lệ có tốc độ trung bình bằng tốc độ thêm token và độ bùng nổ do độ sâu của xô quyết định.",
+    "source": "S17",
+    "locator": "Sec. Overview, para. 1-3",
+    "label": "extension",
+    "modules": [
+      "M9"
+    ]
+  },
+  {
+    "id": "F30",
+    "claim": "Circuit breaker bọc lời gọi tới dịch vụ từ xa, đếm lỗi; khi lỗi vượt ngưỡng thì ngắt và mọi lời gọi sau trả lỗi ngay mà không gọi dịch vụ nữa.",
+    "source": "S18",
+    "locator": "para. 3",
+    "label": "extension",
+    "modules": [
+      "M9"
+    ]
+  }
+]

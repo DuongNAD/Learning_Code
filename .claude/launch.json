@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "quantum-course",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-3.11", "-m", "http.server", "8766", "--directory", "D:/02_Learning_Knowledge/Quantum_Computing"],
+      "port": 8766
+    }
+  ]
+}

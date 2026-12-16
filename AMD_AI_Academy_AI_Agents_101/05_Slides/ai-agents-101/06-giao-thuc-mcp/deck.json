@@ -1,0 +1,522 @@
+{
+  "title": "Giao thức MCP: Dây nối chuẩn hóa",
+  "theme": "forest",
+  "lang": "vi",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Giao thức MCP:\n++Dây nối chuẩn++",
+      "subtitle": "Ngày 1/3: từ bức tranh lớn tới từng tin nhắn JSON đi trên dây",
+      "icon": "ph:plugs-connected-duotone",
+      "source": "Khóa học · transcript Phần 5, 9, 11 · ROADMAP Module 4",
+      "notes": "Buổi 1 trong lộ trình MCP 3 ngày. Mục tiêu: giải thích được host, client, server, transport, tools/list, tools/call và tự chạy soi_json_rpc.py để thấy tin nhắn thật."
+    },
+    {
+      "type": "bullets",
+      "eyebrow": "Ôn nhanh tool calling",
+      "title": "Ba ý phải có trước khi học MCP",
+      "steps": true,
+      "items": [
+        {
+          "text": "Tool = tên + mô tả + JSON schema tham số",
+          "icon": "ph:wrench-duotone",
+          "detail": "Schema vừa là tài liệu mô hình đọc, vừa là đặc tả để code kiểm."
+        },
+        {
+          "text": "Mô hình không tự chạy tool, chỉ trả về tool_calls",
+          "icon": "ph:robot-duotone",
+          "detail": "tool_calls là văn bản có cấu trúc: tên tool và tham số."
+        },
+        {
+          "text": "Code của bạn chạy tool, gửi kết quả lại cho mô hình",
+          "icon": "ph:terminal-duotone",
+          "detail": "Kết quả đi vào một message vai trò tool, rồi mô hình viết câu trả lời."
+        }
+      ],
+      "source": "ROADMAP Module 2 (tool calling)",
+      "notes": "Bạn đi tắt qua Module 2, nên chỉ cần ba ý này. Phần schema chi tiết và tự sửa sai học bù khi làm agent thật."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Ôn nhanh tool calling",
+      "title": "Một vòng tool calling",
+      "code": "sequenceDiagram\n  participant U as Người dùng\n  participant A as Code agent\n  participant M as Mô hình\n  participant T as Tool\n  U->>A: Câu hỏi\n  A->>M: messages + tools (schema)\n  M-->>A: tool_calls (tên, tham số)\n  A->>T: Chạy hàm thật\n  T-->>A: Kết quả\n  A->>M: Message vai trò tool\n  M-->>A: Câu trả lời\n  A-->>U: Trả lời",
+      "caption": "Mô hình chỉ quyết định gọi gì; code mới là bên thực thi.",
+      "source": "ROADMAP Module 2: tools → tool_calls → code chạy tool → message tool → câu trả lời"
+    },
+    {
+      "type": "statement",
+      "kicker": "Vấn đề",
+      "text": "Không có MCP, mỗi cặp agent và dịch vụ cần **một adapter viết tay**.",
+      "source": "Khóa học · transcript 03:59-04:18"
+    },
+    {
+      "type": "compare",
+      "title": "Trước và sau MCP",
+      "vs": true,
+      "columns": [
+        {
+          "title": "Trước MCP",
+          "tone": "bad",
+          "icon": "ph:wrench-duotone",
+          "items": [
+            "Mỗi tích hợp một adapter riêng",
+            "3 agent × 4 dịch vụ = 12 adapter",
+            "Thêm dịch vụ: sửa mọi agent"
+          ]
+        },
+        {
+          "title": "Có MCP",
+          "tone": "good",
+          "icon": "ph:plugs-connected-duotone",
+          "items": [
+            "Mỗi bên chỉ nói một giao thức",
+            "3 agent + 4 server = 7 phần",
+            "Server dựng sẵn: cắm vào là dùng"
+          ]
+        }
+      ],
+      "source": "Khóa học · transcript 03:47-04:35; ROADMAP M4 (N × M so với N + M)",
+      "notes": "Con số 3 và 4 chỉ là ví dụ để thấy N × M lớn nhanh hơn N + M."
+    },
+    {
+      "type": "analogy",
+      "title": "MCP giống ổ cắm điện chuẩn trong nhà",
+      "known": {
+        "label": "Ổ cắm điện chuẩn",
+        "icon": "ph:plug-duotone"
+      },
+      "concept": {
+        "label": "MCP",
+        "icon": "ph:plugs-connected-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Ngôi nhà",
+          "concept": "Host: ứng dụng AI"
+        },
+        {
+          "known": "Mỗi ổ cắm nối một thiết bị",
+          "concept": "Mỗi client nối đúng một server"
+        },
+        {
+          "known": "Thiết bị điện",
+          "concept": "MCP server: time, Airbnb, thời tiết"
+        },
+        {
+          "known": "Chuẩn phích cắm",
+          "concept": "Giao thức chung: JSON-RPC 2.0"
+        }
+      ],
+      "limit": "Thiết bị điện không tự giới thiệu; MCP server tự kể mình có tool gì qua tools/list. Và cắm một server stdio là cho nó chạy code với quyền của bạn.",
+      "source": "Khóa học gọi MCP là \"standardized wiring\" (03:53); ví von ổ cắm là Mở rộng"
+    },
+    {
+      "type": "section",
+      "title": "Ba vai trong MCP",
+      "subtitle": "Host, client, server và đường dây nối chúng"
+    },
+    {
+      "type": "diagram",
+      "title": "Host chứa client, mỗi client một server",
+      "code": "flowchart TD\n  subgraph H[\"Host: agent PydanticAI\"]\n    C1[\"Client 1\"]\n    C2[\"Client 2\"]\n  end\n  C1 -- stdio --> S1[\"Time server\"]\n  C2 -- stdio --> S2[\"Airbnb server\"]\n  S2 -. Internet .-> W((\"airbnb.com\"))",
+      "items": [
+        {
+          "text": "Host: ứng dụng AI, giữ mô hình và vòng lặp",
+          "icon": "ph:building-duotone"
+        },
+        {
+          "text": "Client: một kết nối riêng tới một server",
+          "icon": "ph:plug-duotone"
+        },
+        {
+          "text": "Server: chương trình cung cấp tool",
+          "icon": "solar:server-bold-duotone"
+        }
+      ],
+      "side": "right",
+      "caption": "Đây là cấu trúc của lab AMD: hai MCP server, nên hai client.",
+      "source": "ROADMAP M4 (docs MCP, Architecture); transcript 07:16-07:26"
+    },
+    {
+      "type": "table",
+      "title": "Ba vai trong lab AMD",
+      "headers": [
+        "Vai",
+        "Là gì",
+        "Trong lab"
+      ],
+      "rows": [
+        [
+          "Host",
+          "Ứng dụng AI chứa mô hình và vòng lặp",
+          "Script agent PydanticAI"
+        ],
+        [
+          "Client",
+          "Kết nối 1-1 từ host tới một server",
+          "Mỗi MCPServerStdio một client"
+        ],
+        [
+          "Server",
+          "Tiến trình cung cấp tools",
+          "mcp_server_time, mcp-server-airbnb"
+        ],
+        [
+          "Không phải MCP",
+          "Model server, nói HTTP kiểu OpenAI",
+          "vLLM ở cổng 8000"
+        ]
+      ],
+      "source": "ROADMAP M4, mục Trong lab và Hiểu lầm",
+      "notes": "Dòng cuối là bẫy hay gặp: vLLM phục vụ mô hình, không cung cấp tool qua MCP."
+    },
+    {
+      "type": "compare",
+      "title": "Hai đường dây: stdio và Streamable HTTP",
+      "columns": [
+        {
+          "title": "stdio",
+          "icon": "ph:terminal-duotone",
+          "items": [
+            "Server là tiến trình con trên máy bạn",
+            "Nói qua stdin/stdout, mỗi tin một dòng",
+            "Chạy với quyền của chính bạn",
+            "Lab AMD dùng cách này"
+          ]
+        },
+        {
+          "title": "Streamable HTTP",
+          "icon": "ph:globe-duotone",
+          "items": [
+            "Server chạy ở xa, qua mạng",
+            "Nhiều client cùng dùng một server",
+            "Có xác thực",
+            "Hợp cho dịch vụ dùng chung"
+          ]
+        }
+      ],
+      "source": "ROADMAP M4 (docs MCP, Architecture overview)"
+    },
+    {
+      "type": "quiz",
+      "id": "q-so-client",
+      "question": "Một host nối tới 2 MCP server (time và Airbnb). Host có mấy client?",
+      "options": [
+        "1, vì một host chỉ cần một client",
+        "2, mỗi server một client",
+        "3, thêm một client cho mô hình",
+        "Tùy số tool của mỗi server"
+      ],
+      "answer": 1,
+      "explanation": "Mỗi client giữ một kết nối riêng tới đúng một server. Hai server thì hai client. Mô hình không nói MCP nên không cần client.",
+      "source": "ROADMAP M4, Tự kiểm tra câu 1"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Kết quả chạy thật",
+      "title": "Server khai báo ba loại khả năng",
+      "file": "../../../03_Materials_Code/mcp/ket_qua_soi.txt",
+      "lines": "6-17",
+      "lang": "json",
+      "filename": "ket_qua_soi.txt",
+      "steps": [
+        {
+          "lines": "8-10",
+          "text": "**prompts**: mẫu prompt dựng sẵn mà server gợi ý cho người dùng."
+        },
+        {
+          "lines": "11-14",
+          "text": "**resources**: dữ liệu để đọc, như file hay bản ghi."
+        },
+        {
+          "lines": "15-17",
+          "text": "**tools**: hành động mô hình được gọi. Cả khóa này chỉ dùng tools."
+        }
+      ],
+      "source": "Chạy thật soi_json_rpc.py ngày 08/12/2026 (mcp 2.2.0), trả lời cho initialize"
+    },
+    {
+      "type": "notebook",
+      "title": "MCP: bức tranh lớn",
+      "page": "AMD · Ngày 1",
+      "lines": [
+        "# Vì sao",
+        "Không MCP: N × M adapter. Có MCP: N + M.",
+        "# Ba vai",
+        {
+          "term": "Host",
+          "def": "ứng dụng AI, chứa mô hình và vòng lặp"
+        },
+        {
+          "term": "Client",
+          "def": "một kết nối riêng tới một server"
+        },
+        {
+          "term": "Server",
+          "def": "cung cấp tools, resources, prompts"
+        },
+        "stdio: tiến trình con cục bộ. Streamable HTTP: server từ xa.",
+        "! MCP không thay tool calling: mô hình vẫn trả tool_calls"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Soi từng tin nhắn",
+      "subtitle": "Chạy một client tự viết, không SDK, để thấy JSON thật"
+    },
+    {
+      "type": "diagram",
+      "title": "Bốn bước nói chuyện qua stdio",
+      "code": "sequenceDiagram\n  participant C as Client\n  participant S as Server\n  C->>S: initialize (id 1)\n  S-->>C: result, phiên bản và khả năng\n  C-)S: notifications/initialized\n  C->>S: tools/list (id 2)\n  S-->>C: result, danh sách tool\n  C->>S: tools/call tra_diem (id 3)\n  S-->>C: result, content và isError",
+      "steps": true,
+      "text": "Mọi tin nhắn là JSON-RPC 2.0. Request có id thì có trả lời cùng id. Notification không có id nên không ai trả lời.",
+      "side": "right",
+      "source": "Chạy thật soi_json_rpc.py, 08/12/2026"
+    },
+    {
+      "type": "code",
+      "title": "Hàm gui: một tin nhắn là một dòng",
+      "file": "../../../03_Materials_Code/mcp/soi_json_rpc.py",
+      "lines": "18-27",
+      "steps": [
+        {
+          "lines": "20-22",
+          "text": "Biến dict thành chuỗi JSON rồi ghi vào **stdin** của server, kết thúc bằng xuống dòng."
+        },
+        {
+          "lines": "24",
+          "text": "Có **id** là request, phải chờ trả lời. Không có id là notification."
+        },
+        {
+          "lines": "25-27",
+          "text": "Đọc đúng **một dòng** từ stdout của server, in cho đẹp."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/soi_json_rpc.py"
+    },
+    {
+      "type": "code",
+      "title": "Bốn loại tin nhắn client gửi",
+      "file": "../../../03_Materials_Code/mcp/soi_json_rpc.py",
+      "lines": "30-46",
+      "steps": [
+        {
+          "lines": "31-34",
+          "text": "**initialize**: hai bên thống nhất phiên bản giao thức và khả năng."
+        },
+        {
+          "lines": "35",
+          "text": "**notifications/initialized**: báo đã sẵn sàng, không có id."
+        },
+        {
+          "lines": "38",
+          "text": "**tools/list**: hỏi server có những tool nào."
+        },
+        {
+          "lines": "41-46",
+          "text": "**tools/call**: gọi tool theo tên kèm arguments, một lần mã đúng, một lần mã sai."
+        }
+      ],
+      "source": "Khóa học · 03_Materials_Code/mcp/soi_json_rpc.py"
+    },
+    {
+      "type": "trace",
+      "id": "trace-soi",
+      "eyebrow": "Dò code chạy thật",
+      "title": "Soi tin nhắn JSON-RPC",
+      "player": "mira/soi-json-rpc/index.html",
+      "caption": "4 điểm dừng: đoán trước khi xem. Esc để trả bàn phím cho slide.",
+      "source": "Mira ghi vết khi chạy thật soi_json_rpc.py, 08/12/2026"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Kết quả chạy thật",
+      "title": "tools/list: mô hình đọc được gì?",
+      "file": "../../../03_Materials_Code/mcp/ket_qua_soi.txt",
+      "lines": "59-75",
+      "lang": "json",
+      "filename": "ket_qua_soi.txt",
+      "steps": [
+        {
+          "lines": "60",
+          "text": "**description** lấy từ docstring của hàm. Mô hình đọc câu này để quyết định có gọi không."
+        },
+        {
+          "lines": "61-67",
+          "text": "**inputSchema** sinh từ type hint `ma_sv: str`."
+        },
+        {
+          "lines": "68-70",
+          "text": "Tham số không có giá trị mặc định nên nằm trong **required**."
+        },
+        {
+          "lines": "74",
+          "text": "**name** là tên hàm Python, dùng lại khi gọi tools/call."
+        }
+      ],
+      "source": "Chạy thật soi_json_rpc.py ngày 08/12/2026 (mcp 2.2.0)"
+    },
+    {
+      "type": "predict",
+      "id": "p-sv09",
+      "title": "Gọi tool với mã không có",
+      "question": "Tin nhắn id 4 gọi tra_diem với ma_sv SV09, mã không có trong sổ. Server trả về trường error của JSON-RPC, hay trường result? Mô hình có biết lý do không?",
+      "file": "../../../03_Materials_Code/mcp/soi_json_rpc.py",
+      "lines": "42,45-46",
+      "command": "python soi_json_rpc.py",
+      "output": "server <- {\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"result\": {\n    \"content\": [\n      {\n        \"text\": \"Error executing tool tra_diem: Không có mã 'SV09'. Mã hợp lệ: SV01, SV02\",\n        \"type\": \"text\"\n      }\n    ],\n    \"isError\": true\n  }\n}",
+      "explain": "Lỗi khi **chạy tool** vẫn là một **result**, có `isError: true` và câu báo lỗi trong content. Câu đó được đưa lại cho mô hình đọc để nó tự sửa, ví dụ hỏi lại mã đúng.",
+      "source": "Chạy thật soi_json_rpc.py ngày 08/12/2026, ket_qua_soi.txt dòng 96-108"
+    },
+    {
+      "type": "quiz",
+      "id": "q-loi-giao-thuc",
+      "question": "Ba lời gọi sai cùng gửi tới server sổ điểm. Lời gọi nào nhận về trường error (lỗi giao thức) thay vì result có isError?",
+      "options": [
+        "method gõ sai: \"tools/lisst\"",
+        "tools/call với tên tool sai: \"tra_diemm\"",
+        "tools/call tra_diem nhưng thiếu ma_sv",
+        "Cả ba đều nhận error"
+      ],
+      "answer": 0,
+      "explanation": "Chạy thật: \"tools/lisst\" nhận error -32601 Method not found, vì giao thức không có method đó. Tên tool sai nhận result isError \"Unknown tool: tra_diemm\"; thiếu tham số nhận result isError kèm lỗi kiểm schema. Lỗi ở tầng tool thì mô hình đọc được để sửa.",
+      "source": "Chạy thử trên máy ngày 08/12/2026, mcp 2.2.0, server vi_du_server.py"
+    },
+    {
+      "type": "quiz",
+      "id": "q-mcp-thay-tool-calling",
+      "question": "Có MCP rồi thì mô hình còn cần tool calling không?",
+      "options": [
+        "Không, MCP thay hẳn tool calling",
+        "Có: MCP cung cấp tool, mô hình vẫn trả tool_calls, client đổi thành tools/call",
+        "Chỉ cần khi dùng Streamable HTTP",
+        "Không, server MCP tự quyết định gọi tool"
+      ],
+      "answer": 1,
+      "explanation": "MCP lo phần nối tool vào host. Việc chọn tool vẫn là mô hình trả tool_calls; framework (client) đổi lời gọi đó thành tools/call gửi tới server.",
+      "source": "ROADMAP M4, Hiểu lầm hay gặp"
+    },
+    {
+      "type": "quiz",
+      "id": "q-vllm",
+      "question": "Trong lab AMD, vLLM có phải là một MCP server không?",
+      "options": [
+        "Có, vì nó cung cấp mô hình cho agent",
+        "Không: vLLM là model server HTTP; MCP server là time và Airbnb",
+        "Có, nếu bật --enable-auto-tool-choice",
+        "Chỉ khi chạy trên GPU AMD"
+      ],
+      "answer": 1,
+      "explanation": "vLLM phục vụ mô hình qua API kiểu OpenAI ở cổng 8000. Tool đến từ hai MCP server chạy bằng stdio.",
+      "source": "ROADMAP M4, Tự kiểm tra câu 3"
+    },
+    {
+      "type": "anchors",
+      "title": "Bốn hình ảnh để nhớ MCP",
+      "items": [
+        {
+          "term": "Host",
+          "hook": "Tòa nhà văn phòng, nơi người quyết định (mô hình) ngồi làm việc",
+          "meaning": "Ứng dụng AI chứa mô hình và vòng lặp",
+          "icon": "ph:building-office-duotone"
+        },
+        {
+          "term": "Client",
+          "hook": "Mỗi phòng ban một đường dây điện thoại riêng tới một nhà cung cấp",
+          "meaning": "Một kết nối riêng tới đúng một server",
+          "icon": "mdi:telephone"
+        },
+        {
+          "term": "tools/list",
+          "hook": "Cửa hàng đưa tờ thực đơn ghi món, cách gọi món",
+          "meaning": "Server kể tên, mô tả, inputSchema của từng tool",
+          "icon": "ph:list-duotone"
+        },
+        {
+          "term": "id của JSON-RPC",
+          "hook": "Số thứ tự trên phiếu: trả lời mang đúng số của câu hỏi",
+          "meaning": "Request có id thì response cùng id; notification không có id",
+          "icon": "ph:envelope-duotone"
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 1: Tự soi tin nhắn",
+      "level": "easy",
+      "problem": "Trong PowerShell, vào thư mục `03_Materials_Code\\mcp`, đặt `$env:PYTHONUTF8 = \"1\"` rồi chạy `python soi_json_rpc.py`. Tìm trong output: (a) phiên bản giao thức server chấp nhận; (b) server có mấy tool; (c) dòng nào cho biết lời gọi SV09 thất bại.",
+      "time": 300,
+      "hints": [
+        "Phiên bản nằm trong trả lời cho id 1.",
+        "Đếm số phần tử trong mảng tools của trả lời id 2.",
+        "Tìm khóa isError trong trả lời id 4."
+      ],
+      "answer": "(a) `protocolVersion` 2025-06-18; (b) 2 tool: danh_sach_ma và tra_diem; (c) `\"isError\": true` trong trả lời id 4, kèm câu \"Không có mã 'SV09'\".",
+      "source": "Chạy thật ngày 08/12/2026; máy bạn đã có mcp 2.2.0 trong Python 3.11"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 2: Vẽ sơ đồ tiến trình của lab",
+      "level": "medium",
+      "problem": "Không nhìn slide, vẽ 4 tiến trình của lab AMD: agent, vLLM, time server, Airbnb server. Ghi stdio hay HTTP trên mỗi mũi tên, rồi đánh dấu cái nào ra Internet.",
+      "time": 600,
+      "hints": [
+        "Agent có mấy client MCP?",
+        "Gọi vLLM là MCP hay HTTP?"
+      ],
+      "solution": [
+        "Agent → vLLM: HTTP kiểu OpenAI, không phải MCP.",
+        "Agent → time và Airbnb: 2 client, đều stdio.",
+        "Chỉ Airbnb server ra Internet."
+      ],
+      "answer": "2 stdio, 1 HTTP; chỉ Airbnb ra Internet.",
+      "source": "ROADMAP M4, Thực hành Khởi động (DoD)"
+    },
+    {
+      "type": "anchors",
+      "recall": true,
+      "title": "Nhớ lại: bốn hình ảnh",
+      "items": [
+        {
+          "term": "Host",
+          "hook": "Tòa nhà văn phòng, nơi người quyết định ngồi làm việc",
+          "meaning": "Ứng dụng AI chứa mô hình và vòng lặp",
+          "icon": "ph:building-office-duotone"
+        },
+        {
+          "term": "Client",
+          "hook": "Mỗi phòng ban một đường dây điện thoại riêng",
+          "meaning": "Một kết nối riêng tới đúng một server",
+          "icon": "mdi:telephone"
+        },
+        {
+          "term": "tools/list",
+          "hook": "Cửa hàng đưa tờ thực đơn",
+          "meaning": "Server kể tên, mô tả, inputSchema của từng tool",
+          "icon": "ph:list-duotone"
+        },
+        {
+          "term": "id của JSON-RPC",
+          "hook": "Số thứ tự trên phiếu",
+          "meaning": "Response mang đúng id của request; notification không có id",
+          "icon": "ph:envelope-duotone"
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Ngày 1: điều cần mang theo",
+      "items": [
+        "MCP biến N × M adapter thành N + M",
+        "Host chứa client; mỗi client nối đúng một server",
+        "stdio cho server cục bộ, Streamable HTTP cho server từ xa",
+        "Server cung cấp tools, resources, prompts; khóa này dùng tools",
+        "tools/list trả name, description, inputSchema; tools/call gọi theo tên",
+        "Lỗi tool là result có isError; lỗi giao thức là error",
+        "Ngày 2: chạy time server thật và gọi tool của nó"
+      ]
+    }
+  ],
+  "scene": "circuit"
+}

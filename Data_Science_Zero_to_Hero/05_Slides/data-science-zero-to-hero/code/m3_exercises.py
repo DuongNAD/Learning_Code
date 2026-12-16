@@ -68,6 +68,9 @@ def dt_theo_danh_muc(bang):
     Name: doanh_thu, dtype: int64
     """
     # TODO: groupby, sum, sort_values
+    df = bang.copy()
+    dem = df.groupby("danh_muc")["doanh_thu"].sum()
+    return dem.sort_values(ascending=False)
     raise NotImplementedError
 
 
@@ -91,6 +94,14 @@ def dt_theo_thanh_pho(don, kh):
     Đơn của K9 bị bỏ vì K9 không có trong kh.
     """
     # TODO: merge, doanh thu, groupby
+    df_don = don.copy()
+    df_kh = kh.copy()
+    df_don["doanh_thu"] = df_don["so_luong"]* df_don["don_gia"]
+    dem = df_don.groupby("ma_kh")["doanh_thu"].sum()
+
+    gop = df_kh.merge(dem, on="ma_kh")
+    kq = gop.groupby("thanh_pho")["doanh_thu"].sum()
+    return kq.sort_values( ascending=False)
     raise NotImplementedError
 
 

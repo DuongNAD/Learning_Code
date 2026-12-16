@@ -1,7 +1,7 @@
 ---
 document_type: master_knowledge_map
 version: 1.0.0
-last_updated: 2026-10-10
+last_updated: 2026-11-15
 architecture: AI-Native Markdown Knowledge Router
 root_workspace: file:///D:/
 learning_hub: file:///D:/02_Learning_Knowledge/
@@ -93,8 +93,8 @@ Work-in-Progress (WIP) limit is strictly set to 5. An active subject MUST be mar
   - Assignments: [04_Assignments](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/04_Assignments)
   - Competition: [05_Competition](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/05_Competition)
   - Notes: [06_Notes_Transcripts](file:///D:/02_Learning_Knowledge/GCI_World_2026_September/06_Notes_Transcripts)
-- Focus: Supervised Learning (Session 5), Model Evaluation & Cross-Validation (Session 6), Home Credit Default Risk Competition, and Telecom PoC Final Assignment.
-- Checkpoint: HW1, HW2, HW3 đều đạt 3.0/3.0; Khảo sát điểm danh Buổi 1, 2, 3 OK; đã đồng bộ học liệu Drive đến Session 6, Competition (hạn 2026-11-20), Final Assignment (hạn 2026-11-28) và Office Hours.
+- Focus: Feature Engineering & Ensemble Learning (Session 8), Marketing & Decile Analysis (Session 9), SQL (Session 10), Home Credit Default Risk Competition, and Telecom PoC Final Assignment.
+- Checkpoint: HW1, HW2, HW3 đạt 3.0/3.0; Attendance Survey Buổi 1-5 OK (5/7 phiếu tối thiểu); đã đồng bộ học liệu Drive đến Session 10 ngày 2026-11-15 và khởi tạo workspace HW6 (hạn 2026-11-19 08:00), HW7 (hạn 2026-11-26 08:00), HW8 (hạn 2026-12-03 08:00); Competition & zip hạn 2026-11-20 08:00; Final Assignment hạn 2026-11-28 18:30.
 
 ### 4.2 Machine Learning
 - Path: [Machine_Learning](file:///D:/02_Learning_Knowledge/Machine_Learning)
@@ -126,30 +126,10 @@ Work-in-Progress (WIP) limit is strictly set to 5. An active subject MUST be mar
 - Focus: Mock tests and algorithm problem sets for Table B (COS Pro certification).
 - Checkpoint: Practice repository, cheatsheet, and launch hub initialized.
 
-### 4.4 Quantum Computing
-- Path: [Quantum_Computing](file:///D:/02_Learning_Knowledge/Quantum_Computing)
-- Navigation:
-  - Overview: [README.md](file:///D:/02_Learning_Knowledge/Quantum_Computing/README.md)
-  - Task Board: [TASKS.md](file:///D:/02_Learning_Knowledge/Quantum_Computing/TASKS.md)
-  - Roadmap (v2, 2026-10-10): [Roadmaps/ROADMAP.md](file:///D:/02_Learning_Knowledge/Quantum_Computing/Roadmaps/ROADMAP.md)
-  - Curriculum Roadmap (old): [lo-trinh-quantum-zero-to-hero.md](file:///D:/02_Learning_Knowledge/Quantum_Computing/lo-trinh-quantum-zero-to-hero.md)
-  - Phase 0 Basics: [phase0](file:///D:/02_Learning_Knowledge/Quantum_Computing/phase0)
-  - Katas Suite: [katas](file:///D:/02_Learning_Knowledge/Quantum_Computing/katas)
-  - Quantum Simulator: [qsim](file:///D:/02_Learning_Knowledge/Quantum_Computing/qsim)
-- Focus: Quantum circuit simulations, foundational katas, Bell states, and QFT.
-- Checkpoint: Zero-to-Hero curriculum defined; phase0 initialized.
-
-### 4.5 AMD AI Academy - AI Agents 101
-- Path: [AMD_AI_Academy_AI_Agents_101](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101)
-- Navigation:
-  - Overview: [README.md](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/README.md)
-  - Task Board: [TASKS.md](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/TASKS.md)
-  - Recordings: [01_Recordings](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/01_Recordings)
-  - Notes & Summaries: [02_Notes_Summaries](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/02_Notes_Summaries)
-  - Materials & Code: [03_Materials_Code](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/03_Materials_Code)
-  - Roadmap (v2, 2026-10-10): [04_Roadmaps/ROADMAP.md](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101/04_Roadmaps/ROADMAP.md)
-- Focus: Autonomous agent architectures, tool-use protocols, and function calling workflows.
-- Checkpoint: Hoàn thành bộ slide tương tác 31 slides cho Lab 1 (đạt 0 errors, 0 warnings trong aurora_audit, xuất PDF 6.5 MB, preview trên cổng 4747); tích hợp 2 vết chạy Mira, 1 thẻ SRS Vega, bài tập Order & Match, và Predict trích xuất code trực tiếp; tài liệu my_react_notes.md đầy đủ; 4 thẻ nhớ nạp vào Vega; verify_labs.py đạt 4/4 PASS.
+### 4.4 Parked 2026-11-29
+- Quantum Computing ([Quantum_Computing](file:///D:/02_Learning_Knowledge/Quantum_Computing)) and AMD AI Academy ([AMD_AI_Academy_AI_Agents_101](file:///D:/02_Learning_Knowledge/AMD_AI_Academy_AI_Agents_101)) are parked to fit a 3-5 h/week budget; their last checkpoints are kept in ACTIVE_LEARNING.md `## Backlog`. Active subjects: 3 of 5 slots.
+- 2026-12-11: Quantum Computing was rebuilt while parked: roadmap v3 via Polaris ([Roadmaps/ROADMAP.md](file:///D:/02_Learning_Knowledge/Quantum_Computing/Roadmaps/ROADMAP.md), 11 modules, 55 h, unscheduled), Aurora course with lessons M1a-M3b ([05_Slides/quantum-computing-zero-to-hero](file:///D:/02_Learning_Knowledge/Quantum_Computing/05_Slides/quantum-computing-zero-to-hero/index.html)); old roadmaps and slides moved to `Quantum_Computing/_legacy/`.
+- Machine Learning gained Module 10 AI Inference Systems: [10_Inference_Systems/ROADMAP.md](file:///D:/02_Learning_Knowledge/Machine_Learning/10_Inference_Systems/ROADMAP.md) (starts 2026-12-21).
 
 ---
 

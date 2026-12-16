@@ -1,0 +1,63 @@
+{
+  "subject": "AI Inference Systems - Module 10 của Machine Learning",
+  "slug": "inference-systems",
+  "goal": "Hiểu và đo được chi phí phục vụ một LLM: vì sao decode bị giới hạn bởi băng thông bộ nhớ, KV cache tốn bao nhiêu, và áp dụng lượng tử hóa, batching, speculative decoding, kernel tối ưu và gateway để giảm độ trễ và chi phí trên chính máy của mình (Apple M5 32 GB, PC RTX 5060 Ti 16 GB), kết thúc bằng một báo cáo benchmark tái lập được.",
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Giải thích được prefill và decode khác nhau thế nào và tính tay kích thước KV cache cùng cường độ tính toán (arithmetic intensity) của một mô hình cụ thể.",
+      "check": "Bảng tính KV cache cho một mô hình GGUF chạy trên máy, sai khác dưới 10% so với dung lượng KV cache mà llama.cpp in ra khi nạp mô hình."
+    },
+    {
+      "id": "O2",
+      "text": "Đo đúng phương pháp TTFT, ITL, tốc độ prefill và decode trên máy mình và giải thích kết quả bằng mô hình roofline.",
+      "check": "Notebook benchmark có ít nhất 3 lần lặp cho mỗi cấu hình, ghi phiên bản phần mềm và phần cứng, và một đoạn giải thích tốc độ decode bằng băng thông bộ nhớ."
+    },
+    {
+      "id": "O3",
+      "text": "Tự cài đặt từ đầu bằng NumPy các cơ chế cốt lõi: vòng decode có KV cache, attention theo khối với online softmax, và speculative sampling.",
+      "check": "Bộ pytest so khớp với cài đặt tham chiếu: sai số tuyệt đối dưới 1e-5 cho attention, và output của vòng decode có KV cache trùng khớp token với vòng decode không cache."
+    },
+    {
+      "id": "O4",
+      "text": "Chọn được mức lượng tử hóa và cấu hình serving (batching, prefix caching, chunked prefill) dựa trên số đo chất lượng, tốc độ và bộ nhớ.",
+      "check": "Bảng so sánh ít nhất 3 mức lượng tử hóa của cùng một mô hình theo perplexity, tokens/s và bộ nhớ, kèm kết luận chọn mức nào cho máy 32 GB."
+    },
+    {
+      "id": "O5",
+      "text": "Dựng một AI gateway nhỏ đứng trước llama-server với routing, fallback, rate limit, cache và đo TTFT/ITL.",
+      "check": "Test chaos tắt backend chính trong lúc chạy tải mà mọi request vẫn trả lời qua fallback, và gateway xuất được phân vị p50/p95 của TTFT và ITL."
+    },
+    {
+      "id": "O6",
+      "text": "Công bố một báo cáo benchmark và phân tích chi phí trên mỗi token cho hệ thống tự dựng, dùng làm portfolio.",
+      "check": "README công khai có phương pháp đo, lệnh tái lập, bảng kết quả và phép tính chi phí trên một triệu token."
+    }
+  ],
+  "start": "2026-12-21",
+  "hoursPerWeek": 2,
+  "sourcesOfTruth": [
+    "../09_LLM_From_Scratch/01_Hands_On_Practice/Stage_02_Attention",
+    "arXiv 2309.06180 (vLLM PagedAttention)",
+    "arXiv 2205.14135 (FlashAttention)",
+    "arXiv 2211.17192 (Speculative Decoding)",
+    "llama.cpp tools/llama-bench"
+  ],
+  "scope": {
+    "in": [
+      "Prefill/decode, KV cache, roofline, đo TTFT/ITL",
+      "Lượng tử hóa INT8/INT4, GPTQ, AWQ, GGUF",
+      "Continuous batching, PagedAttention, prefix caching, chunked prefill",
+      "Speculative decoding",
+      "FlashAttention và kernel GPU (Triton trên RTX 5060 Ti)",
+      "Song song hóa và tách cụm prefill/decode ở mức khái niệm",
+      "AI gateway, chi phí trên mỗi token"
+    ],
+    "out": [
+      "Huấn luyện mô hình lớn",
+      "Hạ tầng nhiều node thật với InfiniBand/RDMA (chỉ đọc khái niệm)",
+      "Kubernetes và KEDA trong production"
+    ]
+  },
+  "roadmapPath": "ROADMAP.md"
+}

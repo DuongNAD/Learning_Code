@@ -1,0 +1,463 @@
+{
+  "title": "JWT: ba phần và một chữ ký",
+  "subtitle": "Đọc được, nhưng không sửa được",
+  "lang": "vi",
+  "scene": "circuit",
+  "slides": [
+    {
+      "type": "title",
+      "id": "mo-dau",
+      "title": "JWT:\nba phần và ++một chữ ký++",
+      "subtitle": "Ai cũng đọc được nội dung, nhưng không ai sửa được mà không bị lộ. Vì sao?",
+      "icon": "ph:signature-duotone",
+      "notes": "Bài 1 coi access token như một tấm vé mờ. Bài này mở tấm vé ra: JWT (JSON Web Token) là định dạng access token phổ biến nhất. Code trong bài viết bằng Java với thư viện jjwt 0.11.5, bản đã có sẵn trong thư mục .m2 của máy bạn. Chạy mọi demo bằng .\\run.ps1 <TênFile>.java trong thư mục API/Token_JWT/java."
+    },
+    {
+      "type": "palace",
+      "id": "on-bai-1",
+      "title": "Ôn bài 1:\nvòng quanh nhà",
+      "subtitle": "Đi lại sáu bước của vòng đời token trước khi học tiếp",
+      "mode": "recall",
+      "stations": [
+        {
+          "place": "Cửa ra vào",
+          "item": "Đăng nhập: email + mật khẩu",
+          "hook": "Ổ khóa cửa bắt bạn hét to mật khẩu, nhưng chỉ đúng một lần lúc bước vào",
+          "icon": "ph:door-duotone"
+        },
+        {
+          "place": "Kệ giày",
+          "item": "Server cấp access token",
+          "hook": "Kệ giày nhả ra một tấm vé vàng in tên bạn và giờ hết hạn",
+          "icon": "ph:ticket-duotone"
+        },
+        {
+          "place": "Ghế sofa",
+          "item": "Client cất token",
+          "hook": "Bạn nhét tấm vé vàng dưới đệm sofa; ai lật đệm lên là lấy được",
+          "icon": "ph:couch-duotone"
+        },
+        {
+          "place": "Tivi",
+          "item": "Gửi Authorization: Bearer <token>",
+          "hook": "Mỗi lần đổi kênh, bạn phải giơ tấm vé lên trước màn hình tivi",
+          "icon": "ph:television-duotone"
+        },
+        {
+          "place": "Bàn ăn",
+          "item": "Server verify chữ ký và hạn",
+          "hook": "Mẹ soi tấm vé dưới đèn bàn ăn: có bị tẩy xóa, có quá giờ không",
+          "icon": "ph:magnifying-glass-duotone"
+        },
+        {
+          "place": "Tủ lạnh",
+          "item": "Hợp lệ: 200; sai hoặc hết hạn: 401",
+          "hook": "Vé thật thì tủ lạnh mở đầy đồ ăn; vé giả thì tủ khóa lại và kêu 401",
+          "icon": "ph:shield-check-duotone"
+        }
+      ]
+    },
+    {
+      "type": "agenda"
+    },
+    {
+      "type": "section",
+      "title": "Giải phẫu một JWT",
+      "subtitle": "Mở tấm vé ra xem bên trong có gì",
+      "icon": "ph:magnifying-glass-duotone"
+    },
+    {
+      "type": "code",
+      "title": "Token đầu tiên bằng Java",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/CreateToken.java",
+      "lines": "13-30",
+      "steps": [
+        {
+          "lines": "13-14",
+          "text": "Tạo khóa HMAC từ secret. jjwt bắt secret dài ít nhất **32 byte** (phần thực hành sẽ thử bản ngắn hơn)."
+        },
+        {
+          "lines": "17-21",
+          "text": "Builder gom các claim: `setSubject` là claim **sub**, `claim(...)` là claim tự đặt, `setIssuedAt` là **iat**."
+        },
+        {
+          "lines": "22-24",
+          "text": "`setExpiration` là **exp** (sau 3 600 000 ms = 1 giờ), `signWith` ký, `compact` ra chuỗi."
+        },
+        {
+          "lines": "27-29",
+          "text": "`parseClaimsJws` kiểm chữ ký và hạn rồi trả về **Claims**."
+        }
+      ],
+      "output": "Token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTYiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTY4MjQwNzMsImV4cCI6MTc5NjgyNzY3M30.YPpuvHGTQc2LTK6fz5fJQdw7Wc0Rv5ANKIMoeJxZK7w\nClaims: {sub=123456, email=user@example.com, role=admin, iat=1796824073, exp=1796827673}",
+      "source": "Demo · API/Token_JWT/java/CreateToken.java dòng 13-30; output chạy thật 2026-12-09 (Java 25, jjwt 0.11.5)",
+      "notes": "Chạy: .\\run.ps1 CreateToken.java trong thư mục java. iat và exp sẽ khác vì phụ thuộc giờ chạy. Date trong Java tính bằng mili giây, còn iat và exp trong token tính bằng giây: jjwt tự đổi. signWith(key) tự chọn HS256 vì khóa dài 37 byte (từ 256 đến dưới 384 bit). Mở rộng: từ jjwt 0.12 các hàm đổi tên: setSubject thành subject, parserBuilder thành parser, setSigningKey thành verifyWith, parseClaimsJws thành parseSignedClaims, getBody thành getPayload. Ý nghĩa không đổi."
+    },
+    {
+      "type": "explode",
+      "title": "Một JWT có mấy lớp?",
+      "subtitle": "Ba đoạn base64url, nối bằng hai dấu chấm",
+      "layers": [
+        {
+          "label": "Header",
+          "text": "{\"alg\":\"HS256\"} → eyJhbGciOiJIUzI1NiJ9",
+          "icon": "ph:tag-duotone"
+        },
+        {
+          "label": "Payload",
+          "text": "Các claim: sub, email, role, iat, exp → eyJzdWIiOiIxMjM0NTYi...",
+          "icon": "ph:envelope-open-duotone"
+        },
+        {
+          "label": "Signature",
+          "text": "HMAC-SHA256 của header.payload với secret → YPpuvHGTQc2L...",
+          "icon": "ph:seal-check-duotone"
+        }
+      ],
+      "source": "Mở rộng · RFC 7515 §7.1 (JWS Compact Serialization); token lấy từ output chạy thật của CreateToken.java",
+      "notes": "Dạng compact: BASE64URL(header) + '.' + BASE64URL(payload) + '.' + BASE64URL(signature). Base64url (RFC 4648 §5) là base64 đổi + thành -, / thành _ và bỏ dấu = ở cuối để chuỗi an toàn khi nằm trong URL và header. Header của jjwt chỉ có alg, không có typ: typ là tùy chọn (RFC 7519 §5.1). Mẹo nhận diện: JSON bắt đầu bằng {\" nên sau khi mã hóa thường mở đầu bằng eyJ."
+    },
+    {
+      "type": "table",
+      "title": "Claim đăng ký sẵn trong chuẩn JWT",
+      "headers": [
+        "Claim",
+        "Ý nghĩa",
+        "Hàm trong jjwt 0.11.5"
+      ],
+      "rows": [
+        [
+          "iss",
+          "Ai phát hành token",
+          "setIssuer"
+        ],
+        [
+          "sub",
+          "Token nói về ai",
+          "setSubject"
+        ],
+        [
+          "aud",
+          "Token dành cho ai dùng",
+          "setAudience"
+        ],
+        [
+          "exp",
+          "Hết hạn lúc (giây Unix)",
+          "setExpiration"
+        ],
+        [
+          "nbf",
+          "Chưa được dùng trước lúc",
+          "setNotBefore"
+        ],
+        [
+          "iat",
+          "Phát hành lúc",
+          "setIssuedAt"
+        ],
+        [
+          "jti",
+          "Mã định danh riêng của token",
+          "setId"
+        ]
+      ],
+      "highlight": 1,
+      "source": "Mở rộng · RFC 7519 §4.1; tên hàm theo JwtBuilder của jjwt 0.11.5",
+      "notes": "Các claim này đều tùy chọn. email và role trong CreateToken.java là claim tự đặt (private claim, RFC 7519 §4.3), thêm bằng .claim(tên, giá trị). exp và iat tính bằng giây kể từ 1970-01-01 UTC (NumericDate). Ví dụ 1796824073 là 2026-12-09 lúc 13:47:53 UTC."
+    },
+    {
+      "type": "formula",
+      "title": "Chữ ký được tính trên chuỗi nào?",
+      "formula": "S = \\text{HMAC-SHA256}(\\text{secret},\\ H.P)",
+      "legend": [
+        {
+          "symbol": "H.P",
+          "meaning": "Header và payload đã base64url, nối bằng dấu chấm"
+        },
+        {
+          "symbol": "\\text{secret}",
+          "meaning": "Khóa bí mật chỉ server giữ (JWT_SECRET)"
+        },
+        {
+          "symbol": "S",
+          "meaning": "Kết quả, viết dạng base64url: phần thứ ba của token"
+        }
+      ],
+      "text": "Đổi một ký tự trong H hoặc P thì S tính lại sẽ khác hẳn.",
+      "source": "Mở rộng · RFC 7515 §5.1, RFC 7518 §3.2 (HS256)",
+      "notes": "HS256 là HMAC dùng SHA-256. Chữ ký được tính trên chính chuỗi base64url của header và payload nối bằng dấu chấm, không phải trên JSON gốc. Vì HMAC là thuật toán đối xứng, bên ký và bên kiểm dùng cùng một secret."
+    },
+    {
+      "type": "statement",
+      "id": "ky-khong-phai-ma-hoa",
+      "kicker": "Hiểu lầm phổ biến nhất",
+      "text": "Ký ++không phải++ mã hóa: payload ==ai cũng đọc được==, chữ ký chỉ chống sửa.",
+      "source": "Mở rộng · RFC 7515 (JWS), RFC 7516 (JWE)",
+      "notes": "JWT bạn dùng là JWS: được ký, không được mã hóa. Ai có token đều decode được payload mà không cần secret (phần thực hành sẽ chạy thử). Muốn giấu nội dung phải dùng JWE, một chuẩn khác. Hệ quả thực tế: không bao giờ đặt mật khẩu, số thẻ hay dữ liệu nhạy cảm vào payload."
+    },
+    {
+      "type": "analogy",
+      "id": "phong-bi",
+      "title": "JWT giống một phong bì trong suốt có dấu niêm phong",
+      "known": {
+        "label": "Phong bì niêm phong sáp",
+        "icon": "ph:envelope-duotone"
+      },
+      "concept": {
+        "label": "JWT",
+        "icon": "ph:signature-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Nhãn ngoài ghi loại con dấu",
+          "concept": "Header: alg HS256"
+        },
+        {
+          "known": "Lá thư nhìn xuyên qua phong bì",
+          "concept": "Payload: ai cũng đọc được"
+        },
+        {
+          "known": "Dấu sáp in bằng con dấu riêng",
+          "concept": "Signature: chỉ ai có secret mới tạo được"
+        },
+        {
+          "known": "Bóc ra viết lại là vỡ dấu",
+          "concept": "Sửa payload thì parse ném SignatureException"
+        },
+        {
+          "known": "Dòng chữ hết hiệu lực sau 1 giờ",
+          "concept": "Claim exp"
+        }
+      ],
+      "limit": "Dấu sáp thì ai nhìn cũng kiểm được. Với HS256, người kiểm phải giữ cùng secret với người ký, nên ai có secret cũng ký được token mới."
+    },
+    {
+      "type": "palace",
+      "id": "duong-verify",
+      "title": "parseClaimsJws làm gì:\nđường tới trường",
+      "subtitle": "Sáu chặng kiểm tra của jjwt khi đọc một token",
+      "stations": [
+        {
+          "place": "Cổng nhà",
+          "item": "Tách 3 phần theo dấu chấm",
+          "hook": "Bạn bẻ chiếc bánh quy làm ba mảnh ở cổng; thiếu mảnh là vứt: MalformedJwtException",
+          "icon": "ph:door-duotone"
+        },
+        {
+          "place": "Đầu hẻm",
+          "item": "Đọc header, lấy thuật toán alg",
+          "hook": "Ông xe ôm đầu hẻm đọc nhãn phong bì: HS256 thì đi đường HS256",
+          "icon": "ph:tag-duotone"
+        },
+        {
+          "place": "Quán trà sữa",
+          "item": "Tính lại chữ ký từ H.P + secret",
+          "hook": "Cô chủ quán pha lại một ly theo công thức bí mật của riêng cô",
+          "icon": "ph:hash-duotone"
+        },
+        {
+          "place": "Ngã tư đèn đỏ",
+          "item": "Lệch chữ ký: SignatureException",
+          "hook": "Đèn đỏ bật khi hai ly trà sữa lệch màu dù chỉ một chút",
+          "icon": "ph:warning-duotone"
+        },
+        {
+          "place": "Tiệm photo",
+          "item": "Kiểm exp, nbf: quá hạn là ExpiredJwtException",
+          "hook": "Tờ giấy đóng dấu ngày ở tiệm photo, quá giờ là tự cháy thành tro",
+          "icon": "ph:hourglass-duotone"
+        },
+        {
+          "place": "Cổng trường",
+          "item": "Trả Claims: người dùng hiện tại",
+          "hook": "Bác bảo vệ cổng trường gắn bảng tên Claims lên áo bạn",
+          "icon": "ph:identification-card-duotone"
+        }
+      ],
+      "source": "Chạy thử với jjwt 0.11.5, 2026-12-09: token vừa bị sửa vừa hết hạn ném SignatureException",
+      "notes": "Thứ tự này đã được kiểm bằng cách chạy thật jjwt 0.11.5. Chuỗi 'abc' (không có dấu chấm) ném MalformedJwtException với thông báo 'JWT strings must contain exactly 2 period characters'. Một token vừa bị sửa payload vừa đã hết hạn ném SignatureException chứ không phải ExpiredJwtException: chữ ký được kiểm trước hạn dùng. Mọi exception ở đây đều là lớp con của JwtException."
+    },
+    {
+      "type": "notebook",
+      "title": "JWT",
+      "page": "Token, JWT, API · Bài 2",
+      "lines": [
+        "JWT = header.payload.signature, mỗi phần là base64url",
+        "= S = \\text{base64url}(\\text{HMAC-SHA256}(\\text{secret}, H.P))",
+        {
+          "term": "exp, iat",
+          "def": "hết hạn lúc, phát hành lúc; tính bằng giây Unix"
+        },
+        "! Ký không phải mã hóa: ai cũng đọc được payload",
+        "! Base64 decode chỉ đọc; parseClaimsJws mới kiểm chữ ký và hạn",
+        "parse: tách 3 phần → alg → chữ ký → exp, nbf → Claims",
+        "! jjwt: secret cho HS256 phải từ 32 byte (256 bit)",
+        "@ Phong bì trong suốt có dấu sáp = JWT: đọc được, sửa là vỡ dấu"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Thực hành",
+      "subtitle": "Đoán trước, chạy sau, so sánh",
+      "icon": "ph:terminal-window-duotone"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Dự đoán 1",
+      "title": "Đọc JWT không cần secret",
+      "question": "Token được ký với sub 123456, role user, hạn 1 giờ. Không dùng secret, hai dòng in ra là gì?",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/Decode.java",
+      "lines": "19-25",
+      "command": ".\\run.ps1 Decode.java",
+      "output": "{\"alg\":\"HS256\"}\n{\"sub\":\"123456\",\"role\":\"user\",\"iat\":1796824074,\"exp\":1796827674}",
+      "explain": "Header và payload chỉ là JSON đã **base64url**, nên `Base64.getUrlDecoder()` đọc ra nguyên văn, không cần secret. Header của jjwt chỉ có **alg**; payload có thêm **iat** và **exp** do `setIssuedAt` và `setExpiration`.",
+      "hints": [
+        "Đoạn code này có dùng biến secret ở đâu không?"
+      ],
+      "source": "Chạy thật · API/Token_JWT/java/Decode.java, 2026-12-09 (jjwt 0.11.5); iat và exp đổi theo giờ chạy"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Dự đoán 2",
+      "title": "Sửa role thành admin",
+      "question": "Token gốc có role user; p1 là payload đã sửa, mã hóa lại base64url. Hai dòng in ra là gì?",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/Tamper.java",
+      "lines": "16-19,22,24-31",
+      "command": ".\\run.ps1 Tamper.java",
+      "output": "{\"sub\":\"123456\",\"role\":\"admin\"}\nSignatureException",
+      "explain": "Đọc bằng Base64 thì thấy ngay **admin**: đọc không kiểm gì cả. `parseClaimsJws` tính lại chữ ký trên payload mới, lệch phần thứ ba cũ, nên ném **SignatureException**. Chỉ tin Claims sau khi parse có khóa.",
+      "source": "Chạy thật · API/Token_JWT/java/Tamper.java, 2026-12-09 (jjwt 0.11.5)",
+      "notes": "Thông báo đầy đủ của exception (đã chạy thử): 'JWT signature does not match locally computed signature. JWT validity cannot be asserted and should not be trusted.'"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Dự đoán 3",
+      "title": "Khi đồng hồ vượt exp",
+      "question": "Token ký với hạn 3 600 000 ms; `later` là exp cộng 1 giây. Hai dòng in ra là gì?",
+      "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/Expire.java",
+      "lines": "19-23,28-35",
+      "command": ".\\run.ps1 Expire.java",
+      "output": "exp - iat = 3600\nExpiredJwtException",
+      "explain": "3 600 000 ms là **3600 giây**, và exp, iat lưu bằng giây. `setClock` giả lập đồng hồ đã qua exp 1 giây, nên jjwt ném **ExpiredJwtException**.",
+      "source": "Chạy thật · API/Token_JWT/java/Expire.java, 2026-12-09 (jjwt 0.11.5)",
+      "notes": "Chi tiết ranh giới (đã chạy thử): jjwt 0.11.5 vẫn chấp nhận token khi đồng hồ đúng bằng exp và chỉ báo hết hạn khi đã qua exp. RFC 7519 §4.1.4 nói thời điểm hiện tại phải trước exp, nên đừng viết logic phụ thuộc vào đúng giây ranh giới. setAllowedClockSkewSeconds cho phép nới lệch đồng hồ giữa các máy."
+    },
+    {
+      "type": "quiz",
+      "question": "Payload của một JWT ký bằng HS256 có được mã hóa không?",
+      "icon": "ph:eye-duotone",
+      "options": [
+        {
+          "text": "Không: chỉ là base64url, ai có token cũng đọc được",
+          "explain": "Đúng, dự đoán 1 đã chứng minh."
+        },
+        {
+          "text": "Có: được mã hóa bằng JWT_SECRET",
+          "explain": "Secret chỉ dùng để tạo chữ ký, không đụng tới nội dung payload."
+        },
+        {
+          "text": "Có: được băm bằng SHA-256",
+          "explain": "SHA-256 nằm trong HMAC để tạo chữ ký; payload vẫn để nguyên."
+        },
+        {
+          "text": "Chỉ phần signature là bản mã hóa của payload",
+          "explain": "Signature là mã xác thực (MAC), không giải ngược ra payload được."
+        }
+      ],
+      "answer": 0,
+      "explanation": "JWS chỉ ký. Base64url là cách mã hóa ký tự (encoding), ai cũng đảo ngược được, không phải mã hóa bảo mật (encryption).",
+      "source": "Mở rộng · RFC 7515; Chạy thật · decode.js"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 1: secret quá ngắn",
+      "level": "medium",
+      "problem": "Đổi SECRET thành `\"my_super_secret_key\"` (19 ký tự) rồi chạy lại. `Keys.hmacShaKeyFor` sẽ làm gì, và vì sao jjwt làm vậy?",
+      "code": {
+        "file": "D:/02_Learning_Knowledge/API/Token_JWT/java/CreateToken.java",
+        "lines": "9-14"
+      },
+      "time": 180,
+      "hints": [
+        "19 byte là bao nhiêu bit? HS256 cho ra chữ ký bao nhiêu bit?"
+      ],
+      "solution": [
+        "19 ký tự ASCII = 19 byte = 152 bit",
+        "RFC 7518 §3.2: khóa HS256 phải từ 256 bit, bằng đầu ra của hàm băm",
+        "jjwt ném WeakKeyException ngay lúc tạo khóa (đã chạy thử)",
+        "Khóa ngắn dễ bị dò bằng vét cạn; dò ra secret là ký được token admin"
+      ],
+      "answer": "WeakKeyException: 152 bit < 256 bit. Dùng secret ngẫu nhiên từ 32 byte, để ngoài mã nguồn và không có giá trị dự phòng.",
+      "source": "Chạy thật · jjwt 0.11.5 ném WeakKeyException với khóa 152 bit; Mở rộng · RFC 7518 §3.2",
+      "notes": "Thông báo thật của jjwt bắt đầu bằng: 'The specified key byte array is 152 bits which is not secure enough for any JWT HMAC-SHA algorithm.' và dẫn RFC 7518 Section 3.2. Trong Spring Boot, secret thường đọc từ biến môi trường hoặc cấu hình ngoài repo, không viết cứng trong code (nguồn ngoài)."
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 2: tự kiểm chữ ký",
+      "level": "hard",
+      "problem": "Viết `java/VerifyManual.java`: nhận token từ dòng lệnh, **không dùng jjwt để kiểm**, chỉ dùng `javax.crypto.Mac` tính lại chữ ký HS256 (secret như CreateToken), in `true`/`false`. Sửa 1 ký tự payload thì phải ra `false`.",
+      "time": 300,
+      "hints": [
+        "Chữ ký tính trên chuỗi base64url H.P, không phải trên JSON.",
+        "API: Mac.getInstance(\"HmacSHA256\"), mac.init(new SecretKeySpec(bytes, \"HmacSHA256\")), Base64.getUrlEncoder().withoutPadding()"
+      ],
+      "solution": [
+        "Tách token thành h, p, s theo dấu chấm",
+        "Ghép chuỗi h + \".\" + p, giữ nguyên base64url",
+        "mac.doFinal trên chuỗi đó, mã hóa base64url không padding",
+        "So với s: bằng nhau là true"
+      ],
+      "answer": "Token gốc in true, token bị sửa in false: đúng chặng 'tính lại chữ ký' của parseClaimsJws.",
+      "source": "Mở rộng · RFC 7515 §5.2; cách tính đã đối chiếu với jjwt 0.11.5",
+      "notes": "Lấy token để thử: chạy .\\run.ps1 CreateToken.java và copy dòng Token. VerifyManual chỉ cần JDK nên chạy được bằng: java VerifyManual.java <token>. Mở rộng: thư viện thật so chữ ký bằng phép so sánh thời gian hằng (ví dụ MessageDigest.isEqual trên mảng byte) để tránh tấn công đo thời gian; equals trên String đủ cho bài tập nhưng không nên dùng trong production."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Nối cặp",
+      "title": "Claim và ý nghĩa",
+      "pairs": [
+        {
+          "left": "exp",
+          "right": "Hết hạn lúc (giây Unix)"
+        },
+        {
+          "left": "iat",
+          "right": "Phát hành lúc"
+        },
+        {
+          "left": "sub",
+          "right": "Token nói về ai"
+        },
+        {
+          "left": "iss",
+          "right": "Ai phát hành token"
+        },
+        {
+          "left": "aud",
+          "right": "Token dành cho ai dùng"
+        }
+      ],
+      "explanation": "exp và iat là hai claim bạn thấy trong mọi token của demo, nhờ setIssuedAt và setExpiration. sub, iss, aud thường dùng khi nhiều hệ thống cùng phát hoặc nhận token.",
+      "source": "Mở rộng · RFC 7519 §4.1"
+    },
+    {
+      "type": "palace",
+      "from": "duong-verify",
+      "mode": "recall",
+      "title": "Đi lại đường tới trường"
+    },
+    {
+      "type": "summary",
+      "title": "Ghi nhớ",
+      "items": [
+        "JWT = header.payload.signature, ba đoạn base64url",
+        "Payload ai cũng đọc được: ký không phải mã hóa",
+        "Chữ ký = HMAC-SHA256 của H.P với secret",
+        "Chỉ tin Claims sau parseClaimsJws, không tin Base64 decode",
+        "exp - iat = thời hạn tính bằng giây",
+        "Secret HS256 từ 32 byte, để ngoài code, không dự phòng"
+      ]
+    }
+  ]
+}

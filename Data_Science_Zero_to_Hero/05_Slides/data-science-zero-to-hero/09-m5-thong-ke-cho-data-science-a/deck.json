@@ -1,0 +1,495 @@
+{
+  "title": "Thống kê 1: mô tả dữ liệu",
+  "subtitle": "Bài 9 · Module 5",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Thống kê:\n++tâm và độ trải++",
+      "subtitle": "Ba con số tóm tắt cả một cột dữ liệu, và vì sao đo lại thì ra số khác.",
+      "icon": "ph:function-duotone",
+      "notes": "Dữ liệu của bài: code/data/ban_hang.csv, 656 đơn hàng MÔ PHỎNG của năm 2025 (sinh bằng code/data/tao_ban_hang.py), đơn giá tính bằng nghìn đồng. Không phải số liệu thật. Mọi hình và kết quả trong slide là chạy thật code/m5_examples.py. Các slide 'Dò code' là vết chạy thật ghi bằng Mira: bạn đoán trước ở mỗi điểm dừng rồi mới xem."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại bài 7 và 8",
+      "cards": [
+        {
+          "front": "Histogram trả lời kiểu câu hỏi nào?",
+          "back": "Phân phối: giá trị dồn về đâu, trải rộng thế nào"
+        },
+        {
+          "front": "Tiêu đề histogram doanh thu ở bài 8 nói gì?",
+          "back": "Một nửa số đơn dưới 450 nghìn đồng (đó là trung vị)"
+        },
+        {
+          "front": "Box plot: cái hộp chứa gì?",
+          "back": "Một nửa ở giữa của dữ liệu"
+        }
+      ],
+      "source": "Khóa học · bài 7, bài 8"
+    },
+    {
+      "type": "statement",
+      "kicker": "Vì sao học thống kê",
+      "text": "Thống kê giúp phân biệt ==khác biệt thật== với ==may rủi==, và nói một con số ++chắc chắn đến đâu++.",
+      "source": "Khóa học · ROADMAP.md M5, Vì sao học",
+      "notes": "Bài này lo phần nền: mô tả một cột số bằng tâm (trung bình, trung vị) và độ trải (độ lệch chuẩn), rồi thấy rằng con số tính từ mẫu luôn dao động. Bài 10 dùng chính sự dao động đó để làm khoảng tin cậy và p-value."
+    },
+    {
+      "type": "section",
+      "title": "Tâm của dữ liệu",
+      "subtitle": "Trung bình và trung vị",
+      "icon": "ph:crosshair-duotone"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Hai cách đo tâm",
+      "title": "Trung bình và trung vị",
+      "text": "**Trung bình**: cộng tất cả rồi chia cho số phần tử. **Trung vị**: xếp tăng dần, lấy số **đứng giữa**; số phần tử chẵn thì lấy trung bình hai số giữa.",
+      "items": [
+        "[3, 5, 4, 8, 5]: trung bình 25 / 5 = 5",
+        "Xếp lại 3, 4, 5, 5, 8: trung vị cũng là 5",
+        "pandas: cot.mean(), cot.median()"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 300' font-family='system-ui, sans-serif'><line x1='40' y1='180' x2='600' y2='180' stroke='#94a3b8' stroke-width='4' stroke-linecap='round'/><circle cx='216' cy='158' r='20' fill='#3b82f6'/><text x='216' y='165' font-size='20' font-weight='700' text-anchor='middle' fill='white'>3</text><circle cx='268' cy='158' r='20' fill='#3b82f6'/><text x='268' y='165' font-size='20' font-weight='700' text-anchor='middle' fill='white'>4</text><circle cx='320' cy='158' r='20' fill='#3b82f6'/><text x='320' y='165' font-size='20' font-weight='700' text-anchor='middle' fill='white'>5</text><circle cx='320' cy='116' r='20' fill='#3b82f6'/><text x='320' y='123' font-size='20' font-weight='700' text-anchor='middle' fill='white'>5</text><circle cx='476' cy='158' r='20' fill='#3b82f6'/><text x='476' y='165' font-size='20' font-weight='700' text-anchor='middle' fill='white'>8</text><polygon points='320,184 294,232 346,232' fill='#f59e0b'/><text x='320' y='272' font-size='24' font-weight='600' text-anchor='middle' fill='#f59e0b'>Trung bình 5: điểm cân bằng</text><text x='320' y='60' font-size='22' text-anchor='middle' fill='#94a3b8'>Mỗi số là một quả nặng trên thanh</text></svg>",
+        "alt": "Năm quả nặng 3, 4, 5, 5, 8 trên một thanh ngang, điểm tựa đặt ở 5 làm thanh cân bằng",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Mở rộng · ví dụ tự soạn",
+      "notes": "Hình dung trung bình là điểm tựa làm thanh cân bằng: tổng độ lệch bên trái (-2, -1, 0, 0) bằng tổng độ lệch bên phải (+3). Vì vậy cộng các độ lệch so với trung bình luôn ra 0.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Thêm một số rất lớn",
+      "question": "Đổi số 5 cuối thành 50. Trung bình và trung vị của b là bao nhiêu?",
+      "lang": "python",
+      "code": "import numpy as np\na = [3, 5, 4, 8, 5]\nb = [3, 5, 4, 8, 50]\nprint(np.mean(a), np.median(a))\nprint(np.mean(b), np.median(b))",
+      "output": "5.0 5.0\n14.0 5.0",
+      "explain": "Trung bình cộng cả số 50 vào: 70 / 5 = **14**, bị kéo lên gần gấp ba. Trung vị chỉ nhìn **vị trí giữa**: 3, 4, **5**, 8, 50, vẫn là 5. Trung vị **bền** trước giá trị ngoại lai.",
+      "hints": [
+        "Trung vị chỉ quan tâm số nào đứng giữa sau khi xếp."
+      ],
+      "source": "Mở rộng · kết quả chạy thật (Python 3.12, NumPy 2.5)",
+      "scene": "none"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Trên dữ liệu bán hàng",
+      "title": "Trung bình 581, trung vị 450",
+      "text": "Phần lớn đơn dưới 500 nghìn, nhưng vài đơn **Nồi chiên** tới 2,9 triệu kéo đuôi sang phải. Đuôi phải kéo **trung bình** lên trên **trung vị**.",
+      "items": [
+        "Hỏi đơn 'điển hình': báo trung vị",
+        "Cần tổng tiền: trung bình × số đơn = tổng"
+      ],
+      "image": {
+        "src": "images/tb-trung-vi-ceefec.png",
+        "alt": "Histogram doanh thu mỗi đơn lệch phải, vạch trung bình 581 nằm bên phải vạch trung vị 450",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right",
+      "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_tb_trung_vi (dữ liệu mô phỏng)",
+      "notes": "Đơn 2900 nghìn là Nồi chiên 1450 nghìn × 2 cái. Kiểm lại: 580,9 × 656 đơn = 381087 nghìn đồng, đúng tổng doanh thu cả năm ở bài 8. Trung bình giữ được thông tin về tổng; trung vị thì không.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "Công ty có 9 nhân viên lương 10 triệu và giám đốc lương 200 triệu. Con số nào mô tả lương 'điển hình' tốt hơn?",
+      "options": [
+        "Trung bình 29 triệu, vì dùng đủ cả 10 người",
+        "Trung vị 10 triệu",
+        "Hai số như nhau, vì cùng đo tâm",
+        "Lương cao nhất, 200 triệu"
+      ],
+      "answer": 1,
+      "explanation": "Trung bình = (9 × 10 + 200) / 10 = 29 triệu: không ai trong 9 nhân viên nhận gần mức đó. Trung vị là 10 triệu, đúng mức của hầu hết mọi người. Một giá trị rất lớn kéo trung bình, không kéo trung vị.",
+      "source": "Mở rộng · ví dụ tự soạn"
+    },
+    {
+      "type": "section",
+      "title": "Độ trải",
+      "subtitle": "Các giá trị cách tâm bao xa",
+      "icon": "ph:arrows-out-line-horizontal-duotone"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Cùng tâm, khác độ trải",
+      "title": "Hai lớp, cùng trung bình 7",
+      "text": "Lớp A: 6, 7, 7, 7, 8. Lớp B: 3, 5, 7, 9, 11. Trung bình như nhau. **Độ lệch chuẩn** đo khoảng cách điển hình tới trung bình: lớp A **0,63**, lớp B **2,83**.",
+      "items": [
+        "Thấp: các giá trị sát trung bình, đồng đều",
+        "Cao: các giá trị trải rộng"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 330' font-family='system-ui, sans-serif'><line x1='320' y1='36' x2='320' y2='282' stroke='#f59e0b' stroke-width='3' stroke-dasharray='8 6'/><text x='330' y='34' font-size='20' font-weight='600' fill='#f59e0b'>trung bình 7</text><line x1='40' y1='150' x2='600' y2='150' stroke='#94a3b8' stroke-width='3'/><circle cx='268' cy='132' r='16' fill='#3b82f6'/><circle cx='320' cy='132' r='16' fill='#3b82f6'/><circle cx='320' cy='100' r='16' fill='#3b82f6'/><circle cx='320' cy='68' r='16' fill='#3b82f6'/><circle cx='372' cy='132' r='16' fill='#3b82f6'/><text x='40' y='184' font-size='22' font-weight='600' fill='#3b82f6'>Lớp A · độ lệch chuẩn 0,63</text><line x1='40' y1='272' x2='600' y2='272' stroke='#94a3b8' stroke-width='3'/><circle cx='112' cy='254' r='16' fill='#10b981'/><circle cx='216' cy='254' r='16' fill='#10b981'/><circle cx='320' cy='254' r='16' fill='#10b981'/><circle cx='424' cy='254' r='16' fill='#10b981'/><circle cx='528' cy='254' r='16' fill='#10b981'/><text x='40' y='310' font-size='22' font-weight='600' fill='#10b981'>Lớp B · độ lệch chuẩn 2,83</text></svg>",
+        "alt": "Hai dãy chấm: lớp A dồn sát vạch trung bình 7, lớp B trải từ 3 đến 11",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Mở rộng · Wikipedia: Standard deviation, đoạn mở đầu · số liệu tự soạn, tính bằng np.std",
+      "notes": "Định nghĩa: độ lệch chuẩn thấp nghĩa là các giá trị nằm sát trung bình; cao nghĩa là chúng trải rộng. Hai số 0,63 và 2,83 tính bằng np.std (chia cho n).",
+      "scene": "none"
+    },
+    {
+      "type": "formula",
+      "eyebrow": "Công thức",
+      "title": "Độ lệch chuẩn",
+      "formula": "\\sigma = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2}",
+      "legend": [
+        {
+          "symbol": "x_i",
+          "meaning": "từng giá trị"
+        },
+        {
+          "symbol": "\\bar{x}",
+          "meaning": "trung bình"
+        },
+        {
+          "symbol": "n",
+          "meaning": "số giá trị"
+        },
+        {
+          "symbol": "(x_i - \\bar{x})^2",
+          "meaning": "bình phương độ lệch"
+        }
+      ],
+      "text": "Phần dưới dấu căn là **phương sai**. Lấy căn để về **cùng đơn vị** với dữ liệu.",
+      "source": "Mở rộng · Wikipedia: Standard deviation, đoạn mở đầu",
+      "notes": "Vì sao bình phương? Độ lệch có dấu: cộng thẳng -2, 0, -1, 3, 0 thì ra 0, mất hết thông tin. Bình phương làm mọi độ lệch thành dương và phạt nặng điểm ở xa. Vì sao lấy căn? Bình phương đổi đơn vị thành nghìn đồng bình phương; căn đưa về nghìn đồng để so được với trung bình."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Năm bước ra độ lệch chuẩn",
+      "code": "flowchart LR\n  A[\"Dữ liệu<br/>3, 5, 4, 8, 5\"] --> B[\"Trung bình<br/>5\"]\n  B --> C[\"Độ lệch<br/>-2, 0, -1, 3, 0\"]\n  C --> D[\"Bình phương<br/>4, 0, 1, 9, 0\"]\n  D --> E[\"Phương sai<br/>14 / 5 = 2,8\"]\n  E --> F([\"Độ lệch chuẩn<br/>căn 2,8 = 1,67\"])",
+      "caption": "Slide sau là code làm đúng năm bước này; slide tiếp theo nữa cho bạn xem nó chạy từng dòng.",
+      "steps": true,
+      "source": "Mở rộng · Wikipedia: Standard deviation · số liệu chạy thật m5_examples.py",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Năm bước trong code",
+      "title": "Độ lệch chuẩn tính tay",
+      "file": "../code/m5_examples.py",
+      "lines": "22-30",
+      "filename": "m5_examples.py",
+      "steps": [
+        {
+          "lines": "24",
+          "text": "**Bước 1**: trung bình, sum chia len."
+        },
+        {
+          "lines": "26-27",
+          "text": "**Bước 2**: đi qua từng số, tính độ lệch x - tb."
+        },
+        {
+          "lines": "28",
+          "text": "**Bước 3**: bình phương rồi cất vào danh sách binh_phuong."
+        },
+        {
+          "lines": "29",
+          "text": "**Bước 4**: phương sai là trung bình các bình phương, chia cho n."
+        },
+        {
+          "lines": "30",
+          "text": "**Bước 5**: math.sqrt lấy căn bậc hai."
+        }
+      ],
+      "source": "Khóa học · code/m5_examples.py",
+      "notes": "Hàm chia cho n giống np.std mặc định. Bài tập 1 yêu cầu bản chia cho n - 1."
+    },
+    {
+      "type": "trace",
+      "id": "trace-do-lech-chuan",
+      "eyebrow": "Dò code",
+      "title": "Độ lệch chuẩn chạy từng dòng",
+      "player": "../code/mira/m5-examples-do-lech-chuan-tay-3-5-4-8-5/index.html",
+      "caption": "Chạy thật do_lech_chuan_tay([3, 5, 4, 8, 5]), 4 điểm dừng để bạn đoán trước. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Theo dõi hai ô viz: Dữ liệu và Bình phương độ lệch. Danh sách bình phương dài thêm một ô sau mỗi vòng. Phím → đi từng bước, N nhảy tới điểm dừng tiếp theo, Esc trả bàn phím về cho slide."
+    },
+    {
+      "type": "quiz",
+      "question": "np.std([1, 1, 1]) bằng bao nhiêu?",
+      "options": [
+        "0.0",
+        "1.0",
+        "0.33",
+        "Báo lỗi vì không có gì để đo"
+      ],
+      "answer": 0,
+      "explanation": "Trung bình là 1, mọi độ lệch đều 0, bình phương 0, căn 0. Độ lệch chuẩn bằng 0 nghĩa là **không có phân tán**: mọi giá trị như nhau.",
+      "source": "Khóa học · ROADMAP.md M5, Tự kiểm tra 3"
+    },
+    {
+      "type": "section",
+      "title": "Mẫu và tổng thể",
+      "subtitle": "Vì sao đo lại thì ra số khác",
+      "icon": "ph:coin-duotone"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Phần nền",
+      "title": "Tổng thể và mẫu",
+      "text": "**Tổng thể**: mọi đơn hàng ta muốn hiểu, kể cả đơn chưa xảy ra. **Mẫu**: những đơn ta thật sự có trong tay. Con số tính từ mẫu chỉ là **ước lượng** cho con số của tổng thể.",
+      "items": [
+        "Mẫu khác cho trung bình khác: dao động do lấy mẫu",
+        "Mẫu càng lớn, ước lượng càng ít dao động"
+      ],
+      "icon": "ph:users-three-duotone",
+      "source": "Mở rộng",
+      "notes": "656 đơn của năm 2025 là một mẫu: năm sau, khách khác, đơn khác. Câu hỏi thật của doanh nghiệp là về tổng thể (khách nói chung), nên ta cần biết con số tính từ mẫu dao động bao nhiêu. Đồng xu là ví dụ đơn giản nhất: tổng thể là vô số lần tung, tỉ lệ ngửa thật là 0,5."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Mô phỏng",
+      "title": "Tung đồng xu bằng NumPy",
+      "file": "../code/m5_examples.py",
+      "lines": "33-42",
+      "filename": "m5_examples.py",
+      "steps": [
+        {
+          "lines": "35",
+          "text": "Máy sinh số ngẫu nhiên. **Cùng seed thì cùng chuỗi kết quả**: chạy lại ra y hệt."
+        },
+        {
+          "lines": "39",
+          "text": "rng.integers(0, 2) cho 0 hoặc 1, mỗi số một nửa cơ hội."
+        },
+        {
+          "lines": "40-41",
+          "text": "Cộng dồn số lần ngửa, ghi tỉ lệ ngửa sau mỗi lần tung."
+        }
+      ],
+      "source": "Khóa học · code/m5_examples.py"
+    },
+    {
+      "type": "trace",
+      "id": "trace-tung-xu",
+      "eyebrow": "Dò code",
+      "title": "Tỉ lệ ngửa qua 30 lần tung",
+      "player": "../code/mira/m5-examples-tung-xu-30-seed-7/index.html",
+      "caption": "Chạy thật tung_xu(30, seed=7): xem đường tỉ lệ ngửa nhảy rồi dịu dần. 3 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Seed 7 cho 7 lần đầu toàn ngửa: một chuỗi trông 'bất thường' nhưng hoàn toàn do may rủi. Nhớ cảm giác này khi gặp p-value ở bài 10."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Kết quả chạy thật",
+      "title": "1000 lần tung: dao động nhỏ dần",
+      "text": "Cùng seed 7: 7 lần đầu toàn ngửa, tỉ lệ 1,0. Sau 30 lần còn 0,5; sau 1000 lần là **0,516**. Tung ít thì tỉ lệ nhảy mạnh; tung nhiều thì nó ở **sát 0,5**.",
+      "items": [
+        "Trục x thang log: 1, 10, 100, 1000 cách đều nhau"
+      ],
+      "image": {
+        "src": "images/tung-xu-d56cef.png",
+        "alt": "Đường tỉ lệ mặt ngửa sau 1 đến 1000 lần tung: bắt đầu ở 1,0, dao động mạnh rồi dịu dần quanh 0,5",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "left",
+      "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_tung_xu",
+      "notes": "Đây là ý nền của cả Module 5: một con số tính từ mẫu (tỉ lệ ngửa, trung bình doanh thu) luôn dao động; mẫu càng lớn, dao động càng nhỏ. Bài 10 đo nó dao động bao xa (khoảng tin cậy) và dùng điều đó để hỏi một chênh lệch là thật hay may rủi (p-value).",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ba cách tính, hai kết quả",
+      "question": "Cùng dữ liệu [3, 5, 4, 8, 5]. Ba dòng in ra gì? Dòng nào bằng nhau?",
+      "lang": "python",
+      "code": "import numpy as np\nimport pandas as pd\nx = [3, 5, 4, 8, 5]\nprint(np.std(x))\nprint(np.std(x, ddof=1))\nprint(pd.Series(x).std())",
+      "output": "1.6733200530681511\n1.8708286933869707\n1.8708286933869707",
+      "explain": "np.std mặc định **chia cho n** (ddof=0): căn(14 / 5) = 1,67. ddof=1 **chia cho n - 1**: căn(14 / 4) = 1,87. pandas .std() mặc định ddof=1, nên dòng 2 và 3 bằng nhau. Luôn ghi rõ bạn dùng ddof nào.",
+      "hints": [
+        "ddof là số bị trừ ở mẫu số: chia cho n - ddof."
+      ],
+      "source": "Mở rộng · NumPy và pandas documentation · kết quả chạy thật",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Mô phỏng: vì sao n - 1?",
+      "title": "Mẫu nhỏ trông hẹp hơn thật",
+      "question": "Tổng thể có phương sai đúng bằng 100 (độ lệch chuẩn 10). vi_sao_chia_n_tru_1() rút 10000 mẫu, mỗi mẫu n = 5 số, rồi lấy trung bình các phương sai mẫu theo hai cách chia. Đoán hai số in ra.",
+      "file": "../code/m5_examples.py",
+      "lines": "48-55",
+      "filename": "m5_examples.py",
+      "command": "python -c \"from m5_examples import *; n, n_1 = vi_sao_chia_n_tru_1(); print(f'{n:.1f} {n_1:.1f}')\"",
+      "output": "80.0 100.0",
+      "explain": "Chia cho n cho trung bình **80**, hụt so với 100 thật. Lý do: độ lệch được đo tới trung bình **của chính mẫu**, luôn nằm giữa các điểm của mẫu, nên mẫu trông hẹp hơn tổng thể. Chia cho n - 1 = 4 bù đúng phần hụt: trung bình **100**.",
+      "hints": [
+        "Mẫu 5 số đo độ lệch tới trung bình của chính nó, không phải tới 50 thật."
+      ],
+      "source": "Mở rộng · mô phỏng, kết quả chạy thật",
+      "notes": "Về lý thuyết, chia cho n cho kỳ vọng (n - 1)/n × 100 = 4/5 × 100 = 80, đúng như mô phỏng. Với mẫu lớn, n và n - 1 gần như nhau: 656 đơn cho 547,0 và 546,6.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Ba cách viết, hai cách chia",
+      "headers": [
+        "Cách viết",
+        "Chia cho",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "np.std(x)",
+          "n",
+          "ddof=0, mặc định của NumPy"
+        ],
+        [
+          "np.std(x, ddof=1)",
+          "n - 1",
+          "ước lượng từ một mẫu"
+        ],
+        [
+          "pd.Series(x).std()",
+          "n - 1",
+          "ddof=1, mặc định của pandas"
+        ],
+        [
+          "656 đơn doanh thu",
+          "n hay n - 1",
+          "546,6 và 547,0: gần như nhau"
+        ]
+      ],
+      "source": "Mở rộng · NumPy và pandas documentation · số liệu chạy thật"
+    },
+    {
+      "type": "palace",
+      "id": "tk",
+      "title": "Thống kê mô tả:\nmột vòng sân trường",
+      "subtitle": "Năm chỗ dừng, năm ý chính",
+      "stations": [
+        {
+          "place": "Bập bênh ngoài sân",
+          "item": "Trung bình: điểm cân bằng",
+          "hook": "Một bạn ngồi thật xa ở đầu bập bênh, điểm tựa phải dời theo: ngoại lai kéo trung bình.",
+          "icon": "ph:scales-duotone"
+        },
+        {
+          "place": "Hàng chào cờ",
+          "item": "Trung vị: người đứng giữa",
+          "hook": "Bạn cuối hàng cao thêm một mét, bạn đứng giữa hàng vẫn là bạn ấy.",
+          "icon": "ph:users-three-duotone"
+        },
+        {
+          "place": "Phòng y tế có thước dây",
+          "item": "Độ lệch chuẩn",
+          "hook": "Đo từ tâm tới từng bạn, bình phương, lấy trung bình, rồi căn: khoảng cách điển hình.",
+          "icon": "ph:ruler-duotone"
+        },
+        {
+          "place": "Căng tin, trò tung xu",
+          "item": "Mẫu luôn dao động",
+          "hook": "Tung 7 lần ra 7 ngửa; tung 1000 lần còn 0,516.",
+          "icon": "ph:coin-duotone"
+        },
+        {
+          "place": "Phòng ảnh của trường",
+          "item": "Mẫu chia cho n - 1",
+          "hook": "Ảnh nhóm 5 bạn trông chật hơn cả trường: mẫu nhỏ trông hẹp hơn tổng thể, chia n - 1 để nới ra.",
+          "icon": "ph:camera-duotone"
+        }
+      ],
+      "source": "Khóa học · ROADMAP.md M5"
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Mô tả một cột số",
+        {
+          "term": "Trung bình",
+          "def": "tổng chia số phần tử; bị ngoại lai kéo"
+        },
+        {
+          "term": "Trung vị",
+          "def": "số đứng giữa khi xếp tăng dần; bền với ngoại lai"
+        },
+        "= \\sigma = \\sqrt{\\frac{1}{n}\\sum (x_i - \\bar{x})^2}",
+        "Độ lệch chuẩn: khoảng cách điển hình tới trung bình, cùng đơn vị dữ liệu",
+        "! np.std chia n (ddof=0); pandas .std() chia n - 1 (ddof=1)",
+        "! Con số tính từ mẫu luôn dao động; mẫu lớn dao động ít"
+      ],
+      "source": "Khóa học · ROADMAP.md M5"
+    },
+    {
+      "type": "section",
+      "title": "Thực hành",
+      "subtitle": "Khởi động và hai bài đầu của Module 5",
+      "icon": "ph:flask-duotone",
+      "notes": "Làm trong code/m5_exercises.py. Chạy test: python -m pytest test_m5_exercises.py. Chạy thử trên dữ liệu thật: python m5_exercises.py. Bài 3, 4, 5 nằm ở bài 10."
+    },
+    {
+      "type": "exercise",
+      "title": "Khởi động: tính tay trên giấy",
+      "level": "easy",
+      "problem": "Tính tay trung bình, trung vị và độ lệch chuẩn (chia cho n) của **[2, 4, 4, 4, 5, 5, 7, 9]**, đủ năm bước như sơ đồ. Rồi kiểm bằng NumPy.",
+      "time": 600,
+      "hints": [
+        "Trung bình: tổng 40, có 8 số.",
+        "Số phần tử chẵn: trung vị là trung bình của số thứ 4 và thứ 5 sau khi xếp.",
+        "Tổng các bình phương độ lệch là 32."
+      ],
+      "answer": "Trung bình **5**, trung vị **4,5**, độ lệch chuẩn chia n là **2,0** (khớp np.std). Chia n - 1 thì **2,14**: ghi rõ bạn dùng ddof nào.",
+      "source": "Khóa học · ROADMAP.md M5, Khởi động"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 1: độ lệch chuẩn mẫu, tính tay",
+      "level": "easy",
+      "problem": "Viết `do_lech_chuan_mau(ds)` trong **code/m5_exercises.py**: chia cho **n - 1**. Không dùng np.std, np.var, .std(), .var().",
+      "time": 600,
+      "hints": [
+        "Mở do_lech_chuan_tay trong m5_examples.py: chỉ một chỗ cần đổi.",
+        "Với [1, 1, 1] phải ra 0.",
+        "Test so kết quả của bạn với np.std(ds, ddof=1)."
+      ],
+      "answer": "Xong khi `test_bai1_do_lech_chuan_mau` báo **PASSED**.",
+      "source": "Khóa học · code/m5_exercises.py"
+    },
+    {
+      "type": "exercise",
+      "title": "Bài 2: tóm tắt một cột",
+      "level": "easy",
+      "problem": "Viết `tom_tat(cot)`: trả về dict có ba khóa **trung_binh**, **trung_vi**, **do_lech_chuan** (ddof=1). Chạy thử trên cột doanh_thu: `python m5_exercises.py`.",
+      "time": 420,
+      "hints": [
+        "Ba phương thức của Series: .mean(), .median(), .std().",
+        "Một dict viết như {\"trung_binh\": giá_trị, ...}."
+      ],
+      "answer": "Xong khi `test_bai2_tom_tat` báo **PASSED**. Trên doanh_thu: trung bình **580,9**, trung vị **450**, độ lệch chuẩn **547,0** nghìn đồng. Độ lệch chuẩn gần bằng trung bình: các đơn trải rất rộng.",
+      "source": "Khóa học · code/m5_exercises.py · số liệu chạy thật (mô phỏng)"
+    },
+    {
+      "type": "palace",
+      "from": "tk",
+      "mode": "recall",
+      "title": "Đi lại một vòng sân trường",
+      "subtitle": "Mỗi chỗ dừng: nói ra ý chính trước khi lật"
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Trung bình là điểm cân bằng, bị ngoại lai kéo; trung vị là số đứng giữa",
+        "Dữ liệu lệch phải: trung bình lớn hơn trung vị (581 so với 450)",
+        "Độ lệch chuẩn: năm bước, cùng đơn vị với dữ liệu",
+        "np.std chia n, pandas .std() chia n - 1",
+        "Con số từ mẫu luôn dao động; mẫu lớn dao động ít"
+      ],
+      "notes": "Bài 10: trung bình mẫu dao động bao xa (khoảng tin cậy), và chênh lệch 78 nghìn đồng giữa mùa sale với các tháng khác là thật hay may rủi (p-value)."
+    }
+  ]
+}

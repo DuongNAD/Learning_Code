@@ -1,0 +1,54 @@
+== tools/list ==
+- get_current_time: Get current time in a specific timezone
+  inputSchema: {"type": "object", "properties": {"timezone": {"default": "Asia/Bangkok", "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Timezone", "type": "string"}}, "title": "get_current_timeArguments"}
+- convert_time: Convert time between timezones
+  inputSchema: {"type": "object", "properties": {"source_timezone": {"default": "Asia/Bangkok", "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Source Timezone", "type": "string"}, "time": {"description": "Time to convert in 24-hour format (HH:MM)", "title": "Time", "type": "string"}, "target_timezone": {"default": "Asia/Bangkok", "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Target Timezone", "type": "string"}}, "required": ["time"], "title": "convert_timeArguments"}
+- get_time_ago: Get the time a given number of days, hours, minutes and seconds ago in a specific timezone
+  inputSchema: {"type": "object", "properties": {"timezone": {"default": "Asia/Bangkok", "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Timezone", "type": "string"}, "days_ago": {"default": 0, "description": "Whole days before now", "minimum": 0, "title": "Days Ago", "type": "integer"}, "hours_ago": {"default": 0, "description": "Whole hours before now", "minimum": 0, "title": "Hours Ago", "type": "integer"}, "minutes_ago": {"default": 0, "description": "Whole minutes before now", "minimum": 0, "title": "Minutes Ago", "type": "integer"}, "seconds_ago": {"default": 0, "description": "Whole seconds before now", "minimum": 0, "title": "Seconds Ago", "type": "integer"}}, "title": "get_time_agoArguments"}
+
+== tools/call get_current_time {'timezone': 'Asia/Ho_Chi_Minh'} ==
+isError: False
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "datetime": "2026-12-08T17:54:17+07:00",
+  "day_of_week": "Tuesday",
+  "is_dst": false
+}
+Tool 'get_current_time' failed: "Error executing tool get_current_time: Invalid timezone: 'Asia/Hanoi' is not a known IANA timezone name"
+== tools/list ==
+- get_current_time: Get current time in a specific timezone
+  inputSchema: {"type": "object", "properties": {"timezone": {"default": "Asia/Bangkok", "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Timezone", "type": "string"}}, "title": "get_current_timeArguments"}
+- convert_time: Convert time between timezones
+  inputSchema: {"type": "object", "properties": {"source_timezone": {"default": "Asia/Bangkok", "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Source Timezone", "type": "string"}, "time": {"description": "Time to convert in 24-hour format (HH:MM)", "title": "Time", "type": "string"}, "target_timezone": {"default": "Asia/Bangkok", "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Target Timezone", "type": "string"}}, "required": ["time"], "title": "convert_timeArguments"}
+- get_time_ago: Get the time a given number of days, hours, minutes and seconds ago in a specific timezone
+  inputSchema: {"type": "object", "properties": {"timezone": {"default": "Asia/Bangkok", "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Timezone", "type": "string"}, "days_ago": {"default": 0, "description": "Whole days before now", "minimum": 0, "title": "Days Ago", "type": "integer"}, "hours_ago": {"default": 0, "description": "Whole hours before now", "minimum": 0, "title": "Hours Ago", "type": "integer"}, "minutes_ago": {"default": 0, "description": "Whole minutes before now", "minimum": 0, "title": "Minutes Ago", "type": "integer"}, "seconds_ago": {"default": 0, "description": "Whole seconds before now", "minimum": 0, "title": "Seconds Ago", "type": "integer"}}, "title": "get_time_agoArguments"}
+
+== tools/call get_current_time {'timezone': 'Asia/Hanoi'} ==
+isError: True
+Error executing tool get_current_time: Invalid timezone: 'Asia/Hanoi' is not a known IANA timezone name
+== tools/list ==
+- get_current_time: Get current time in a specific timezone
+  inputSchema: {"type": "object", "properties": {"timezone": {"default": "Asia/Bangkok", "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Timezone", "type": "string"}}, "title": "get_current_timeArguments"}
+- convert_time: Convert time between timezones
+  inputSchema: {"type": "object", "properties": {"source_timezone": {"default": "Asia/Bangkok", "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Source Timezone", "type": "string"}, "time": {"description": "Time to convert in 24-hour format (HH:MM)", "title": "Time", "type": "string"}, "target_timezone": {"default": "Asia/Bangkok", "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Target Timezone", "type": "string"}}, "required": ["time"], "title": "convert_timeArguments"}
+- get_time_ago: Get the time a given number of days, hours, minutes and seconds ago in a specific timezone
+  inputSchema: {"type": "object", "properties": {"timezone": {"default": "Asia/Bangkok", "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Bangkok', when omitted.", "title": "Timezone", "type": "string"}, "days_ago": {"default": 0, "description": "Whole days before now", "minimum": 0, "title": "Days Ago", "type": "integer"}, "hours_ago": {"default": 0, "description": "Whole hours before now", "minimum": 0, "title": "Hours Ago", "type": "integer"}, "minutes_ago": {"default": 0, "description": "Whole minutes before now", "minimum": 0, "title": "Minutes Ago", "type": "integer"}, "seconds_ago": {"default": 0, "description": "Whole seconds before now", "minimum": 0, "title": "Seconds Ago", "type": "integer"}}, "title": "get_time_agoArguments"}
+
+== tools/call convert_time {'source_timezone': 'Asia/Ho_Chi_Minh', 'time': '09:00', 'target_timezone': 'Asia/Tokyo'} ==
+isError: False
+{
+  "source": {
+    "timezone": "Asia/Ho_Chi_Minh",
+    "datetime": "2026-12-08T09:00:00+07:00",
+    "day_of_week": "Tuesday",
+    "is_dst": false
+  },
+  "target": {
+    "timezone": "Asia/Tokyo",
+    "datetime": "2026-12-08T11:00:00+09:00",
+    "day_of_week": "Tuesday",
+    "is_dst": false
+  },
+  "time_difference": "+2.0h",
+  "later_occurrence": null
+}
