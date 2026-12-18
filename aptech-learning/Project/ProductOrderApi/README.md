@@ -39,3 +39,20 @@ POST /api/orders
 - Validation theo đề: Name 5-255 ký tự, Price >= 0, Quantity sản phẩm >= 0, Quantity đơn hàng >= 1.
 - `CustomerId` chỉ là số nguyên (đề không yêu cầu bảng Customer).
 - Dùng EF Core InMemory nên dữ liệu mất khi tắt app; đổi sang SQL Server ở `Program.cs`.
+
+## Giao diện React (thư mục `client`)
+
+Giao diện đơn giản gồm: danh sách sản phẩm, form thêm sản phẩm, danh sách đơn hàng.
+
+```
+# terminal 1: chạy API (cổng 5080)
+dotnet run
+
+# terminal 2: chạy giao diện
+cd client
+npm install
+npm run dev
+```
+
+Mở http://localhost:5173. Vite tự chuyển các request `/api/...` sang API ở cổng 5080 nên không cần cấu hình CORS.
+Form thêm sản phẩm kiểm tra dữ liệu trước khi gửi (tên 5-255 ký tự, giá >= 0, số lượng >= 0).
