@@ -1,0 +1,185 @@
+{
+ "title": "Ngày tháng",
+ "subtitle": "Bài 3.3b · Module 3",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đơn này thuộc ++tháng mấy++?",
+   "subtitle": "Đổi chữ thành ngày thật, rồi lấy tháng ra.",
+   "notes": "Muốn so các tháng với nhau thì trước hết máy phải biết mỗi đơn thuộc tháng nào.",
+   "icon": "ph:calendar-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 3.3a",
+   "cards": [
+    {
+     "front": "Ghép hai điều kiện bằng dấu gì?",
+     "back": "& và mỗi điều kiện trong ngoặc"
+    },
+    {
+     "front": "value_counts làm gì?",
+     "back": "Đếm mỗi giá trị xuất hiện mấy lần"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "title": "Cột ngay nhìn giống ngày",
+   "items": [
+    "Cột ghi 2025-01-01, 2025-03-10...",
+    "Bạn hỏi: đơn này tháng mấy?",
+    "Máy đang coi đó chỉ là một **chuỗi chữ**"
+   ],
+   "eyebrow": "Vấn đề",
+   "source": "Khóa học · code/data/ban_hang.csv · dữ liệu mô phỏng",
+   "notes": "Mắt người đọc ra tháng ngay. Máy thì chỉ thấy mười ký tự. Cần nói cho nó biết đây là ngày."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Ngày dạng chữ",
+     "Chỉ là chuỗi ký tự",
+     "\"2025-01-01\""
+    ],
+    [
+     "to_datetime",
+     "Đổi chữ thành ngày thật",
+     "pd.to_datetime(cột)"
+    ],
+    [
+     ".dt.month",
+     "Lấy số tháng từ cột ngày",
+     "df[\"ngay\"].dt.month"
+    ]
+   ],
+   "source": "Khóa học · pandas: Converting to timestamps",
+   "notes": "datetime nghĩa là ngày và giờ. dt là viết tắt, mở ra các phần của ngày: tháng, năm, ngày."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Trước và sau khi đổi",
+   "question": "Dòng đầu in giá trị và loại của nó. Sau to_datetime, giá trị in ra khác ở đâu?",
+   "file": "../code/m3b_examples.py",
+   "lines": "162-167",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "2025-01-01 <class 'str'>\n2025-01-01 00:00:00",
+   "explain": "Lúc đầu là **str**, tức chữ. Sau khi đổi, máy in thêm giờ 00:00:00: giờ nó là một thời điểm thật.",
+   "source": "Khóa học · pandas: Converting to timestamps · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "type cho biết loại của giá trị, bạn gặp ở Bài 1.1b. iloc[0] lấy ô đầu tiên, như Bài 3.1b."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Ba chặng",
+   "title": "Cách hoạt động: từ chữ tới tháng",
+   "code": "flowchart TB\n  A[\"Chữ: 2025-03-10\"] --> B[\"to_datetime\"]\n  B --> C[\"Ngày thật\"]\n  C --> D[\".dt.month\"]\n  D --> E[\"Số 3\"]",
+   "steps": true,
+   "source": "Khóa học · pandas: Converting to timestamps",
+   "notes": "Chữ dạng năm-tháng-ngày khi xếp vẫn đúng thứ tự, nên dễ tưởng máy đã hiểu là ngày. Nhưng hỏi tháng trên cột chữ thì báo: AttributeError: Can only use .dt accessor with datetimelike values."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Thêm cột tháng",
+   "question": "Ba đơn ở vị trí 0, 100 và 655 thuộc tháng mấy?",
+   "file": "../code/m3b_examples.py",
+   "lines": "169-174",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "          ngay  thang\n0   2025-01-01      1\n100 2025-03-10      3\n655 2025-12-31     12",
+   "explain": "to_datetime đổi cả cột, .dt.month lấy số tháng của **từng hàng**: 1, 3 và 12.",
+   "source": "Khóa học · pandas: Converting to timestamps · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "Cột thang là cột số nguyên mới, dùng để lọc và nhóm như mọi cột khác. iloc nhận một list vị trí để lấy vài hàng một lúc."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Tự làm việc đó bằng Python thuần",
+   "file": "../code/m3b_examples.py",
+   "lines": "176-183",
+   "filename": "m3b_examples.py",
+   "steps": [
+    {
+     "lines": "1-2",
+     "text": "Nhận list ngày dạng chữ."
+    },
+    {
+     "lines": "3-4",
+     "text": "Dict rỗng, rồi đi qua từng ngày."
+    },
+    {
+     "lines": "5",
+     "text": "**ngay[5:7]** cắt chuỗi, đếm từ 0: từ \"2025-03-10\" lấy vị trí 5 và 6 là \"03\". **int** đổi \"03\" thành số 3."
+    },
+    {
+     "lines": "6-7",
+     "text": "Đếm vào đúng tháng, rồi trả về."
+    }
+   ],
+   "source": "Khóa học · mô phỏng bằng Python",
+   "notes": "ngay[5:7] là cắt lát trên chuỗi, giống cắt lát list ở Bài 1.3b: lấy vị trí 5 và 6. Đây là mô phỏng để thấy ý tưởng; khi làm thật, hãy dùng to_datetime vì nó kiểm được ngày viết sai."
+  },
+  {
+   "type": "trace",
+   "id": "trace-dem-thang",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Dò hàm đếm đơn theo tháng",
+   "player": "../code/mira/m3b-dem-thang/index.html",
+   "caption": "3 điểm dừng. Đoán tháng và số tháng đã có. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Chú ý hai đơn tháng 1 không làm số tháng tăng. Chỉ số đếm của tháng 1 tăng."
+  },
+  {
+   "type": "quiz",
+   "question": "Cột `ngay` vẫn là chữ. Viết `df[\"ngay\"].dt.month` thì sao?",
+   "options": [
+    "Ra đúng tháng, vì chữ đã có dạng năm-tháng-ngày",
+    "Báo lỗi, vì .dt chỉ dùng cho cột ngày thật",
+    "Ra toàn ô trống",
+    "Ra năm thay vì tháng"
+   ],
+   "answer": 1,
+   "explanation": "Máy không tự đoán chuỗi chữ là ngày: phải to_datetime trước. Dạng viết đẹp không đổi loại dữ liệu. Nó không trả ô trống hay năm, mà báo AttributeError.",
+   "source": "Khóa học · pandas: Converting to timestamps",
+   "notes": "Đọc dòng cuối của lỗi, có chữ datetimelike: cần dữ liệu kiểu ngày."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-3-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-3.ipynb?hl=vi), làm **Phần b**.\n\nHình này là việc tự làm ở cuối phần.",
+   "hints": [
+    "Cột thang từ Bước 2 giúp được gì?",
+    "Lọc xong thì đếm cái gì?"
+   ],
+   "answer": "Xong khi các ô chấm của phần này in **Đúng rồi!**",
+   "source": "Khóa học · [bai-3-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-3.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Hai hàng xanh trong hình là đơn tháng 2. Nếu số tháng lớn hơn 12, có thể bạn đã lấy nhầm ngày.",
+   "image": {
+    "src": "../code/hinh/tn-3-3b.png",
+    "alt": "Bốn đơn có ngày; cần đếm số đơn tháng 2"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Ngày trong file ban đầu chỉ là chữ",
+    "to_datetime đổi thành ngày thật",
+    ".dt.month lấy ra số tháng"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần 3.3c dùng cột tháng để trả lời: tháng nào bán chạy nhất?"
+  }
+ ]
+}

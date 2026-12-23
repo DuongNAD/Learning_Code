@@ -1,0 +1,263 @@
+{
+  "title": "Nếu không có gì khác nhau thì sao?",
+  "subtitle": "Bài 5.4a · Module 5",
+  "lang": "vi",
+  "theme": "ocean",
+  "scene": "waves",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Chênh lệch này\n++thật hay may rủi?++",
+      "subtitle": "Dựng một thế giới không có gì khác nhau, rồi đếm.",
+      "icon": "ph:shuffle-duotone",
+      "notes": "Đây là ý khó nhất của phần thống kê, nhưng nó chỉ là xáo bài và đếm. Đi chậm."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 5.3b",
+      "cards": [
+        {
+          "front": "95% nói về cái gì?",
+          "back": "Tỉ lệ khoảng trúng khi lặp cách làm"
+        },
+        {
+          "front": "Mẫu lớn hơn thì khoảng ra sao?",
+          "back": "Hẹp hơn"
+        }
+      ],
+      "source": "Khóa học · bài 5.3b"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Mùa sale đơn đắt hơn 78 nghìn?",
+      "text": "158 đơn tháng 11-12 trung bình **640** nghìn; 498 đơn các tháng khác **562**. Chênh **78** nghìn. Sếp muốn kết luận: \"Sale làm khách mua đắt hơn!\"",
+      "items": [
+        "656 đơn ta thấy: là **mẫu**",
+        "Chênh có thể thật",
+        "Cũng có thể hai nhóm ngẫu nhiên vẫn lệch cỡ đó"
+      ],
+      "icon": "ph:shopping-cart-duotone",
+      "source": "Khóa học · số liệu chạy thật (dữ liệu mô phỏng)",
+      "notes": "Ta đã biết trung bình mẫu biết nhảy. Câu hỏi là: nhảy tự nhiên có đủ tạo ra chênh 78 không? Nhìn hình: ở phần này 656 đơn là vòng nhỏ, tức mẫu. Câu hỏi là về mọi đơn, vòng lớn.",
+      "scene": "none",
+      "image": {
+        "src": "../code/hinh/m5_vai_54.png",
+        "alt": "Vòng lớn là mọi đơn (tổng thể), vòng nhỏ là 656 đơn đã thấy gồm 158 đơn sale và 498 đơn khác (mẫu)",
+        "fit": "contain"
+      },
+      "side": "right"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Giả thuyết không (H0)",
+          "Giả sử rằng không có gì khác nhau",
+          "Sale và thường như nhau"
+        ],
+        [
+          "Hoán vị (permutation)",
+          "Xáo lại nhãn nhóm một cách ngẫu nhiên",
+          "Xào bài rồi chia lại"
+        ],
+        [
+          "p-value",
+          "Tỉ lệ lần xáo cho chênh lệch bằng hoặc hơn chênh lệch thật",
+          "0,1 là 2 trên 20"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "H0 đọc là hát không. p đọc là pê. Đọc qua một lượt, chưa cần thuộc. Mỗi dòng sẽ gặp lại ở các slide sau."
+    },
+    {
+      "type": "table",
+      "title": "Đếm bằng tay trên 6 số",
+      "headers": [
+        "Cách chia 6 số thành hai nhóm",
+        "Chênh lệch trung bình",
+        "Cực đoan như thật?"
+      ],
+      "rows": [
+        [
+          "9, 7, 8 và 5, 6, 4 (thật)",
+          "8 trừ 5 = 3",
+          "Có"
+        ],
+        [
+          "5, 6, 4 và 9, 7, 8 (đảo lại)",
+          "trừ 3, bỏ dấu là 3",
+          "Có"
+        ],
+        [
+          "18 cách còn lại",
+          "nhỏ hơn 3",
+          "Không"
+        ],
+        [
+          "Cộng lại 20 cách",
+          "2 cách đạt",
+          "2 / 20 = 0,1"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn, đếm hết 20 cách chia",
+      "notes": "Nhóm thật: 9, 7, 8 so với 5, 6, 4, chênh 3. Nếu nhãn nhóm không có ý nghĩa thì mọi cách chia 6 số thành hai nhóm 3 số đều như nhau. Có 20 cách, chỉ 2 cách cho chênh lệch bỏ dấu bằng 3. Vậy p bằng 0,1."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Mô phỏng các bước: xáo nhãn",
+      "code": "flowchart LR\n  A[\"Hai nhóm thật<br/>158 và 498 đơn\"] --> B[\"Gộp lại,<br/>bỏ nhãn\"]\n  B --> C[\"Xáo, chia lại<br/>158 và 498\"]\n  C --> D[\"Ghi chênh lệch\"]\n  D -->|lặp 2000 lần| C\n  D --> E([\"Đếm: bao nhiêu lần<br/>lệch từ 78 trở lên\"])",
+      "caption": "Nếu H0 đúng, nhãn sale chỉ là tờ giấy dán bừa: xáo lại cũng chẳng thay đổi bản chất.",
+      "steps": true,
+      "source": "Mở rộng · Wikipedia: p-value · code m5_examples.py",
+      "scene": "none",
+      "notes": "Lệch từ 78 trở lên tính cả hai phía: cao hơn 78 hoặc thấp hơn 78. Nếu mùa sale không liên quan gì tới giá trị đơn, thì việc đơn nào mang nhãn sale chỉ là ngẫu nhiên. Vậy cứ xáo nhãn rồi đo lại chênh lệch, làm 2000 lần, và xem số 78 thật đứng ở đâu."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Thế giới H0",
+      "title": "Xáo nhãn, ghi chênh lệch",
+      "file": "../code/m5_examples.py",
+      "lines": "77-86",
+      "filename": "m5_examples.py",
+      "steps": [
+        {
+          "lines": "80",
+          "text": "Gộp hai nhóm: bỏ nhãn đi."
+        },
+        {
+          "lines": "83",
+          "text": "Xáo ngẫu nhiên thứ tự cả mảng."
+        },
+        {
+          "lines": "84",
+          "text": "len(a) phần tử đầu thành nhóm A giả, phần còn lại thành nhóm B giả; tính chênh lệch."
+        },
+        {
+          "lines": "85",
+          "text": "Ghi lại chênh lệch mà may rủi tạo ra."
+        }
+      ],
+      "source": "Khóa học · code/m5_examples.py",
+      "notes": "rng.permutation xáo thứ tự cả mảng, như xào bài. xao[:len(a)] là các phần tử đầu, xao[len(a):] là phần còn lại: cắt lát như Bài 1.3."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đếm",
+      "title": "p = tỉ lệ lần xáo cực đoan như thật",
+      "file": "../code/m5_examples.py",
+      "lines": "89-94",
+      "filename": "m5_examples.py",
+      "steps": [
+        {
+          "lines": "92",
+          "text": "Chênh lệch quan sát được ở hai nhóm thật."
+        },
+        {
+          "lines": "93",
+          "text": "Lấy chênh lệch của mọi lần xáo."
+        },
+        {
+          "lines": "94",
+          "text": "So từng lần với chênh lệch thật, bỏ dấu (**hai phía**). np.mean trên mảng True/False cho tỉ lệ True."
+        }
+      ],
+      "source": "Khóa học · code/m5_examples.py",
+      "notes": "np.abs bỏ dấu trừ. So sánh một mảng với một số cho ra mảng True/False, np.mean của nó là tỉ lệ True (Bài 2.1)."
+    },
+    {
+      "type": "trace",
+      "id": "trace-p-hoan-vi",
+      "eyebrow": "Dò code",
+      "title": "p-value chạy từng dòng",
+      "player": "../code/mira/m5-examples-p-hoan-vi-np-array-9-7-8-np-array-5-6-4-so-lan-2/index.html",
+      "caption": "Chạy thật p_hoan_vi trên hai nhóm nhỏ [9, 7, 8] và [5, 6, 4], 20 lần xáo. 4 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Nhóm nhỏ [9, 7, 8] và [5, 6, 4] để bạn tính nhẩm được. Đếm hết 20 cách chia thì p đúng bằng 0,1; 20 lần xáo ngẫu nhiên chỉ ước lượng được nó nên ra 0,15. Phím mũi tên đi từng bước, Esc trả bàn phím."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Kết quả chạy thật",
+      "title": "Chênh 78 khi xáo nhãn: p = 0,12",
+      "text": "Xám: 2000 chênh lệch khi xáo nhãn. Vạch đỏ: chênh lệch thật 78 và đối xứng của nó. Khoảng **12%** số lần xáo cực đoan bằng hoặc hơn: may rủi làm được chuyện này **khá thường**.",
+      "items": [
+        "Chưa đủ bằng chứng là đơn mùa sale đắt hơn",
+        "Không có nghĩa đã chứng minh hai nhóm bằng nhau"
+      ],
+      "image": {
+        "src": "../code/hinh/h0_sale.png",
+        "alt": "Histogram xám hình chuông của chênh lệch khi xáo nhãn, tâm ở 0; hai vạch đỏ ở 78 và -78 nằm trong phần đuôi còn khá dày",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right",
+      "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_h0 (dữ liệu mô phỏng)",
+      "notes": "Trong 2000 lần xáo, khoảng 12 trên 100 lần cho chênh lệch bỏ dấu từ 78 trở lên. Chuyện đó khá thường, nên chênh 78 chưa đủ làm bằng chứng. Trong file sinh dữ liệu mô phỏng, giá đơn không phụ thuộc tháng.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "p = 0,1 trong ví dụ 6 số nghĩa là gì?",
+      "options": [
+        "Có 10% xác suất hai nhóm bằng nhau",
+        "Nếu nhãn nhóm vô nghĩa, khoảng 1 trên 10 cách chia vẫn lệch cỡ đó",
+        "Nhóm một lớn hơn nhóm hai 10%",
+        "Kết quả đúng 90%"
+      ],
+      "answer": 1,
+      "explanation": "p là **một phép đếm trong thế giới H0**. Nó không phải xác suất H0 đúng, không phải độ lớn chênh lệch, cũng không phải độ đúng của kết quả.",
+      "source": "Mở rộng · Wikipedia: p-value, đoạn mở đầu",
+      "notes": "Đọc to câu đúng: nếu không có gì khác nhau, thì chuyện này vẫn xảy ra khoảng 1 lần trong 10."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Xáo quá ít lần thì p nhảy lung tung",
+      "text": "Cùng hai nhóm nhỏ, chỉ xáo **20 lần**: seed 0 ra p = **0.15**, seed 1 ra **0.0**, seed 2 ra **0.05**. Đáp án đúng là 0,1.",
+      "items": [
+        "p cũng là con số từ mẫu nên biết nhảy",
+        "Xáo 2000 lần trở lên cho con số ổn hơn",
+        "Nhìn trước tiên: so_lan là bao nhiêu"
+      ],
+      "icon": "ph:warning-duotone",
+      "source": "Khóa học · kết quả chạy thật p_hoan_vi",
+      "scene": "none",
+      "notes": "Nếu ai báo p = 0 từ vài chục lần xáo, đừng tin vội: chỉ là chưa lần nào gặp. Với 2000 lần, kết quả cho hai nhóm này khoảng 0,11."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-5-4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-4.ipynb?hl=vi), **Phần a**, làm tới **Bước 3**: tính p từ số lần đạt.",
+      "hints": [
+        "p là một tỉ lệ."
+      ],
+      "answer": "Đạt khi ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-5-4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-4.ipynb?hl=vi), Phần a",
+      "notes": "Đó chính là cách tính p: đếm rồi chia cho tổng số. Tự làm trước ít nhất vài phút rồi mới mở gợi ý.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-5-4a.png",
+        "alt": "Có 20 chênh lệch khi xáo và chênh thật; cần ra p"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "H0: giả sử không có khác biệt",
+        "Xáo nhãn nhiều lần để xem may rủi làm được gì",
+        "p là tỉ lệ lần xáo lệch bằng hoặc hơn chênh lệch thật"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 5.4b: kiểm định t làm nhanh việc này, và cách viết kết luận không hiểu lầm."
+    }
+  ]
+}

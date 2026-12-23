@@ -1,0 +1,226 @@
+{
+ "title": "Rò rỉ: biết trước đáp án",
+ "subtitle": "Bài 10.1a · Module 10",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Điểm 10 này\n++có thật không?++",
+   "subtitle": "Máy đoán đúng mọi khách. Đó là tin xấu.",
+   "icon": "ph:eye-duotone",
+   "notes": "Phần này dùng code/data/khach_roi.csv: 1000 khách thuê bao MÔ PHỎNG, không phải khách thật. Bạn sẽ thấy một mô hình đạt điểm tuyệt đẹp mà vô dụng, và hiểu vì sao. Mọi con số đến từ việc chạy file code/m10_examples.py."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 9.3b",
+   "cards": [
+    {
+     "front": "k-fold chấm mô hình thế nào?",
+     "back": "Chia k phần, lần lượt mỗi phần làm đề thi, lấy trung bình"
+    },
+    {
+     "front": "Vì sao cần phần test?",
+     "back": "Để thử trên dữ liệu máy chưa được học"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Lộ đề thi",
+   "text": "Một bạn được xem **đáp án** trước giờ thi nên đạt 10 điểm. Điểm đó không nói bạn ấy **làm được** bài mới.",
+   "items": [
+    "Công ty thuê bao muốn biết **trước** ai sắp hủy",
+    "Nếu máy được nhìn đáp án, điểm sẽ đẹp giả",
+    "Ra đời thật, không còn đáp án để nhìn"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 320' font-family='system-ui,sans-serif'><rect x='40' y='40' width='180' height='240' rx='16' fill='#1e3a8a'/><text x='130' y='90' text-anchor='middle' font-size='30' fill='white'>Đề thi</text><text x='130' y='190' text-anchor='middle' font-size='70' fill='white'>?</text><rect x='260' y='40' width='180' height='240' rx='16' fill='#b91c1c'/><text x='350' y='90' text-anchor='middle' font-size='30' fill='white'>Đáp án</text><text x='350' y='170' text-anchor='middle' font-size='30' fill='white'>A, C, B</text><text x='350' y='230' text-anchor='middle' font-size='26' fill='white'>đã bị xem</text></svg>",
+    "alt": "Tờ đề thi đặt cạnh tờ đáp án đã bị xem trước",
+    "fit": "contain"
+   },
+   "source": "Khóa học · ví dụ minh họa",
+   "notes": "Hãy giữ hình ảnh lộ đề trong đầu. Trong học máy, phần test đóng vai đề thi. Nếu thông tin của đáp án lọt vào lúc học, điểm thi không còn đáng tin."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Rò rỉ dữ liệu (data leakage)",
+     "Máy dùng thông tin mà lúc đoán thật không có",
+     "Dùng ngày hủy để đoán ai sẽ hủy"
+    ],
+    [
+     "Fit chỉ trên train",
+     "Mọi thứ được học chỉ từ phần luyện",
+     "Trung bình tính từ phần train"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 12.2 Data leakage",
+   "notes": "Fit nghĩa là học từ dữ liệu, bạn đã gặp ở Bài 8.2a. Train là phần luyện, test là phần thi. Hai từ mới này nói cùng một chuyện: đề thi phải được giữ kín."
+  },
+  {
+   "type": "table",
+   "title": "Bốn khách đầu tiên: cột nào lạ?",
+   "headers": [
+    "ma_kh",
+    "so_thang",
+    "so_goi_ho_tro",
+    "ngay_huy",
+    "roi_bo"
+   ],
+   "rows": [
+    [
+     "T0001",
+     17,
+     2,
+     "(trống)",
+     0
+    ],
+    [
+     "T0002",
+     21,
+     4,
+     "2026-01-04",
+     1
+    ],
+    [
+     "T0003",
+     21,
+     2,
+     "(trống)",
+     0
+    ],
+    [
+     "T0004",
+     15,
+     2,
+     "(trống)",
+     0
+    ]
+   ],
+   "highlight": 3,
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv",
+   "notes": "so_thang là số tháng đã dùng, so_goi_ho_tro là số lần gọi hỗ trợ. roi_bo bằng 1 nghĩa là khách đã hủy. Cột ngay_huy chỉ có chữ ở khách đã hủy: trong cả bảng, 255 khách có ngày hủy và đúng 255 khách đó rời bỏ. Cột này là đáp án mặc áo khác."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Rò rỉ lộ liễu",
+   "title": "Đẹp đến mức đáng ngờ",
+   "text": "Cho máy thêm cột ghi **có ngày hủy hay không**: điểm lên 1,00.",
+   "items": [
+    "Accuracy: tỉ lệ đoán đúng",
+    "Recall: trong số khách hủy, tìm ra bao nhiêu",
+    "Hai cột thường: recall chỉ 0,28",
+    "Thêm cột lộ đề: recall 1,00"
+   ],
+   "image": {
+    "src": "../code/hinh/m10_ro_ri.png",
+    "fit": "contain",
+    "alt": "Đẹp đến mức đáng ngờ"
+   },
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv, kết quả chạy thật m10_examples.py",
+   "notes": "Cả hai lần đều dùng logistic regression với hai cột so_thang và so_goi_ho_tro, lần sau thêm một cột 1 hoặc 0 lấy từ ngay_huy. Với hai cột thường, máy chỉ tìm ra khoảng 28 trên 100 khách sắp hủy. Thêm cột lộ đề, máy không bỏ sót ai. Ngoài đời điểm này sẽ sụp, vì lúc cần đoán ô ngay_huy còn trống."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Rò rỉ âm thầm",
+   "title": "Cách hoạt động: chuẩn bị trước khi chia",
+   "code": "flowchart LR\n  A[\"Cả bảng\"] --> B[\"Tính trung bình<br/>trên cả bảng\"]\n  B --> C[\"Chia train, test\"]\n  C --> D[\"Train đã biết<br/>chút ít về test\"]",
+   "steps": true,
+   "caption": "Không có cột lạ nào. Lỗi nằm ở thứ tự các bước.",
+   "source": "Khóa học · scikit-learn User Guide, 12.2 Data leakage",
+   "notes": "Nhiều việc chuẩn bị cần một con số tính từ dữ liệu, ví dụ lấy trung bình để điền ô trống. Nếu tính con số đó trên cả bảng, các hàng test đã góp phần vào nó. Đề thi đã rỉ một chút vào giờ ôn. Cách đúng là chia trước, rồi chỉ tính trên train."
+  },
+  {
+   "type": "trace",
+   "id": "m101-trung-binh",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Giá trị test kéo trung bình",
+   "player": "../code/mira/m10-trung-binh-hai-cach/index.html",
+   "caption": "Sáu số 10, 20, 30, 40, 100, 220; bốn số đầu là train. Nhấn Esc để về slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Đoán trước ở mỗi điểm dừng rồi mới xem. Kết quả là 70 nếu tính trên cả sáu số và 25 nếu chỉ tính trên train. Hai số test lớn đã kéo trung bình từ 25 lên 70. Nếu dùng 70 để chuẩn bị train, phần luyện đã mang dấu vết của đề thi."
+  },
+  {
+   "type": "table",
+   "title": "Trên dữ liệu thật của bài: nhỏ, nhưng có",
+   "headers": [
+    "Đại lượng",
+    "Chỉ từ train",
+    "Từ cả bảng"
+   ],
+   "rows": [
+    [
+     "Trung vị so_thang",
+     "18",
+     "19"
+    ],
+    [
+     "Trung bình tuoi",
+     "37,6",
+     "37,9"
+    ],
+    [
+     "Accuracy trên test",
+     "0,796",
+     "0,796"
+    ]
+   ],
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv, kết quả chạy thật m10_examples.py",
+   "notes": "Nói thật: trên bộ dữ liệu này, rò rỉ âm thầm không làm điểm đổi. Các con số học được có lệch một chút, còn điểm giống nhau. Vì sao vẫn giữ quy tắc? Vì bạn không biết trước khi nào nó làm điểm đẹp giả, nhất là khi ít dữ liệu, và làm đúng không tốn thêm bao nhiêu công."
+  },
+  {
+   "type": "quiz",
+   "question": "Công ty muốn đoán khách nào sẽ hủy trong tháng tới. Cột nào gây rò rỉ?",
+   "options": [
+    "so_thang: số tháng khách đã dùng",
+    "ly_do_huy: khách ghi khi làm thủ tục hủy",
+    "so_goi_ho_tro: số lần đã gọi hỗ trợ",
+    "phi_thang: phí đang trả mỗi tháng"
+   ],
+   "answer": 1,
+   "explanation": "ly_do_huy chỉ có sau khi khách đã hủy, nên nó tiết lộ đáp án. Ba cột còn lại đã biết vào lúc đoán. Cột liên quan nhiều đến việc hủy chưa phải là rò rỉ: điều quyết định là lúc đoán đã có nó hay chưa.",
+   "source": "Khóa học · scikit-learn User Guide, 12.2 Data leakage",
+   "notes": "Đừng chọn theo cột nào nghe quan trọng nhất. Hãy tự hỏi: hôm nay, với khách chưa hủy, ô này đã có chữ chưa?"
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-10-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-1.ipynb?hl=vi), **Phần a**: lấy trung vị chỉ từ train, rồi chọn cột được dùng như hình.",
+   "time": 420,
+   "hints": [
+    "Phần luyện tên là X_train.",
+    "Với mỗi cột, hỏi: lúc đoán đã có nó chưa?"
+   ],
+   "answer": "Đạt khi hai ô chấm của Phần a in Đúng rồi!",
+   "source": "Khóa học · [bai-10-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-1.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-10-1a.png",
+    "alt": "Có bảng phòng tập, cần ra các cột được dùng để đoán",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Rò rỉ: máy thấy thông tin mà lúc đoán thật không có",
+    "Cột lộ đề cho điểm 1,00 giả",
+    "Rò rỉ âm thầm: tính toán trên cả bảng trước khi chia",
+    "Mọi thứ được học chỉ học từ train"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 10.1b giới thiệu Pipeline, một dây chuyền làm các bước chuẩn bị đúng thứ tự để bạn khỏi phải tự nhớ."
+  }
+ ]
+}

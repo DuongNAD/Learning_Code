@@ -1,0 +1,253 @@
+{
+  "title": "SQL 1c: NULL và COUNT",
+  "subtitle": "Bài 6.1c · Module 6",
+  "lang": "vi",
+  "theme": "titanium",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Ô trống\n++và phép đếm++",
+      "subtitle": "Vì sao hỏi 'thiếu số lượng' lại ra bảng rỗng?",
+      "icon": "ph:shield-warning-duotone",
+      "notes": "Phần này nói về ô trống trong cơ sở dữ liệu và cách đếm. Đây là chỗ nhiều người bị lừa vì máy không báo lỗi gì."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 6.1b",
+      "cards": [
+        {
+          "front": "WHERE làm gì?",
+          "back": "Giữ hàng cho kết quả đúng"
+        },
+        {
+          "front": "ORDER BY ... DESC làm gì?",
+          "back": "Xếp từ lớn xuống bé"
+        },
+        {
+          "front": "Chữ cần tìm viết thế nào trong SQL?",
+          "back": "Trong nháy đơn, so bằng dấu ="
+        }
+      ],
+      "source": "Khóa học · Bài 6.1b"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Đơn nào quên ghi số lượng?",
+      "text": "Kế toán cần tìm đơn **thiếu số lượng** để gọi lại cho khách. Trong bảng, D06 để trống ô so_luong. Hỏi `so_luong = ''` hay `= 0` đều không ra.",
+      "items": [
+        "Ô trống không phải số 0",
+        "Cũng không phải chữ rỗng",
+        "Máy gọi nó là **NULL**"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 260' font-family='system-ui, sans-serif'><g font-size='24' text-anchor='middle' fill='#e2e8f0'><text x='100' y='50' fill='#94a3b8'>ma_don</text><text x='330' y='50' fill='#94a3b8'>so_luong</text><text x='100' y='110'>D05</text><text x='330' y='110'>3</text><text x='100' y='170'>D06</text><rect x='270' y='140' width='120' height='44' rx='8' fill='none' stroke='#f87171' stroke-width='3' stroke-dasharray='8 5'/><text x='330' y='170' fill='#f87171'>?</text><text x='100' y='230'>D07</text><text x='330' y='230'>1</text></g></svg>",
+        "alt": "Ba đơn D05, D06, D07; ô số lượng của D06 để trống, có dấu hỏi",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "side": "right",
+      "source": "Khóa học · code/data/don_hang.csv (mô phỏng)",
+      "scene": "none",
+      "notes": "Nếu ô này là số 0 thì ta biết khách mua 0 cái. Ô trống nghĩa là ta không biết khách mua bao nhiêu. Máy phân biệt hai chuyện đó."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "NULL",
+          "Ô không biết giá trị",
+          "so_luong của D06"
+        ],
+        [
+          "IS NULL",
+          "Câu hỏi 'ô này có trống không?'",
+          "so_luong IS NULL"
+        ],
+        [
+          "COUNT (đếm)",
+          "Đếm hàng hoặc đếm ô có giá trị",
+          "COUNT(*)"
+        ]
+      ],
+      "notes": "Ba từ này là toàn bộ phần mới. NULL đọc là 'nâu' cũng được, miễn bạn hiểu là 'không biết'.",
+      "source": "Khóa học · SQLite: SELECT"
+    },
+    {
+      "type": "table",
+      "eyebrow": "Ô trống",
+      "title": "NULL nghĩa là 'không biết'",
+      "headers": [
+        "Câu hỏi",
+        "SQLite trả về",
+        "Đọc là"
+      ],
+      "rows": [
+        [
+          "5 > 2",
+          "1",
+          "đúng"
+        ],
+        [
+          "1 > 2",
+          "0",
+          "sai"
+        ],
+        [
+          "NULL > 2",
+          "NULL",
+          "không biết"
+        ],
+        [
+          "NULL = NULL",
+          "NULL",
+          "không biết"
+        ],
+        [
+          "NULL IS NULL",
+          "1",
+          "đúng, ô này trống"
+        ]
+      ],
+      "source": "Khóa học · kết quả chạy thật trên SQLite",
+      "notes": "Ô trống trong CSV vào tủ thành NULL, giống NaN của pandas. Một số bạn không biết có lớn hơn 2 không? Không biết. Hai số không biết có bằng nhau không? Cũng không biết. IS NULL là câu hỏi khác hẳn: 'ô này có trống không?', và câu đó luôn trả lời được đúng hoặc sai."
+    },
+    {
+      "type": "trace",
+      "id": "trace-where",
+      "eyebrow": "Mô phỏng bằng Python",
+      "title": "WHERE so_luong > 2 trên 6 đơn",
+      "player": "../code/mira/m6-examples-where-doc-bang-don-hang-ma-don-so-luong-6-so-luo/index.html",
+      "caption": "Chạy thật trên 6 đơn đầu, D06 thiếu so_luong. Đoán ở mỗi điểm dừng. Bấm Esc để quay lại slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Trình phát này chạy một hàm Python làm việc giống WHERE: xét từng đơn, so so_luong với 2, chỉ giữ đơn cho True. Dòng 100 và 101 nói rằng nếu một bên là None, tức NULL, thì kết quả cũng là None. Đến D06, so_sanh trả về None nên mã đơn không được thêm vào."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "= NULL hay IS NULL?",
+      "question": "Chỉ D06 thiếu so_luong. SQL_NULL_SAI dùng = NULL, SQL_NULL_DUNG dùng IS NULL. Mỗi câu tìm được gì?",
+      "file": "../code/m6_examples.py",
+      "lines": "39-47",
+      "filename": "m6_examples.py",
+      "command": "python -c \"from m6_examples import *; c = tao_csdl(); print(len(hoi(c, SQL_NULL_SAI))); print(hoi(c, SQL_NULL_DUNG))\"",
+      "output": "0\n  ma_don\n0    D06",
+      "explain": "`= NULL` cho 'không biết' ở mọi hàng, nên WHERE loại hết: **0 hàng** và không báo lỗi. `IS NULL` tìm được **D06**.",
+      "hints": [
+        "Nhìn lại dòng NULL = NULL trong bảng trước."
+      ],
+      "source": "Khóa học · SQLite: SELECT, mục 2.3 · kết quả chạy thật",
+      "notes": "Lỗi này nguy hiểm vì im lặng: câu hỏi chạy bình thường, chỉ trả về bảng rỗng. Người không biết trước có ô trống sẽ tưởng dữ liệu đầy đủ.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Đếm hàng hay đếm ô có giá trị?",
+      "question": "16 đơn, D06 thiếu so_luong. COUNT(*) và COUNT(so_luong) cho mấy?",
+      "file": "../code/m6_examples.py",
+      "lines": "49-52",
+      "filename": "m6_examples.py",
+      "command": "python -c \"from m6_examples import *; print(hoi(tao_csdl(), SQL_DEM))\"",
+      "output": "   moi_hang  co_so_luong\n0        16           15",
+      "explain": "`AS` đặt tên cho cột kết quả. `COUNT(*)` đếm **hàng**: 16. `COUNT(so_luong)` chỉ đếm ô **có giá trị**: 15.",
+      "hints": [
+        "Chữ trong ngoặc nói COUNT đếm cái gì."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "AS đặt tên cho cột kết quả, ở đây là moi_hang và co_so_luong. COUNT(*) giống len(df), còn COUNT(so_luong) giống df['so_luong'].count() của pandas. Hai số lệch nhau cho bạn biết cột đó có mấy ô trống.",
+      "scene": "none"
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# SELECT, WHERE, NULL",
+        "SELECT cột FROM bảng: lấy cột nào, từ ngăn nào",
+        {
+          "term": "WHERE",
+          "def": "giữ hàng cho kết quả đúng"
+        },
+        "ORDER BY ... DESC xếp giảm dần; LIMIT cắt bớt",
+        "! So với NULL ra 'không biết': dùng IS NULL",
+        {
+          "term": "COUNT(*)",
+          "def": "đếm hàng; COUNT(cot) bỏ qua ô trống"
+        }
+      ],
+      "source": "Khóa học · SQLite: SELECT",
+      "notes": "Chép tay vào vở, đừng chỉ đọc. Viết xong, che đi và tự nói lại từng dòng bằng lời của bạn."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-6-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-1.ipynb?hl=vi), **Phần c**. Làm ba bước; hình là việc của Bước 3.",
+      "time": 420,
+      "hints": [
+        "Ô trống được hỏi bằng hai từ, không dùng dấu =.",
+        "Đếm đơn của một khách: lọc trước, đếm sau."
+      ],
+      "answer": "Xong khi ô chấm của Phần c in **Đúng rồi!**",
+      "notes": "Làm hết ba bước của Phần c rồi mới sang bài tập module. Trên Colab, ô đầu mỗi phần sẽ nạp lại dữ liệu cho bạn.",
+      "source": "Khóa học · [bai-6-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-1.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-6-1c.png",
+        "alt": "Có bảng đơn; cần số đơn của khách K01",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 1 và 2 (module)",
+      "level": "medium",
+      "problem": "Mở [bai-tap-m6 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m6.ipynb?hl=vi), mục **Bài tập 1** và **Bài tập 2**. Viết hai câu SQL cho ra như hình.",
+      "time": 900,
+      "hints": [
+        "Mỗi hàm trả về MỘT chuỗi SQL, viết giữa ba dấu nháy kép.",
+        "Bài tập 2: hai điều kiện nối với nhau; nhớ slide = NULL hay IS NULL."
+      ],
+      "answer": "Đúng khi ô chấm của cả hai bài in **Đúng rồi!** Bài tập 1 ra 6 đơn, Bài tập 2 ra 2 đơn.",
+      "source": "Khóa học · [bai-tap-m6.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m6.ipynb?hl=vi)",
+      "notes": "Sổ bài tập có hình, câu hỏi nghĩ trước và bước nhỏ cho từng bài. Chạy ô chuẩn bị dữ liệu ở đầu sổ, không cần tải file. Muốn chấm thêm bằng pytest (không bắt buộc): chép hàm vào code/m6_exercises.py rồi chạy python -m pytest test_m6_exercises.py trong thư mục code.",
+      "image": {
+        "src": "../code/hinh/bt-6-1-2.png",
+        "alt": "Từ bảng đơn nhỏ cần bảng đơn Điện tử và bảng đơn thiếu số",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "order",
+      "title": "Nhớ lại: máy làm việc theo thứ tự nào?",
+      "items": [
+        "FROM: lấy bảng",
+        "WHERE: giữ hàng đạt",
+        "SELECT: chọn cột",
+        "ORDER BY: xếp",
+        "LIMIT: cắt bớt"
+      ],
+      "explanation": "Lấy ngăn tủ ra, lọc phiếu, chép cột, xếp lại, rồi mới cắt bớt.",
+      "source": "Khóa học · SQLite: SELECT",
+      "notes": "Gấp vở lại và tự xếp. Nếu sai chỗ WHERE và SELECT, hãy nghĩ: phải biết giữ hàng nào trước khi chép cột ra."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "NULL nghĩa là 'không biết'",
+        "Hỏi ô trống bằng IS NULL, không dùng = NULL",
+        "COUNT(*) đếm hàng, COUNT(cột) đếm ô có giá trị"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần tiếp theo là Bài 6.2a: chủ quán muốn biết mỗi nhóm bao nhiêu, ta sẽ gộp các hàng lại bằng GROUP BY."
+    }
+  ]
+}

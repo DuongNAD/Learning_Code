@@ -1,0 +1,306 @@
+{
+  "title": "Ba mẫu vòng lặp",
+  "subtitle": "Bài 1.4c · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Ba mẫu\n++dùng mãi++",
+      "subtitle": "Cộng dồn, đếm, lọc: ghép for với biến và if.",
+      "icon": "ph:puzzle-piece-duotone",
+      "notes": "Ba mẫu này là khuôn cho rất nhiều bài toán dữ liệu. Học khuôn một lần, sau chỉ thay tên và điều kiện."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.4b",
+      "cards": [
+        {
+          "front": "range(3) cho ra gì?",
+          "back": "0, 1, 2"
+        },
+        {
+          "front": "Trong for x in ds, x là gì?",
+          "back": "Phần tử của vòng đang chạy"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Chủ quán hỏi ba câu",
+      "headers": [
+        "Câu hỏi",
+        "Mẫu"
+      ],
+      "rows": [
+        [
+          "Tổng tiền hôm nay?",
+          "cộng dồn"
+        ],
+        [
+          "Mấy ly trà đào?",
+          "đếm"
+        ],
+        [
+          "Đơn lớn là những đơn nào?",
+          "lọc"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "sum ở Bài 1.3b trả lời được câu đầu, nhưng không đếm theo điều kiện và không lọc được. for kết hợp if làm được cả ba.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "mẫu (pattern)",
+          "cách làm quen, dùng lại được",
+          "cộng dồn"
+        ],
+        [
+          "cộng dồn",
+          "cộng dần vào một biến",
+          "tong = tong + tien"
+        ],
+        [
+          "lọc",
+          "giữ lại cái đạt điều kiện",
+          "don_lon.append(tien)"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 4.2",
+      "notes": "Đếm cũng là cộng dồn, chỉ khác mỗi lần cộng 1. Đọc từng hàng và tự nghĩ thêm một ví dụ của riêng bạn.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Mẫu 1: cộng dồn",
+      "title": "Cộng dần vào một biến",
+      "file": "../code/m1c_examples.py",
+      "lines": "79-82",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "79",
+          "text": "don = [45, 120, 30, 80] như phần trước. Tạo biến tổng bằng 0 **trước** vòng lặp."
+        },
+        {
+          "lines": "80-81",
+          "text": "Mỗi vòng cộng thêm một đơn vào tổng cũ."
+        },
+        {
+          "lines": "82",
+          "text": "In **sau** vòng lặp (sát lề): một lần."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.2 · kết quả chạy thật",
+      "notes": "Đọc dòng 81 từ phải sang trái: lấy tổng hiện có, cộng thêm tien, cất lại vào tong. Giống bấm máy tính bỏ túi cộng từng đơn.",
+      "scene": "none",
+      "output": "275"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Mẫu 2: đếm",
+      "title": "Đếm những cái đạt điều kiện",
+      "file": "../code/m1c_examples.py",
+      "lines": "85-90",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "85-86",
+          "text": "Các món khách gọi; bộ đếm bắt đầu từ 0."
+        },
+        {
+          "lines": "87",
+          "text": "Xem lần lượt từng món."
+        },
+        {
+          "lines": "88",
+          "text": "if nằm **trong** for: thụt một bậc."
+        },
+        {
+          "lines": "89",
+          "text": "Cộng 1 khi đúng món: thụt hai bậc."
+        },
+        {
+          "lines": "90",
+          "text": "In sau vòng lặp."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.1, 4.2 · kết quả chạy thật",
+      "notes": "Cộng dồn cộng giá trị, đếm thì cộng 1. Vòng 1 và vòng 3 là trà đào nên so_ly lên 1 rồi 2; vòng 2 và 4 giữ nguyên. Dấu == hỏi bằng nhau, một dấu = là gán.",
+      "scene": "none",
+      "output": "2"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Mẫu 3: lọc",
+      "title": "Lọc vào một list mới",
+      "file": "../code/m1c_examples.py",
+      "lines": "93-97",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "93",
+          "text": "List mới **rỗng** để hứng kết quả."
+        },
+        {
+          "lines": "94",
+          "text": "Duyệt từng đơn."
+        },
+        {
+          "lines": "95-96",
+          "text": "Đơn từ 50 trở lên thì append vào list mới."
+        },
+        {
+          "lines": "97",
+          "text": "List cũ không đổi."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.2, 5.1 · kết quả chạy thật",
+      "notes": "Giống cái sàng: mọi đơn đi qua, đơn đạt điều kiện rơi vào giỏ mới. Khác mẫu đếm ở chỗ ta giữ lại chính giá trị.",
+      "scene": "none",
+      "output": "[120, 80]"
+    },
+    {
+      "type": "table",
+      "title": "Cả ba mẫu, từng vòng",
+      "headers": [
+        "Vòng",
+        "tien",
+        "tong",
+        "so_don_lon",
+        "don_lon"
+      ],
+      "rows": [
+        [
+          "đầu",
+          "-",
+          "0",
+          "0",
+          "[]"
+        ],
+        [
+          "1",
+          "45",
+          "45",
+          "0",
+          "[]"
+        ],
+        [
+          "2",
+          "120",
+          "165",
+          "1",
+          "[120]"
+        ],
+        [
+          "3",
+          "30",
+          "195",
+          "1",
+          "[120]"
+        ],
+        [
+          "4",
+          "80",
+          "275",
+          "2",
+          "[120, 80]"
+        ]
+      ],
+      "source": "Khóa học · kết quả chạy thật m1c_vet_vong.py",
+      "notes": "Cùng bốn đơn, ba câu hỏi: tổng bao nhiêu, mấy đơn từ 50 trở lên, đó là những đơn nào. Che một cột và tự tính từng ô. Tổng và đếm bắt đầu từ 0, lọc bắt đầu từ list rỗng.",
+      "scene": "none"
+    },
+    {
+      "type": "trace",
+      "id": "trace-ba-mau",
+      "eyebrow": "Dò code",
+      "title": "Ba mẫu trong một vòng for",
+      "player": "../code/mira/m1c-ba-mau/index.html",
+      "caption": "Chạy thật m1c_vet_vong.py từng dòng, 4 điểm dừng. Bấm Esc để quay lại slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Một vòng for làm cả ba mẫu cùng lúc. Theo dõi tong, so_don_lon và list don_lon sau mỗi vòng. Ở mỗi điểm dừng ghi dự đoán ra giấy rồi mới bấm. N nhảy tới điểm dừng."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: thụt thiếu một bậc",
+      "question": "so_don_lon in ra mấy?",
+      "file": "../code/m1c_loi/thut_sai.py",
+      "lines": "1-7",
+      "filename": "thut_sai.py",
+      "command": "python thut_sai.py",
+      "output": "Đơn lớn: 120\nĐơn lớn: 80\n4",
+      "explain": "Dòng đếm ngang hàng với **if** nên thuộc về **for**: chạy ở mọi vòng, ra 4 thay vì 2. Không có thông báo lỗi. Đoán 2 là tưởng dòng đó vẫn nằm trong if.",
+      "source": "Khóa học · Python Tutorial 3.2 · kết quả chạy thật thut_sai.py",
+      "notes": "Đây là lỗi nguy hiểm vì chương trình vẫn chạy. Cách phát hiện: đếm tay trên dữ liệu nhỏ rồi so với máy. Chiều ngược lại cũng vậy: thụt dòng print vào trong for thì nó in ở mỗi vòng.",
+      "scene": "none"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-4.ipynb?hl=vi), Phần c. Hoàn thành mẫu **cộng dồn** trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Mỗi vòng cộng thêm giá trị nào?",
+        "Đó là biến đứng sau chữ for."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-4.ipynb?hl=vi)",
+      "notes": "Bước 2 của sổ tay luyện cộng dồn và lọc; bước 3 luyện đếm và lọc.",
+      "image": {
+        "src": "../code/hinh/tn-1-4c.png",
+        "alt": "Dãy nhiệt độ, cần số ngày nóng hơn 34 độ"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "Thụt lề cho biết dòng thuộc if hay for",
+        "if, elif, else: chạy nhánh đúng đầu tiên",
+        "for x in ds: mỗi vòng một phần tử",
+        "range(a, b): dừng trước b",
+        "! Cộng dồn, đếm: biến = 0 trước for",
+        "! Lọc: list rỗng trước for, rồi append"
+      ],
+      "source": "Khóa học · Python Tutorial 3.2, 4.1-4.3",
+      "notes": "Chép xong, che vở và viết lại ba mẫu, mỗi mẫu ba hoặc bốn dòng."
+    },
+    {
+      "type": "order",
+      "title": "Sắp xếp: viết mẫu đếm",
+      "items": [
+        "Tạo biến đếm bằng 0",
+        "Mở vòng for qua list",
+        "Hỏi điều kiện bằng if",
+        "Cộng 1 vào biến đếm",
+        "In kết quả sau vòng lặp"
+      ],
+      "source": "Khóa học · Python Tutorial 4.2",
+      "explanation": "Biến đếm có trước vòng lặp; điều kiện nằm trong vòng; in sau khi vòng đã xong.",
+      "notes": "Nói thêm mỗi dòng thụt mấy bậc: 0, 0, 1, 2, 0. Sắp xong hãy nhắm mắt và tự nhắc lại thứ tự."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Cộng dồn và đếm: biến bắt đầu từ 0",
+        "Lọc: list mới bắt đầu rỗng",
+        "Thụt sai có thể không báo lỗi mà ra kết quả sai"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Bài 1.5a đóng gói các đoạn code thành hàm: viết một lần, dùng nhiều lần."
+    }
+  ]
+}

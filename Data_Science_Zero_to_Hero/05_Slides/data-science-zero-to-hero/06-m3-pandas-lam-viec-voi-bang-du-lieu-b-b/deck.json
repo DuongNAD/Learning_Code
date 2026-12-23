@@ -1,0 +1,219 @@
+{
+ "title": "merge: ghép hai bảng",
+ "subtitle": "Bài 3.2b · Module 3",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đơn hàng ở một bảng, ++khách++ ở bảng khác",
+   "subtitle": "Ghép hai bảng theo một cột chung, và đếm hàng để biết có mất gì không.",
+   "notes": "Dữ liệu ngoài đời thường nằm rải ở nhiều bảng. Phần này dạy cách ghép, và một thói quen giúp bạn khỏi báo cáo sai.",
+   "icon": "ph:git-merge-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 3.2a",
+   "cards": [
+    {
+     "front": "groupby có ba bước nào?",
+     "back": "Tách, tính, gộp"
+    },
+    {
+     "front": "count khác sum thế nào?",
+     "back": "count đếm hàng, sum cộng giá trị"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "title": "Đơn này của khách tên gì?",
+   "items": [
+    "Bảng đơn chỉ ghi mã khách: K1, K2, K9",
+    "Tên khách nằm ở một bảng khác",
+    "Tra tay từng đơn thì lâu và dễ nhầm"
+   ],
+   "eyebrow": "Vấn đề",
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "notes": "Trong Excel bạn có thể đã dùng VLOOKUP để tra một bảng từ bảng khác. merge làm việc tương tự cho cả bảng một lượt."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "merge",
+     "Ghép hai bảng theo cột chung",
+     "a.merge(b, on=...)"
+    ],
+    [
+     "Khóa (key)",
+     "Cột chung dùng để khớp",
+     "ma_kh"
+    ],
+    [
+     "inner",
+     "Chỉ giữ hàng khớp ở cả hai",
+     "how=\"inner\""
+    ],
+    [
+     "left",
+     "Giữ mọi hàng của bảng bên trái",
+     "how=\"left\""
+    ]
+   ],
+   "source": "Khóa học · pandas: Merge, join, concatenate, Merge types",
+   "notes": "Bảng trái là bảng đứng trước chữ merge, bảng phải là bảng nằm trong ngoặc."
+  },
+  {
+   "type": "table",
+   "eyebrow": "Bảng trái",
+   "title": "don: ba đơn hàng",
+   "headers": [
+    "ma_don",
+    "ma_kh"
+   ],
+   "rows": [
+    [
+     "D1",
+     "K1"
+    ],
+    [
+     "D2",
+     "K2"
+    ],
+    [
+     "D3",
+     "K9"
+    ]
+   ],
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "notes": "Để ý đơn D3 ghi mã K9. Lát nữa bạn sẽ thấy bảng khách không có mã này."
+  },
+  {
+   "type": "table",
+   "eyebrow": "Bảng phải",
+   "title": "khach: ba khách",
+   "headers": [
+    "ma_kh",
+    "ten"
+   ],
+   "rows": [
+    [
+     "K1",
+     "An"
+    ],
+    [
+     "K2",
+     "Bình"
+    ],
+    [
+     "K3",
+     "Chi"
+    ]
+   ],
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "notes": "Chi, mã K3, chưa có đơn nào. Trước khi xem code, hãy tự đoán: ghép theo ma_kh thì được mấy hàng?"
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Ghép",
+   "title": "Cách hoạt động: merge khớp từng hàng",
+   "code": "flowchart TB\n  A[\"Lấy một đơn ở bảng trái\"] --> B[\"Tìm mã khách ở bảng phải\"]\n  B --> C[\"Thấy: chép thêm tên\"]\n  B --> D[\"Không thấy\"]\n  D --> E[\"inner: bỏ đơn này\"]\n  D --> G[\"left: giữ đơn, tên để trống\"]",
+   "steps": true,
+   "source": "Khóa học · pandas: Merge, join, concatenate, Merge types",
+   "notes": "Hai cách chỉ khác nhau ở chỗ không tìm thấy. Ngoài inner và left, pandas còn có right (giữ mọi hàng bảng phải) và outer (giữ hàng của cả hai bảng), bạn chưa cần dùng."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Ghép inner",
+   "question": "how=\"inner\". Hai dòng print cho ra gì?",
+   "file": "../code/m3b_examples.py",
+   "lines": "86-90",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "  ma_don ma_kh   ten\n0     D1    K1    An\n1     D2    K2  Bình\n3 2",
+   "explain": "Chỉ D1 và D2 khớp. D3 (mã K9) bị bỏ, Chi (K3) không có đơn nên không xuất hiện. Số hàng: **3 thành 2**.",
+   "source": "Khóa học · pandas: Merge, join, concatenate, Merge types · kết quả chạy thật",
+   "notes": "on=\"ma_kh\" nghĩa là khớp theo cột ma_kh. Dòng cuối in số hàng trước và sau: thói quen nên có mỗi lần ghép."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Ghép left",
+   "question": "Đổi thành how=\"left\". Lần này mấy hàng, và D3 ra sao?",
+   "file": "../code/m3b_examples.py",
+   "lines": "93-97",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "  ma_don ma_kh   ten\n0     D1    K1    An\n1     D2    K2  Bình\n2     D3    K9   NaN\n3 3",
+   "explain": "Đủ **3 đơn**. D3 không tìm thấy khách nên cột ten là **NaN**, ô trống bạn gặp ở Bài 3.1c.",
+   "source": "Khóa học · pandas: Merge, join, concatenate, Merge types · kết quả chạy thật",
+   "notes": "Chọn left khi bạn không muốn mất đơn nào. Sau đó có thể lọc các hàng tên trống để xem đơn nào thiếu thông tin."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Trên bảng thật: inner mất mấy đơn?",
+   "question": "df có 16 đơn, trong đó 1 đơn của mã K07. Bảng khách kh không có K07, nhưng có K08 chưa đặt đơn nào. Hai dòng in ra gì?",
+   "file": "../code/m3_examples.py",
+   "lines": "41-42",
+   "filename": "m3_examples.py",
+   "command": "python m3_examples.py",
+   "output": "16 15",
+   "explain": "**inner** chỉ giữ khóa có ở cả hai bảng, nên đơn của K07 rơi mất: 16 còn 15. K08 không có đơn nên không xuất hiện. Dùng how=\"left\" thì đủ 16 đơn, đơn K07 có thanh_pho trống.",
+   "hints": [
+    "Khóa phải có mặt ở bảng nào thì hàng mới được giữ?"
+   ],
+   "source": "Khóa học · pandas: Merge types · kết quả chạy thật (dòng cuối của output; how=\"left\" đã chạy thử cho 16 hàng)",
+   "notes": "df đọc từ don_hang.csv, kh đọc từ khach_hang.csv, khóa ghép là cột ma_kh. Luôn so số hàng trước và sau: ở đây chênh đúng 1, và đó là một đơn hàng thật sự biến khỏi báo cáo."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Bẫy hay gặp",
+   "title": "Bẫy: khóa bị trùng",
+   "question": "khach2 ghi mã K1 hai lần. 3 đơn ghép left ra mấy hàng?",
+   "file": "../code/m3b_examples.py",
+   "lines": "100-106",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "  ma_don ma_kh           ten\n0     D1    K1            An\n1     D1    K1  An (ghi lại)\n2     D2    K2          Bình\n3     D3    K9           NaN\n3 4",
+   "explain": "Đơn D1 khớp **hai** dòng khách nên bị nhân đôi: 3 đơn thành 4 hàng. Cộng tiền trên bảng này sẽ đếm đơn D1 hai lần.",
+   "source": "Khóa học · pandas: Merge, join, concatenate, Merge types · kết quả chạy thật",
+   "notes": "Không có lỗi đỏ nào, chỉ có số hàng tăng lên. Vì vậy phải in len trước và sau mỗi lần ghép. Nếu số hàng tăng, hãy tìm mã bị ghi lặp ở bảng phải."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-3-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-2.ipynb?hl=vi), làm **Phần b**.\n\nHình này là việc tự làm ở cuối phần.",
+   "hints": [
+    "Bảng nào cần giữ đủ mọi hàng?",
+    "Khách chưa mua thì cột ma_don ra sao?"
+   ],
+   "answer": "Xong khi các ô chấm của phần này in **Đúng rồi!**",
+   "source": "Khóa học · [bai-3-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-2.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Đoán số hàng trước khi chạy. Khách không có đơn vẫn phải còn trong bảng ghép, với ma_don để trống.",
+   "image": {
+    "src": "../code/hinh/tn-3-2b.png",
+    "alt": "Bảng khách và bảng đơn; cần ra khách chưa có đơn nào"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "merge ghép hai bảng theo khóa",
+    "inner chỉ giữ hàng khớp, left giữ mọi hàng bên trái",
+    "Đếm hàng trước và sau mỗi lần merge"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần 3.2c là 5 bài tập Module 3, dùng cả lọc, ô trống, groupby và merge."
+  }
+ ]
+}

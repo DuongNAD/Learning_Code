@@ -1,0 +1,277 @@
+{
+ "title": "Luyện: 5 bài tập Module 2",
+ "subtitle": "Bài 2.2b · Module 2",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Luyện: ++một tháng nhiệt độ++",
+   "subtitle": "Năm bài tập NumPy có máy chấm. Trước đó là ví dụ cùng kiểu trên dữ liệu khác.",
+   "notes": "Bạn làm năm bài trong sổ notebooks/bai-tap-m2.ipynb, không cần tải file nào. Ô chấm xem cả kết quả lẫn việc hàm không dùng for hay while. Phần b trong notebooks/bai-2-2.ipynb giúp bạn tập trước.",
+   "icon": "ph:thermometer-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 2.2a",
+   "cards": [
+    {
+     "front": "Độ lệch chuẩn cho biết gì?",
+     "back": "Số thường cách trung bình bao xa"
+    },
+    {
+     "front": "Sau chuẩn hóa, trung bình bằng mấy?",
+     "back": "0"
+    }
+   ]
+  },
+  {
+   "type": "hotspots",
+   "eyebrow": "Vấn đề",
+   "title": "Một tháng nhiệt độ: năm kiểu câu hỏi",
+   "image": {
+    "src": "../code/hinh/y-2-2b.png",
+    "alt": "Năm việc trên dãy nhiệt độ và hình dạng kết quả của mỗi việc",
+    "fit": "contain"
+   },
+   "points": [
+    {
+     "x": 12,
+     "y": 6,
+     "label": "Đổi đơn vị",
+     "text": "Cả tháng sang độ F: kết quả vẫn đủ số ô."
+    },
+    {
+     "x": 32,
+     "y": 6,
+     "label": "Lọc",
+     "text": "Ngày nào nóng: kết quả ít ô hơn."
+    },
+    {
+     "x": 51,
+     "y": 6,
+     "label": "Đếm",
+     "text": "Có mấy ngày nóng: chỉ còn một số."
+    },
+    {
+     "x": 69,
+     "y": 6,
+     "label": "Mỗi hàng",
+     "text": "Mỗi tuần một trung bình: số ô bằng số tuần."
+    },
+    {
+     "x": 88,
+     "y": 6,
+     "label": "Chuẩn hóa",
+     "text": "Đổi thang đo để các số quây quanh 0."
+    }
+   ],
+   "source": "Khóa học · kết quả tính thật · dữ liệu mô phỏng",
+   "notes": "Trước khi viết code, hãy hỏi: kết quả có hình dạng gì? Đủ số ô, ít ô hơn, một số, hay mỗi hàng một số. Tất cả năm bài đều không dùng vòng for. Bạn làm trong sổ notebooks/bai-tap-m2.ipynb. Cách khác, không bắt buộc: viết trong code/m2_exercises.py rồi chạy !python -m pytest test_m2_exercises.py -v như Bài 1.6b."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Xem trước khi làm",
+   "title": "Ba mẫu, trên dữ liệu khác",
+   "file": "../code/m2b_examples.py",
+   "lines": "30-48",
+   "filename": "m2b_examples.py",
+   "steps": [
+    {
+     "lines": "1-4",
+     "text": "**Mẫu công thức:** giá taxi = km × 12 + 10, viết như với một số."
+    },
+    {
+     "lines": "7-11",
+     "text": "**Mẫu lọc:** đêm ngủ dưới 6 giờ."
+    },
+    {
+     "lines": "14-19",
+     "text": "**Mẫu đếm:** cộng mảng True/False ra số món đã hết."
+    }
+   ],
+   "source": "Khóa học · NumPy: absolute basics · dữ liệu mô phỏng",
+   "notes": "Ba hàm này in ra [ 34  70 130], [5 4 5], rồi mặt nạ và số 2. Chúng cho bạn thấy cách nghĩ, còn bài tập dùng dữ liệu và phép so sánh khác. Giá cước và số giờ ngủ là số tự đặt để học."
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 1: độ C sang độ F",
+   "level": "easy",
+   "time": 300,
+   "problem": "Mở [bai-tap-m2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi), mục **Bài tập 1**. Viết `c_sang_f`: đổi cả dãy độ C sang độ F (F = C × 9 / 5 + 32).",
+   "hints": [
+    "Không cần vòng for: viết công thức y như với một số.",
+    "Broadcasting: mảng nhân một số, rồi cộng một số."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 1** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Đây là mẫu công thức. Hãy tự tính F cho 0 độ và 100 độ trước khi chạy ô chấm. Cách khác, không bắt buộc: viết trong code/m2_exercises.py rồi chạy python -m pytest test_m2_exercises.py -k bai1.",
+   "image": {
+    "src": "../code/hinh/bt-2-1.png",
+    "alt": "Có 10, 20, 30 độ C; cần ra 50, 68, 86 độ F"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 2: lọc ngày nóng",
+   "level": "easy",
+   "time": 300,
+   "problem": "Mở [bai-tap-m2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi), mục **Bài tập 2**. Viết `ngay_nong`: giữ nhiệt độ từ `nguong` trở lên.",
+   "hints": [
+    "Xem lại phần lọc bằng mặt nạ ở Bài 2.1b.",
+    "Từ 30 trở lên có tính cả đúng 30 không?"
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 2** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "nguong=30 là giá trị mặc định như Bài 1.5: không truyền thì dùng 30. Cách khác, không bắt buộc: viết trong code/m2_exercises.py rồi chạy python -m pytest test_m2_exercises.py -k bai2.",
+   "image": {
+    "src": "../code/hinh/bt-2-2.png",
+    "alt": "Có 33, 29, 30 độ, ngưỡng 30; cần giữ 33, 30"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 3: đếm ngày nóng",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-tap-m2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi), mục **Bài tập 3**. Viết `so_ngay_nong`: đếm số ngày nóng, trả về số nguyên.",
+   "hints": [
+    "Bạn muốn đếm số ô, không cộng nhiệt độ.",
+    "True được tính là 1 khi cộng.",
+    "Ô chấm kiểm kiểu int: bọc kết quả bằng int(...)."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 3** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Có hơn một cách làm đúng. Cách nào bạn giải thích được bằng lời thì chọn cách đó. Cách khác, không bắt buộc: viết trong code/m2_exercises.py rồi chạy python -m pytest test_m2_exercises.py -k bai3.",
+   "image": {
+    "src": "../code/hinh/bt-2-3.png",
+    "alt": "Có 4 ngày, ngưỡng 30; cần ra số 2"
+   }
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Xem trước khi làm",
+   "title": "Mẫu mỗi hàng một số",
+   "question": "Hai quán (hàng), ba ngày (cột). Hai dòng cuối in ra gì?",
+   "file": "../code/m2b_examples.py",
+   "lines": "52-56",
+   "filename": "m2b_examples.py",
+   "command": "python m2b_examples.py",
+   "output": "(2, 3)\n[12  9]",
+   "explain": "shape (2, 3): 2 quán, 3 ngày. **axis=1** ép các ngày lại, còn mỗi quán một tổng: 3+4+5 = 12 và 6+2+1 = 9.",
+   "source": "Khóa học · NumPy: absolute basics, More useful array operations · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "Trước khi chọn axis, tự hỏi: kết quả cần mấy số? Ở đây cần một số cho mỗi quán, tức 2 số. In shape ra trước giúp bạn khỏi đoán mò."
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 4: trung bình mỗi tuần",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-tap-m2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi), mục **Bài tập 4**. Viết `tb_theo_tuan`: mỗi tuần một nhiệt độ trung bình.",
+   "hints": [
+    "Mỗi tuần là một hàng. Bạn muốn mỗi hàng còn một số.",
+    "Chiều nào bị ép dẹp: chiều tuần hay chiều 7 ngày?"
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 4** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Thử trước với bảng 2 tuần mà tuần nào cũng một số giống nhau, để nhẩm được đáp án. Cách khác, không bắt buộc: viết trong code/m2_exercises.py rồi chạy python -m pytest test_m2_exercises.py -k bai4.",
+   "image": {
+    "src": "../code/hinh/bt-2-4.png",
+    "alt": "Bảng 2 tuần 7 ngày; cần ra mỗi tuần một số"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 5: chuẩn hóa",
+   "level": "hard",
+   "time": 600,
+   "problem": "Mở [bai-tap-m2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi), mục **Bài tập 5**. Viết `chuan_hoa`: đưa dãy về trung bình 0, độ lệch chuẩn 1.",
+   "hints": [
+    "Cần hai số của mảng: trung bình và độ lệch chuẩn.",
+    "Xem lại hình chuẩn hóa ở Bài 2.2a: trừ trước, chia sau."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 5** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m2.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Chuẩn hóa đưa các cột có thang đo khác nhau, như tuổi và thu nhập, về cùng một thang. Nhiều phương pháp ở các module sau cần bước này. Cách khác, không bắt buộc: viết trong code/m2_exercises.py rồi chạy python -m pytest test_m2_exercises.py -k bai5.",
+   "image": {
+    "src": "../code/hinh/bt-2-5.png",
+    "alt": "Có 10, 20, 30; cần ra -1,22; 0; 1,22"
+   }
+  },
+  {
+   "type": "table",
+   "eyebrow": "Sai mà máy không la",
+   "title": "Lỗi hay gặp",
+   "headers": [
+    "Bạn viết",
+    "Máy trả",
+    "Vì sao sai ý"
+   ],
+   "rows": [
+    [
+     "diem[diem >= 8].sum()",
+     "27",
+     "Cộng điểm, không đếm số bạn"
+    ],
+    [
+     "(diem > 8).sum()",
+     "2",
+     "Bỏ mất bạn đúng 8 điểm"
+    ]
+   ],
+   "source": "Khóa học · NumPy: absolute basics · kết quả chạy thật với diem = np.array([7, 9, 8, 10])",
+   "notes": "Ở đây diem là mảng [7, 9, 8, 10] và ta muốn đếm số bạn từ 8 điểm trở lên: đáp án đúng là 3. Cả hai dòng trên đều không báo lỗi, chỉ cho sai đáp án, nên nguy hiểm hơn lỗi đỏ. Cách phòng: thử với mảng rất nhỏ mà bạn tính nhẩm được."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Năm việc hay làm với mảng",
+    "Đổi đơn vị: viết công thức như với một số",
+    "Lọc: hỏi True/False, rồi làm mặt nạ",
+    "Đếm: cộng mảng True/False",
+    "Mỗi hàng một số: chọn axis theo shape",
+    "! Đếm khác cộng giá trị"
+   ],
+   "source": "Khóa học · NumPy: absolute basics",
+   "notes": "Chép sau khi đã tự làm xong bài tập: tự tìm ra rồi mới ghi lại thì nhớ lâu hơn."
+  },
+  {
+   "type": "match",
+   "title": "Nối câu hỏi với ý tưởng",
+   "pairs": [
+    {
+     "left": "Đổi đơn vị cả cột",
+     "right": "Công thức trên cả mảng"
+    },
+    {
+     "left": "Ngày nào nóng?",
+     "right": "Lọc bằng mặt nạ"
+    },
+    {
+     "left": "Có mấy ngày nóng?",
+     "right": "Cộng mảng True/False"
+    },
+    {
+     "left": "Mỗi tuần một số",
+     "right": "Chọn axis theo hàng"
+    },
+    {
+     "left": "So hai cột khác đơn vị",
+     "right": "Chuẩn hóa"
+    }
+   ],
+   "source": "Khóa học · NumPy: absolute basics",
+   "explanation": "Nhận ra loại câu hỏi trước, viết code sau.",
+   "notes": "Hãy che cột bên phải và tự nói đáp án trước khi nối. Ý nào còn ngập ngừng thì mở lại slide đó."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Năm mẫu: đổi, lọc, đếm, mỗi hàng một số, chuẩn hóa",
+    "5 bài tập Module 2 in Đúng rồi!"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 3.1 sang pandas: bảng có tên cột, đọc từ file. pandas xây trên mảng NumPy, nên mặt nạ và phép tính cả cột sẽ dùng lại ngay."
+  }
+ ]
+}

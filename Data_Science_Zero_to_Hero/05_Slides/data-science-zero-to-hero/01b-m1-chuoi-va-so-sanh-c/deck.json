@@ -1,0 +1,310 @@
+{
+  "title": "Đúng hay sai",
+  "subtitle": "Bài 1.2c · Module 1",
+  "lang": "vi",
+  "theme": "ocean",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Đơn này được\n++giảm giá++ không?",
+      "subtitle": "Máy trả lời đúng hoặc sai.",
+      "icon": "ph:check-circle-duotone",
+      "notes": "Máy sẽ so sánh các con số giúp chị Lan và trả lời có hay không."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.2b",
+      "cards": [
+        {
+          "front": "f đứng trước nháy để làm gì?",
+          "back": "Cho ngoặc nhọn được thay bằng giá trị"
+        },
+        {
+          "front": "int(\"2\") cho ra gì?",
+          "back": "Số nguyên 2"
+        },
+        {
+          "front": "\"2\" + 2 báo lỗi gì?",
+          "back": "TypeError"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Hai điều kiện giảm giá",
+      "text": "Quán giảm giá khi đơn **từ 100000 đồng** hoặc **từ 3 ly**. Đơn 3 ly, mỗi ly 25000. Có được giảm không?",
+      "icon": "ph:percent-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Quy định này là tự soạn để luyện. Bạn tự trả lời trước bằng đầu: tổng 75000 chưa đủ tiền, nhưng đủ 3 ly. Giờ ta dạy máy suy luận như vậy.",
+      "image": {
+        "src": "../code/hinh/y-1-2c.png",
+        "alt": "Trục số ly có mốc 3: bên trái False, từ mốc trở đi True",
+        "fit": "contain"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "bool",
+          "Chỉ có True (đúng) hoặc False (sai)",
+          "True"
+        ],
+        [
+          "So sánh",
+          "Câu hỏi có trả lời bool",
+          "tong >= 100000"
+        ],
+        [
+          "== (khác với =)",
+          "Hỏi hai bên bằng nhau không",
+          "so_ly == 3"
+        ],
+        [
+          "and, or, not",
+          "Và, hoặc, không",
+          "a or b"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.2 và 5.7",
+      "notes": "True và False viết hoa chữ đầu, không có nháy. Một dấu = là gắn tên, hai dấu == là câu hỏi. Đây là cặp dễ lẫn nhất phần này."
+    },
+    {
+      "type": "table",
+      "title": "Sáu phép so sánh",
+      "headers": [
+        "Ký hiệu",
+        "Hỏi",
+        "Ví dụ",
+        "Kết quả"
+      ],
+      "rows": [
+        [
+          "==",
+          "Bằng nhau?",
+          "5 == 5",
+          "True"
+        ],
+        [
+          "!=",
+          "Khác nhau?",
+          "5 != 3",
+          "True"
+        ],
+        [
+          "<",
+          "Nhỏ hơn?",
+          "5 < 3",
+          "False"
+        ],
+        [
+          "<=",
+          "Nhỏ hơn hoặc bằng?",
+          "3 <= 3",
+          "True"
+        ],
+        [
+          ">",
+          "Lớn hơn?",
+          "5 > 3",
+          "True"
+        ],
+        [
+          ">=",
+          "Lớn hơn hoặc bằng?",
+          "3 >= 3",
+          "True"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.2 · kết quả chạy thật",
+      "notes": "Dấu lớn hơn hoặc bằng viết liền >=, không viết =>. So sánh chuỗi cũng được: \"a\" == \"A\" cho False vì chữ hoa khác chữ thường. \"5\" == 5 cũng False vì một bên là chữ."
+    },
+    {
+      "type": "table",
+      "title": "Ghép câu hỏi: and, or, not",
+      "headers": [
+        "a",
+        "b",
+        "a and b",
+        "a or b"
+      ],
+      "rows": [
+        [
+          "True",
+          "True",
+          "True",
+          "True"
+        ],
+        [
+          "True",
+          "False",
+          "False",
+          "True"
+        ],
+        [
+          "False",
+          "True",
+          "False",
+          "True"
+        ],
+        [
+          "False",
+          "False",
+          "False",
+          "False"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 5.7",
+      "notes": "and đòi cả hai đúng: muốn vào rạp cần đủ tuổi và có vé. or chỉ cần một: giảm giá khi đủ tiền hoặc đủ ly. not lật ngược: not True là False."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Mô phỏng các bước: đơn 3 ly có được giảm?",
+      "code": "flowchart LR\n  A[\"tong = 75000\"] --> B[\"75000 >= 100000<br/>False\"]\n  C[\"so_ly = 3\"] --> D[\"3 >= 3<br/>True\"]\n  B --> E{\"False or True\"}\n  D --> E\n  E --> F([\"True: được giảm\"])",
+      "steps": true,
+      "caption": "Mỗi so sánh cho một bool, rồi or ghép lại.",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Đọc từ trái sang phải. Hai nhánh tính riêng, mỗi nhánh ra True hoặc False, sau đó or nhìn hai kết quả. Nếu đổi or thành and thì kết quả là False.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Code",
+      "title": "Đúng hay sai",
+      "file": "../code/m1b_examples.py",
+      "lines": "38-44",
+      "filename": "m1b_examples.py",
+      "steps": [
+        {
+          "lines": "1-2",
+          "text": "Số ly và tổng tiền của đơn."
+        },
+        {
+          "lines": "3",
+          "text": "So sánh: tiền đủ chưa?"
+        },
+        {
+          "lines": "4",
+          "text": "So sánh: số ly đủ chưa?"
+        },
+        {
+          "lines": "5",
+          "text": "**or**: chỉ cần một điều kiện đúng."
+        },
+        {
+          "lines": "6-7",
+          "text": "In kết quả, thử thêm **and** và **not**."
+        }
+      ],
+      "output": "75000 False True True\nFalse True",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Mỗi biến du_tien, nhieu_ly, duoc_giam giữ một bool. Đặt tên rõ như vậy giúp đọc code như đọc câu tiếng Việt.",
+      "scene": "none"
+    },
+    {
+      "type": "trace",
+      "id": "trace-giam-gia",
+      "eyebrow": "Dò code",
+      "title": "Xem máy trả lời từng câu",
+      "player": "../code/mira/m1b-giam-gia/index.html",
+      "caption": "Chạy thật, 3 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Đoán True hay False ở mỗi điểm dừng trước khi xem. Chú ý dòng số ly: 3 >= 3 là đúng vì có dấu bằng."
+    },
+    {
+      "type": "quiz",
+      "question": "Bạn muốn **hỏi** `so_ly` có bằng 3 không. Dòng nào đúng?",
+      "options": [
+        "so_ly = 3",
+        "so_ly == 3",
+        "so_ly => 3",
+        "so_ly == \"3\""
+      ],
+      "answer": 1,
+      "explanation": "== là câu hỏi. Một dấu = sẽ gán 3 vào so_ly, làm mất giá trị cũ. => không phải phép so sánh. So với chuỗi \"3\" thì một số không bằng một chữ nên ra False.",
+      "source": "Khóa học · Python Tutorial 3.2",
+      "notes": "Đọc to: so_ly bằng bằng 3. Một dấu là ra lệnh, hai dấu là hỏi."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-2.ipynb?hl=vi), Phần c. Điền `nguong = ____` trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Điểm đạt là từ 5 trở lên."
+      ],
+      "answer": "Đạt khi các ô chấm của Phần c in Đúng rồi!",
+      "source": "Khóa học · sổ tay [bai-1-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-2.ipynb?hl=vi)",
+      "notes": "Ở việc tự làm, tính điều kiện bằng phép so sánh, đừng gõ thẳng True hay False.",
+      "image": {
+        "src": "../code/hinh/tn-1-2c.png",
+        "alt": "Bảng tuổi và vé của ba người, cần ai được vào"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Chuỗi, đúng và sai",
+        "Chuỗi đếm từ 0; + nối; len đếm cả dấu cách",
+        "f\"{so_ly} ly\" chèn giá trị vào câu",
+        "! \"2\" + 2 gây TypeError: đổi kiểu trước",
+        "! = là gán, == là hỏi bằng nhau",
+        "and cần cả hai, or cần một, not lật ngược"
+      ],
+      "source": "Khóa học · Python Tutorial 3.1, 3.2, 5.7",
+      "notes": "Trang này tóm cả ba phần của Bài 1.2. Chép bằng tay, rồi giải thích to từng dòng như đang dạy người khác."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Nhớ lại",
+      "title": "Nối cho đúng",
+      "pairs": [
+        {
+          "left": "len(\"Trà\")",
+          "right": "3"
+        },
+        {
+          "left": "\"Trà\"[0]",
+          "right": "\"T\""
+        },
+        {
+          "left": "int(\"7\") + 1",
+          "right": "8"
+        },
+        {
+          "left": "3 >= 3",
+          "right": "True"
+        },
+        {
+          "left": "True and False",
+          "right": "False"
+        }
+      ],
+      "explanation": "Ôn cả ba phần: đếm, chỉ số, đổi kiểu, so sánh, ghép điều kiện.",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Câu nào chưa chắc thì gõ thử đúng dòng đó vào Colab để thấy tận mắt, rồi ghi chỗ mình nghĩ sai vào Sổ lỗi."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "So sánh cho ra True hoặc False",
+        "= là gán, == là hỏi",
+        "and cần cả hai, or cần một, not lật ngược"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 1.3a: giữ nhiều giá trị dưới một cái tên, ví dụ cả danh sách đơn hàng."
+    }
+  ]
+}

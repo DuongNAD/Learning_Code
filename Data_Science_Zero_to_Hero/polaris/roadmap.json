@@ -1,9 +1,9 @@
 {
-  "title": "Data Science từ số 0 đến Data Scientist",
+  "title": "Data Science từ số 0",
   "theme": "midnight",
-  "version": "1.0",
-  "updated": "2026-11-30",
-  "goalQuote": "Người chưa biết lập trình hay thống kê, sau khóa học, tự làm được trọn vẹn một dự án data science: làm sạch dữ liệu bằng Python, pandas và SQL, mô tả và trực quan hóa, kiểm định giả thuyết đơn giản, xây và đánh giá mô hình bằng scikit-learn, rồi trình bày kết luận rõ ràng.",
+  "version": "2.0",
+  "updated": "2026-12-23",
+  "goalQuote": "Người chưa biết lập trình hay thống kê, sau khóa học, tự làm được trọn vẹn một dự án data science: làm sạch dữ liệu bằng Python, pandas và SQL, mô tả và trực quan hóa, kiểm định giả thuyết đơn giản, xây và đánh giá mô hình bằng scikit-learn, rồi trình bày kết luận rõ ràng",
   "outcomes": [
     {
       "id": "O1",
@@ -32,7 +32,7 @@
     }
   ],
   "prerequisites": {
-    "summary": "Không cần biết lập trình hay thống kê. Chỉ cần biết dùng máy tính, trình duyệt, có tài khoản Google để dùng Colab (hoặc cài Python và Jupyter), và toán phổ thông: cộng trừ nhân chia, phần trăm, trung bình cộng.",
+    "summary": "Không cần biết lập trình hay thống kê. Chỉ cần dùng được trình duyệt web, có một tài khoản Google, và nhớ toán phổ thông: cộng trừ nhân chia, phần trăm, trung bình cộng.",
     "quickSelfTest": [
       {
         "q": "Trung bình cộng của 4, 6, 8 là bao nhiêu?",
@@ -43,38 +43,115 @@
         "answer": "30"
       },
       {
-        "q": "Bạn mở được colab.research.google.com và tạo một notebook mới chưa?",
-        "answer": "Nếu được thì bắt đầu ngay; nếu chưa, làm bước này trước buổi 1."
+        "q": "Bạn đăng nhập được tài khoản Google trên máy tính chưa?",
+        "answer": "Rồi thì bắt đầu Bài 0.1; chưa thì tạo tài khoản trước. Bài 0.2 chỉ cách mở Colab."
       }
     ]
   },
   "timeBudget": {
     "hoursPerWeek": 4,
-    "totalHours": 51,
-    "notes": "11 module (45 giờ) cộng dự án cuối khóa (6 giờ), khoảng 13 tuần nếu học 4 giờ/tuần. Học ít giờ hơn thì giãn lịch, không bỏ bài."
+    "totalHours": 70,
+    "notes": "36 bài được chia thành 86 phần, mỗi phần khoảng 10 phút và chỉ có một ý. Một buổi học một hoặc hai phần, làm mục cùng tên trong notebook rồi nghỉ. Học ít giờ hơn thì giãn lịch, không bỏ phần nào."
   },
   "status": {
-    "current": "Khóa sẵn sàng: lộ trình đầy đủ và slide HTML cho Module 1. Các module sau có đề cương và bài tập, slide làm từng đợt.",
+    "current": "Bản 2.0 (2026-12-23): 36 bài chia thành 86 phần khoảng 10 phút, có slide và notebook từ Module 0 đến Module 12. Người mới bắt đầu ở phần 0.1a. Ai đã học bản cũ: học bù Bài 1.2, 1.6 và 3.3, rồi đi tiếp từ chỗ đang dừng.",
     "weeklySchedule": [
       {
-        "week": 1,
-        "sessions": "Buổi A 60 phút + Buổi B 60 phút + Buổi C 90 phút",
-        "module": "M1",
-        "dod": "5 bài tập Python của Module 1 qua test",
-        "deadline": "2026-12-27"
+        "week": "1",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 0.1, 0.2, 1.1",
+        "dod": "Notebook bai-0-2 và bai-1-1 qua ô chấm"
+      },
+      {
+        "week": "2",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 1.2, 1.3, 1.4",
+        "dod": "Notebook bai-1-2 đến bai-1-4 qua ô chấm"
+      },
+      {
+        "week": "3",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 1.5, 1.6",
+        "dod": "5 bài tập M1 in ra Đúng rồi!"
+      },
+      {
+        "week": "4",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 2.1, 2.2",
+        "dod": "5 bài tập M2 in ra Đúng rồi!"
+      },
+      {
+        "week": "5-6",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 3.1, 3.2, 3.3",
+        "dod": "5 bài tập M3 in ra Đúng rồi!"
+      },
+      {
+        "week": "7",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 4.1, 4.2",
+        "dod": "5 biểu đồ của M4 in ra Đúng rồi!"
+      },
+      {
+        "week": "8-9",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 5.1 đến 5.4",
+        "dod": "5 bài tập M5 in ra Đúng rồi!"
+      },
+      {
+        "week": "10-11",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 6.1, 6.2 (6.3 tùy chọn)",
+        "dod": "5 câu SQL in ra Đúng rồi!"
+      },
+      {
+        "week": "12",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 7.1, 7.2, 7.3",
+        "dod": "Báo cáo EDA một trang"
+      },
+      {
+        "week": "13-14",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 8.1, 8.2, 8.3",
+        "dod": "Bảng MAE của baseline và mô hình"
+      },
+      {
+        "week": "15",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 9.1, 9.2, 9.3",
+        "dod": "Bảng so sánh hai mô hình"
+      },
+      {
+        "week": "16",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 10.1, 10.2",
+        "dod": "Pipeline không còn bước fit bên ngoài"
+      },
+      {
+        "week": "17",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 11.1, 11.2",
+        "dod": "Bảng mô tả cụm khách hàng"
+      },
+      {
+        "week": "18-19",
+        "sessions": "Khoảng 4 giờ mỗi tuần",
+        "module": "Bài 12.1 và dự án",
+        "dod": "Dự án đạt danh sách tự chấm"
       }
     ]
   },
   "modules": [
     {
-      "id": "M1",
-      "title": "M1 - Nhập môn: Data Science là gì và Python căn bản",
-      "hours": 5,
+      "id": "M0",
+      "title": "Làm quen: dữ liệu, nghề dữ liệu và dòng code đầu tiên",
+      "hours": 1.5,
       "depends": [],
-      "why": "Mọi công việc data science đều viết bằng code. Hiểu nghề này làm gì và nắm chắc vài viên gạch Python đầu tiên (biến, kiểu dữ liệu, list, dict, if, for, hàm) là đủ để đi hết phần còn lại của khóa.",
+      "why": "Trước khi học cú pháp, bạn cần biết mình học để làm gì và phải thấy máy chạy được dòng lệnh của chính mình. Module này bỏ đi nỗi sợ lớn nhất của người mới: màn hình lạ và thông báo lỗi màu đỏ.",
       "outputs": [
-        "[O1] Giải thích được data science làm gì và đi qua những pha nào, rồi tạo và chạy được một notebook Colab.",
-        "[O1] Viết được hàm Python nhỏ dùng biến, list, dict, if và for để xử lý một danh sách dữ liệu."
+        "[O1] Chỉ ra được hàng, cột trong một bảng dữ liệu và nêu một câu hỏi mà bảng đó trả lời được.",
+        "[O1] Mở Colab, tạo notebook, chạy được một ô code và sửa được một lỗi gõ sai."
       ],
       "core": [
         {
@@ -92,28 +169,138 @@
           "label": "extension"
         },
         {
-          "text": "Notebook là chuỗi ô code và ô chữ chạy trên trình duyệt, lưu thành file .ipynb.",
+          "text": "Notebook là chuỗi ô code và ô chữ chạy trên trình duyệt; Google Colab cho dùng ngay, không cần cài.",
           "facts": [
             "F3",
-            "F4"
-          ],
-          "label": "extension"
-        },
-        {
-          "text": "Biến được gán bằng =; chú thích bắt đầu bằng #; số có kiểu int và float, chuỗi có kiểu str và đánh chỉ số từ `0`.",
-          "facts": [
-            "F5",
-            "F6",
-            "F7",
-            "F8"
+            "F4",
+            "F48"
           ],
           "label": "course"
         },
         {
-          "text": "List gom nhiều giá trị trong ngoặc vuông và sửa được; dict lưu cặp khóa: giá trị với khóa không trùng.",
+          "text": "Thông báo lỗi đọc từ dòng cuối: tên loại lỗi và mô tả. Lỗi cú pháp còn có mũi tên chỉ chỗ Python phát hiện ra vấn đề.",
+          "facts": [
+            "F49",
+            "F50"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Màn hình báo lỗi đỏ nghĩa là mình không hợp với lập trình.",
+          "why": "Lần đầu gặp lỗi trông rất đáng sợ.",
+          "fix": "Lỗi là lời nhắn của Python về chỗ cần sửa. Người làm nghề lâu năm vẫn gặp mỗi ngày."
+        },
+        {
+          "wrong": "Chạy ô nào trước cũng được vì các ô nằm chung một notebook.",
+          "why": "Nhìn notebook như một trang giấy.",
+          "fix": "Ô sau dùng kết quả của ô trước, nên chạy từ trên xuống."
+        }
+      ],
+      "materials": [
+        {
+          "title": "Slide Bài 0.1 và 0.2",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 40,
+          "note": "4 phần, mỗi phần khoảng 10 phút"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Lấy một hóa đơn hoặc danh sách chi tiêu của bạn, kẻ thành bảng 5 hàng, 4 cột trên giấy",
+          "minutes": 10,
+          "dod": "Mỗi hàng là một lần chi, mỗi cột có tên"
+        },
+        "core": {
+          "task": "Làm notebook bai-0-2.ipynb trong Colab: chạy các ô mẫu, điền chỗ trống, tự viết hai dòng print",
+          "minutes": 25,
+          "dod": "Mọi ô chấm in ra Đúng rồi!"
+        },
+        "challenge": {
+          "task": "Cố ý làm hỏng một ô theo ba cách khác nhau rồi sửa lại",
+          "minutes": 10,
+          "dod": "Ghi được tên ba thông báo lỗi và cách sửa vào Sổ lỗi"
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Trong bảng đơn hàng, một hàng là gì và một cột là gì?",
+          "level": "explain",
+          "answer": "Một hàng là một đơn; một cột là một loại thông tin của mọi đơn, ví dụ giá."
+        },
+        {
+          "q": "Phím nào chạy ô đang chọn?",
+          "level": "remember",
+          "answer": "Shift + Enter."
+        },
+        {
+          "q": "Gõ prnt(\"xin chào\") thì chuyện gì xảy ra?",
+          "level": "predict",
+          "answer": "Python báo NameError vì không biết tên prnt; sửa thành print."
+        },
+        {
+          "q": "Kể tên các pha của CRISP-DM.",
+          "level": "remember",
+          "answer": "Hiểu bài toán, hiểu dữ liệu, chuẩn bị dữ liệu, mô hình hóa, đánh giá, triển khai."
+        },
+        {
+          "q": "Nêu một câu hỏi mà bảng đơn hàng không trả lời được.",
+          "level": "apply",
+          "answer": "Ví dụ: vì sao khách không quay lại. Bảng chỉ ghi điều đã được ghi."
+        }
+      ],
+      "checkpoint": [
+        "Notebook bai-0-2 qua hết ô chấm",
+        "Kể lại được một dự án dữ liệu bằng ví dụ nấu ăn"
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Python từ con số không",
+      "hours": 8,
+      "depends": [
+        "M0"
+      ],
+      "why": "Mọi việc phía sau đều viết bằng Python. Sáu bài ngắn, mỗi bài vài ý: biến, chuỗi, list và dict, if và for, hàm, rồi cách đọc lỗi và tự chấm bài.",
+      "outputs": [
+        "[O1] Viết được đoạn Python dùng biến, chuỗi, list, dict, if và for để xử lý một danh sách dữ liệu.",
+        "[O1] Đóng gói đoạn code đó thành hàm có return và gọi lại được.",
+        "[O1] Đọc được thông báo lỗi từ dòng cuối và tự chạy test để chấm bài."
+      ],
+      "core": [
+        {
+          "text": "Biến được gán bằng =; chú thích bắt đầu bằng #; số có kiểu int và float.",
+          "facts": [
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Chuỗi đánh chỉ số từ `0`, nối bằng +, và f-string chèn giá trị vào giữa câu.",
+          "facts": [
+            "F8",
+            "F51"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "So sánh cho ra True hoặc False; = là gán, == là hỏi có bằng nhau không; ghép điều kiện bằng and, or, not.",
+          "facts": [
+            "F52",
+            "F53"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "List gom nhiều giá trị theo thứ tự, thêm bằng append, lấy một đoạn bằng cắt lát; dict lưu cặp khóa: giá trị với khóa không trùng.",
           "facts": [
             "F9",
-            "F15"
+            "F15",
+            "F54",
+            "F55"
           ],
           "label": "course"
         },
@@ -128,9 +315,25 @@
           "label": "course"
         },
         {
-          "text": "def định nghĩa hàm với tên, tham số, thân thụt lề và docstring.",
+          "text": "def định nghĩa hàm; return trả kết quả ra ngoài, hàm không có return thì trả về None.",
           "facts": [
-            "F14"
+            "F14",
+            "F56"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "import mang định nghĩa từ một file (module) khác vào dùng.",
+          "facts": [
+            "F57"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Đọc lỗi từ dòng cuối lên; pytest chạy các câu assert và báo giá trị thật khác giá trị mong đợi ở đâu.",
+          "facts": [
+            "F50",
+            "F58"
           ],
           "label": "course"
         }
@@ -150,53 +353,48 @@
           "wrong": "Thụt lề chỉ để code đẹp.",
           "why": "Nhiều ngôn ngữ dùng ngoặc nhọn để gom khối.",
           "fix": "Trong Python thụt lề quyết định lệnh nào thuộc vòng lặp hay hàm; thụt sai là chương trình chạy sai hoặc báo lỗi."
+        },
+        {
+          "wrong": "print và return là một.",
+          "why": "Chạy trong notebook thì cả hai đều hiện kết quả.",
+          "fix": "print chỉ hiện chữ ra màn hình; return đưa giá trị ra để tính tiếp. Hàm chỉ có print thì kết quả nhận được là None."
+        },
+        {
+          "wrong": "= và == giống nhau.",
+          "why": "Trong toán chỉ có một dấu bằng.",
+          "fix": "= gán giá trị cho tên; == so sánh và cho ra True hoặc False."
         }
       ],
       "materials": [
         {
-          "title": "Slide bài 1a và 1b của khóa",
-          "source": "S1",
+          "title": "Slide Bài 1.1 đến 1.6",
           "path": "05_Slides/data-science-zero-to-hero",
-          "minutes": 70,
-          "note": "Học theo slide, làm hết các câu dự đoán trong slide"
+          "minutes": 170,
+          "note": "17 phần, mỗi phần khoảng 10 phút"
         },
         {
-          "title": "The Python Tutorial - Ch. 3 An Informal Introduction",
+          "title": "The Python Tutorial, chương 3 và 4 (đọc thêm, tiếng Anh)",
           "source": "S1",
           "url": "https://docs.python.org/3/tutorial/introduction.html",
-          "minutes": 30,
-          "note": "Đọc 3.1.1 Numbers, 3.1.2 Text, 3.1.3 Lists, gõ lại ví dụ vào Colab"
-        },
-        {
-          "title": "The Python Tutorial - Ch. 4.1 đến 4.3 và 4.8",
-          "source": "S2",
-          "url": "https://docs.python.org/3/tutorial/controlflow.html",
-          "minutes": 30,
-          "note": "if, for, range, def"
-        },
-        {
-          "title": "The Python Tutorial - Ch. 5.5 Dictionaries",
-          "source": "S3",
-          "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
-          "minutes": 10,
-          "note": "Cặp khóa và giá trị"
+          "minutes": 40,
+          "note": "Không bắt buộc; đọc sau khi học xong slide"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Trong Colab, trước khi chạy, ghi dự đoán kết quả và kiểu của: 7 / 2, 7 // 2, 'data' + 'science', 'data'[0], list(range(3)). Rồi chạy và so.",
-          "minutes": 20,
-          "dod": "Bảng dự đoán và kết quả thật; mỗi chỗ đoán sai ghi một dòng vào Sổ lỗi."
+          "task": "Làm phần Bước 1 và Bước 2 của các notebook bai-1-1 đến bai-1-5 ngay sau mỗi bài",
+          "minutes": 90,
+          "dod": "Mọi ô chấm của Bước 2 in ra Đúng rồi!"
         },
         "core": {
-          "task": "Làm 5 bài trong 05_Slides/data-science-zero-to-hero/code/m1_exercises.py (đếm điểm đạt, tính trung bình, phân loại điểm, đếm tần suất bằng dict, lọc theo điều kiện) và chạy test_m1_exercises.py.",
+          "task": "Làm 5 bài trong notebooks/bai-tap-m1.ipynb (đếm điểm đạt, tính trung bình, phân loại nhiệt độ, đếm tần suất bằng dict, lọc theo giá)",
           "minutes": 120,
-          "dod": "Cả 5 bài qua test mà không xem lời giải."
+          "dod": "Cả 5 bài in ra Đúng rồi! mà không xem lời giải"
         },
         "challenge": {
-          "task": "Viết hàm tom_tat(diem) nhận một list điểm và trả về dict gồm số lượng, nhỏ nhất, lớn nhất, trung bình và số người đạt, không dùng min, max, sum có sẵn.",
+          "task": "Viết hàm tom_tat(diem) nhận một list điểm và trả về dict gồm số lượng, nhỏ nhất, lớn nhất, trung bình và số người đạt, không dùng min, max, sum có sẵn",
           "minutes": 40,
-          "dod": "Kết quả khớp với khi dùng min, max, sum trên 3 bộ dữ liệu tự chọn, kể cả list một phần tử."
+          "dod": "Kết quả khớp với min, max, sum trên 3 bộ dữ liệu tự chọn, kể cả list một phần tử"
         }
       },
       "selfCheck": [
@@ -216,25 +414,31 @@
           "answer": "Khi cần tra cứu giá trị theo một khóa có ý nghĩa (tên, mã) thay vì theo vị trí; ví dụ đếm số lần xuất hiện của từng loại."
         },
         {
-          "q": "Kể tên các pha của CRISP-DM.",
-          "level": "remember",
-          "answer": "Hiểu bài toán kinh doanh, hiểu dữ liệu, chuẩn bị dữ liệu, mô hình hóa, đánh giá, triển khai."
-        },
-        {
           "q": "Viết hàm binh_phuong(n) trả về n nhân n. Dòng nào phải thụt lề?",
           "level": "apply",
           "answer": "def binh_phuong(n): ... dòng return n * n nằm trong thân hàm nên phải thụt lề."
+        },
+        {
+          "q": "Hàm f chỉ có dòng print(5). Chạy x = f() rồi print(x) in ra gì?",
+          "level": "predict",
+          "answer": "In 5 khi gọi hàm, rồi in None, vì f không có return."
+        },
+        {
+          "q": "Test báo assert 4 == 5. Con số nào là kết quả hàm của bạn trả về?",
+          "level": "explain",
+          "answer": "Số 4, nếu test viết assert ham(...) == 5: bên trái là kết quả thật, bên phải là mong đợi."
         }
       ],
       "checkpoint": [
-        "5 bài tập M1 qua test",
-        "Đạt ít nhất 4/5 câu tự kiểm tra không mở tài liệu"
+        "Các notebook bai-1-1 đến bai-1-6 qua hết ô chấm",
+        "5 bài tập M1 in ra Đúng rồi!",
+        "Đạt ít nhất 5/6 câu tự kiểm tra không mở tài liệu"
       ]
     },
     {
       "id": "M2",
-      "title": "M2 - NumPy: tính toán trên cả mảng",
-      "hours": 3,
+      "title": "NumPy: tính toán trên cả mảng",
+      "hours": 3.5,
       "depends": [
         "M1"
       ],
@@ -257,6 +461,14 @@
             "F17"
           ],
           "label": "course"
+        },
+        {
+          "text": "Lọc mảng bằng điều kiện a[a > 5]; axis chọn gộp theo cột hay theo hàng.",
+          "facts": [
+            "F39",
+            "F40"
+          ],
+          "label": "course"
         }
       ],
       "misconceptions": [
@@ -268,28 +480,34 @@
       ],
       "materials": [
         {
-          "title": "NumPy: the absolute basics for beginners",
+          "title": "Slide Bài 2.1 đến 2.2",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 50,
+          "note": "5 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "NumPy: the absolute basics for beginners (đọc thêm, tiếng Anh)",
           "source": "S4",
           "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
           "minutes": 60,
-          "note": "Các mục tới Broadcasting"
+          "note": "Không bắt buộc. Các mục tới Broadcasting"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Dự đoán kết quả của [1, 2] + [3, 4] và np.array([1, 2]) + np.array([3, 4]) trước khi chạy.",
+          "task": "Dự đoán kết quả của [1, 2] + [3, 4] và np.array([1, 2]) + np.array([3, 4]) trước khi chạy",
           "minutes": 10,
-          "dod": "Hai dự đoán ghi trước và giải thích được khác biệt."
+          "dod": "Hai dự đoán ghi trước và giải thích được khác biệt"
         },
         "core": {
-          "task": "Đổi một mảng nhiệt độ độ C sang độ F, lọc ngày nóng, tính trung bình theo tuần trên mảng hai chiều, chỉ dùng phép tính mảng.",
+          "task": "Đổi một mảng nhiệt độ độ C sang độ F, lọc ngày nóng, tính trung bình theo tuần trên mảng hai chiều, chỉ dùng phép tính mảng; làm trong notebooks/bai-tap-m2.ipynb",
           "minutes": 80,
-          "dod": "Kết quả khớp bản viết bằng vòng for và không có vòng for nào trong bản NumPy."
+          "dod": "Kết quả khớp bản viết bằng vòng for và không có vòng for nào trong bản NumPy"
         },
         "challenge": {
-          "task": "Đo thời gian tính bình phương của một triệu số bằng vòng for và bằng NumPy.",
+          "task": "Đo thời gian tính bình phương của một triệu số bằng vòng for và bằng NumPy",
           "minutes": 30,
-          "dod": "Bảng thời gian hai cách và một câu giải thích."
+          "dod": "Bảng thời gian hai cách và một câu giải thích"
         }
       },
       "selfCheck": [
@@ -321,15 +539,16 @@
     },
     {
       "id": "M3",
-      "title": "M3 - pandas: làm việc với bảng dữ liệu",
-      "hours": 5,
+      "title": "pandas: làm việc với bảng dữ liệu",
+      "hours": 7,
       "depends": [
         "M2"
       ],
       "why": "Phần lớn dữ liệu ngoài đời là bảng. pandas là công cụ hằng ngày để đọc, lọc, làm sạch và tổng hợp bảng.",
       "outputs": [
         "[O2] Đọc CSV, chọn cột, lọc hàng, sắp xếp, xử lý giá trị thiếu.",
-        "[O2] Tổng hợp bằng groupby và gộp hai bảng bằng merge."
+        "[O2] Tổng hợp bằng groupby và gộp hai bảng bằng merge.",
+        "[O2] Tạo cột mới, tách tháng từ cột ngày và tóm tắt nhiều phép tính trên một nhóm."
       ],
       "core": [
         {
@@ -352,6 +571,29 @@
             "F20"
           ],
           "label": "course"
+        },
+        {
+          "text": "Lọc hàng bằng điều kiện trên cột; loc chọn theo nhãn, iloc theo vị trí.",
+          "facts": [
+            "F44",
+            "F45"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "merge ghép hai bảng theo khóa chung; how quyết định giữ khóa nào.",
+          "facts": [
+            "F47"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "to_datetime đổi cột ngày dạng chữ thành ngày thật; value_counts đếm mỗi giá trị xuất hiện mấy lần.",
+          "facts": [
+            "F59",
+            "F60"
+          ],
+          "label": "course"
         }
       ],
       "misconceptions": [
@@ -359,39 +601,50 @@
           "wrong": "dropna() là cách đúng để xử lý mọi giá trị thiếu.",
           "why": "Bỏ hàng là cách nhanh nhất.",
           "fix": "Bỏ hàng có thể mất nhiều dữ liệu hoặc làm lệch kết quả; xem tỉ lệ thiếu và lý do thiếu trước khi chọn bỏ hay điền."
+        },
+        {
+          "wrong": "Gộp hai bảng xong thì số hàng vẫn như cũ.",
+          "why": "Nghĩ merge chỉ dán thêm cột.",
+          "fix": "Khóa không khớp làm mất hàng, khóa trùng làm nhân hàng. Đếm số hàng trước và sau khi merge."
         }
       ],
       "materials": [
         {
-          "title": "10 minutes to pandas",
+          "title": "Slide Bài 3.1 đến 3.3",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 90,
+          "note": "9 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "10 minutes to pandas (đọc thêm, tiếng Anh)",
           "source": "S5",
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "minutes": 60,
-          "note": "Gõ lại toàn bộ ví dụ"
+          "note": "Không bắt buộc. Gõ lại toàn bộ ví dụ"
         },
         {
-          "title": "Working with missing data",
+          "title": "Working with missing data (đọc thêm, tiếng Anh)",
           "source": "S6",
           "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
           "minutes": 30,
-          "note": "Phát hiện, bỏ và điền"
+          "note": "Không bắt buộc. Phát hiện, bỏ và điền"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Đọc một CSV nhỏ, xem head(), shape, dtypes, describe(); dự đoán shape trước khi in.",
+          "task": "Đọc một CSV nhỏ, xem head(), shape, dtypes, describe(); dự đoán shape trước khi in",
           "minutes": 20,
-          "dod": "Dự đoán shape và kiểu từng cột ghi trước khi chạy."
+          "dod": "Dự đoán shape và kiểu từng cột ghi trước khi chạy"
         },
         "core": {
-          "task": "Trả lời 10 câu hỏi trên một bộ dữ liệu bán hàng mở (doanh thu theo tháng, sản phẩm bán chạy, khách hàng mua nhiều nhất...) bằng pandas.",
+          "task": "Làm notebook bai-3-1 đến bai-3-3 và 5 bài trong notebooks/bai-tap-m3.ipynb",
           "minutes": 150,
-          "dod": "Đúng ít nhất 8/10 câu so với đáp án kèm theo."
+          "dod": "Mọi ô chấm in ra Đúng rồi! và 5 bài in ra Đúng rồi!"
         },
         "challenge": {
-          "task": "Gộp bảng đơn hàng với bảng khách hàng, tìm doanh thu theo thành phố và giải thích các hàng bị mất sau khi gộp.",
+          "task": "Gộp bảng đơn hàng với bảng khách hàng, tìm doanh thu theo thành phố và giải thích các hàng bị mất sau khi gộp",
           "minutes": 60,
-          "dod": "Bảng kết quả và giải thích số hàng trước và sau merge."
+          "dod": "Bảng kết quả và giải thích số hàng trước và sau merge"
         }
       },
       "selfCheck": [
@@ -423,8 +676,8 @@
     },
     {
       "id": "M4",
-      "title": "M4 - Trực quan hóa: chọn đúng biểu đồ",
-      "hours": 3,
+      "title": "Trực quan hóa: chọn đúng biểu đồ",
+      "hours": 4,
       "depends": [
         "M3"
       ],
@@ -451,28 +704,34 @@
       ],
       "materials": [
         {
-          "title": "Matplotlib Quick start guide",
+          "title": "Slide Bài 4.1 đến 4.2",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 50,
+          "note": "5 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "Matplotlib Quick start guide (đọc thêm, tiếng Anh)",
           "source": "S7",
           "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
           "minutes": 45,
-          "note": "Figure, Axes, các kiểu vẽ cơ bản"
+          "note": "Không bắt buộc. Figure, Axes, các kiểu vẽ cơ bản"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Cho 4 câu hỏi, chọn loại biểu đồ cho từng câu trước khi vẽ.",
+          "task": "Cho 4 câu hỏi, chọn loại biểu đồ cho từng câu trước khi vẽ",
           "minutes": 15,
-          "dod": "4 lựa chọn có lý do."
+          "dod": "4 lựa chọn có lý do"
         },
         "core": {
-          "task": "Vẽ 5 biểu đồ cho bộ dữ liệu bán hàng ở M3, mỗi biểu đồ trả lời một câu hỏi.",
+          "task": "Vẽ 5 biểu đồ cho bộ dữ liệu bán hàng ở M3, mỗi biểu đồ trả lời một câu hỏi; làm trong notebooks/bai-tap-m4.ipynb",
           "minutes": 90,
-          "dod": "Mỗi biểu đồ có tiêu đề là câu trả lời, nhãn trục và đơn vị."
+          "dod": "Mỗi biểu đồ có tiêu đề là câu trả lời, nhãn trục và đơn vị"
         },
         "challenge": {
-          "task": "Lấy một biểu đồ gây hiểu lầm trên báo và vẽ lại cho đúng.",
+          "task": "Lấy một biểu đồ gây hiểu lầm trên báo và vẽ lại cho đúng",
           "minutes": 45,
-          "dod": "Hai bản trước và sau, kèm 3 điểm đã sửa."
+          "dod": "Hai bản trước và sau, kèm 3 điểm đã sửa"
         }
       },
       "selfCheck": [
@@ -504,8 +763,8 @@
     },
     {
       "id": "M5",
-      "title": "M5 - Thống kê cho Data Science",
-      "hours": 5,
+      "title": "Thống kê cho Data Science",
+      "hours": 7,
       "depends": [
         "M3"
       ],
@@ -548,42 +807,48 @@
       ],
       "materials": [
         {
-          "title": "Wikipedia: Standard deviation (phần đầu)",
+          "title": "Slide Bài 5.1 đến 5.4",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 80,
+          "note": "8 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "Wikipedia: Standard deviation (đọc thêm, tiếng Anh)",
           "source": "S17",
           "url": "https://en.wikipedia.org/wiki/Standard_deviation",
           "minutes": 20,
-          "note": "Định nghĩa và ví dụ"
+          "note": "Không bắt buộc. Định nghĩa và ví dụ"
         },
         {
-          "title": "Wikipedia: Confidence interval (phần đầu)",
+          "title": "Wikipedia: Confidence interval (đọc thêm, tiếng Anh)",
           "source": "S18",
           "url": "https://en.wikipedia.org/wiki/Confidence_interval",
           "minutes": 25,
-          "note": "Cách hiểu đúng và hiểu sai"
+          "note": "Không bắt buộc. Cách hiểu đúng và hiểu sai"
         },
         {
-          "title": "Wikipedia: p-value (phần đầu)",
+          "title": "Wikipedia: p-value (đọc thêm, tiếng Anh)",
           "source": "S19",
           "url": "https://en.wikipedia.org/wiki/P-value",
           "minutes": 25,
-          "note": "Định nghĩa và tuyên bố của ASA"
+          "note": "Không bắt buộc. Định nghĩa và tuyên bố của ASA"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Tính tay trung bình, trung vị và độ lệch chuẩn của [2, 4, 4, 4, 5, 5, 7, 9], rồi kiểm bằng NumPy.",
+          "task": "Tính tay trung bình, trung vị và độ lệch chuẩn của [2, 4, 4, 4, 5, 5, 7, 9], rồi kiểm bằng NumPy",
           "minutes": 20,
-          "dod": "Số tính tay khớp NumPy (ghi rõ dùng ddof nào)."
+          "dod": "Số tính tay khớp NumPy (ghi rõ dùng ddof nào)"
         },
         "core": {
-          "task": "Mô phỏng tung đồng xu bằng NumPy để thấy trung bình mẫu dao động; tính khoảng tin cậy cho trung bình một cột dữ liệu thật và làm một kiểm định t so sánh hai nhóm.",
+          "task": "Làm notebook bai-5-1 đến bai-5-4 và 5 bài trong notebooks/bai-tap-m5.ipynb, rồi viết một đoạn diễn giải p-value của mùa sale",
           "minutes": 150,
-          "dod": "Notebook có đồ thị mô phỏng, khoảng tin cậy và một đoạn diễn giải p-value không mắc hiểu lầm ở mục Hiểu lầm."
+          "dod": "5 bài in ra Đúng rồi!; đoạn diễn giải không mắc hiểu lầm ở mục Hiểu lầm"
         },
         "challenge": {
-          "task": "Lặp lại 1000 lần việc lấy mẫu và tính khoảng tin cậy 95% từ một tổng thể biết trước; đếm bao nhiêu khoảng chứa trung bình thật.",
+          "task": "Lặp lại 1000 lần việc lấy mẫu và tính khoảng tin cậy 95% từ một tổng thể biết trước; đếm bao nhiêu khoảng chứa trung bình thật",
           "minutes": 60,
-          "dod": "Tỉ lệ đếm được và giải thích liên hệ với nghĩa của mức tin cậy."
+          "dod": "Tỉ lệ đếm được và giải thích liên hệ với nghĩa của mức tin cậy"
         }
       },
       "selfCheck": [
@@ -615,8 +880,8 @@
     },
     {
       "id": "M6",
-      "title": "M6 - SQL: hỏi cơ sở dữ liệu",
-      "hours": 4,
+      "title": "SQL: hỏi cơ sở dữ liệu",
+      "hours": 5,
       "depends": [
         "M3"
       ],
@@ -632,6 +897,13 @@
             "F27"
           ],
           "label": "course"
+        },
+        {
+          "text": "Hàm cửa sổ tính theo nhóm mà vẫn giữ từng hàng (phần mở rộng, bỏ qua được ở lượt đầu).",
+          "facts": [
+            "F61"
+          ],
+          "label": "course"
         }
       ],
       "misconceptions": [
@@ -643,28 +915,34 @@
       ],
       "materials": [
         {
-          "title": "SQLite - SELECT",
+          "title": "Slide Bài 6.1 đến 6.3",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 70,
+          "note": "7 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "SQLite - SELECT (đọc thêm, tiếng Anh)",
           "source": "S8",
           "url": "https://www.sqlite.org/lang_select.html",
           "minutes": 40,
-          "note": "Mục 2.3 WHERE, GROUP BY, ORDER BY"
+          "note": "Không bắt buộc. Mục 2.3 WHERE, GROUP BY, ORDER BY"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Nạp DataFrame ở M3 vào SQLite bằng df.to_sql và chạy SELECT * ... LIMIT 5.",
+          "task": "Nạp DataFrame ở M3 vào SQLite bằng df.to_sql và chạy SELECT * ... LIMIT 5",
           "minutes": 20,
-          "dod": "Truy vấn chạy được trong notebook."
+          "dod": "Truy vấn chạy được trong notebook"
         },
         "core": {
-          "task": "Viết lại 5 câu hỏi của M3 bằng SQL và so với kết quả pandas.",
+          "task": "Viết lại 5 câu hỏi của Module 3 bằng SQL trong notebooks/bai-tap-m6.ipynb",
           "minutes": 120,
-          "dod": "Cả 5 câu cho kết quả giống pandas."
+          "dod": "5 bài in ra Đúng rồi!, tức là kết quả giống pandas"
         },
         "challenge": {
-          "task": "Viết truy vấn tìm top 3 sản phẩm mỗi tháng bằng hàm cửa sổ (window function).",
+          "task": "Viết truy vấn tìm top 3 sản phẩm mỗi tháng bằng hàm cửa sổ (window function)",
           "minutes": 60,
-          "dod": "Kết quả khớp cách làm bằng pandas."
+          "dod": "Kết quả khớp cách làm bằng pandas"
         }
       },
       "selfCheck": [
@@ -696,8 +974,8 @@
     },
     {
       "id": "M7",
-      "title": "M7 - EDA và làm sạch dữ liệu từ đầu đến cuối",
-      "hours": 4,
+      "title": "EDA và làm sạch dữ liệu từ đầu đến cuối",
+      "hours": 6,
       "depends": [
         "M4",
         "M5"
@@ -705,7 +983,8 @@
       "why": "Phần lớn thời gian của một dự án nằm ở hiểu và chuẩn bị dữ liệu. Làm tốt bước này thì mô hình mới đáng tin.",
       "outputs": [
         "[O3] Viết báo cáo EDA một trang với biểu đồ và thống kê mô tả.",
-        "[O5] Trình bày 3 phát hiện cho người không chuyên, nêu rõ giới hạn của dữ liệu."
+        "[O5] Trình bày 3 phát hiện cho người không chuyên, nêu rõ giới hạn của dữ liệu.",
+        "[O2] Viết được một hàm làm sạch chạy lại từ file gốc và tự kiểm bằng assert."
       ],
       "core": [
         {
@@ -722,6 +1001,14 @@
             "F22"
           ],
           "label": "course"
+        },
+        {
+          "text": "Hệ số tương quan đo hai cột cùng tăng giảm theo đường thẳng tới đâu; tương quan chưa đủ để kết luận nhân quả.",
+          "facts": [
+            "F62",
+            "F63"
+          ],
+          "label": "course"
         }
       ],
       "misconceptions": [
@@ -733,35 +1020,41 @@
       ],
       "materials": [
         {
-          "title": "Wikipedia: CRISP-DM",
+          "title": "Slide Bài 7.1 đến 7.3",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 80,
+          "note": "8 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "Wikipedia: CRISP-DM (đọc thêm, tiếng Anh)",
           "source": "S15",
           "url": "https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining",
           "minutes": 15,
-          "note": "Ôn lại các pha"
+          "note": "Không bắt buộc. Ôn lại các pha"
         },
         {
-          "title": "Working with missing data",
+          "title": "Working with missing data (đọc thêm, tiếng Anh)",
           "source": "S6",
           "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
           "minutes": 15,
-          "note": "Ôn lại"
+          "note": "Không bắt buộc. Ôn lại"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Viết danh sách 10 câu hỏi EDA cho một bộ dữ liệu mới trước khi mở nó.",
+          "task": "Viết danh sách 10 câu hỏi EDA cho một bộ dữ liệu mới trước khi mở nó",
           "minutes": 15,
-          "dod": "10 câu hỏi cụ thể, đo được."
+          "dod": "10 câu hỏi cụ thể, đo được"
         },
         "core": {
-          "task": "Làm EDA đầy đủ trên một bộ dữ liệu mở (ví dụ giá nhà): kiểm tra kiểu, thiếu, trùng, ngoại lai; phân phối từng biến; quan hệ với biến mục tiêu.",
+          "task": "Khám và làm sạch data/nha_dat_tho.csv (dữ liệu mô phỏng), làm 5 bài trong notebooks/bai-tap-m7.ipynb, rồi viết báo cáo EDA một trang",
           "minutes": 150,
-          "dod": "Báo cáo một trang có ít nhất 4 biểu đồ có chú thích và danh sách các bước làm sạch đã làm."
+          "dod": "5 bài in ra Đúng rồi!; báo cáo có ít nhất 4 biểu đồ có chú thích và nhật ký làm sạch"
         },
         "challenge": {
-          "task": "Viết hàm làm sạch dùng lại được cho bộ dữ liệu trên và kiểm bằng assert.",
+          "task": "Viết hàm làm sạch dùng lại được cho bộ dữ liệu trên và kiểm bằng assert",
           "minutes": 60,
-          "dod": "Chạy lại từ file gốc cho đúng kết quả, các assert đều qua."
+          "dod": "Chạy lại từ file gốc cho đúng kết quả, các assert đều qua"
         }
       },
       "selfCheck": [
@@ -793,8 +1086,8 @@
     },
     {
       "id": "M8",
-      "title": "M8 - Machine Learning 1: hồi quy và train/test",
-      "hours": 4,
+      "title": "Machine Learning 1: hồi quy và train/test",
+      "hours": 6,
       "depends": [
         "M7"
       ],
@@ -817,6 +1110,27 @@
             "F29"
           ],
           "label": "course"
+        },
+        {
+          "text": "LinearRegression tìm đường có tổng bình phương sai lệch nhỏ nhất, lưu hệ số trong coef_ và intercept_.",
+          "facts": [
+            "F64"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "train_test_split chia dữ liệu thành phần để học và phần để thi.",
+          "facts": [
+            "F65"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Overfitting: khớp quá sát dữ liệu đã học nên đoán kém trên dữ liệu mới.",
+          "facts": [
+            "F34"
+          ],
+          "label": "extension"
         }
       ],
       "misconceptions": [
@@ -828,35 +1142,41 @@
       ],
       "materials": [
         {
-          "title": "scikit-learn Getting Started",
+          "title": "Slide Bài 8.1 đến 8.3",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 60,
+          "note": "6 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "scikit-learn Getting Started (đọc thêm, tiếng Anh)",
           "source": "S9",
           "url": "https://scikit-learn.org/stable/getting_started.html",
           "minutes": 30,
-          "note": "fit, predict, pipeline"
+          "note": "Không bắt buộc. fit, predict, pipeline"
         },
         {
-          "title": "Cross-validation - phần mở đầu",
+          "title": "Cross-validation - phần mở đầu (đọc thêm, tiếng Anh)",
           "source": "S10",
           "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
           "minutes": 20,
-          "note": "train_test_split"
+          "note": "Không bắt buộc. train_test_split"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Dự đoán shape của X_train, X_test sau train_test_split với test_size=0.2 trên 1000 hàng, 5 cột.",
+          "task": "Dự đoán shape của X_train, X_test sau train_test_split với test_size=0.2 trên 1000 hàng, 5 cột",
           "minutes": 10,
-          "dod": "Dự đoán ghi trước và khớp kết quả."
+          "dod": "Dự đoán ghi trước và khớp kết quả"
         },
         "core": {
-          "task": "Dự đoán giá nhà bằng LinearRegression trên dữ liệu M7; so với mô hình luôn đoán trung bình (baseline) bằng MAE trên tập test.",
+          "task": "Dự đoán giá nhà bằng LinearRegression trên data/nha_dat.csv (mô phỏng), so với mô hình đoán trung bình bằng MAE trên tập test; làm 5 bài trong notebooks/bai-tap-m8.ipynb",
           "minutes": 120,
-          "dod": "Bảng MAE của baseline và mô hình, giải thích ý nghĩa MAE bằng đơn vị tiền."
+          "dod": "Bảng MAE của baseline và mô hình, giải thích ý nghĩa MAE bằng đơn vị tiền"
         },
         "challenge": {
-          "task": "Thêm biến bình phương của diện tích và so sánh lỗi train và test.",
+          "task": "Thêm biến bình phương của diện tích và so sánh lỗi train và test",
           "minutes": 60,
-          "dod": "Bảng lỗi train và test của hai mô hình kèm nhận xét."
+          "dod": "Bảng lỗi train và test của hai mô hình kèm nhận xét"
         }
       },
       "selfCheck": [
@@ -888,8 +1208,8 @@
     },
     {
       "id": "M9",
-      "title": "M9 - Machine Learning 2: phân loại và đánh giá",
-      "hours": 5,
+      "title": "Machine Learning 2: phân loại và đánh giá",
+      "hours": 6,
       "depends": [
         "M8"
       ],
@@ -920,6 +1240,29 @@
             "F34"
           ],
           "label": "extension"
+        },
+        {
+          "text": "Ma trận nhầm lẫn đếm mẫu theo nhãn thật và nhãn được đoán; precision và recall tính từ bốn ô đó.",
+          "facts": [
+            "F66",
+            "F31"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Logistic regression là mô hình phân loại, cho ra xác suất; ngưỡng biến xác suất thành quyết định.",
+          "facts": [
+            "F67"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Cây quyết định dự đoán bằng chuỗi quy tắc nếu-thì; cây quá sâu dễ overfit.",
+          "facts": [
+            "F68",
+            "F69"
+          ],
+          "label": "course"
         }
       ],
       "misconceptions": [
@@ -931,35 +1274,41 @@
       ],
       "materials": [
         {
-          "title": "Cross-validation - k-fold",
+          "title": "Slide Bài 9.1 đến 9.3",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 70,
+          "note": "7 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "Cross-validation - k-fold (đọc thêm, tiếng Anh)",
           "source": "S10",
           "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
           "minutes": 30,
-          "note": "Mục 3.1 và 3.1.1"
+          "note": "Không bắt buộc. Mục 3.1 và 3.1.1"
         },
         {
-          "title": "Metrics - Precision, recall and F-measures",
+          "title": "Metrics - Precision, recall and F-measures (đọc thêm, tiếng Anh)",
           "source": "S12",
           "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-and-f-measures",
           "minutes": 30,
-          "note": "Định nghĩa và ví dụ"
+          "note": "Không bắt buộc. Định nghĩa và ví dụ"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Từ một confusion matrix cho sẵn, tính tay accuracy, precision, recall.",
+          "task": "Từ một confusion matrix cho sẵn, tính tay accuracy, precision, recall",
           "minutes": 20,
-          "dod": "Ba con số khớp sklearn.metrics."
+          "dod": "Ba con số khớp sklearn.metrics"
         },
         "core": {
-          "task": "Dự đoán khách hàng rời bỏ trên một bộ dữ liệu mở bằng logistic regression và cây quyết định, so sánh bằng 5-fold cross-validation.",
+          "task": "Dự đoán khách rời bỏ trên data/khach_roi.csv (mô phỏng) bằng logistic regression và cây quyết định, so sánh bằng 5-fold cross-validation; làm 5 bài trong notebooks/bai-tap-m9.ipynb",
           "minutes": 150,
-          "dod": "Bảng precision, recall, F1 trung bình và độ lệch chuẩn qua các fold, kèm lựa chọn mô hình có lý do."
+          "dod": "Bảng precision, recall, F1 trung bình và độ lệch chuẩn qua các fold, kèm lựa chọn mô hình có lý do"
         },
         "challenge": {
-          "task": "Đổi ngưỡng xác suất của logistic regression và vẽ precision, recall theo ngưỡng.",
+          "task": "Đổi ngưỡng xác suất của logistic regression và vẽ precision, recall theo ngưỡng",
           "minutes": 60,
-          "dod": "Biểu đồ và ngưỡng được chọn theo một giả định chi phí ghi rõ."
+          "dod": "Biểu đồ và ngưỡng được chọn theo một giả định chi phí ghi rõ"
         }
       },
       "selfCheck": [
@@ -991,8 +1340,8 @@
     },
     {
       "id": "M10",
-      "title": "M10 - Pipeline, đặc trưng và rò rỉ dữ liệu",
-      "hours": 4,
+      "title": "Pipeline, đặc trưng và rò rỉ dữ liệu",
+      "hours": 5,
       "depends": [
         "M9"
       ],
@@ -1022,6 +1371,14 @@
             "F34"
           ],
           "label": "extension"
+        },
+        {
+          "text": "One-hot đổi cột chữ thành các cột 0/1; ColumnTransformer xử lý cột số và cột chữ theo hai cách trong cùng một Pipeline.",
+          "facts": [
+            "F70",
+            "F71"
+          ],
+          "label": "course"
         }
       ],
       "misconceptions": [
@@ -1033,35 +1390,41 @@
       ],
       "materials": [
         {
-          "title": "Common pitfalls - Data leakage",
+          "title": "Slide Bài 10.1 đến 10.2",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 40,
+          "note": "4 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "Common pitfalls - Data leakage (đọc thêm, tiếng Anh)",
           "source": "S11",
           "url": "https://scikit-learn.org/stable/common_pitfalls.html",
           "minutes": 40,
-          "note": "Mục 12.1 và 12.2"
+          "note": "Không bắt buộc. Mục 12.1 và 12.2"
         },
         {
-          "title": "Getting Started - Pipelines",
+          "title": "Getting Started - Pipelines (đọc thêm, tiếng Anh)",
           "source": "S9",
           "url": "https://scikit-learn.org/stable/getting_started.html",
           "minutes": 20,
-          "note": "Transformers and pre-processors, Pipelines"
+          "note": "Không bắt buộc. Transformers and pre-processors, Pipelines"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Đọc một đoạn code có rò rỉ dữ liệu và chỉ ra dòng gây lỗi trước khi chạy.",
+          "task": "Đọc một đoạn code có rò rỉ dữ liệu và chỉ ra dòng gây lỗi trước khi chạy",
           "minutes": 15,
-          "dod": "Chỉ đúng dòng và giải thích."
+          "dod": "Chỉ đúng dòng và giải thích"
         },
         "core": {
-          "task": "Viết lại bài M9 bằng Pipeline + ColumnTransformer (điền thiếu, one-hot, chuẩn hóa) và cross_val_score.",
+          "task": "Viết lại bài Module 9 bằng Pipeline và ColumnTransformer (điền thiếu, one-hot, chuẩn hóa) với cross_val_score; làm 5 bài trong notebooks/bai-tap-m10.ipynb",
           "minutes": 120,
-          "dod": "Không còn bước nào fit ngoài Pipeline; điểm cross-validation được báo cáo."
+          "dod": "Không còn bước nào fit ngoài Pipeline; điểm cross-validation được báo cáo"
         },
         "challenge": {
-          "task": "Tạo cố ý một cột rò rỉ (ví dụ biến chỉ có sau khi khách đã rời bỏ) và cho thấy điểm trở nên quá đẹp.",
+          "task": "Tạo cố ý một cột rò rỉ (ví dụ biến chỉ có sau khi khách đã rời bỏ) và cho thấy điểm trở nên quá đẹp",
           "minutes": 45,
-          "dod": "Hai bảng điểm có và không có cột đó, kèm giải thích."
+          "dod": "Hai bảng điểm có và không có cột đó, kèm giải thích"
         }
       },
       "selfCheck": [
@@ -1093,8 +1456,8 @@
     },
     {
       "id": "M11",
-      "title": "M11 - Học không giám sát: phân cụm",
-      "hours": 3,
+      "title": "Học không giám sát: phân cụm",
+      "hours": 4,
       "depends": [
         "M8"
       ],
@@ -1110,6 +1473,21 @@
             "F35"
           ],
           "label": "course"
+        },
+        {
+          "text": "K-means lặp hai việc: gán điểm vào tâm gần nhất, dời tâm về giữa cụm; tâm ban đầu khác nhau có thể cho cụm khác nhau.",
+          "facts": [
+            "F73",
+            "F74"
+          ],
+          "label": "course"
+        },
+        {
+          "text": "Chuẩn hóa để cột có thang đo lớn không lấn át cột khác.",
+          "facts": [
+            "F72"
+          ],
+          "label": "course"
         }
       ],
       "misconceptions": [
@@ -1121,28 +1499,34 @@
       ],
       "materials": [
         {
-          "title": "scikit-learn Clustering - K-means",
+          "title": "Slide Bài 11.1 đến 11.2",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 40,
+          "note": "4 phần, mỗi phần khoảng 10 phút; kèm notebook cùng số bài"
+        },
+        {
+          "title": "scikit-learn Clustering - K-means (đọc thêm, tiếng Anh)",
           "source": "S13",
           "url": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
           "minutes": 30,
-          "note": "Mục 2.3.2"
+          "note": "Không bắt buộc. Mục 2.3.2"
         }
       ],
       "practice": {
         "warmup": {
-          "task": "Dự đoán KMeans chia 6 điểm trên giấy thành 2 cụm thế nào, rồi chạy để kiểm.",
+          "task": "Dự đoán KMeans chia 6 điểm trên giấy thành 2 cụm thế nào, rồi chạy để kiểm",
           "minutes": 15,
-          "dod": "Dự đoán và kết quả được so."
+          "dod": "Dự đoán và kết quả được so"
         },
         "core": {
-          "task": "Phân cụm khách hàng theo tần suất mua, số tiền và thời gian từ lần mua cuối; chọn số cụm bằng đồ thị inertia.",
+          "task": "Phân cụm khách hàng từ data/ban_hang.csv theo lần mua cuối, số đơn và tổng tiền; chọn số cụm bằng đồ thị inertia; làm 5 bài trong notebooks/bai-tap-m11.ipynb",
           "minutes": 100,
-          "dod": "Đồ thị inertia, số cụm được chọn có lý do, bảng mô tả từng cụm."
+          "dod": "Đồ thị inertia, số cụm được chọn có lý do, bảng mô tả từng cụm"
         },
         "challenge": {
-          "task": "Chạy KMeans trước và sau khi chuẩn hóa, so sánh các cụm.",
+          "task": "Chạy KMeans trước và sau khi chuẩn hóa, so sánh các cụm",
           "minutes": 45,
-          "dod": "Hai kết quả và giải thích khác biệt."
+          "dod": "Hai kết quả và giải thích khác biệt"
         }
       },
       "selfCheck": [
@@ -1171,6 +1555,102 @@
         "Bảng mô tả cụm có lý do chọn số cụm",
         "Đạt ít nhất 3/4 câu tự kiểm tra"
       ]
+    },
+    {
+      "id": "M12",
+      "title": "Dự án cuối khóa: tự làm từ đầu đến cuối",
+      "hours": 7,
+      "depends": [
+        "M6",
+        "M10",
+        "M11"
+      ],
+      "why": "Biết từng công cụ chưa phải là làm được việc. Dự án này buộc bạn tự đặt câu hỏi, tự chọn công cụ và tự nói rõ kết quả đáng tin đến đâu.",
+      "outputs": [
+        "[O5] Notebook chạy lại được từ đầu đến cuối trên một bộ dữ liệu mở bạn tự chọn.",
+        "[O5] README và 5 slide để một người không chuyên hiểu câu hỏi, kết quả và giới hạn."
+      ],
+      "core": [
+        {
+          "text": "Đi theo các pha CRISP-DM: hiểu bài toán, hiểu dữ liệu, chuẩn bị, mô hình hóa, đánh giá, trình bày; quay lại pha trước là chuyện bình thường.",
+          "facts": [
+            "F2"
+          ],
+          "label": "extension"
+        },
+        {
+          "text": "Giữ riêng tập test tới cuối và không fit trên nó, kể cả trong dự án của chính mình.",
+          "facts": [
+            "F29",
+            "F32"
+          ],
+          "label": "course"
+        }
+      ],
+      "misconceptions": [
+        {
+          "wrong": "Dự án tốt là dự án có mô hình phức tạp.",
+          "why": "Bài viết trên mạng hay khoe mô hình lớn.",
+          "fix": "Người đọc cần câu trả lời rõ, con số có đơn vị và giới hạn trung thực. Mô hình đơn giản hơn baseline rõ rệt là đủ."
+        }
+      ],
+      "materials": [
+        {
+          "title": "Slide Bài 12.1",
+          "path": "05_Slides/data-science-zero-to-hero",
+          "minutes": 25,
+          "note": "Kế hoạch 6 bước và danh sách tự chấm"
+        },
+        {
+          "title": "Bộ mẫu dự án",
+          "path": "06_Du_An_Cuoi_Khoa",
+          "minutes": 15,
+          "note": "README mẫu và notebook khung"
+        }
+      ],
+      "practice": {
+        "warmup": {
+          "task": "Viết ba câu hỏi bạn thật sự tò mò, mỗi câu ghi cần cột dữ liệu nào",
+          "minutes": 20,
+          "dod": "Chọn được một câu có dữ liệu mở và trả lời được bằng số"
+        },
+        "core": {
+          "task": "Làm dự án theo 6 bước trong thư mục 06_Du_An_Cuoi_Khoa",
+          "minutes": 330,
+          "dod": "Notebook chạy lại từ đầu không lỗi; README đủ câu hỏi, dữ liệu, phương pháp, kết quả, giới hạn"
+        },
+        "challenge": {
+          "task": "Trình bày 5 slide cho một người không học kỹ thuật rồi nhờ họ kể lại",
+          "minutes": 45,
+          "dod": "Người nghe nói đúng kết luận và một giới hạn"
+        }
+      },
+      "selfCheck": [
+        {
+          "q": "Câu hỏi \"dữ liệu này nói gì?\" thiếu điều gì?",
+          "level": "explain",
+          "answer": "Không nói cần quyết định gì và đo bằng cột nào, nên không biết khi nào là trả lời xong."
+        },
+        {
+          "q": "Notebook của bạn chạy được hôm nay nhưng mai báo lỗi NameError. Nghi điều gì trước?",
+          "level": "predict",
+          "answer": "Các ô đã chạy không theo thứ tự; khởi động lại và chạy từ trên xuống."
+        },
+        {
+          "q": "Ba thứ cần kiểm tra trước khi dùng một bộ dữ liệu mở?",
+          "level": "remember",
+          "answer": "Giấy phép dùng, ý nghĩa từng cột, và số hàng cùng thời gian thu thập."
+        },
+        {
+          "q": "Mô hình của bạn chỉ hơn baseline một chút. Viết kết luận thế nào?",
+          "level": "apply",
+          "answer": "Nêu cả hai con số, nói mức hơn là nhỏ, và nêu dữ liệu nào có thể giúp cải thiện."
+        }
+      ],
+      "checkpoint": [
+        "Dự án đạt danh sách tự chấm trong 06_Du_An_Cuoi_Khoa/README.md",
+        "Một người khác chạy lại được notebook"
+      ]
     }
   ],
   "capstone": {
@@ -1178,27 +1658,75 @@
     "description": "Chọn một bộ dữ liệu mở có ý nghĩa với bạn, đặt một câu hỏi kinh doanh hoặc xã hội, đi đủ các pha CRISP-DM: làm sạch, EDA, một kiểm định, một mô hình trong Pipeline đánh giá bằng cross-validation, và trình bày kết luận cho người không chuyên.",
     "dod": "Notebook chạy lại được từ đầu; README nêu câu hỏi, dữ liệu, phương pháp, kết quả, giới hạn; 5 slide trình bày cho người không chuyên.",
     "scope": [
-      "Mọi module M1-M11"
+      "Mọi module M0-M11",
+      "Bộ mẫu trong 06_Du_An_Cuoi_Khoa"
     ],
     "minHours": 6
   },
   "review": {
     "schedule": [],
-    "interleaved": []
+    "interleaved": [
+      {
+        "name": "Ôn chặng 1",
+        "date": "Sau Module 3",
+        "focus": "Trả lời lại câu tự kiểm tra của M1-M3; viết lại từ trí nhớ mẫu lọc và groupby."
+      },
+      {
+        "name": "Ôn chặng 2",
+        "date": "Sau Module 6",
+        "focus": "Một câu hỏi, trả lời ba cách: pandas, SQL, biểu đồ."
+      },
+      {
+        "name": "Ôn chặng 3",
+        "date": "Sau Module 10",
+        "focus": "Kể lại vì sao phải giữ riêng tập test, bằng ví dụ đề luyện và đề thi."
+      }
+    ]
   },
-  "olderMaterial": [],
+  "olderMaterial": [
+    {
+      "file": "polaris/lessons/*.outline.md",
+      "usable": "Một phần",
+      "purpose": "Đề cương của bản 1.0, đánh số bài kiểu cũ (1-22); bản 2.0 dùng số Bài M.K."
+    }
+  ],
   "progressTracking": [
-    "M1 Nhập môn và Python căn bản",
-    "M2 NumPy",
-    "M3 pandas",
-    "M4 Trực quan hóa",
-    "M5 Thống kê",
-    "M6 SQL",
-    "M7 EDA và làm sạch",
-    "M8 ML 1: hồi quy",
-    "M9 ML 2: phân loại và đánh giá",
-    "M10 Pipeline và rò rỉ dữ liệu",
-    "M11 Phân cụm",
-    "Dự án cuối khóa"
+    "Bài 0.1 Data Science làm gì? (phần a, b)",
+    "Bài 0.2 Dòng code đầu tiên (phần a, b)",
+    "Bài 1.1 Biến và số (phần a, b)",
+    "Bài 1.2 Chuỗi, đúng/sai (phần a, b, c)",
+    "Bài 1.3 List và dict (phần a, b, c)",
+    "Bài 1.4 if và vòng for (phần a, b, c)",
+    "Bài 1.5 Hàm (phần a, b, c)",
+    "Bài 1.6 Đọc lỗi và tự chấm bài (phần a, b, c)",
+    "Bài 2.1 Mảng NumPy (phần a, b, c)",
+    "Bài 2.2 NumPy: thực hành (phần a, b)",
+    "Bài 3.1 DataFrame (phần a, b, c)",
+    "Bài 3.2 groupby và merge (phần a, b, c)",
+    "Bài 3.3 Cột mới và ngày tháng (phần a, b, c)",
+    "Bài 4.1 Chọn biểu đồ (phần a, b, c)",
+    "Bài 4.2 Vẽ đúng (phần a, b)",
+    "Bài 5.1 Tâm và độ trải (phần a, b)",
+    "Bài 5.2 Mẫu và tổng thể (phần a, b)",
+    "Bài 5.3 Sai số chuẩn và khoảng tin cậy (phần a, b)",
+    "Bài 5.4 p-value (phần a, b)",
+    "Bài 6.1 SELECT và WHERE (phần a, b, c)",
+    "Bài 6.2 GROUP BY và JOIN (phần a, b)",
+    "Bài 6.3 Hàm cửa sổ (Mở rộng) (phần a, b)",
+    "Bài 7.1 EDA: khám bệnh dữ liệu (phần a, b)",
+    "Bài 7.2 Làm sạch từng bước (phần a, b, c)",
+    "Bài 7.3 Tương quan và kể chuyện (phần a, b, c)",
+    "Bài 8.1 Dự đoán bằng một đường thẳng (phần a, b)",
+    "Bài 8.2 scikit-learn: fit, predict, test (phần a, b)",
+    "Bài 8.3 Học vẹt và học hiểu (phần a, b)",
+    "Bài 9.1 Đúng bao nhiêu là đủ? (phần a, b, c)",
+    "Bài 9.2 Logistic regression và ngưỡng (phần a, b)",
+    "Bài 9.3 Cây quyết định và cross-validation (phần a, b)",
+    "Bài 10.1 Rò rỉ dữ liệu (phần a, b)",
+    "Bài 10.2 ColumnTransformer (phần a, b)",
+    "Bài 11.1 k-means (phần a, b)",
+    "Bài 11.2 Phân cụm khách hàng (phần a, b)",
+    "Bài 12.1 Dự án cuối khóa (phần a, b)",
+    "Dự án cuối khóa đạt danh sách tự chấm"
   ]
 }

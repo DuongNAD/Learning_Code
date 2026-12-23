@@ -1,0 +1,239 @@
+{
+ "title": "Cột mới, nhiều điều kiện",
+ "subtitle": "Bài 3.3a · Module 3",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Tự tạo ++cột++ mình cần",
+   "subtitle": "Thêm cột thành tiền, hỏi hai điều kiện cùng lúc, đếm từng loại.",
+   "notes": "Từ phần này bạn làm việc với cả một năm bán hàng, 656 đơn. Dữ liệu do khóa sinh ra bằng code để học, không phải số thật.",
+   "icon": "ph:columns-plus-right-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 3.2c",
+   "cards": [
+    {
+     "front": "Muốn không sửa bảng gốc thì làm gì?",
+     "back": "Chép ra bản mới bằng copy"
+    },
+    {
+     "front": "Lọc hàng viết thế nào?",
+     "back": "df[điều kiện]"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "title": "Một năm bán hàng",
+   "items": [
+    "File ban_hang.csv có số lượng và đơn giá",
+    "Nhưng **không có** cột thành tiền",
+    "Sếp hỏi: đơn nào là sách mà mua từ 10 cái?",
+    "Danh mục nào có nhiều đơn nhất?"
+   ],
+   "eyebrow": "Vấn đề",
+   "source": "Khóa học · code/data/ban_hang.csv · dữ liệu mô phỏng",
+   "notes": "Dữ liệu thô hiếm khi có sẵn đúng cột bạn cần. Phần lớn công việc là tạo ra cột đó rồi mới hỏi."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Tạo cột",
+     "Gán một tên cột mới",
+     "df[\"tien\"] = ..."
+    ],
+    [
+     "copy",
+     "Chép bảng ra bản riêng",
+     "bang.copy()"
+    ],
+    [
+     "&",
+     "Và: cả hai điều kiện đều đúng",
+     "(a) & (b)"
+    ],
+    [
+     "value_counts",
+     "Đếm mỗi giá trị xuất hiện mấy lần",
+     "df[\"danh_muc\"].value_counts()"
+    ]
+   ],
+   "source": "Khóa học · 10 minutes to pandas",
+   "notes": "Ký hiệu & đọc là 'và'. Trong Bài 1.2c bạn viết and cho hai giá trị đúng sai; với cả một cột thì phải dùng &."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Xem bảng trước đã",
+   "question": "Bảng này có mấy hàng, mấy cột?",
+   "file": "../code/m3b_examples.py",
+   "lines": "123-126",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "(656, 7)\n         ngay      san_pham  so_luong  don_gia\n0  2025-01-01  Bút dạ quang         8       12\n1  2025-01-01  Mũ lưỡi trai         3       90\n2  2025-01-02     Bình nước         3      120",
+   "explain": "**(656, 7)**: 656 đơn, 7 cột. Lệnh in bốn cột trong số đó. don_gia tính bằng nghìn đồng.",
+   "source": "Khóa học · 10 minutes to pandas, Viewing data · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "Trước khi làm gì cũng nhìn shape và vài hàng đầu, như Bài 3.1a. Đơn giá 12 nghĩa là 12 nghìn đồng."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Tạo cột",
+   "title": "Cột mới = phép tính giữa các cột",
+   "file": "../code/m3b_examples.py",
+   "lines": "134-137",
+   "filename": "m3b_examples.py",
+   "steps": [
+    {
+     "lines": "1",
+     "text": "Hàm nhận một bảng."
+    },
+    {
+     "lines": "2",
+     "text": "**copy()**: làm trên bản chép, bảng gốc còn nguyên."
+    },
+    {
+     "lines": "3",
+     "text": "Tên cột mới bên trái; số lượng nhân đơn giá bên phải, **từng hàng một**."
+    },
+    {
+     "lines": "4",
+     "text": "Trả bản đã thêm cột."
+    }
+   ],
+   "source": "Khóa học · 10 minutes to pandas",
+   "notes": "Phép nhân hai cột làm theo từng hàng, giống hai mảng NumPy cùng cỡ. Cột tien là thành tiền của mỗi đơn, đơn vị nghìn đồng."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Vì sao phải copy?",
+   "question": "Một hàm chép bảng, một hàm không. Hai lần print trả lời gì: bảng gốc có cột tien chưa? (goc.columns là danh sách tên cột.)",
+   "file": "../code/m3b_examples.py",
+   "lines": "129-146",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "False\nTrue",
+   "explain": "Lần đầu **False**: hàm có copy không đụng bảng gốc. Lần sau **True**: hàm không copy đã sửa luôn bảng gốc bạn đưa vào.",
+   "source": "Khóa học · 10 minutes to pandas · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "Khi đưa bảng vào một hàm, hàm cầm chính bảng đó chứ không phải bản sao, giống đưa nguyên quyển sổ cho người khác viết vào. copy là photo quyển sổ trước khi đưa. Dòng \"tien\" in goc.columns hỏi: cột tien có trong danh sách tên cột không."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Hai điều kiện",
+   "title": "Mô phỏng các bước: ghép hai mặt nạ",
+   "code": "flowchart TB\n  A[\"Mặt nạ 1: là Sách?\"] --> C[\"Ghép từng hàng bằng &\"]\n  B[\"Mặt nạ 2: từ 10 cái?\"] --> C\n  C --> D[\"True chỉ khi cả hai True\"]\n  D --> E[\"Lọc bảng bằng mặt nạ mới\"]",
+   "steps": true,
+   "source": "Khóa học · 10 minutes to pandas, Boolean indexing",
+   "notes": "Mỗi điều kiện cho một cột True/False dài 656. Dấu & so từng cặp ở cùng hàng. Muốn 'hoặc' thì dùng dấu |, đúng khi một trong hai đúng."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Sách và từ 10 cái",
+   "question": "Có 99 đơn sách và 116 đơn mua từ 10 cái. Số đơn thỏa **cả hai** là bao nhiêu?",
+   "file": "../code/m3b_examples.py",
+   "lines": "148-154",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "99 116\n31\n31",
+   "explain": "Dòng đầu: 99 và 116. Cả hai cùng đúng chỉ có **31** đơn. Dòng cuối viết gộp một lần cũng ra 31.",
+   "source": "Khóa học · 10 minutes to pandas, Boolean indexing · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "Kết quả ghép bằng & không bao giờ lớn hơn số nhỏ trong hai số. Chú ý trong dòng viết gộp, mỗi điều kiện nằm trong một cặp ngoặc tròn riêng."
+  },
+  {
+   "type": "table",
+   "eyebrow": "Đọc dòng cuối",
+   "title": "Lỗi hay gặp",
+   "headers": [
+    "Bạn viết",
+    "Máy in",
+    "Sửa"
+   ],
+   "rows": [
+    [
+     "df[điều kiện 1 and điều kiện 2]",
+     "ValueError: The truth value of a Series is ambiguous",
+     "Đổi and thành &"
+    ],
+    [
+     "df[a == \"Sách\" & b >= 10], thiếu ngoặc",
+     "TypeError: Cannot perform 'rand_' ...",
+     "Bọc mỗi điều kiện trong ngoặc"
+    ],
+    [
+     "df[\"Danh_muc\"]",
+     "KeyError: 'Danh_muc'",
+     "Kiểm chữ hoa, chữ thường"
+    ]
+   ],
+   "source": "Khóa học · thông báo lỗi chạy thật (pandas 2.3)",
+   "notes": "and hỏi một câu đúng sai duy nhất, còn cả một cột có 656 câu trả lời, nên máy không biết chọn câu nào: đó là nghĩa của ambiguous, mơ hồ. Lỗi thứ hai xảy ra vì & được tính trước == khi không có ngoặc. Câu chữ có thể khác ở phiên bản khác."
+  },
+  {
+   "type": "quiz",
+   "question": "Muốn giữ đơn **Sách** có thành tiền từ 100 trở lên. Dòng nào đúng?",
+   "options": [
+    "df[df[\"danh_muc\"] == \"Sách\" and df[\"tien\"] >= 100]",
+    "df[(df[\"danh_muc\"] == \"Sách\") & (df[\"tien\"] >= 100)]",
+    "df[df[\"danh_muc\"] == \"Sách\" & df[\"tien\"] >= 100]",
+    "df[df[\"danh_muc\"] == \"Sách\"] & df[\"tien\"] >= 100"
+   ],
+   "answer": 1,
+   "explanation": "Cần **&** và mỗi điều kiện trong ngoặc riêng. and không làm việc với cả cột. Thiếu ngoặc thì & được tính trước, máy báo lỗi. Cách cuối lọc bảng trước rồi mới đem & với một cột, không phải ghép hai điều kiện.",
+   "source": "Khóa học · 10 minutes to pandas",
+   "notes": "Mẹo: viết hai cặp ngoặc trước, rồi điền điều kiện vào. Nếu chọn sai, đọc lại bảng lỗi ở slide trước."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Mỗi danh mục có mấy đơn?",
+   "question": "value_counts trên cột danh_muc in ra gì, theo thứ tự nào?",
+   "file": "../code/m3b_examples.py",
+   "lines": "157-159",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "danh_muc\nĐiện tử           141\nVăn phòng phẩm    140\nThời trang        129\nSách               99\nThể thao           74\nGia dụng           73\nName: count, dtype: int64",
+   "explain": "Đếm mỗi danh mục xuất hiện mấy lần, **xếp từ nhiều đến ít**. Điện tử 141 đơn đứng đầu. Đây là số đơn, không phải số tiền.",
+   "source": "Khóa học · 10 minutes to pandas, Value counts · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "Một dòng này thay cho groupby rồi đếm rồi xếp. Cộng sáu số lại phải đúng 656, đó là cách tự kiểm."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-3-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-3.ipynb?hl=vi), làm **Phần a**.\n\nHình này là việc tự làm ở cuối phần.",
+   "hints": [
+    "Đếm theo cột nào?",
+    "Bài này có một lệnh đếm mỗi giá trị xuất hiện mấy lần."
+   ],
+   "answer": "Xong khi các ô chấm của phần này in **Đúng rồi!**",
+   "source": "Khóa học · [bai-3-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-3.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Cộng các số đếm lại phải bằng số đơn của cả bảng. Đó là cách tự kiểm nhanh.",
+   "image": {
+    "src": "../code/hinh/tn-3-3a.png",
+    "alt": "Sáu đơn hàng; cần ra số đơn của mỗi sản phẩm"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Cột mới là phép tính giữa các cột",
+    "copy để không sửa bảng gốc",
+    "Ghép điều kiện bằng & và ngoặc tròn",
+    "value_counts đếm từng giá trị"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần 3.3b dạy máy hiểu cột ngày, để hỏi theo tháng."
+  }
+ ]
+}

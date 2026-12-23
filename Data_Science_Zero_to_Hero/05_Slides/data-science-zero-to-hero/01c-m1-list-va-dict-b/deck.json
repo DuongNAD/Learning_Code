@@ -1,0 +1,224 @@
+{
+  "title": "Thêm, cắt, tính nhanh",
+  "subtitle": "Bài 1.3b · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Giỏ hàng ++dài thêm++",
+      "subtitle": "Thêm, cắt một đoạn, tính nhanh cả dãy.",
+      "icon": "ph:shopping-cart-duotone",
+      "notes": "Ở 1.3a list có độ dài cố định. Phần này cho list lớn lên và hỏi nó vài câu thường gặp."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.3a",
+      "cards": [
+        {
+          "front": "diem[0] là phần tử nào?",
+          "back": "Phần tử đầu tiên"
+        },
+        {
+          "front": "diem[-1] là gì?",
+          "back": "Phần tử cuối"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Ba việc chưa làm được",
+      "headers": [
+        "Việc",
+        "Ở quán trà sữa"
+      ],
+      "rows": [
+        [
+          "Thêm vào list",
+          "khách gọi thêm một món"
+        ],
+        [
+          "Lấy một đoạn",
+          "xem hai đơn đầu"
+        ],
+        [
+          "Hỏi cả list",
+          "tổng tiền, món đắt nhất"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Đây là ba việc bạn làm trong Excel bằng cách thêm hàng, chọn một vùng và dùng SUM, MAX. Python có cách viết riêng cho từng việc.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "phương thức (method)",
+          "lệnh đi kèm giá trị, gọi bằng dấu chấm",
+          "gio.append(\"táo\")"
+        ],
+        [
+          "append",
+          "thêm một phần tử vào cuối list",
+          "gio.append(\"táo\")"
+        ],
+        [
+          "cắt lát (slice)",
+          "lấy một đoạn của list",
+          "diem[1:3]"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.3, 5.1",
+      "notes": "Phương thức là một lệnh được gắn sẵn vào giá trị. Bạn viết tên biến, dấu chấm, tên lệnh, rồi ngoặc tròn.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "append",
+      "title": "Thêm một món vào cuối",
+      "file": "../code/m1c_examples.py",
+      "lines": "22-25",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "22",
+          "text": "Một list chuỗi: giỏ hàng có 3 món."
+        },
+        {
+          "lines": "23",
+          "text": "Gán vào ô 1: **trứng** được thay bằng **bánh mì**."
+        },
+        {
+          "lines": "24",
+          "text": "**.append** thêm một món vào cuối. Dấu chấm nghĩa là: lệnh này thuộc về gio_hang."
+        },
+        {
+          "lines": "25",
+          "text": "In cả list ra để kiểm tra."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.3, 5.1 · kết quả chạy thật",
+      "notes": "Đọc gio_hang.append(\"táo\") là: này giỏ hàng, hãy thêm táo vào cuối. Dấu chấm cho biết lệnh thuộc về giỏ. Nó sửa chính list đó, không tạo list mới.",
+      "scene": "none",
+      "output": "['sữa', 'bánh mì', 'gạo', 'táo']"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Mô phỏng các bước: sửa rồi thêm",
+      "code": "flowchart TD\n  A[\"sữa, trứng, gạo\"] -->|\"sửa ô 1\"| B[\"sữa, bánh mì, gạo\"]\n  B -->|\"append táo\"| C[\"sữa, bánh mì, gạo, táo\"]",
+      "caption": "Một list, nội dung thay đổi theo từng dòng.",
+      "steps": true,
+      "source": "Khóa học · kết quả chạy thật m1c_examples.py",
+      "notes": "Biến gio_hang không đổi tên, chỉ nội dung bên trong đổi. Gán vào ô thì độ dài giữ nguyên, append thì độ dài tăng 1.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Cắt lát",
+      "title": "Lấy cả một đoạn",
+      "file": "../code/m1c_examples.py",
+      "lines": "17-19",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "17",
+          "text": "diem = [7.5, 9.0, 4.0, 6.5, 8.0]. [1:3] lấy từ ô 1 đến **trước** ô 3: ô 1 và ô 2."
+        },
+        {
+          "lines": "18",
+          "text": "Bỏ trống bên trái: bắt đầu từ đầu."
+        },
+        {
+          "lines": "19",
+          "text": "Bỏ trống bên phải: lấy đến hết."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.3 · kết quả chạy thật m1c_examples.py",
+      "notes": "Cắt lát (slice) trả về một list mới, list cũ giữ nguyên. Số bên phải không được tính: [1:3] cho 2 phần tử, đúng bằng 3 trừ 1. Đây là quy tắc hay gây nhầm nhất: hãy viết số 0, 1, 2, 3, 4 dưới năm điểm của diem rồi đếm.",
+      "scene": "none",
+      "output": "[9.0, 4.0]\n[7.5, 9.0]\n[6.5, 8.0]"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Hỏi cả list",
+      "title": "Đếm, cộng, nhỏ nhất, lớn nhất",
+      "file": "../code/m1c_examples.py",
+      "lines": "28-31",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "28",
+          "text": "**len** cho biết list có mấy phần tử."
+        },
+        {
+          "lines": "29",
+          "text": "**sum** cộng tất cả lại."
+        },
+        {
+          "lines": "30",
+          "text": "**min** và **max** tìm số nhỏ nhất, lớn nhất."
+        },
+        {
+          "lines": "31",
+          "text": "Trung bình = tổng chia số phần tử."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial · kết quả chạy thật",
+      "notes": "Bốn lệnh này làm việc của cả dãy trong một dòng, giống SUM, MIN, MAX, COUNT của Excel. Trung bình thì tự ghép: 35.0 chia 5 được 7.0. sum chỉ cộng được list số, list chữ thì không.",
+      "scene": "none",
+      "output": "5\n35.0\n4.0 9.0\n7.0"
+    },
+    {
+      "type": "quiz",
+      "question": "`diem = [7.5, 9.0, 4.0, 6.5, 8.0]`. `diem[1:3]` cho ra gì?",
+      "options": [
+        "[9.0, 4.0]",
+        "[9.0, 4.0, 6.5]",
+        "[7.5, 9.0, 4.0]",
+        "[7.5, 9.0]"
+      ],
+      "answer": 0,
+      "explanation": "Cắt từ ô 1 đến trước ô 3, tức ô 1 và ô 2. Đáp án có 6.5 là tính cả ô 3. Đáp án bắt đầu bằng 7.5 là đếm chỉ số từ 1.",
+      "source": "Khóa học · Python Tutorial 3.1.3",
+      "notes": "Che đáp án, viết chỉ số 0 đến 4 dưới năm số rồi chỉ tay đếm trước khi bấm. Nếu chọn sai, xem lại: bắt đầu tính, kết thúc không tính.",
+      "scene": "none"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-3.ipynb?hl=vi), Phần b. **Thêm chuối** vào giỏ trước (Bước 2). Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Đó là một phương thức, gọi bằng dấu chấm.",
+        "Tên nó nghĩa là 'nối thêm vào cuối'."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-3.ipynb?hl=vi)",
+      "notes": "Nếu chạy ô thêm hai lần thì chuối vào hai lần. Khi đó chạy lại từ ô tạo giỏ.",
+      "image": {
+        "src": "../code/hinh/tn-1-3b.png",
+        "alt": "Dãy nhiệt độ, cần hiệu giữa số lớn nhất và nhỏ nhất"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "append thêm vào cuối list",
+        "[a:b] lấy từ ô a đến trước ô b",
+        "len, sum, min, max hỏi cả list"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 1.3c gặp một kiểu chứa khác: dict, khi bạn muốn lấy theo nhãn thay vì theo số."
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "title": "Tháng nào bán chạy nhất?",
+  "subtitle": "Bài 3.3c · Module 3",
+  "lang": "vi",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Tháng nào ++bán chạy++ nhất?",
+      "subtitle": "Và nhờ danh mục nào? Một câu hỏi thật, trả lời từng bước.",
+      "notes": "Phần này ghép mọi thứ của Module 3 lại để trả lời một câu hỏi kinh doanh.",
+      "icon": "ph:chart-line-up-duotone"
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 3.3b",
+      "cards": [
+        {
+          "front": "Muốn lấy tháng thì làm gì trước?",
+          "back": "Đổi chữ thành ngày bằng to_datetime"
+        },
+        {
+          "front": "groupby làm ba việc gì?",
+          "back": "Tách, tính, gộp"
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Sếp hỏi một câu ngắn",
+      "items": [
+        "Tháng nào bán chạy nhất?",
+        "'Chạy' là nhiều đơn, hay nhiều tiền?",
+        "Và nhờ danh mục nào?"
+      ],
+      "eyebrow": "Vấn đề",
+      "source": "Khóa học · dữ liệu mô phỏng",
+      "notes": "Câu hỏi thật thường mơ hồ. Trước khi viết code, chốt cách đo. Ở đây ta xem cả số đơn lẫn tiền, rồi lấy tiền làm chính."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "agg",
+          "Nhiều phép tính cho mỗi nhóm",
+          "agg([\"count\", \"sum\"])"
+        ],
+        [
+          "Chuỗi thao tác",
+          "Nhiều việc nối bằng dấu chấm",
+          "df.groupby(...).sum()"
+        ]
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Grouping",
+      "notes": "agg là viết tắt của aggregate, nghĩa là gộp lại thành số tóm tắt."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ba số cho mỗi tháng",
+      "question": "count, sum, mean theo tháng. round(1) làm tròn một chữ số, tail(6) chỉ in 6 tháng cuối năm. Tháng nào nhiều đơn nhất?",
+      "file": "../code/m3b_examples.py",
+      "lines": "185-195",
+      "filename": "m3b_examples.py",
+      "command": "python m3b_examples.py",
+      "output": "       count    sum   mean\nthang                     \n7         52  30491  586.4\n8         58  35788  617.0\n9         60  30402  506.7\n10        55  33548  610.0\n11        76  50243  661.1\n12        82  50937  621.2",
+      "explain": "Mỗi tháng một hàng (in 6 tháng cuối), ba cột: số đơn, tổng tiền, trung bình một đơn. Tháng 12 nhiều đơn nhất (82) và tổng cao nhất (50937). Trung bình một đơn cao nhất lại là tháng 11 (661.1).",
+      "source": "Khóa học · 10 minutes to pandas, Grouping · kết quả chạy thật · dữ liệu mô phỏng",
+      "notes": "bang_co_thang làm sẵn việc của hai phần trước: copy, thêm cột tien, lấy tháng. Trả lời khác nhau tùy bạn đo gì, nên hãy nói rõ cách đo khi báo cáo. round(1) làm tròn một chữ số sau dấu chấm để dễ đọc; tail ngược với head, lấy các hàng cuối. Sáu tháng đầu năm đều ít hơn, tháng ít nhất là tháng 2 với 34 đơn."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Đọc từ trái sang",
+      "title": "Cách hoạt động: bốn việc, bốn bảng",
+      "items": [
+        "**1. Giữ tháng 12**: hàng xám bị bỏ",
+        "**2. groupby**: mỗi danh mục một bảng nhỏ",
+        "**3. sum**: mỗi bảng còn một số",
+        "**4. sort_values**: lớn đứng trước"
+      ],
+      "image": {
+        "src": "../code/hinh/y-3-3c.png",
+        "alt": "Bảng sau mỗi bước: giữ tháng 12, chia theo danh mục, cộng mỗi nhóm, xếp lớn trước",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "scene": "none",
+      "source": "Khóa học · mô phỏng bằng bảng số nhỏ",
+      "notes": "Một dòng code dài chỉ là bốn việc nối tiếp bằng dấu chấm. Mỗi việc nhận bảng của việc trước. Khi không hiểu một dòng dài, hãy chạy từng đoạn và in bảng ra, giống bốn hình này."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ba tháng thu nhiều nhất",
+      "question": "Tổng tiền theo tháng, xếp giảm dần, lấy 3. Ba tháng nào?",
+      "file": "../code/m3b_examples.py",
+      "lines": "197-200",
+      "filename": "m3b_examples.py",
+      "command": "python m3b_examples.py",
+      "output": "thang\n12    50937\n11    50243\n8     35788\nName: tien, dtype: int64",
+      "explain": "Tháng **12** (50937 nghìn đồng), rồi 11 (50243), rồi 8 (35788). Hai tháng đầu sát nhau.",
+      "source": "Khóa học · 10 minutes to pandas, Grouping · kết quả chạy thật · dữ liệu mô phỏng",
+      "notes": "50937 nghìn đồng là khoảng 50,9 triệu. Tháng 11 chỉ kém chừng 1 phần trăm rưỡi, nên đừng nói tháng 12 vượt xa."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Tháng 12 bán gì?",
+      "question": "Giữ riêng đơn tháng 12 rồi cộng theo danh mục. Danh mục nào đứng đầu?",
+      "file": "../code/m3b_examples.py",
+      "lines": "203-207",
+      "filename": "m3b_examples.py",
+      "command": "python m3b_examples.py",
+      "output": "danh_muc\nThời trang        12360\nĐiện tử           11160\nGia dụng           9900\nThể thao           8870\nVăn phòng phẩm     4872\nSách               3775\nName: tien, dtype: int64",
+      "explain": "**Thời trang** đứng đầu với 12360, rồi Điện tử 11160 và Gia dụng 9900.",
+      "source": "Khóa học · 10 minutes to pandas, Grouping · kết quả chạy thật · dữ liệu mô phỏng",
+      "notes": "Đây là lọc hàng rồi mới nhóm. Nhưng đứng đầu trong tháng chưa trả lời chữ 'nhờ': danh mục lớn quanh năm thì tháng nào cũng đứng cao."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "So với một tháng bình thường",
+      "question": "Lấy tiền tháng 12 trừ mức trung bình một tháng của từng danh mục. Ai tăng nhiều nhất?",
+      "file": "../code/m3b_examples.py",
+      "lines": "210-214",
+      "filename": "m3b_examples.py",
+      "command": "python m3b_examples.py",
+      "output": "danh_muc\nThời trang        6696.0\nThể thao          5929.0\nVăn phòng phẩm    2321.0\nGia dụng          2168.0\nĐiện tử           1077.0\nSách               988.0\nName: tien, dtype: float64",
+      "explain": "**Thời trang** hơn mức thường 6696, **Thể thao** 5929. Điện tử đứng thứ hai về tổng nhưng chỉ hơn 1077: nó bán đều quanh năm.",
+      "source": "Khóa học · 10 minutes to pandas, Grouping · kết quả chạy thật · dữ liệu mô phỏng",
+      "notes": "Tổng cả năm chia 12 là mức một tháng bình thường. pandas trừ hai cột theo đúng tên danh mục. Đây là cách trả lời công bằng hơn cho chữ 'nhờ'."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Trả lời sếp",
+      "title": "Câu trả lời ba dòng",
+      "headers": [
+        "Ý",
+        "Nội dung"
+      ],
+      "rows": [
+        [
+          "Kết quả",
+          "Tháng 12 thu nhiều nhất, 50937 nghìn đồng"
+        ],
+        [
+          "Nhờ đâu",
+          "Thời trang và Thể thao tăng mạnh nhất so với tháng thường"
+        ],
+        [
+          "Giới hạn",
+          "Một năm, dữ liệu mô phỏng; tháng 11 sát nút"
+        ]
+      ],
+      "source": "Khóa học · các lần chạy thật ở trên",
+      "notes": "Một câu trả lời tốt nói con số, lý do và điều chưa chắc. Một năm dữ liệu chưa đủ để nói tháng 12 năm nào cũng vậy."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "medium",
+      "time": 420,
+      "problem": "Mở [bai-3-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-3.ipynb?hl=vi), làm **Phần c**.\n\nHình này là việc cuối phần, làm theo ba bước nhỏ.",
+      "hints": [
+        "Làm c2.1, c2.2, c2.3 đúng thứ tự.",
+        "Mỗi bước, in bảng ra xem rồi mới đi tiếp."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in **Đúng rồi!**",
+      "source": "Khóa học · [bai-3-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-3.ipynb?hl=vi) · dữ liệu mô phỏng",
+      "notes": "Việc này gộp bốn thao tác, nên sổ chia thành ba bước nhỏ, mỗi bước có ô chấm riêng. Sai ở bước nào thì chỉ sửa bước đó.",
+      "image": {
+        "src": "../code/hinh/tn-3-3c-slide.png",
+        "alt": "Có gì: bảng đơn cả năm. Cần ra: tổng tiền tháng 2 của mỗi sản phẩm, lớn đứng trước"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Cột mới, ngày tháng, tóm tắt",
+        "df[\"mới\"] = phép tính giữa các cột (trên bản copy)",
+        "(điều kiện 1) & (điều kiện 2)",
+        "pd.to_datetime(cột) rồi .dt.month",
+        "groupby(...)[...].agg([\"count\", \"sum\", \"mean\"])",
+        "! Nói rõ đo bằng gì: số đơn hay tiền"
+      ],
+      "source": "Khóa học · 10 minutes to pandas, Grouping · pandas: Converting to timestamps",
+      "notes": "Dòng cuối quan trọng khi đi làm: cùng một chữ 'bán chạy' có thể ra hai đáp án."
+    },
+    {
+      "type": "match",
+      "title": "Nối lệnh với việc nó làm",
+      "pairs": [
+        {
+          "left": "copy",
+          "right": "Chép bảng ra bản riêng"
+        },
+        {
+          "left": "&",
+          "right": "Cả hai điều kiện đúng"
+        },
+        {
+          "left": "value_counts",
+          "right": "Đếm từng giá trị"
+        },
+        {
+          "left": "to_datetime",
+          "right": "Chữ thành ngày"
+        },
+        {
+          "left": ".dt.month",
+          "right": "Lấy số tháng"
+        },
+        {
+          "left": "agg",
+          "right": "Nhiều phép tính một lúc"
+        }
+      ],
+      "source": "Khóa học · 10 minutes to pandas",
+      "explanation": "Đây là bộ đồ nghề mới của Bài 3.3.",
+      "notes": "Che cột bên phải, tự nói việc của từng lệnh rồi mới nối. Lệnh nào còn quên thì mở notebook chạy lại."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "agg cho nhiều số tóm tắt mỗi nhóm",
+        "Đọc chuỗi dấu chấm từ trái sang phải",
+        "So với mức thường để biết nhờ đâu"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Module 4 biến các bảng tóm tắt này thành biểu đồ, để người khác nhìn là hiểu."
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+ "title": "Ngưỡng là một núm vặn",
+ "subtitle": "Bài 9.2b · Module 9",
+ "lang": "vi",
+ "theme": "ocean",
+ "scene": "network",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Báo từ mức nào?\n++Vặn núm ngưỡng++",
+   "subtitle": "Cùng một mô hình, đổi ngưỡng là đổi số người bị báo.",
+   "icon": "ph:faders-duotone",
+   "notes": "Phần này không học thêm mô hình nào. Ta chỉ đổi mức bắt đầu báo, rồi đếm lại bốn ô."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 9.2a",
+   "cards": [
+    {
+     "front": "predict_proba trả về gì?",
+     "back": "Mỗi khách hai số: khả năng ở lại và khả năng rời đi"
+    },
+    {
+     "front": "Điểm bằng 0 cho xác suất mấy?",
+     "back": "0,5"
+    }
+   ],
+   "source": "Khóa học · Bài 9.2a"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Khách 0,28: gọi hay không?",
+   "text": "Mô hình nói khách thứ ba có khả năng đi **0,28**. Lệnh predict mặc định chỉ báo khi từ **0,5** trở lên.",
+   "items": [
+    "Gọi thêm thì đỡ sót",
+    "Gọi thêm thì tốn giờ",
+    "Muốn chọn mức: đi qua ba chặng trong hình"
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Không có luật nào bắt buộc 0,5. Đó chỉ là mức mặc định. Bạn được chọn, miễn là nói rõ vì sao. Hình bên cạnh là bản đồ của cả phần này: học trên đề luyện, thử nhiều ngưỡng trên đề thi thử, rồi mới chấm một lần trên đề thi thật. Các slide sau ghi rõ đang đứng ở chặng nào.",
+   "image": {
+    "src": "../code/hinh/m9-ban-do-doc.png",
+    "alt": "Ba chặng: đề luyện để mô hình học, đề thi thử để chọn ngưỡng, đề thi thật chấm một lần",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Ngưỡng (threshold)",
+     "Mức xác suất từ đó trở lên thì báo",
+     "0,2"
+    ],
+    [
+     "Đánh đổi (trade-off)",
+     "Được cái này thì mất cái kia",
+     "ít sót, nhiều nhầm"
+    ],
+    [
+     "Chi phí (cost)",
+     "Cái giá của mỗi lần sai",
+     "sót đắt gấp 5"
+    ],
+    [
+     "Đề thi thử (validation)",
+     "Phần cắt từ train để chọn, chưa phải đề thật",
+     "170 khách"
+    ]
+   ],
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Ba loại đề. Đề luyện: 507 khách để mô hình học. Đề thi thử: 170 khách cắt từ train, để thử nhiều ngưỡng và chọn. Đề thi thật là test: 226 khách, chỉ chấm một lần ở cuối. Ngưỡng giống độ nhạy của chuông báo khói: nhạy quá thì nấu ăn cũng kêu."
+  },
+  {
+   "type": "trace",
+   "id": "trace-nguong",
+   "eyebrow": "Dò code · 5 số ví dụ",
+   "title": "Vặn ngưỡng 0,2",
+   "player": "../code/mira/m9-examples-bao-theo-nguong/index.html",
+   "caption": "Chạy thật bao_theo_nguong với 5 xác suất và ngưỡng 0,2. 4 điểm dừng. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira (dữ liệu mô phỏng)",
+   "notes": "Hàm đi qua từng xác suất: từ ngưỡng trở lên thì thêm 1, không thì thêm 0. Đó là mẫu lọc của Bài 1.4. Năm số 0.52, 0.04, 0.28, 0.09, 0.19 là ví dụ lấy từ mô hình ở Bài 9.2a, làm tròn."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Đang dùng: đề thi thử",
+   "title": "Hai đường đi ngược nhau",
+   "text": "Nâng ngưỡng: báo **ít người hơn**. Recall **giảm**, precision thường **tăng**.",
+   "items": [
+    "Ngưỡng 0,2: tìm được nhiều",
+    "Ngưỡng 0,8: báo rất ít, sót gần hết"
+   ],
+   "image": {
+    "src": "../code/hinh/m9_nguong.png",
+    "alt": "Precision tăng và recall giảm khi ngưỡng tăng",
+    "fit": "contain"
+   },
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Nhìn đường nét đứt là recall: nó đi xuống. Đường liền là precision: nó đi lên. Đó là đánh đổi. Precision không tăng đều: ở ngưỡng cao mô hình chỉ báo vài người nên con số dễ nhảy. Các điểm này đo trên đề thi thử."
+  },
+  {
+   "type": "table",
+   "title": "170 khách đề thi thử",
+   "headers": [
+    "Ngưỡng",
+    "Báo nhầm",
+    "Bỏ sót",
+    "Precision",
+    "Recall"
+   ],
+   "rows": [
+    [
+     "0,2",
+     "51",
+     "11",
+     "0,39",
+     "0,75"
+    ],
+    [
+     "0,3",
+     "30",
+     "17",
+     "0,47",
+     "0,61"
+    ],
+    [
+     "0,4",
+     "21",
+     "22",
+     "0,51",
+     "0,50"
+    ],
+    [
+     "0,5",
+     "10",
+     "29",
+     "0,60",
+     "0,34"
+    ],
+    [
+     "0,6",
+     "2",
+     "32",
+     "0,86",
+     "0,27"
+    ],
+    [
+     "0,8",
+     "1",
+     "41",
+     "0,75",
+     "0,07"
+    ]
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Đề thi thử có 44 người rời đi thật. Mô hình ở đây học trên đề luyện. Ở ngưỡng 0,5 nó sót 29 người. Hạ xuống 0,2 thì chỉ sót 11, đổi lại 51 cuộc gọi nhầm. Đề thi thật vẫn chưa mở.",
+   "eyebrow": "Đang dùng: đề thi thử"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Đang dùng: đề thi thử, rồi đề thi thật",
+   "title": "Chọn bằng chi phí",
+   "text": "Giả sử **bỏ sót** tốn **5** phiếu, **báo nhầm** tốn **1** phiếu. Tính trên đề thi thử.",
+   "items": [
+    "0,2: 51 + 11 × 5 = 106, rẻ nhất trong các mức đã thử",
+    "0,3: 30 + 17 × 5 = 115",
+    "0,5: 10 + 29 × 5 = 155",
+    "Đề thi thật, chấm **một lần** với 0,2: precision 0,45, recall 0,83"
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Phiếu là đơn vị tự đặt, ví dụ một phiếu bằng công của một cuộc gọi. 0,2 là mức thấp nhất trong danh sách; muốn kỹ hơn thì thử thêm mức thấp hơn, vẫn trên đề thi thử (0,1 tốn 103, gần như ngang). Trên đề thi thật, ngưỡng 0,2 tìm được 49 trong 59 người rời đi, sót 10 và báo nhầm 60. Đây là con số để báo cáo, và ta không quay lại đổi ngưỡng sau khi xem nó. Nếu giả định khác, hai kiểu sai đắt như nhau, thì trên đề thi thử 0,6 tốn 34 còn 0,2 tốn 62.",
+   "image": {
+    "src": "../code/hinh/m9-ban-do-doc-2-3.png",
+    "alt": "Đang ở chặng đề thi thử, sau đó tới đề thi thật",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "split",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Quên lấy cột số 1",
+   "text": "Đưa cả hai cột của predict_proba vào phép chấm:",
+   "items": [
+    "**ValueError: ... can't handle a mix of binary and multilabel-indicator targets**",
+    "Nghĩa: sự thật có 1 cột, điều đoán lại có 2 cột",
+    "Nhìn đầu tiên: sau predict_proba đã có **[:, 1]** chưa"
+   ],
+   "icon": "ph:warning-circle-duotone",
+   "source": "Khóa học · lỗi chạy thật (scikit-learn 1.8)",
+   "notes": "Đọc thông báo lỗi từ dòng cuối như Bài 1.6a. Chữ multilabel ở đây nghĩa là máy thấy nhiều cột nhãn. Sửa bằng cách lấy đúng cột khả năng rời đi."
+  },
+  {
+   "type": "quiz",
+   "question": "Bệnh viện dùng mô hình để sàng lọc: bỏ sót người bệnh rất tốn kém, báo nhầm chỉ phải xét nghiệm lại. Nên làm gì với ngưỡng?",
+   "options": [
+    "Hạ ngưỡng xuống",
+    "Nâng ngưỡng lên",
+    "Giữ 0,5 vì đó là mức đúng",
+    "Đổi ngưỡng không ảnh hưởng gì"
+   ],
+   "answer": 0,
+   "explanation": "Hạ ngưỡng thì báo nhiều người hơn, ít sót hơn, tức recall cao hơn. Nâng ngưỡng làm ngược lại. 0,5 chỉ là mặc định, không phải mức đúng cho mọi việc.",
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Tự hỏi: kiểu sai nào đắt hơn? Rồi vặn núm về phía tránh kiểu sai đó."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Xác suất và ngưỡng",
+    "Logistic regression: điểm số qua đường chữ S thành xác suất",
+    {
+     "term": "predict_proba",
+     "def": "cột 1 là khả năng rời đi"
+    },
+    {
+     "term": "Ngưỡng",
+     "def": "từ mức này trở lên thì báo"
+    },
+    "Hạ ngưỡng: recall tăng, precision thường giảm",
+    "! Ghi rõ giả định chi phí khi chọn ngưỡng",
+    "! Chọn trên đề thi thử, đề thi thật chấm một lần"
+   ],
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Chép bằng tay và nói lại bằng lời: hạ núm thì điều gì tăng, điều gì giảm."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-9-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-2.ipynb?hl=vi), **Phần b**: cắt đề thi thử, chọn ngưỡng rẻ nhất, rồi thi thật một lần.",
+   "time": 240,
+   "hints": [
+    "Phần train gồm đặc trưng và đáp án.",
+    "Chi phí = số báo nhầm x giá nhầm + số bỏ sót x giá sót."
+   ],
+   "answer": "Xong khi ô chấm in **Đúng rồi!**",
+   "source": "Khóa học · [bai-9-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-2.ipynb?hl=vi)",
+   "notes": "Đề thi thật không được xuất hiện trong ô này. Nếu ô chấm báo lỗi, đọc dòng cuối để biết cần xem lại điều gì.",
+   "image": {
+    "src": "../code/hinh/tn-9-2b.png",
+    "alt": "Đang dùng đề thi thử: bảng ngưỡng với số sai, cần ra ngưỡng rẻ nhất",
+    "fit": "contain"
+   },
+   "eyebrow": "Đang dùng: đề thi thử, rồi đề thi thật"
+  },
+  {
+   "type": "order",
+   "title": "Xếp các bước ra quyết định",
+   "items": [
+    "Cắt dữ liệu thành đề luyện, đề thi thử, đề thi thật",
+    "Cho mô hình học trên đề luyện",
+    "Tính chi phí từng ngưỡng trên đề thi thử",
+    "Chọn ngưỡng tốn ít nhất",
+    "Chấm một lần trên đề thi thật"
+   ],
+   "explanation": "Phải cắt trước rồi mới học; chọn ngưỡng trên đề thi thử; đề thi thật đi sau cùng. Giả định chi phí (sót 5, nhầm 1) cần ghi ra trước khi tính.",
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Che các slide trước đi và tự xếp. Nếu sai thứ tự, hỏi: muốn làm bước này thì cần có sẵn gì?"
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Ngưỡng quyết định ai bị báo",
+    "Hạ ngưỡng: ít sót hơn, nhầm nhiều hơn",
+    "Chọn ngưỡng theo chi phí trên đề thi thử, thi thật một lần"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 9.3a giới thiệu một loại mô hình khác hẳn: một chuỗi câu hỏi có hoặc không."
+  }
+ ]
+}

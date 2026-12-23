@@ -1,0 +1,267 @@
+{
+  "title": "Đọc p-value cho đúng",
+  "subtitle": "Bài 5.4b · Module 5",
+  "lang": "vi",
+  "theme": "titanium",
+  "scene": "waves",
+  "slides": [
+    {
+      "type": "title",
+      "title": "p nhỏ\n++chưa chắc đáng kể++",
+      "subtitle": "Kiểm định t, cái bẫy mẫu khổng lồ, và câu kết luận cho sếp.",
+      "icon": "ph:magnifying-glass-duotone",
+      "notes": "Phần cuối của Module 5. Ít code mới, nhiều việc đọc và viết cho đúng."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 5.4a",
+      "cards": [
+        {
+          "front": "H0 là gì?",
+          "back": "Giả sử không có khác biệt"
+        },
+        {
+          "front": "p đếm cái gì?",
+          "back": "Tỉ lệ lần xáo lệch bằng hoặc hơn thật"
+        }
+      ],
+      "source": "Khóa học · bài 5.4a"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Nhìn lại p",
+      "title": "p = 0,12 đếm cái gì?",
+      "text": "Bài trước ta xáo nhãn 2000 lần. Có **238 lần** lệch bằng hoặc hơn chênh thật 78 nghìn.",
+      "items": [
+        "p = phần **tô vàng**: 238 / 2000",
+        "Không hiếm: may rủi cũng làm được",
+        "p **không nói** chênh nhiều hay ít"
+      ],
+      "icon": "ph:chart-bar-duotone",
+      "source": "Khóa học · số liệu chạy thật (dữ liệu mô phỏng)",
+      "notes": "Vạch đỏ bên phải là chênh thật của mùa sale, vạch đứt bên trái là mức lệch y như vậy nhưng ngược chiều. Phần tô vàng là những lần xáo lệch bằng hoặc hơn, ở cả hai phía. Hình tròn nhỏ nhắc rằng 656 đơn ta có chỉ là mẫu trong mọi đơn. Phần này còn một cái bẫy: có người thử với hàng trăm nghìn khách, được p = 0,01 rồi đòi đổi cả cửa hàng, mà chưa ai hỏi chênh bao nhiêu tiền. Lát nữa bạn sẽ thấy vì sao phải hỏi câu đó.",
+      "scene": "none",
+      "image": {
+        "src": "../code/hinh/m5_p_dem.png",
+        "alt": "Biểu đồ cột 2000 chênh lệch khi xáo nhãn; vạch đỏ là chênh thật 78 nghìn; các cột xa bằng hoặc hơn ở cả hai phía tô vàng, chiếm khoảng 0,12. Hình nhỏ: 656 đơn là mẫu trong mọi đơn",
+        "fit": "contain"
+      },
+      "side": "right"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Kiểm định t (t-test)",
+          "Cách nhanh tính p cho hai trung bình",
+          "kiem_dinh_t(a, b)"
+        ],
+        [
+          "t",
+          "Chênh lệch gấp mấy lần mức nhảy thường thấy (sai số chuẩn)",
+          "1,51: gấp rưỡi"
+        ],
+        [
+          "Kết luận",
+          "Câu nói có bằng chứng tới đâu",
+          "Chưa đủ bằng chứng"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Bạn dùng kiểm định t như dùng máy tính bỏ túi: đưa số vào, đọc số ra."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Bản nhanh: kiểm định t",
+      "title": "Hai cách, cùng một câu hỏi",
+      "question": "Một đơn Thời trang hơn một đơn Thể thao trung bình 50 nghìn. Đoán ba số: p khi xáo 2000 lần, t, và p của kiểm định t.",
+      "lang": "python",
+      "code": "from m5_examples import *\nloai = df[\"danh_muc\"]\na = df[loai == \"Thời trang\"][\"doanh_thu\"]\nb = df[loai == \"Thể thao\"][\"doanh_thu\"]\nt, p = kiem_dinh_t(a, b)\nprint(f\"{p_hoan_vi(a, b):.3f} {t:.2f} {p:.3f}\")",
+      "output": "0.242 1.14 0.256",
+      "explain": "Hai cách cho p **0,242** và **0,256**: gần nhau, cùng kết luận là chưa đủ bằng chứng. **t** = 1,14 nghĩa là chênh lệch chỉ gấp 1,14 lần mức nhảy thường thấy: chưa xa. Bạn chỉ cần đọc hai số t và p.",
+      "hints": [],
+      "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
+      "notes": "kiem_dinh_t là bản nhanh: thay vì xáo 2000 lần, nó dùng một công thức có sẵn. Ta dùng và đọc kết quả, không cần biết bên trong. Với mẫu cỡ này, t từ khoảng 2 trở lên thì p mới xuống dưới 0,05, mốc quen dùng ở slide 8. Một điều đáng nhớ: trong file sinh dữ liệu mô phỏng, đơn Thời trang thật sự đắt hơn đơn Thể thao (khoảng 544 so với 470 nghìn). Mẫu này chưa đủ để thấy điều đó. Vậy p lớn không chứng minh hai nhóm bằng nhau.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Mô phỏng: một cái bẫy",
+      "title": "p rất nhỏ, chênh lệch rất nhỏ",
+      "question": "Hai nhóm mô phỏng, mỗi nhóm 200 000 số, trung bình thật 503 và 500, độ lệch chuẩn 300. Đoán chênh lệch đo được và p.",
+      "file": "../code/m5_examples.py",
+      "lines": "107-112",
+      "filename": "m5_examples.py",
+      "command": "python -c \"from m5_examples import hieu_ung_nho; c, p = hieu_ung_nho(); print(f'{c:.1f} {p:.3f}')\"",
+      "output": "2.4 0.010",
+      "explain": "Chênh chỉ **2,4** trên nền 500, chưa tới 1%: chẳng đáng gì cho kinh doanh. Nhưng mẫu khổng lồ nên p = **0,010**. p nhỏ nói \"hiếm gặp nếu không có gì khác nhau\", **không nói \"lớn\"**.",
+      "hints": [],
+      "source": "Mở rộng · Wikipedia: p-value · mô phỏng, kết quả chạy thật",
+      "scene": "none",
+      "notes": "200_000 trong code là số 200 000, dấu gạch dưới chỉ để dễ đọc. Với đủ nhiều dữ liệu, một khác biệt tí xíu cũng cho p nhỏ. Vì vậy luôn đặt chênh lệch cạnh p."
+    },
+    {
+      "type": "quiz",
+      "question": "Một kiểm định cho p = 0,01. Câu nào đúng?",
+      "options": [
+        "Hiệu ứng lớn và quan trọng",
+        "Có 1% xác suất H0 đúng",
+        "Nếu H0 đúng, kết quả cực đoan cỡ này chỉ xuất hiện khoảng 1% số lần",
+        "Làm lại thí nghiệm thì 99% sẽ ra kết quả giống vậy"
+      ],
+      "answer": 2,
+      "explanation": "p tính **trong thế giới H0**, nên không phải xác suất H0 đúng. Nó cũng không đo độ lớn: slide trước có p = 0,010 với chênh lệch chỉ 2,4. Luôn báo cáo kèm chênh lệch thật.",
+      "source": "Mở rộng · Wikipedia: p-value, đoạn mở đầu · ROADMAP.md M5, Hiểu lầm 1",
+      "notes": "Đọc kỹ lời giải thích của cả những phương án bạn không chọn."
+    },
+    {
+      "type": "table",
+      "title": "Ba phép so sánh, mốc quen dùng là 0,05",
+      "headers": [
+        "So sánh",
+        "Chênh lệch",
+        "p",
+        "Đọc thế nào"
+      ],
+      "rows": [
+        [
+          "Sale và tháng khác",
+          "78 nghìn",
+          "0,12",
+          "Chưa đủ bằng chứng"
+        ],
+        [
+          "Điện tử và Thời trang",
+          "331 nghìn",
+          "dưới 0,001",
+          "Bằng chứng mạnh, chênh nhiều"
+        ],
+        [
+          "Hai nhóm 200 000 số",
+          "2,4",
+          "0,010",
+          "Có bằng chứng, nhưng chênh rất ít"
+        ]
+      ],
+      "source": "Khóa học · số liệu chạy thật m5_examples.py (dữ liệu mô phỏng)",
+      "notes": "Báo đủ ba thứ: chênh lệch có đơn vị, độ chắc (khoảng tin cậy), và p. Người ta hay gọi p dưới 0,05 là nhỏ; mốc đó chỉ là quy ước, p = 0,049 và p = 0,051 gần như một. Dòng hai: p rất nhỏ và chênh 331 nghìn, vì giá hai danh mục khác hẳn nhau. Dòng ba: p nhỏ nhưng chênh có 2,4, chưa chắc đáng để làm gì."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-5-4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-4.ipynb?hl=vi), **Phần b**, làm tới **Bước 3**: p = 0,40, chọn câu kết luận.",
+      "hints": [
+        "p lớn nói gì, và không nói gì?"
+      ],
+      "answer": "Đạt khi ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-5-4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-4.ipynb?hl=vi), Phần b",
+      "notes": "Đọc kỹ cả ba câu trước khi chọn. Tự làm trước ít nhất vài phút rồi mới mở gợi ý.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-5-4b.png",
+        "alt": "Có chênh lệch và p; cần câu kết luận đúng mức"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 5: kiểm định mùa sale",
+      "level": "medium",
+      "problem": "Mở [bai-tap-m5 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m5.ipynb?hl=vi), làm **Bài tập 5**: mùa sale chênh bao nhiêu, p bao nhiêu?",
+      "time": 900,
+      "hints": [
+        "Làm hai bước nhỏ trong sổ trước.",
+        "Sale trừ còn lại, đừng trừ ngược."
+      ],
+      "answer": "Xong khi ô chấm in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m5.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m5.ipynb?hl=vi), Bài tập 5 · số liệu chạy thật (mô phỏng)",
+      "notes": "astype(int) đổi chữ \"03\" thành số 3 để so sánh với 11. Hai nhóm là hai cột doanh_thu đã lọc.",
+      "image": {
+        "src": "../code/hinh/bt-5-5.png",
+        "alt": "Có doanh thu hai nhóm; cần ra chênh lệch trung bình và p"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Thử thách: viết kết luận cho sếp",
+      "level": "hard",
+      "problem": "Viết 3 đến 4 câu cho sếp từ kết quả Bài tập 5: chênh lệch, đơn vị, p, kết luận.",
+      "time": 600,
+      "hints": [
+        "Câu kết luận nói về bằng chứng, không nói về sự thật chắc chắn.",
+        "Tự kiểm: câu nào của bạn có thể bị hiểu là 'p là xác suất H0 đúng'?"
+      ],
+      "answer": "Đạt khi có đủ: chênh kèm **đơn vị**, **p**, câu **chưa đủ bằng chứng**, và việc nên làm tiếp.",
+      "source": "Khóa học · ROADMAP.md M5, Cốt lõi DoD",
+      "notes": "Đây là kỹ năng đem đi làm được ngay. Viết xong, đọc lại như người chưa học thống kê. Ô để viết nằm ngay sau Bài tập 5 trong notebooks/bai-tap-m5.ipynb; giấy cũng được. Tự chấm: đoạn viết nêu chênh khoảng 78 nghìn đồng mỗi đơn và p khoảng 0,12; nói chưa đủ bằng chứng rằng đơn mùa sale đắt hơn, không nói đã chứng minh bằng nhau; không gọi p là xác suất H0 đúng; có thể đề xuất thu thêm dữ liệu.",
+      "image": {
+        "src": "../code/hinh/bt-5-tt.png",
+        "alt": "Có hai số từ Bài tập 5; cần một báo cáo 3 đến 4 câu"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Đọc p-value",
+        {
+          "term": "H0",
+          "def": "giả sử không có khác biệt"
+        },
+        {
+          "term": "p",
+          "def": "H0 đúng thì chuyện lệch cỡ này thường tới đâu"
+        },
+        "! p không phải xác suất H0 đúng",
+        "! p nhỏ không có nghĩa khác biệt lớn",
+        "! p lớn: chưa đủ bằng chứng, không phải đã chứng minh bằng nhau",
+        "Báo cáo: chênh lệch, đơn vị, p, kết luận"
+      ],
+      "source": "Khóa học · ROADMAP.md M5",
+      "notes": "Chép tay vào vở, đừng chỉ đọc. Viết xong, che đi và tự nói lại từng dòng bằng lời của bạn."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Ôn lại",
+      "title": "Nối câu nói với cách đọc đúng",
+      "pairs": [
+        {
+          "left": "p = 0,12",
+          "right": "Chưa đủ bằng chứng"
+        },
+        {
+          "left": "p = 0,01 mà chênh 2,4",
+          "right": "Có bằng chứng, nhưng khác biệt rất nhỏ"
+        },
+        {
+          "left": "p lớn",
+          "right": "Không chứng minh hai nhóm bằng nhau"
+        },
+        {
+          "left": "p nhỏ",
+          "right": "Không cho biết xác suất H0 đúng"
+        }
+      ],
+      "explanation": "p chỉ trả lời một câu hỏi: nếu không khác gì thì chuyện này có hiếm không.",
+      "source": "Mở rộng · Wikipedia: p-value",
+      "notes": "Che cột bên phải, đọc từng ý bên trái và tự nói ra ý ghép với nó trước khi kéo."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Kiểm định t là bản nhanh: đọc t và p",
+        "Báo cáo chênh lệch kèm p",
+        "Bài tập 1 đến 5 của Module 5 và đoạn kết luận"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây, bạn vừa xong phần khó nhất. Tiếp theo là Bài 6.1a: hỏi dữ liệu nằm trong cơ sở dữ liệu bằng SQL."
+    }
+  ]
+}

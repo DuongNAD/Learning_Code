@@ -1,0 +1,255 @@
+{
+ "title": "Precision và recall",
+ "subtitle": "Bài 9.1c · Module 9",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "geometry",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Báo có trúng không?\n++Tìm được bao nhiêu?++",
+   "subtitle": "Hai câu hỏi, hai con số, và cách chọn theo cái giá của mỗi kiểu sai.",
+   "icon": "ph:target-duotone",
+   "notes": "Phần này chỉ dùng phép chia. Các số lấy từ bốn ô bạn đã đếm, dữ liệu MÔ PHỎNG."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 9.1b",
+   "cards": [
+    {
+     "front": "Bỏ sót là gì?",
+     "back": "Khách đi thật mà mình không báo"
+    },
+    {
+     "front": "Báo nhầm là gì?",
+     "back": "Mình báo đi nhưng khách ở lại"
+    }
+   ],
+   "source": "Khóa học · Bài 9.1b"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Sếp hỏi hai câu",
+   "text": "Đội chăm sóc khách sẽ gọi những người bị báo. Sếp hỏi: **gọi có đúng người không**, và **có lọt ai không**?",
+   "items": [
+    "Báo đúng 2, báo nhầm 2",
+    "Bỏ sót 1, yên tâm đúng 5"
+   ],
+   "icon": "ph:phone-call-duotone",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Hai câu hỏi này nhìn vào hai nhóm người khác nhau. Câu đầu nhìn những người mình báo. Câu sau nhìn những người đi thật."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Precision",
+     "Trong những người mình báo, bao nhiêu đúng",
+     "2 trên 4"
+    ],
+    [
+     "Recall",
+     "Trong những người đi thật, tìm được bao nhiêu",
+     "2 trên 3"
+    ],
+    [
+     "F1",
+     "Một số gộp precision và recall",
+     "0,571"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn: model evaluation",
+   "notes": "Hai từ precision và recall để tiếng Anh vì tài liệu và code viết như vậy. Mỗi từ có ví dụ đếm ở các slide sau."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Câu hỏi thứ nhất",
+   "title": "Precision: báo có trúng không?",
+   "text": "**Trong những người mình báo, bao nhiêu đúng?**",
+   "items": [
+    "Mình báo 4 người: 2 đúng, 2 nhầm",
+    "Precision = 2 / (2 + 2) = 0,5",
+    "= báo đúng / (báo đúng + báo nhầm)"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 260' font-family='system-ui' font-size='24'><text x='260' y='40' text-anchor='middle' fill='#94a3b8'>4 người bị báo</text><g font-weight='700' fill='white' text-anchor='middle'><circle cx='100' cy='130' r='45' fill='#16a34a'/><text x='100' y='138'>1</text><circle cx='207' cy='130' r='45' fill='#dc2626'/><text x='207' y='138'>3</text><circle cx='314' cy='130' r='45' fill='#16a34a'/><text x='314' y='138'>8</text><circle cx='421' cy='130' r='45' fill='#dc2626'/><text x='421' y='138'>9</text></g><text x='260' y='225' text-anchor='middle' fill='#94a3b8'>xanh: đi thật · đỏ: báo nhầm</text></svg>",
+    "fit": "contain"
+   },
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Các số trong hình là vị trí khách. Mẫu số là số người mình báo. Precision cao nghĩa là khi mô hình lên tiếng thì thường đúng. Nó không nói gì về những người mình không báo."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Câu hỏi thứ hai",
+   "title": "Recall: tìm được bao nhiêu?",
+   "text": "**Trong những người thật sự đi, mình tìm được bao nhiêu?**",
+   "items": [
+    "3 người đi: tìm được 2, sót 1",
+    "Recall = 2 / (2 + 1) = 0,667",
+    "= báo đúng / (báo đúng + bỏ sót)"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 260' font-family='system-ui' font-size='24'><text x='260' y='40' text-anchor='middle' fill='#94a3b8'>3 người đi thật</text><g font-weight='700' fill='white' text-anchor='middle'><circle cx='140' cy='130' r='45' fill='#16a34a'/><text x='140' y='138'>1</text><circle cx='260' cy='130' r='45' fill='#dc2626'/><text x='260' y='138'>4</text><circle cx='380' cy='130' r='45' fill='#16a34a'/><text x='380' y='138'>8</text></g><text x='260' y='225' text-anchor='middle' fill='#94a3b8'>xanh: tìm được · đỏ: bỏ sót</text></svg>",
+    "fit": "contain"
+   },
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Mẫu số đổi: bây giờ là số người đi thật, không phải số người mình báo. Mô hình lười có recall 0 trên 3, tức là 0. Recall cao nghĩa là ít ai lọt lưới. Nếu báo tất cả mọi người thì recall bằng 1, nhưng precision thấp."
+  },
+  {
+   "type": "statement",
+   "kicker": "Một con số gộp",
+   "text": "**F1** = 2 × precision × recall / (precision + recall). Với ví dụ này: ++0,571++.",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "F1 gộp hai điểm thành một, và nghiêng về điểm thấp hơn. 2 × 0,5 × 0,667 = 0,667; chia cho 0,5 + 0,667 = 1,167; được 0,571. Nếu một trong hai bằng 0 thì F1 bằng 0. Dùng F1 khi bạn cần một số duy nhất và chưa biết kiểu sai nào đắt hơn."
+  },
+  {
+   "type": "compare",
+   "title": "Sai kiểu nào đắt hơn?",
+   "vs": true,
+   "columns": [
+    {
+     "title": "Lọc thư rác",
+     "icon": "ph:envelope-duotone",
+     "items": [
+      "Lớp cần tìm: thư rác",
+      "Báo nhầm: mất một thư quan trọng",
+      "Bỏ sót: thấy thêm một thư rác",
+      "Ưu tiên **precision**"
+     ]
+    },
+    {
+     "title": "Sàng lọc bệnh",
+     "icon": "ph:heartbeat-duotone",
+     "items": [
+      "Lớp cần tìm: người có bệnh",
+      "Báo nhầm: phải xét nghiệm lại",
+      "Bỏ sót: người bệnh về nhà",
+      "Ưu tiên **recall**"
+     ]
+    }
+   ],
+   "source": "Mở rộng · ví dụ đời thường",
+   "notes": "Không có chỉ số tốt nhất cho mọi việc. Hãy hỏi: nếu sai thì ai chịu thiệt, thiệt bao nhiêu? Với khách rời đi, một cuộc gọi chăm sóc rẻ hơn nhiều so với mất khách, nên thường coi trọng recall. Đây là giả định, bạn phải ghi rõ ra."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Kèm một cảnh báo",
+   "title": "Lỗi hay gặp: precision ra 0",
+   "text": "Chạy precision_score(THAT, LUOI) hiện:",
+   "items": [
+    "**UndefinedMetricWarning: Precision is ill-defined ...**",
+    "Nghĩa: mô hình không báo ai, phép chia là 0 / 0",
+    "Máy tạm ghi 0.0",
+    "Nhìn đầu tiên: đếm xem mô hình đã báo mấy người"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 220' font-family='system-ui' text-anchor='middle'><text x='260' y='100' font-size='80' font-weight='700' fill='#f59e0b'>0 / 0</text><text x='260' y='170' font-size='28' fill='#94a3b8'>không báo ai thì không có gì để chấm</text></svg>",
+    "fit": "contain"
+   },
+   "source": "Khóa học · cảnh báo chạy thật (scikit-learn 1.8)",
+   "notes": "Đây là cảnh báo, chương trình vẫn chạy tiếp. Đừng bỏ qua: con số 0 đó đang nói mô hình chưa hề lên tiếng. Một hiểu lầm khác cũng hay gặp: thấy accuracy cao rồi yên tâm, không xem bốn ô."
+  },
+  {
+   "type": "quiz",
+   "question": "99 trên 100 giao dịch là hợp lệ. Mô hình đoán mọi giao dịch đều hợp lệ. Accuracy và recall của lớp gian lận là bao nhiêu?",
+   "options": [
+    "Accuracy 0,99 và recall 0,99",
+    "Accuracy 0,99 và recall 0",
+    "Accuracy 0 và recall 0",
+    "Accuracy 0,99 nên chắc chắn dùng được"
+   ],
+   "answer": 1,
+   "explanation": "Đúng 99 trên 100 giao dịch, nhưng không bắt được vụ gian lận nào nên recall = 0. Recall chỉ tính trên những vụ gian lận thật, không lấy chung số với accuracy. Accuracy cao không đủ để tin mô hình.",
+   "source": "Khóa học · roadmap M9, tự kiểm tra 1",
+   "notes": "Tính riêng từng số. Accuracy: 99 lần đúng trên 100. Recall của lớp gian lận: có 1 vụ thật, tìm được 0 vụ, nên 0 chia 1 bằng 0."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Chấm một mô hình có hoặc không",
+    "Bốn ô: báo đúng, báo nhầm, bỏ sót, yên tâm đúng",
+    {
+     "term": "Accuracy",
+     "def": "đoán đúng chia cho tất cả"
+    },
+    {
+     "term": "Precision",
+     "def": "báo đúng chia cho số người đã báo"
+    },
+    {
+     "term": "Recall",
+     "def": "báo đúng chia cho số người đi thật"
+    },
+    {
+     "term": "F1",
+     "def": "gộp precision và recall thành một số"
+    },
+    "! Lớp hiếm: accuracy cao vẫn có thể vô dụng"
+   ],
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Chép bằng tay, đừng dán. Vừa chép vừa nói thành lời mỗi phép chia: tử số là gì, mẫu số là gì."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-9-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-1.ipynb?hl=vi), **Phần c**: điền mẫu số, rồi tự gộp hai điểm thành một số như hình.",
+   "time": 240,
+   "hints": [
+    "Precision chia cho số người mình đã báo.",
+    "Công thức F1 có ở phần Chép vào vở; nhớ ngoặc."
+   ],
+   "answer": "Xong khi ô chấm in **Đúng rồi!**",
+   "source": "Khóa học · [bai-9-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-1.ipynb?hl=vi)",
+   "notes": "Sau đó làm việc F1 ở cuối mục: viết đúng công thức, nhớ ngoặc.",
+   "image": {
+    "src": "../code/hinh/tn-9-1c.png",
+    "alt": "Có precision và recall của một ví dụ, cần ra một số F1",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "match",
+   "title": "Nối câu hỏi với chỉ số",
+   "pairs": [
+    {
+     "left": "Đoán đúng bao nhiêu trên tất cả?",
+     "right": "Accuracy"
+    },
+    {
+     "left": "Người mình báo, bao nhiêu đúng?",
+     "right": "Precision"
+    },
+    {
+     "left": "Người đi thật, tìm được bao nhiêu?",
+     "right": "Recall"
+    },
+    {
+     "left": "Gộp hai điểm thành một số",
+     "right": "F1"
+    }
+   ],
+   "explanation": "Precision nhìn vào nhóm mình báo. Recall nhìn vào nhóm đi thật.",
+   "source": "Khóa học · scikit-learn: model evaluation",
+   "notes": "Nói thành lời mỗi câu hỏi trước khi nối. Nếu lẫn precision với recall, xem lại mẫu số của từng cái."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Precision hỏi về người đã báo, recall hỏi về người đi thật",
+    "F1 gộp hai số thành một",
+    "Chọn chỉ số theo cái giá của mỗi kiểu sai"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 9.2 cho bạn một mô hình thật: nó nói mỗi khách có khả năng rời đi bao nhiêu, và bạn chọn mức nào thì báo."
+  }
+ ]
+}

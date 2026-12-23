@@ -1,0 +1,221 @@
+{
+ "title": "Mấy cụm là vừa?",
+ "subtitle": "Bài 11.1b · Module 11",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Mấy cụm\n++là vừa?++",
+   "subtitle": "inertia, elbow, chuẩn hóa và chạy lại nhiều lần",
+   "icon": "ph:chart-line-down-duotone",
+   "notes": "k-means không tự biết nên chia mấy cụm: bạn phải nói. Phần này cho bạn một cách nhìn để chọn, và hai cái bẫy cần tránh."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 11.1a",
+   "cards": [
+    {
+     "front": "Hai việc k-means lặp lại là gì?",
+     "back": "Gán điểm vào tâm gần nhất, dời tâm về giữa"
+    },
+    {
+     "front": "Khoảng cách tính thế nào?",
+     "back": "Căn của (ngang bình phương + dọc bình phương)"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Chủ quán hỏi: chia mấy nhóm?",
+   "text": "Chia 2 nhóm thì quá gộp. Chia 30 nhóm thì không ai chăm nổi.",
+   "items": [
+    "Cần một con số đo cụm chặt hay lỏng",
+    "Cần nhìn con số đó khi số cụm tăng",
+    "Số cụm cuối cùng là do **bạn** chọn"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 260' font-family='system-ui,sans-serif' font-size='90' text-anchor='middle'><text x='90' y='160' fill='#3b82f6'>2?</text><text x='220' y='160' fill='#10b981'>3?</text><text x='350' y='160' fill='#f59e0b'>30?</text></svg>",
+    "alt": "Ba lựa chọn số cụm: 2, 3 hay 30",
+    "fit": "contain"
+   },
+   "source": "Khóa học · ví dụ minh họa",
+   "notes": "Không có một đáp án đúng cho mọi nơi. Ta tìm con số vừa chặt, vừa đủ ít để con người dùng được."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "inertia",
+     "Tổng bình phương khoảng cách tới tâm cụm",
+     "Nhỏ thì cụm chặt"
+    ],
+    [
+     "elbow (khuỷu tay)",
+     "Chỗ đường inertia hết giảm mạnh",
+     "Gãy ở 3 cụm"
+    ],
+    [
+     "Chuẩn hóa",
+     "Đưa các cột về cùng cỡ",
+     "Tuổi và tiền ngang hàng"
+    ],
+    [
+     "n_init",
+     "Số lần thử lại với tâm đầu khác",
+     "n_init=10"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Chuẩn hóa bạn đã gặp ở Bài 2.2a và Bài 10.1b. Ba từ còn lại là mới. n_init và random_state là hai cài đặt của công cụ KMeans trong scikit-learn."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Chọn số cụm",
+   "title": "Đường gãy khuỷu tay",
+   "text": "Thêm cụm thì inertia **giảm**. Hãy tìm chỗ nó hết giảm mạnh.",
+   "items": [
+    "1 cụm: 1316,7",
+    "2 cụm: 648,0",
+    "3 cụm: 157,4",
+    "4 cụm: 133,7, giảm rất ít"
+   ],
+   "image": {
+    "src": "../code/hinh/m11_elbow.png",
+    "fit": "contain",
+    "alt": "Đường gãy khuỷu tay"
+   },
+   "source": "Khóa học · 90 điểm mô phỏng, kết quả chạy thật m11_examples.py",
+   "notes": "Dữ liệu là 90 điểm máy sinh quanh ba chỗ. Đường đi xuống rất dốc tới 3 cụm rồi gần như nằm ngang. Chỗ gãy đó giống khuỷu tay. Dữ liệu thật thường gãy mờ hơn nhiều."
+  },
+  {
+   "type": "quiz",
+   "question": "Inertia giảm khi thêm cụm. Vậy có nên chọn thật nhiều cụm cho inertia gần 0?",
+   "options": [
+    "Có, inertia càng nhỏ càng tốt",
+    "Không, mỗi điểm một cụm thì không còn ý nghĩa gì",
+    "Có, vì máy chạy nhanh",
+    "Không, vì inertia sẽ tăng trở lại"
+   ],
+   "answer": 1,
+   "explanation": "Nếu mỗi điểm là một cụm thì inertia bằng 0 nhưng bạn không học được gì. Nhỏ hơn không đồng nghĩa hữu ích hơn. Tốc độ không phải lý do. Inertia không tự tăng lại khi thêm cụm.",
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Vì vậy ta nhìn chỗ gãy và hỏi thêm: các cụm có đủ khác nhau để mình làm việc khác nhau không?"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vì sao chuẩn hóa",
+   "title": "Tiền lấn át tuổi",
+   "text": "12 khách tự đặt: **tuổi** từ 19 đến 60, **chi tiêu** từ 150 đến 820 nghìn đồng.",
+   "items": [
+    "Chênh vài trăm nghìn lớn hơn chênh vài chục tuổi",
+    "Chưa chuẩn hóa: cụm chia theo tiền",
+    "Đã chuẩn hóa: cụm chia theo tuổi",
+    "Hình tròn và hình vuông là hai cụm"
+   ],
+   "image": {
+    "src": "../code/hinh/m11_chuan_hoa.png",
+    "fit": "contain",
+    "alt": "Tiền lấn át tuổi"
+   },
+   "source": "Khóa học · 12 khách tự đặt, kết quả chạy thật m11_examples.py",
+   "notes": "Khoảng cách cộng chênh lệch của cả hai cột. Cột có số to quyết định gần hết. Số liệu này tự đặt sao cho khác biệt nhìn rõ. Chuẩn hóa không bảo cụm nào đúng hơn, chỉ cho hai cột tiếng nói ngang nhau."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Lỗi hay gặp: chỉ thử một lần",
+   "question": "Cùng 90 điểm, cùng 3 cụm, chỉ xuất phát một lần. Hai hạt giống seed 0 và 4 cho hai inertia nào?",
+   "lang": "python",
+   "code": "B = ba_dam_diem()\nprint(inertia_mot_lan(B, 0),\n      inertia_mot_lan(B, 4))",
+   "output": "157.4 660.9",
+   "explain": "Cùng dữ liệu mà một lần ra **660,9**: tâm đầu dở, máy dừng ở cách chia xấu và không báo lỗi. Đặt n_init=10 để thử nhiều lần và giữ lần tốt nhất.",
+   "hints": [
+    "Không phải lần nào cũng may."
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 · kết quả chạy thật",
+   "notes": "Đây là kiểu lỗi im lặng: chương trình chạy xong, kết quả sai mà không có chữ đỏ nào. Xem đầu tiên: n_init đang là bao nhiêu. random_state giữ cho hai lần chạy ra giống nhau."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-11-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-1.ipynb?hl=vi), **Phần b**: tính inertia cho 1 đến 4 cụm, rồi chuẩn hóa và chia 2 cụm.",
+   "time": 420,
+   "hints": [
+    "Số cụm là biến của vòng for.",
+    "Công cụ chuẩn hóa đã dùng ở Bài 10.1b."
+   ],
+   "answer": "Đạt khi hai ô chấm của Phần b in Đúng rồi!",
+   "source": "Khóa học · [bai-11-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-1.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-11-1b.png",
+    "alt": "Trước khi chuẩn hóa cụm chia theo tiền, sau đó chia theo tuổi",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "match",
+   "eyebrow": "Ôn lại",
+   "title": "Nối từ với nghĩa",
+   "pairs": [
+    {
+     "left": "Tâm",
+     "right": "Trung bình của các điểm trong cụm"
+    },
+    {
+     "left": "inertia",
+     "right": "Đo độ chặt, nhỏ là chặt"
+    },
+    {
+     "left": "elbow",
+     "right": "Chỗ hết giảm mạnh"
+    },
+    {
+     "left": "Chuẩn hóa",
+     "right": "Cho các cột tiếng nói ngang nhau"
+    },
+    {
+     "left": "n_init",
+     "right": "Số lần thử tâm đầu"
+    }
+   ],
+   "explanation": "Năm từ này đủ để nói lại cả Bài 11.1 bằng lời của bạn.",
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Nếu một cặp còn lúng túng, mở lại slide của từ đó và nói to một ví dụ."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# k-means",
+    "Không có đáp án: máy tìm các điểm gần nhau",
+    "Lặp: gán vào tâm gần nhất, dời tâm",
+    "! Chuẩn hóa trước, kẻo cột số to lấn át",
+    "Chọn số cụm ở chỗ gãy khuỷu",
+    "! Đặt n_init để thử nhiều lần"
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Hai dòng có dấu chấm than là hai bẫy của phần này. Đọc lại chúng mỗi khi bạn sắp chạy k-means trên dữ liệu mới."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "inertia đo độ chặt; thêm cụm thì giảm",
+    "Elbow gợi ý số cụm, người chọn quyết định",
+    "Chuẩn hóa trước; thử tâm đầu nhiều lần"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 11.2a áp dụng vào đơn hàng: trước khi chia cụm, phải biến bảng đơn hàng thành một dòng cho mỗi khách."
+  }
+ ]
+}

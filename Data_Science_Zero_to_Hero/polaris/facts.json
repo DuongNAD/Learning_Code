@@ -474,5 +474,282 @@
       "M3",
       "M6"
     ]
+  },
+  {
+    "id": "F48",
+    "claim": "Google Colab là dịch vụ Jupyter Notebook chạy sẵn trên mạng, dùng được mà không cần cài đặt; notebook lưu trong Google Drive.",
+    "source": "S34",
+    "locator": "Sec. The Basics, What is Colaboratory?",
+    "label": "course",
+    "modules": [
+      "M0"
+    ]
+  },
+  {
+    "id": "F49",
+    "claim": "Khi sai cú pháp, Python in lại dòng bị lỗi kèm mũi tên chỉ chỗ phát hiện lỗi và số dòng; chỗ được chỉ chưa chắc là chỗ cần sửa.",
+    "source": "S24",
+    "locator": "Sec. 8.1 Syntax Errors",
+    "label": "course",
+    "modules": [
+      "M0",
+      "M1"
+    ]
+  },
+  {
+    "id": "F50",
+    "claim": "Dòng cuối của thông báo lỗi cho biết chuyện gì đã xảy ra, gồm tên loại lỗi (ví dụ NameError, TypeError, ZeroDivisionError) và mô tả.",
+    "source": "S24",
+    "locator": "Sec. 8.2 Exceptions",
+    "label": "course",
+    "modules": [
+      "M0",
+      "M1"
+    ]
+  },
+  {
+    "id": "F51",
+    "claim": "f-string là chuỗi có chữ f đứng trước dấu nháy mở; biểu thức Python đặt trong cặp ngoặc nhọn được thay bằng giá trị của nó.",
+    "source": "S22",
+    "locator": "Sec. 7.1.1 Formatted string literals",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F52",
+    "claim": "Các phép so sánh chuẩn của Python gồm <, >, ==, <=, >= và != (khác).",
+    "source": "S1",
+    "locator": "Sec. 3.2 First Steps Towards Programming",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F53",
+    "claim": "Các phép so sánh ghép được bằng and và or, và đảo lại bằng not.",
+    "source": "S3",
+    "locator": "Sec. 5.7 More on Conditions",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F54",
+    "claim": "list.append(giá trị) thêm một phần tử vào cuối list.",
+    "source": "S3",
+    "locator": "Sec. 5.1 More on Lists",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F55",
+    "claim": "Ngoài lấy một vị trí, Python còn cho cắt lát để lấy một đoạn; bỏ trống đầu trái thì bắt đầu từ vị trí đầu tiên.",
+    "source": "S1",
+    "locator": "Sec. 3.1.2 Text, slicing",
+    "label": "course",
+    "modules": [
+      "M1",
+      "M2"
+    ]
+  },
+  {
+    "id": "F56",
+    "claim": "return trả một giá trị từ hàm; hàm chạy hết mà không có return thì trả về None.",
+    "source": "S2",
+    "locator": "Sec. 4.8 Defining Functions, return",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F57",
+    "claim": "Module là một file chứa định nghĩa và câu lệnh Python; các định nghĩa trong đó được dùng lại ở nơi khác bằng import.",
+    "source": "S23",
+    "locator": "Sec. 6 Modules, para. 2-3",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F58",
+    "claim": "pytest chạy các file có tên dạng test_*.py; câu assert sai thì test báo FAILED kèm giá trị thật và giá trị mong đợi.",
+    "source": "S25",
+    "locator": "Sec. Create your first test; Sec. Run multiple tests",
+    "label": "course",
+    "modules": [
+      "M1"
+    ]
+  },
+  {
+    "id": "F59",
+    "claim": "pd.to_datetime đổi một cột ngày dạng chữ thành cột kiểu ngày giờ và giữ nguyên index.",
+    "source": "S26",
+    "locator": "Sec. Converting to timestamps",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F60",
+    "claim": "value_counts đếm mỗi giá trị của một cột xuất hiện bao nhiêu lần.",
+    "source": "S5",
+    "locator": "Sec. Operations, Value counts",
+    "label": "course",
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "id": "F61",
+    "claim": "Hàm cửa sổ SQL có mệnh đề OVER, tính trên một nhóm hàng do PARTITION BY chia mà vẫn giữ nguyên từng hàng kết quả.",
+    "source": "S33",
+    "locator": "Sec. 1 Introduction to Window Functions; Sec. 2.1 The PARTITION BY Clause",
+    "label": "course",
+    "modules": [
+      "M6"
+    ]
+  },
+  {
+    "id": "F62",
+    "claim": "DataFrame.corr tính hệ số tương quan từng cặp cột, bỏ qua giá trị thiếu.",
+    "source": "S27",
+    "locator": "Sec. DataFrame.corr, summary",
+    "label": "course",
+    "modules": [
+      "M7"
+    ]
+  },
+  {
+    "id": "F63",
+    "claim": "Tương quan thường nói tới mức độ hai đại lượng liên hệ tuyến tính; chỉ có tương quan thì chưa đủ để kết luận quan hệ nhân quả.",
+    "source": "S28",
+    "locator": "Sec. lead; Sec. Correlation and causality",
+    "label": "extension",
+    "modules": [
+      "M7"
+    ]
+  },
+  {
+    "id": "F64",
+    "claim": "LinearRegression tìm các hệ số và hệ số chặn sao cho tổng bình phương sai lệch giữa giá trị thật và giá trị dự đoán là nhỏ nhất, lưu trong coef_ và intercept_.",
+    "source": "S29",
+    "locator": "Sec. 1.1.1 Ordinary Least Squares",
+    "label": "course",
+    "modules": [
+      "M8"
+    ]
+  },
+  {
+    "id": "F65",
+    "claim": "train_test_split chia dữ liệu thành phần huấn luyện và phần kiểm tra.",
+    "source": "S9",
+    "locator": "Sec. Pipelines: chaining pre-processors and estimators, code example",
+    "label": "course",
+    "modules": [
+      "M8"
+    ]
+  },
+  {
+    "id": "F66",
+    "claim": "Ma trận nhầm lẫn đếm số mẫu theo lớp thật (mỗi hàng) và lớp được dự đoán.",
+    "source": "S12",
+    "locator": "Sec. 3.4.4.6 Confusion matrix",
+    "label": "course",
+    "modules": [
+      "M9"
+    ]
+  },
+  {
+    "id": "F67",
+    "claim": "Logistic regression, dù tên có chữ hồi quy, là mô hình phân loại; nó tính xác suất của từng khả năng bằng hàm logistic.",
+    "source": "S29",
+    "locator": "Sec. 1.1.11 Logistic regression",
+    "label": "course",
+    "modules": [
+      "M9"
+    ]
+  },
+  {
+    "id": "F68",
+    "claim": "Cây quyết định dự đoán bằng các quy tắc nếu-thì học từ dữ liệu; cây càng sâu thì quy tắc càng phức tạp.",
+    "source": "S30",
+    "locator": "Sec. 1.10 lead",
+    "label": "course",
+    "modules": [
+      "M9"
+    ]
+  },
+  {
+    "id": "F69",
+    "claim": "Cây quyết định dễ quá phức tạp và overfit; giới hạn độ sâu tối đa hoặc số mẫu tối thiểu mỗi lá giúp hạn chế điều đó.",
+    "source": "S30",
+    "locator": "Sec. 1.10 disadvantages",
+    "label": "course",
+    "modules": [
+      "M9"
+    ]
+  },
+  {
+    "id": "F70",
+    "claim": "ColumnTransformer áp các phép biến đổi khác nhau cho các cột khác nhau, nằm được trong Pipeline để tránh rò rỉ dữ liệu.",
+    "source": "S31",
+    "locator": "Sec. 8.1.4 ColumnTransformer for heterogeneous data",
+    "label": "course",
+    "modules": [
+      "M10"
+    ]
+  },
+  {
+    "id": "F71",
+    "claim": "One-hot encoding đổi mỗi cột chữ thành nhiều cột 0/1, mỗi giá trị có thể có một cột.",
+    "source": "S32",
+    "crossCheck": [
+      "S31"
+    ],
+    "locator": "Sec. 8.3.4 Encoding categorical features",
+    "label": "course",
+    "modules": [
+      "M10"
+    ]
+  },
+  {
+    "id": "F72",
+    "claim": "Chuẩn hóa đưa mỗi cột về trung bình không và phương sai đơn vị; nhiều thuật toán có thể chạy kém nếu bỏ qua bước này.",
+    "source": "S32",
+    "locator": "Sec. 8.3.1 Standardization",
+    "label": "course",
+    "modules": [
+      "M10",
+      "M11"
+    ]
+  },
+  {
+    "id": "F73",
+    "claim": "K-means chọn các tâm ban đầu, rồi lặp hai việc: gán mỗi điểm vào tâm gần nhất và dời tâm về trung bình của các điểm trong cụm, tới khi tâm gần như không đổi.",
+    "source": "S13",
+    "locator": "Sec. 2.3.2 K-means, three steps",
+    "label": "course",
+    "modules": [
+      "M11"
+    ]
+  },
+  {
+    "id": "F74",
+    "claim": "K-means có thể dừng ở nghiệm chưa tốt tùy tâm ban đầu, nên thường chạy nhiều lần với các tâm khởi tạo khác nhau.",
+    "source": "S13",
+    "locator": "Sec. 2.3.2 K-means, local minimum",
+    "label": "course",
+    "modules": [
+      "M11"
+    ]
   }
 ]

@@ -1,0 +1,155 @@
+{
+  "title": "Tương quan không phải nhân quả",
+  "subtitle": "Bài 7.3b · Module 7",
+  "lang": "vi",
+  "theme": "ocean",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Bán nhiều kem\n++gây đuối nước?++",
+      "subtitle": "Cùng tăng chưa phải là cái này gây ra cái kia.",
+      "icon": "ph:ice-cream-duotone",
+      "notes": "Đây là ví dụ kinh điển. Số liệu trong bài là MÔ PHỎNG: ta tự viết quy tắc sinh ra chúng, nên biết chắc sự thật phía sau."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.3a",
+      "cards": [
+        {
+          "front": "r = -0,9 và r = 0,3, cái nào chặt hơn?",
+          "back": "r = -0,9, vì xa số 0 hơn"
+        },
+        {
+          "front": "r gần 0 có chắc là không liên quan?",
+          "back": "Không, có thể liên hệ kiểu đường cong"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Một tin giật gân",
+      "text": "\"Ngày nào bán nhiều kem, ngày đó nhiều người đuối nước. **Cấm bán kem!**\" Số liệu đúng là cùng tăng. Lệnh cấm có cứu được ai không?",
+      "items": [
+        "Con số không sai",
+        "Kết luận thì sai"
+      ],
+      "notes": "Rất nhiều kết luận vội vàng có dạng này: thấy hai thứ cùng tăng rồi cho rằng thứ này gây ra thứ kia. Người làm dữ liệu phải dừng lại ở đúng chỗ này.",
+      "source": "Mở rộng · ví dụ tự soạn",
+      "icon": "ph:megaphone-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Nhân quả (causation)",
+          "Đổi cái này thì cái kia đổi theo",
+          "Đạp phanh thì xe chậm"
+        ],
+        [
+          "Biến thứ ba",
+          "Thứ ngầm làm cả hai cùng đổi",
+          "Trời nóng"
+        ],
+        [
+          "Thí nghiệm",
+          "Cố ý đổi một thứ, giữ phần còn lại",
+          "Thử hai giá bán"
+        ]
+      ],
+      "notes": "Tương quan là thấy đi cùng nhau. Nhân quả là can thiệp được: đổi cái này thì cái kia đổi.",
+      "source": "Mở rộng · Wikipedia: Correlation, Correlation and causality"
+    },
+    {
+      "type": "split",
+      "eyebrow": "365 ngày mô phỏng",
+      "title": "Cùng tăng thật",
+      "text": "Mỗi chấm là một ngày. Ngày bán nhiều kem thường nhiều vụ đuối nước hơn: r = **0,74**. Màu chấm cho biết nhiệt độ.",
+      "items": [
+        "Chấm xanh (mát) dồn góc dưới trái",
+        "Chấm đỏ (nóng) dồn góc trên phải"
+      ],
+      "notes": "Hãy nhìn màu: khi đi từ trái sang phải, màu đổi từ xanh sang đỏ. Đó là manh mối về thứ thứ ba đang đứng phía sau.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3) · m7_examples.tao_ngay_he",
+      "image": {
+        "src": "../code/hinh/m7_kem_duoi_nuoc.png",
+        "alt": "Scatter số kem và số vụ đuối nước, màu theo nhiệt độ, ngày nóng ở góc trên phải",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: biến thứ ba",
+      "code": "flowchart TD\n  T[\"Trời nóng\"] --> K[\"Ăn kem nhiều\"]\n  T --> B[\"Đi bơi nhiều\"]\n  B --> D[\"Đuối nước nhiều\"]",
+      "caption": "Không có mũi tên nào đi từ kem sang đuối nước.",
+      "steps": true,
+      "notes": "Trời nóng đẩy cả hai lên cùng lúc. Trong dữ liệu mô phỏng này, công thức tính số vụ đuối nước chỉ dùng nhiệt độ, không dùng số kem. Ngoài đời bạn không được đọc công thức, nên phải tự đặt câu hỏi.",
+      "source": "Mở rộng · Wikipedia: Correlation · quy tắc trong code/m7_examples.py"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Kiểm giả thuyết",
+      "title": "Chỉ xét những ngày nóng như nhau",
+      "question": "Lọc các ngày 29 đến 31 độ. Kem và đuối nước còn đi cùng nhau chặt như trước không?",
+      "lang": "python",
+      "code": "nong = he[(he[\"nhiet_do\"] >= 29)\n          & (he[\"nhiet_do\"] <= 31)]\nr = nong[\"kem\"].corr(nong[\"duoi_nuoc\"])\nprint(len(nong), round(r, 2))",
+      "output": "42 0.19",
+      "explain": "Còn 42 ngày, r rơi từ 0,74 xuống **0,19**. Giữ nhiệt độ gần như nhau thì liên hệ gần như biến mất: nhiệt độ là thứ đứng sau.",
+      "hints": [
+        "Nếu nhiệt độ là nguyên nhân chung, giữ nó cố định thì sao?"
+      ],
+      "notes": "he là bảng mô phỏng 365 ngày. r còn 0,19 chứ không đúng 0 vì trong khoảng 29 đến 31 độ nhiệt vẫn còn chênh nhau, cộng thêm may rủi của mẫu nhỏ.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)"
+    },
+    {
+      "type": "quiz",
+      "question": "Cửa hàng thấy: khách dùng app mua nhiều hơn khách không dùng. Kết luận nào đúng mực?",
+      "options": [
+        "App làm khách mua nhiều hơn, nên ép mọi người cài",
+        "Đi cùng nhau; có thể ngược chiều, cần thử nghiệm",
+        "Số liệu cùng tăng nên chắc chắn là nhân quả",
+        "Không có liên quan gì vì chưa làm thí nghiệm"
+      ],
+      "answer": 1,
+      "explanation": "Chiều có thể ngược: người mua nhiều mới cài app. Hoặc biến thứ ba như thu nhập. Chưa làm thí nghiệm không có nghĩa là không liên quan: liên hệ vẫn có, chỉ là chưa biết vì sao.",
+      "source": "Mở rộng · Wikipedia: Correlation",
+      "notes": "Đọc cả bốn đáp án trước khi chọn. Sau khi chọn, đọc lời giải thích của cả những đáp án sai, vì đó là các hiểu lầm hay gặp."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-3, Phần b",
+      "problem": "Mở [bai-7-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-3.ipynb?hl=vi), Phần b: lọc ngày cùng nhiệt độ rồi so r trước và sau.",
+      "hints": [
+        "Hai điều kiện nối bằng &, mỗi điều kiện một cặp ngoặc."
+      ],
+      "answer": "Các ô chấm in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-3.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-3b.png",
+        "alt": "Cho bảng ngày có nhiệt độ, chỉ giữ ngày mát rồi ra hệ số r"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "Cùng tăng chưa phải là gây ra",
+        "Hỏi: có biến thứ ba không, chiều nào?",
+        "Muốn nói nhân quả cần thí nghiệm hoặc thiết kế phù hợp"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 7.3c đem những gì bạn tìm được kể cho người không học thống kê."
+    }
+  ]
+}

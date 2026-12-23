@@ -1,0 +1,262 @@
+{
+  "title": "Hai lỗi đầu tiên",
+  "subtitle": "Bài 0.2b · Module 0",
+  "lang": "vi",
+  "theme": "daylight",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Hai lỗi\n++đầu tiên++",
+      "subtitle": "Chữ đỏ không phải điểm trượt. Đó là lời nhắn.",
+      "icon": "ph:warning-circle-duotone",
+      "notes": "Phần này cần sổ tay bai-0-2 đang mở. Bạn sẽ được khuyến khích gõ sai, điều đó an toàn."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 0.2a",
+      "cards": [
+        {
+          "front": "Lệnh nào đưa chữ lên màn hình?",
+          "back": "print()"
+        },
+        {
+          "front": "Có nháy và không nháy khác gì?",
+          "back": "Có nháy là chữ, không nháy là gọi tên"
+        },
+        {
+          "front": "Chạy một ô bằng phím gì?",
+          "back": "Shift + Enter"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Chữ đỏ hiện ra, làm sao?",
+      "text": "Chị Lan chạy một ô và thấy **chữ đỏ** dài. Chị tưởng máy hỏng. Thật ra chữ đỏ là **lời nhắn** của Python.",
+      "items": [
+        "Đọc **dòng cuối** trước",
+        "Sửa dòng code, chạy lại"
+      ],
+      "icon": "ph:warning-circle-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Người lập trình lâu năm cũng gặp chữ đỏ mỗi ngày. Lời nhắn thường nói loại lỗi và chỗ máy bị kẹt. Bạn không làm hỏng máy. Sửa dòng đó rồi chạy lại là được. Hôm nay ta cố ý làm sai để làm quen, giống tập ngã xe trước khi đi đường lớn."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Thứ tự chạy",
+          "Ô nào chạy trước, không phải ô nào nằm trên",
+          "Chạy ô 2 trước ô 1"
+        ],
+        [
+          "SyntaxError",
+          "Lỗi viết sai quy ước",
+          "Thiếu dấu nháy"
+        ],
+        [
+          "NameError",
+          "Lỗi gọi tên máy không biết",
+          "Gõ sai ten_quan"
+        ],
+        [
+          "Tên (name)",
+          "Nhãn chữ để gọi lại một thứ đã cất",
+          "ten_quan"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 8.1, 8.2",
+      "notes": "SyntaxError đọc là sin-tắc e-rơ, NameError là nêm e-rơ. Bạn không cần thuộc ngay, chỉ cần nhận ra hai chữ này ở dòng cuối của lời nhắn. Tên sẽ được giải thích kỹ ở Bài 1.1."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Thứ tự chạy",
+      "title": "Mô phỏng các bước: chạy ô 2 trước ô 1",
+      "code": "flowchart LR\n  A[\"Ô 1 đặt tên<br/>ten_quan\"] --> B[\"Ô 2 gọi<br/>print(ten_quan)\"]\n  C[\"Bạn chạy<br/>ô 2 trước\"] --> D[\"Máy chưa biết<br/>tên nào cả\"]\n  D --> E([\"NameError\"])\n  E --> F[\"Chạy ô 1\"]\n  F --> G([\"Chạy lại ô 2:<br/>in được\"])",
+      "steps": true,
+      "caption": "Máy nhớ những ô đã chạy, không phải những ô đang nằm phía trên.",
+      "source": "Mở rộng · Wikipedia: Project Jupyter · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Hàng trên là thứ tự bạn nhìn thấy trong sổ. Hàng dưới là chuyện xảy ra khi bạn chạy sai thứ tự. Khi mở lại sổ tay vào ngày khác, máy đã quên hết tên, nên chạy lại các ô từ trên xuống. Số trong ngoặc vuông cạnh ô cho biết ô được chạy thứ mấy."
+    },
+    {
+      "type": "quiz",
+      "question": "Ô 1 đặt `ten_quan`, ô 2 in nó. Bạn mở sổ hôm sau, chạy ngay **ô 2** thì sao?",
+      "options": [
+        "In được, vì ô 1 nằm phía trên",
+        "In ra dòng trống",
+        "NameError, vì ô 1 chưa được chạy lại",
+        "SyntaxError"
+      ],
+      "answer": 2,
+      "explanation": "Máy chỉ biết tên đã được đặt trong lần làm việc này. Ô nằm phía trên nhưng chưa chạy thì chưa có tác dụng. Python không tự in dòng trống cho tên lạ. Câu lệnh viết đúng nên không phải SyntaxError.",
+      "source": "Mở rộng · Wikipedia: Project Jupyter · kết quả chạy thật",
+      "notes": "Cách chữa chung: chạy lại từ ô trên cùng. Khi thấy lỗi NameError mà bạn chắc đã viết tên đó, hãy nghĩ tới thứ tự chạy trước."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi thứ nhất, cố ý",
+      "title": "SyntaxError: viết sai quy ước",
+      "lang": "text",
+      "filename": "Lời nhắn thật khi thiếu dấu nháy",
+      "code": "  File \"loi1.py\", line 1\n    print(\"Xin chào)\n          ^\nSyntaxError: unterminated string literal (detected at line 1)",
+      "steps": [
+        {
+          "lines": "4",
+          "text": "Đọc dòng cuối trước. **SyntaxError** là lỗi cú pháp, tức viết sai quy ước. Phần sau nói: một dòng chữ không được đóng nháy."
+        },
+        {
+          "lines": "1",
+          "text": "**line 1**: máy thấy vấn đề ở dòng 1."
+        },
+        {
+          "lines": "2-3",
+          "text": "Dấu **^** chỉ nơi dòng chữ bắt đầu: ở đó có nháy mở mà không có nháy đóng."
+        }
+      ],
+      "source": "Khóa học · kết quả chạy thật trên Python 3.11",
+      "notes": "Cú pháp là quy ước viết, giống chính tả. Thiếu ngoặc đóng cũng ra SyntaxError, với lời nhắn '(' was never closed, nghĩa là ngoặc mở chưa được đóng. Trong Colab, phần đầu lời nhắn hiện khác một chút, nhưng dòng cuối vẫn cho biết loại lỗi. Chỗ có mũi tên chưa chắc là chỗ cần sửa."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi thứ hai, cố ý",
+      "title": "NameError: gọi một tên lạ",
+      "lang": "text",
+      "filename": "Lời nhắn thật khi gõ sai tên",
+      "code": "Traceback (most recent call last):\n  File \"loi3.py\", line 2, in <module>\n    print(ten_quann)\n          ^^^^^^^^^\nNameError: name 'ten_quann' is not defined.\nDid you mean: 'ten_quan'?",
+      "steps": [
+        {
+          "lines": "5",
+          "text": "**NameError**: lỗi về tên. **is not defined**: chưa được đặt, máy không biết tên này."
+        },
+        {
+          "lines": "3-4",
+          "text": "Dòng bị kẹt, kèm mũi tên chỉ đúng cái tên lạ."
+        },
+        {
+          "lines": "6",
+          "text": "**Did you mean**: máy gợi ý có phải bạn muốn viết tên này không. Trên máy, dòng này nằm nối ngay sau dòng NameError, cùng một dòng cuối."
+        }
+      ],
+      "source": "Khóa học · kết quả chạy thật trên Python 3.11",
+      "notes": "Ở đây tên đúng là ten_quan nhưng bị gõ thừa một chữ n. Chữ Traceback ở dòng đầu chỉ là tiêu đề của báo cáo lỗi, Bài 1.6 sẽ nói kỹ. Máy không phải lúc nào cũng gợi ý được."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi hay gặp",
+      "headers": [
+        "Dòng cuối báo",
+        "Nghĩa là",
+        "Nhìn chỗ nào trước"
+      ],
+      "rows": [
+        [
+          "unterminated string literal",
+          "Mở nháy mà chưa đóng",
+          "Các dấu nháy"
+        ],
+        [
+          "'(' was never closed",
+          "Mở ngoặc mà chưa đóng",
+          "Các dấu ngoặc"
+        ],
+        [
+          "name 'Print' is not defined",
+          "Viết hoa chữ P",
+          "print viết thường"
+        ],
+        [
+          "name 'ten_quan' is not defined",
+          "Tên chưa được đặt",
+          "Đã chạy ô đặt tên chưa"
+        ]
+      ],
+      "source": "Khóa học · kết quả chạy thật trên Python 3.11",
+      "notes": "Python phân biệt chữ hoa và chữ thường: Print và print là hai tên khác nhau. Một nguyên nhân nữa: bàn phím hoặc phần mềm soạn chữ đổi dấu nháy thẳng thành nháy cong. Hãy gõ trực tiếp trong Colab để tránh."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-0-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-0-2.ipynb?hl=vi), Phần b. Làm Bước 1 và 2, rồi sửa dòng hỏng như hình.",
+      "time": 600,
+      "hints": [
+        "Menu Runtime (Thời gian chạy), chọn Restart session (Khởi động lại phiên).",
+        "Đọc dòng cuối của lời nhắn."
+      ],
+      "answer": "Đạt khi bạn nói được vì sao sau khi khởi động lại thì ô in báo NameError, và các ô chấm in Đúng rồi!",
+      "source": "Khóa học · sổ tay [bai-0-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-0-2.ipynb?hl=vi)",
+      "notes": "Khởi động lại phiên làm Colab quên hết tên đã đặt. Chạy lại ô đặt tên rồi ô in sẽ hết lỗi. Mỗi lỗi bạn gặp, ghi ba dòng vào Sổ lỗi.",
+      "image": {
+        "src": "../code/hinh/tn-0-2b.png",
+        "alt": "Dòng code thiếu dấu được sửa cho chạy được"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Dòng code đầu tiên",
+        {
+          "term": "print(\"chữ\")",
+          "def": "đưa chữ lên màn hình"
+        },
+        "Sau dấu # là chú thích, máy bỏ qua",
+        "! Có nháy là chữ, không nháy là tên",
+        "! Máy nhớ theo thứ tự chạy, không theo vị trí ô",
+        "SyntaxError: viết sai; NameError: tên lạ. Đọc dòng cuối"
+      ],
+      "source": "Khóa học · Python Tutorial 3, 8.1, 8.2",
+      "notes": "Chép xong, gấp vở lại và tự nói hai loại lỗi khác nhau thế nào. Nếu chưa nói được, xem lại hai slide lỗi."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Nhớ lại",
+      "title": "Nối cho đúng",
+      "pairs": [
+        {
+          "left": "Shift + Enter",
+          "right": "Chạy ô đang chọn"
+        },
+        {
+          "left": "Dấu #",
+          "right": "Chú thích, máy bỏ qua"
+        },
+        {
+          "left": "SyntaxError",
+          "right": "Viết sai quy ước"
+        },
+        {
+          "left": "NameError",
+          "right": "Tên máy không biết"
+        },
+        {
+          "left": "Dòng cuối lời nhắn",
+          "right": "Nói loại lỗi và lý do"
+        }
+      ],
+      "explanation": "Năm ý này dùng lại ở hầu hết các bài sau.",
+      "source": "Khóa học · Bài 0.2",
+      "notes": "Nối xong không nhìn vở. Ý nào sai thì quay lại đúng slide của ý đó rồi ghi vào Sổ lỗi."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Máy nhớ theo thứ tự chạy ô, không theo vị trí",
+        "SyntaxError: viết sai. NameError: tên lạ",
+        "Gặp chữ đỏ: đọc dòng cuối trước"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 1.1a: đặt tên cho các con số và để máy tính tiền giúp chị Lan."
+    }
+  ]
+}

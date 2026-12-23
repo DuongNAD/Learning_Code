@@ -1,0 +1,213 @@
+{
+ "title": "SQL 1b: Lọc và sắp xếp",
+ "subtitle": "Bài 6.1b · Module 6",
+ "lang": "vi",
+ "theme": "titanium",
+ "scene": "code",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Chỉ lấy hàng cần,\n++xếp cho dễ nhìn++",
+   "subtitle": "Lọc bằng WHERE, xếp bằng ORDER BY, cắt bằng LIMIT.",
+   "icon": "ph:funnel-duotone",
+   "notes": "Phần trước bạn lấy được cả cột. Phần này bạn chọn hàng nào được lấy, xếp chúng và chỉ xem vài hàng đầu."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 6.1a",
+   "cards": [
+    {
+     "front": "SELECT dùng để làm gì?",
+     "back": "Nói lấy cột nào"
+    },
+    {
+     "front": "FROM dùng để làm gì?",
+     "back": "Nói lấy từ bảng nào"
+    },
+    {
+     "front": "hoi(conn, câu_hỏi) trả về gì?",
+     "back": "Một bảng kết quả (DataFrame)"
+    }
+   ],
+   "source": "Khóa học · Bài 6.1a"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Đơn nào mua nhiều nhất?",
+   "text": "Chủ quán muốn xem **các đơn từ 8 cái trở lên**, đơn mua nhiều đứng trên cùng. SELECT và FROM mới chỉ lấy được cả cột.",
+   "items": [
+    "Cần **bỏ bớt** hàng không đạt",
+    "Cần **xếp** theo số lượng"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 260' font-family='system-ui, sans-serif'><g font-size='22' text-anchor='middle' fill='#e2e8f0'><text x='90' y='30'>D01: 10</text><text x='90' y='70' fill='#64748b'>D02: 5</text><text x='90' y='110' fill='#64748b'>D03: 1</text><text x='90' y='150'>D14: 20</text><text x='240' y='95' fill='#38bdf8' font-size='30'>→</text><rect x='300' y='40' width='160' height='100' rx='10' fill='#0f2a44' stroke='#38bdf8' stroke-width='3'/><text x='380' y='80'>D14: 20</text><text x='380' y='118'>D01: 10</text></g></svg>",
+    "alt": "Bốn đơn, chỉ hai đơn mua nhiều được giữ lại và xếp đơn lớn nhất lên trên",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "side": "right",
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "scene": "none",
+   "notes": "Đây là việc bạn từng làm bằng bộ lọc và nút sắp xếp của Excel. Trong SQL, mỗi việc là một dòng trong câu hỏi."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "WHERE",
+     "Chỉ giữ hàng đạt điều kiện",
+     "so_luong >= 8"
+    ],
+    [
+     "ORDER BY",
+     "Xếp thứ tự các hàng",
+     "ORDER BY so_luong"
+    ],
+    [
+     "DESC",
+     "Từ lớn xuống bé",
+     "ORDER BY so_luong DESC"
+    ],
+    [
+     "LIMIT",
+     "Chỉ xem vài hàng đầu",
+     "LIMIT 5"
+    ]
+   ],
+   "notes": "Bốn từ này đứng sau SELECT và FROM, theo đúng thứ tự trong bảng. Viết sai thứ tự thì máy báo lỗi.",
+   "source": "Khóa học · SQLite: SELECT"
+  },
+  {
+   "type": "code",
+   "eyebrow": "Lọc và xếp",
+   "title": "WHERE giữ hàng, ORDER BY xếp hàng",
+   "file": "../code/m6_examples.py",
+   "lines": "32-37",
+   "filename": "m6_examples.py",
+   "steps": [
+    {
+     "lines": "33-34",
+     "text": "'Lấy mã đơn, sản phẩm, số lượng từ bảng đơn hàng'."
+    },
+    {
+     "lines": "35",
+     "text": "**WHERE**: 'chỉ những hàng có số lượng từ 8 trở lên'."
+    },
+    {
+     "lines": "36",
+     "text": "**ORDER BY ... DESC**: 'xếp số lượng từ lớn xuống bé'."
+    }
+   ],
+   "source": "Khóa học · SQLite: SELECT · code/m6_examples.py",
+   "notes": "DESC là giảm dần; không viết gì (hoặc viết ASC) là tăng dần. WHERE giống lọc df[df['so_luong'] >= 8] của pandas. Chữ trong SQL đặt trong nháy đơn, ví dụ WHERE san_pham = 'Bút bi', và so bằng chỉ dùng một dấu =, khác Python dùng ==. Muốn ghép hai điều kiện thì dùng AND hoặc OR, nghĩa như and, or ở Bài 1.2c."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Đơn nào, thứ tự nào?",
+   "question": "D01 có 10 cái, D09 có 8, D14 có 20; các đơn khác dưới 8. SQL_LOC trả về những đơn nào, theo thứ tự nào?",
+   "file": "../code/m6_examples.py",
+   "lines": "32-37",
+   "filename": "m6_examples.py",
+   "command": "python -c \"from m6_examples import *; print(hoi(tao_csdl(), SQL_LOC))\"",
+   "output": "  ma_don      san_pham  so_luong\n0    D14        Bút bi        20\n1    D01        Bút bi        10\n2    D09  Vở 200 trang         8",
+   "explain": "Ba hàng được giữ (8 >= 8 cũng đúng). DESC đưa số lớn lên đầu: **D14, D01, D09**.",
+   "hints": [
+    ">= gồm cả dấu bằng."
+   ],
+   "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Hãy lọc trước trong đầu, rồi mới xếp. Đổi DESC thành ASC thì ba đơn này đảo ngược lại. Số 0, 1, 2 bên trái là chỉ số của DataFrame, không phải cột của tủ.",
+   "scene": "none"
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "LIMIT: cho xem vài hàng",
+   "question": "SQL_XEM = \"SELECT * FROM don_hang LIMIT 5\". Bảng có 16 đơn, 7 cột. Kết quả có mấy hàng, mấy cột?",
+   "lang": "python",
+   "code": "from m6_examples import *\nconn = tao_csdl()\nkq = hoi(conn, SQL_XEM)\nprint(kq.shape)\nprint(list(kq.columns))",
+   "output": "(5, 7)\n['ma_don', 'ngay', 'ma_kh', 'san_pham', 'danh_muc', 'so_luong', 'don_gia']",
+   "explain": "`LIMIT 5` là **tối đa 5 hàng**. Dấu `*` vẫn là mọi cột (7).",
+   "hints": [
+    "LIMIT đặt số hàng nhiều nhất."
+   ],
+   "source": "Khóa học · SQLite: SELECT · kết quả chạy thật",
+   "notes": "LIMIT giống df.head() của pandas, rất tiện để xem thử bảng lớn. Khi không có ORDER BY, máy không hứa hàng nào ra trước.",
+   "scene": "none"
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Cách hoạt động",
+   "title": "Cách hoạt động: máy đọc câu SELECT",
+   "code": "flowchart LR\n  A[\"1. FROM<br/>lấy bảng\"] --> B[\"2. WHERE<br/>giữ hàng đạt\"]\n  B --> C[\"3. SELECT<br/>chọn cột\"]\n  C --> D[\"4. ORDER BY<br/>xếp\"]\n  D --> E[\"5. LIMIT<br/>cắt bớt\"]",
+   "caption": "Bạn viết SELECT trước, nhưng máy lấy bảng và lọc hàng trước.",
+   "steps": true,
+   "source": "Khóa học · SQLite: SELECT",
+   "scene": "none",
+   "notes": "Hình dung người thủ kho: trước hết kéo đúng ngăn tủ ra, bỏ các phiếu không đạt, chép những cột được hỏi, xếp lại, rồi chỉ đưa ra vài phiếu đầu. Đây là thứ tự để hiểu ý nghĩa; bên trong máy có thể làm khác để nhanh hơn nhưng kết quả như nhau."
+  },
+  {
+   "type": "quiz",
+   "question": "SELECT san_pham FROM don_hang WHERE so_luong >= 8 trả về gì?",
+   "options": [
+    "Cả bảng, thêm cột san_pham",
+    "Chỉ tên sản phẩm của các đơn từ 8 cái trở lên",
+    "8 sản phẩm đầu tiên",
+    "Tổng số lượng của mỗi sản phẩm"
+   ],
+   "answer": 1,
+   "explanation": "WHERE chọn **hàng** theo điều kiện, SELECT chọn **cột**. Giới hạn số hàng là việc của LIMIT, không phải của con số trong WHERE. Câu này không cộng gì cả nên không có tổng.",
+   "source": "Khóa học · SQLite: SELECT",
+   "notes": "Nếu chọn nhầm đáp án 'tổng', bạn đang lẫn với việc gộp nhóm, sẽ học ở Bài 6.2a. Cách tự kiểm: đọc câu SQL thành một câu tiếng Việt hoàn chỉnh."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Lỗi hay gặp: chữ quên nháy đơn",
+   "lang": "sql",
+   "code": "SELECT * FROM don_hang\nWHERE danh_muc = Điện tử",
+   "output": "DatabaseError: ... near \"tử\": syntax error",
+   "text": "Máy tưởng **Điện** và **tử** là tên của thứ gì đó. Chữ cần tìm phải nằm trong nháy đơn: `'Điện tử'`.",
+   "source": "Khóa học · lỗi chạy thật trên SQLite",
+   "notes": "Đọc thông báo từ cuối lên, giống traceback ở Bài 1.6a: near \"tử\" nghĩa là máy bí ở quanh chữ đó. Một lỗi khác hay gặp là no such table: donhang, tức gõ sai tên bảng. Còn nếu viết 'điện tử' chữ đ thường, câu vẫn chạy nhưng trả về bảng rỗng vì so chữ phải giống từng ký tự."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-6-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-1.ipynb?hl=vi), **Phần b**. Làm ba bước; hình là việc của Bước 3.",
+   "time": 420,
+   "hints": [
+    "Từ khóa lọc đứng ngay sau FROM.",
+    "Đơn giá đúng bằng 400 có được lấy không? Đề nói trên 400."
+   ],
+   "answer": "Xong khi các ô chấm của Phần b in **Đúng rồi!**",
+   "notes": "Đọc câu SQL thành tiếng Việt trước khi chạy. Sai ở đâu, ô chấm sẽ chỉ chỗ nên nhìn.",
+   "source": "Khóa học · [bai-6-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-1.ipynb?hl=vi)",
+   "image": {
+    "src": "../code/hinh/tn-6-1b.png",
+    "alt": "Có bảng đơn; cần các đơn giá trên 400, xếp theo mã đơn",
+    "fit": "contain",
+    "frame": "rounded"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "WHERE giữ hàng đạt điều kiện",
+    "ORDER BY xếp; DESC là từ lớn xuống",
+    "LIMIT chỉ cho xem vài hàng",
+    "Chữ cần tìm đặt trong nháy đơn"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần tiếp theo là Bài 6.1c: ô trống trong tủ cư xử rất lạ, và cách đếm hàng."
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+  "title": "SQL 2b: JOIN hai bảng",
+  "subtitle": "Bài 6.2b · Module 6",
+  "lang": "vi",
+  "theme": "titanium",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Ghép hai bảng:\n++JOIN++",
+      "subtitle": "Đơn này của khách tên gì? Câu trả lời nằm ở hai bảng.",
+      "icon": "ph:git-merge-duotone",
+      "notes": "Phần này ghép bảng đơn với bảng khách. Bạn đã làm bằng merge ở Bài 3.2b, giờ viết bằng SQL."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 6.2a",
+      "cards": [
+        {
+          "front": "GROUP BY làm gì?",
+          "back": "Xếp hàng cùng loại vào một ngăn, mỗi ngăn ra một hàng"
+        },
+        {
+          "front": "HAVING khác WHERE thế nào?",
+          "back": "HAVING lọc cả ngăn; WHERE lọc từng hàng"
+        }
+      ],
+      "source": "Khóa học · Bài 6.2a"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Đơn này là của ai?",
+      "text": "Đơn chỉ ghi **ma_kh**, còn tên khách nằm ở **bảng khác**. Muốn in tên lên đơn, phải **ghép** hai hàng có cùng ma_kh.",
+      "items": [
+        "D13 của K07: bảng khách không có K07",
+        "K08 (Khánh, Huế): chưa có đơn nào"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 320' font-family='system-ui, sans-serif'><text x='150' y='30' font-size='22' font-weight='700' text-anchor='middle' fill='#e2e8f0'>don_hang</text><text x='490' y='30' font-size='22' font-weight='700' text-anchor='middle' fill='#e2e8f0'>khach_hang</text><text x='90' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ma_don</text><text x='210' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ma_kh</text><text x='430' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ma_kh</text><text x='550' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ten</text><rect x='30' y='82' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='90' y='109' font-size='20' text-anchor='middle' fill='#e2e8f0'>D11</text><text x='210' y='109' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K04</text><rect x='30' y='134' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='90' y='161' font-size='20' text-anchor='middle' fill='#e2e8f0'>D12</text><text x='210' y='161' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K02</text><rect x='30' y='186' width='240' height='40' rx='8' fill='#0f2a44' stroke='#f87171' stroke-width='2'/><text x='90' y='213' font-size='20' text-anchor='middle' fill='#e2e8f0'>D13</text><text x='210' y='213' font-size='20' font-weight='700' text-anchor='middle' fill='#f87171'>K07</text><rect x='370' y='82' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='430' y='109' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K02</text><text x='550' y='109' font-size='20' text-anchor='middle' fill='#e2e8f0'>Bình</text><rect x='370' y='134' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='430' y='161' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K04</text><text x='550' y='161' font-size='20' text-anchor='middle' fill='#e2e8f0'>Dũng</text><rect x='370' y='186' width='240' height='40' rx='8' fill='#0f2a44' stroke='#64748b' stroke-width='2' stroke-dasharray='6 4'/><text x='430' y='213' font-size='20' font-weight='700' text-anchor='middle' fill='#94a3b8'>K08</text><text x='550' y='213' font-size='20' text-anchor='middle' fill='#94a3b8'>Khánh</text><line x1='270' y1='102' x2='370' y2='154' stroke='#38bdf8' stroke-width='3'/><line x1='270' y1='154' x2='370' y2='102' stroke='#38bdf8' stroke-width='3'/><text x='320' y='266' font-size='20' text-anchor='middle' fill='#e2e8f0'>ON d.ma_kh = k.ma_kh: nối hai hàng cùng ma_kh</text><text x='320' y='302' font-size='20' text-anchor='middle' fill='#f87171'>D13 và K08 không tìm được cặp</text></svg>",
+        "alt": "Hai bảng nhỏ: don_hang có D11 K04, D12 K02, D13 K07; khach_hang có K02 Bình, K04 Dũng, K08 Khánh. Đường nối D11 với K04 và D12 với K02; D13 và K08 không có đường nối",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "side": "right",
+      "source": "Khóa học · code/data/don_hang.csv, khach_hang.csv (mô phỏng)",
+      "notes": "Cột ma_kh xuất hiện ở cả hai bảng nên gọi là khóa chung. Người ta tách hai bảng để tên khách chỉ ghi một lần, đổi tên chỉ sửa một chỗ. Bạn đã làm việc ghép này bằng merge ở Bài 3.2b.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khóa chung (key)",
+          "Cột có ở cả hai bảng",
+          "ma_kh"
+        ],
+        [
+          "JOIN ... ON",
+          "Ghép hàng ở chỗ hai khóa bằng nhau",
+          "d.ma_kh = k.ma_kh"
+        ],
+        [
+          "INNER JOIN",
+          "Chỉ giữ cặp khớp",
+          "đơn có khách"
+        ],
+        [
+          "LEFT JOIN",
+          "Giữ đủ bảng bên trái",
+          "mọi đơn"
+        ]
+      ],
+      "notes": "Hình dung hai danh sách được ghép theo mã khách. INNER và LEFT chỉ khác nhau ở cách xử lý hàng không tìm được cặp.",
+      "source": "Khóa học · SQLite: SELECT"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đọc thành lời",
+      "title": "JOIN: ghép đơn với khách",
+      "file": "../code/m6_examples.py",
+      "lines": "62-66",
+      "filename": "m6_examples.py",
+      "steps": [
+        {
+          "lines": "64",
+          "text": "'Lấy từ bảng đơn, gọi tắt là **d**'."
+        },
+        {
+          "lines": "65",
+          "text": "'Ghép thêm bảng khách (gọi tắt **k**) ở chỗ **ON** hai ma_kh bằng nhau'."
+        },
+        {
+          "lines": "63",
+          "text": "'Lấy cột từ cả hai'; d.ma_kh nghĩa là cột ma_kh của bảng d."
+        }
+      ],
+      "source": "Khóa học · code/m6_examples.py · SQLite: SELECT",
+      "notes": "Viết JOIN một mình là INNER JOIN. Vì cả hai bảng đều có cột ma_kh, phải nói rõ lấy của bảng nào bằng dấu chấm; quên thì SQLite báo ambiguous column name: ma_kh, nghĩa là không rõ cột nào. Bằng pandas đây là don.merge(khach, on='ma_kh', how='inner')."
+    },
+    {
+      "type": "trace",
+      "id": "trace-inner-join",
+      "eyebrow": "Mô phỏng bằng Python",
+      "title": "Sáu đơn gặp bảy khách",
+      "player": "../code/mira/m6-examples-inner-join-doc-bang-don-hang-ma-don-ma-kh-10-16/index.html",
+      "caption": "Mô phỏng bằng Python: thử từng cặp đơn và khách, giữ cặp khớp ma_kh. Bấm Esc để quay lại slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Trình phát chạy một hàm Python làm việc giống INNER JOIN. Nó lấy một đơn, so với từng khách, gặp cặp cùng ma_kh thì ghép lại. Đến D13 không khách nào khớp nên D13 không có mặt trong kết quả. SQLite thật nhanh hơn nhiều nhưng cho cùng kết quả."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ghép xong còn mấy hàng?",
+      "question": "Bảng đơn có 16 hàng. Chỉ D13 (K07) không tìm thấy khách. SQL_JOIN trả về mấy hàng?",
+      "lang": "python",
+      "code": "from m6_examples import *\nconn = tao_csdl()\ntat_ca = hoi(conn, \"SELECT * FROM don_hang\")\nprint(len(tat_ca), len(hoi(conn, SQL_JOIN)))",
+      "output": "16 15",
+      "explain": "INNER JOIN chỉ giữ cặp khớp: D13 **biến mất** mà không có lời báo. Hãy đếm số hàng trước và sau khi ghép.",
+      "hints": [
+        "Mỗi đơn khớp với nhiều nhất một khách."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Bạn đã gặp chuyện này ở Bài 3.2b với merge. Mất một đơn nghĩa là tổng doanh thu cũng thiếu phần đó, mà không ai báo cho bạn."
+    },
+    {
+      "type": "compare",
+      "title": "INNER JOIN và LEFT JOIN",
+      "vs": true,
+      "columns": [
+        {
+          "title": "INNER JOIN",
+          "icon": "ph:intersect-duotone",
+          "items": [
+            "Chỉ giữ cặp khớp khóa",
+            "D13 (K07) bị bỏ, còn 15 hàng",
+            "pandas: merge(how=\"inner\")"
+          ]
+        },
+        {
+          "title": "LEFT JOIN",
+          "icon": "ph:align-left-duotone",
+          "items": [
+            "Giữ mọi hàng bảng bên trái",
+            "D13 còn lại, ten là NULL",
+            "pandas: merge(how=\"left\")"
+          ]
+        }
+      ],
+      "source": "Khóa học · SQLite: SELECT, mục 2.3 · kết quả chạy thật",
+      "notes": "Bảng bên trái là bảng viết ở FROM, ở đây là bảng đơn. LEFT JOIN không bỏ hàng nào của nó; chỗ không tìm được khách thì để trống. Khách có nhiều đơn thì xuất hiện nhiều lần trong cả hai kiểu."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Tìm đơn không có khách",
+      "question": "SQL_LEFT giữ mọi đơn rồi lọc WHERE k.ten IS NULL. Còn lại đơn nào?",
+      "file": "../code/m6_examples.py",
+      "lines": "68-73",
+      "filename": "m6_examples.py",
+      "command": "python -c \"from m6_examples import *; print(hoi(tao_csdl(), SQL_LEFT))\"",
+      "output": "  ma_don ma_kh   ten\n0    D13   K07  None",
+      "explain": "Chỉ **D13**: K07 không có trong bảng khách. Đây là cách hay để tìm dữ liệu không có cặp.",
+      "hints": [
+        "ten trống nghĩa là không tìm thấy khách."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "scene": "none",
+      "notes": "None là cách Python in ra NULL. Nhớ dùng IS NULL, vì = NULL sẽ trả về bảng rỗng."
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# GROUP BY và JOIN",
+        {
+          "term": "GROUP BY",
+          "def": "mỗi nhóm một ngăn, mỗi ngăn ra một hàng"
+        },
+        "! WHERE lọc hàng; HAVING lọc nhóm",
+        {
+          "term": "INNER JOIN",
+          "def": "chỉ giữ cặp khớp khóa"
+        },
+        {
+          "term": "LEFT JOIN",
+          "def": "giữ mọi hàng bảng trái, thiếu là NULL"
+        },
+        "! Đếm số hàng trước và sau khi ghép"
+      ],
+      "source": "Khóa học · SQLite: SELECT"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-6-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-2.ipynb?hl=vi), **Phần b**. Làm ba bước; hình là câu cuối của Bước 3.",
+      "time": 420,
+      "hints": [
+        "Muốn giữ đủ bảng đứng sau FROM, chọn loại JOIN nào?",
+        "Khách không có đơn sẽ có ô ma_don trống."
+      ],
+      "answer": "Xong khi ô chấm của Phần b in **Đúng rồi!**",
+      "notes": "Ở câu này bảng khách đứng sau FROM nên nó là bảng bên trái. Khách chưa có đơn sẽ có ô ma_don trống.",
+      "source": "Khóa học · [bai-6-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-2.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-6-2c.png",
+        "alt": "Có hai bảng; cần tên khách chưa có đơn nào",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 3, 4, 5 (module)",
+      "level": "hard",
+      "problem": "Mở [bai-tap-m6 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m6.ipynb?hl=vi), mục **Bài tập 3**, **4**, **5**. Mỗi bài một câu SQL, xếp lớn nhất trước.",
+      "time": 1800,
+      "hints": [
+        "Đọc docstring để lấy đúng tên cột. SUM nhận được cả một phép tính trong ngoặc.",
+        "Bài tập 4 lọc trên tổng của cả nhóm.",
+        "Bài tập 5 ghép hai bảng trước, rồi mới gộp theo thành phố."
+      ],
+      "answer": "Đúng khi ô chấm của cả ba bài in **Đúng rồi!** Kết quả có lần lượt 3, 4 và 4 hàng.",
+      "source": "Khóa học · [bai-tap-m6.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m6.ipynb?hl=vi)",
+      "notes": "Làm từng bài một, chạy ô chấm sau mỗi bài. Nếu bí, làm bằng pandas trước như ở Bài 3.2 rồi dịch sang SQL. Không cần tải file nào: ô chuẩn bị dữ liệu ở đầu sổ đã làm việc đó. Muốn chấm thêm bằng pytest thì chạy test_m6_exercises.py trong thư mục code, không bắt buộc.",
+      "image": {
+        "src": "../code/hinh/bt-6-3-5.png",
+        "alt": "Từ bảng đơn và bảng khách cần ba bảng tổng tiền",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "match",
+      "title": "Nhớ lại: ai làm việc gì?",
+      "pairs": [
+        {
+          "left": "GROUP BY",
+          "right": "Xếp hàng cùng loại vào ngăn"
+        },
+        {
+          "left": "HAVING",
+          "right": "Lọc cả ngăn"
+        },
+        {
+          "left": "WHERE",
+          "right": "Lọc từng hàng"
+        },
+        {
+          "left": "INNER JOIN",
+          "right": "Chỉ giữ cặp khớp"
+        },
+        {
+          "left": "LEFT JOIN",
+          "right": "Giữ đủ bảng bên trái"
+        }
+      ],
+      "explanation": "Ba từ đầu nói về lọc và gộp, hai từ sau nói về ghép bảng.",
+      "source": "Khóa học · SQLite: SELECT",
+      "notes": "Gấp vở rồi nối. Cặp nào sai thì quay lại đúng slide đó một lần."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "JOIN ghép hai bảng ở cột khóa chung",
+        "INNER JOIN bỏ hàng không khớp",
+        "LEFT JOIN giữ đủ bảng trái, thiếu là NULL",
+        "Đếm số hàng trước và sau khi ghép"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây, phần SQL cốt lõi đã xong. Bài 6.3a là phần mở rộng: giữ từng đơn mà vẫn biết tổng của nhóm. Bạn có thể bỏ qua lần đầu và sang Bài 7.1a."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+ "title": "Đúng 75% mà vô dụng",
+ "subtitle": "Bài 9.1a · Module 9",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "geometry",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đúng bao nhiêu\n++là đủ?++",
+   "subtitle": "Một mô hình đúng 7 trên 10 lần mà không giúp được gì. Bài này chỉ cho bạn cách nhận ra.",
+   "icon": "ph:scales-duotone",
+   "notes": "Trước đây bạn dự đoán một con số, ví dụ giá nhà. Bài này dự đoán một câu trả lời có hoặc không: khách có rời đi không. Dữ liệu là khách thuê bao MÔ PHỎNG, không phải khách thật. Bạn chỉ cần đếm và chia."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 8.3",
+   "cards": [
+    {
+     "front": "Học vẹt (overfitting) là gì?",
+     "back": "Mô hình khớp quá sát dữ liệu đã học, gặp dữ liệu mới thì đoán kém"
+    },
+    {
+     "front": "Lỗi train và lỗi test khác nhau thế nào?",
+     "back": "Train: lỗi trên dữ liệu đã học. Test: lỗi trên dữ liệu chưa từng thấy"
+    },
+    {
+     "front": "Baseline dùng để làm gì?",
+     "back": "Một cách đoán rất đơn giản, để mô hình phải giỏi hơn nó"
+    }
+   ],
+   "source": "Khóa học · Bài 8.2, Bài 8.3"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Mười khách trên màn hình",
+   "text": "Có **3 khách** đã rời đi. Một mô hình lười đoán: **ai cũng ở lại**.",
+   "items": [
+    "1 là rời đi, 0 là ở lại",
+    "Vị trí đếm từ 0",
+    "Ba người đi ở vị trí 1, 4, 8"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 220' font-family='system-ui' font-size='22' text-anchor='middle'><text x='55' y='68' fill='#94a3b8' font-size='18'>Sự thật</text><rect x='118' y='38' width='44' height='44' rx='8' fill='#3b82f6'/><text x='140' y='68' fill='white' font-weight='700'>0</text><rect x='168' y='38' width='44' height='44' rx='8' fill='#f59e0b'/><text x='190' y='68' fill='white' font-weight='700'>1</text><rect x='218' y='38' width='44' height='44' rx='8' fill='#3b82f6'/><text x='240' y='68' fill='white' font-weight='700'>0</text><rect x='268' y='38' width='44' height='44' rx='8' fill='#3b82f6'/><text x='290' y='68' fill='white' font-weight='700'>0</text><rect x='318' y='38' width='44' height='44' rx='8' fill='#f59e0b'/><text x='340' y='68' fill='white' font-weight='700'>1</text><rect x='368' y='38' width='44' height='44' rx='8' fill='#3b82f6'/><text x='390' y='68' fill='white' font-weight='700'>0</text><rect x='418' y='38' width='44' height='44' rx='8' fill='#3b82f6'/><text x='440' y='68' fill='white' font-weight='700'>0</text><rect x='468' y='38' width='44' height='44' rx='8' fill='#3b82f6'/><text x='490' y='68' fill='white' font-weight='700'>0</text><rect x='518' y='38' width='44' height='44' rx='8' fill='#f59e0b'/><text x='540' y='68' fill='white' font-weight='700'>1</text><rect x='568' y='38' width='44' height='44' rx='8' fill='#3b82f6'/><text x='590' y='68' fill='white' font-weight='700'>0</text><text x='55' y='148' fill='#94a3b8' font-size='18'>Đoán lười</text><rect x='118' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='140' y='148' fill='white' font-weight='700'>0</text><rect x='168' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='190' y='148' fill='white' font-weight='700'>0</text><rect x='218' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='240' y='148' fill='white' font-weight='700'>0</text><rect x='268' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='290' y='148' fill='white' font-weight='700'>0</text><rect x='318' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='340' y='148' fill='white' font-weight='700'>0</text><rect x='368' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='390' y='148' fill='white' font-weight='700'>0</text><rect x='418' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='440' y='148' fill='white' font-weight='700'>0</text><rect x='468' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='490' y='148' fill='white' font-weight='700'>0</text><rect x='518' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='540' y='148' fill='white' font-weight='700'>0</text><rect x='568' y='118' width='44' height='44' rx='8' fill='#3b82f6'/><text x='590' y='148' fill='white' font-weight='700'>0</text><text x='140' y='205' fill='#94a3b8' font-size='18'>0</text><text x='190' y='205' fill='#94a3b8' font-size='18'>1</text><text x='240' y='205' fill='#94a3b8' font-size='18'>2</text><text x='290' y='205' fill='#94a3b8' font-size='18'>3</text><text x='340' y='205' fill='#94a3b8' font-size='18'>4</text><text x='390' y='205' fill='#94a3b8' font-size='18'>5</text><text x='440' y='205' fill='#94a3b8' font-size='18'>6</text><text x='490' y='205' fill='#94a3b8' font-size='18'>7</text><text x='540' y='205' fill='#94a3b8' font-size='18'>8</text><text x='590' y='205' fill='#94a3b8' font-size='18'>9</text></svg>",
+    "fit": "contain"
+   },
+   "source": "Khóa học · ví dụ mô phỏng, code/m9_examples.py",
+   "notes": "Hàng trên là sự thật, hàng dưới là điều mô hình lười đoán. Mô hình lười không nhìn gì cả, ai cũng đoán là ở lại. Đây chính là một baseline, một cách đoán đơn giản nhất."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Phân loại (classification)",
+     "Đoán câu trả lời thuộc nhóm nào",
+     "Đi hay ở"
+    ],
+    [
+     "Lớp (class)",
+     "Một trong các nhóm trả lời",
+     "Lớp 1: rời đi"
+    ],
+    [
+     "Accuracy",
+     "Tỉ lệ đoán đúng trên tất cả",
+     "7 trên 10"
+    ],
+    [
+     "Lớp hiếm (rare class)",
+     "Nhóm có ít người hơn hẳn",
+     "Số khách rời đi"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn: model evaluation",
+   "notes": "Chưa cần thuộc ngay, mỗi từ sẽ có một ví dụ đếm bằng tay. Từ accuracy để tiếng Anh vì tài liệu và code đều viết như vậy."
+  },
+  {
+   "type": "statement",
+   "kicker": "Loại câu hỏi mới",
+   "text": "Khách này ==có rời đi== hay ++không++? Đó là bài toán **phân loại** (classification).",
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Ở Module 8 câu trả lời là một con số, gọi là hồi quy. Ở đây câu trả lời là một trong vài nhóm có sẵn. Mỗi nhóm gọi là một lớp. Ta có hai lớp: rời đi (ghi số 1) và ở lại (ghi số 0). Thư rác hay thư thường, giao dịch gian lận hay hợp lệ cũng là loại câu hỏi này."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Mô hình lười đúng mấy lần?",
+   "question": "THAT có ba số 1, LUOI toàn số 0. Hàm đếm số vị trí đoán đúng. Nó trả về mấy?",
+   "file": "../code/m9_examples.py",
+   "lines": "27-32",
+   "command": "python -c \"from m9_examples import *; print(dem_dung(THAT, LUOI))\"",
+   "output": "7",
+   "explain": "Nó đúng với cả 7 người ở lại và sai cả 3 người đi. **Accuracy** = số đoán đúng chia tổng số = 7 / 10 = 0,7.",
+   "hints": [
+    "Đếm những vị trí mà sự thật cũng là 0."
+   ],
+   "scene": "none",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "range(len(that)) cho các vị trí 0 đến 9. Mỗi vị trí, nếu sự thật bằng điều mô hình đoán thì cộng 1. Đây là mẫu đếm bạn đã học ở Bài 1.4."
+  },
+  {
+   "type": "quiz",
+   "question": "Mô hình lười có accuracy 0,7. Muốn tìm khách sắp rời đi để giữ họ, nó giúp được gì?",
+   "options": [
+    "Giúp nhiều: đúng 7 trên 10 là khá tốt",
+    "Không giúp gì: nó không chỉ ra được người nào sẽ đi",
+    "Giúp được 70% số người sắp đi",
+    "Không biết được, phải chờ thêm dữ liệu"
+   ],
+   "answer": 1,
+   "explanation": "Nó không báo một ai, nên bạn không biết gọi cho ai. Accuracy 0,7 nghe hay vì phần đông khách ở lại. Nó **không** có nghĩa là tìm được 70% người sắp đi: số người đi tìm được là 0 trên 3.",
+   "source": "Khóa học · ví dụ mô phỏng",
+   "notes": "Trước khi chọn, hỏi: sau khi chạy mô hình này, bạn cầm trong tay danh sách người cần gọi không? Accuracy chỉ đếm số lần đúng, nó không đưa ra danh sách đó."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Lớp hiếm",
+   "title": "Lớp cần tìm ít hơn hẳn",
+   "text": "Trong 1000 khách mô phỏng có **255** người rời đi.",
+   "items": [
+    "Đoán ai cũng ở lại: accuracy 0,745",
+    "Số người đi mà nó tìm được: 0 trên 255",
+    "Lớp càng hiếm, accuracy càng dễ đánh lừa"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 220' font-family='system-ui' font-size='26' font-weight='700' text-anchor='middle'><rect x='20' y='60' width='358' height='90' rx='10' fill='#3b82f6'/><rect x='378' y='60' width='122' height='90' rx='10' fill='#f59e0b'/><text x='199' y='115' fill='white'>ở lại: 745</text><text x='439' y='115' fill='white'>đi: 255</text></svg>",
+    "fit": "contain"
+   },
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Lớp ít hơn hẳn gọi là lớp hiếm. Với gian lận thẻ, có khi 99 giao dịch trên 100 là hợp lệ: đoán tất cả hợp lệ được accuracy 0,99 mà không bắt được vụ nào. Bảng dữ liệu còn cột ngay_huy, ta không dùng được vì chỉ biết nó sau khi khách đã đi."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-9-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-1.ipynb?hl=vi), **Phần a**: điền chỗ trống, rồi tự tính tỉ lệ đoán đúng như hình.",
+   "time": 240,
+   "hints": [
+    "Đúng là khi sự thật bằng điều được đoán.",
+    "Tỉ lệ = số lần đúng chia cho tất cả."
+   ],
+   "answer": "Xong khi ô chấm in **Đúng rồi!**",
+   "source": "Khóa học · [bai-9-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-1.ipynb?hl=vi)",
+   "notes": "Trước mỗi ô, đoán con số sắp hiện ra rồi mới chạy. Nếu ô chấm báo lỗi, đọc dòng cuối để biết cần xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-9-1a.png",
+    "alt": "Có thật và đoán của năm khách, cần ra tỉ lệ đoán đúng",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Phân loại: đoán khách thuộc lớp nào",
+    "Accuracy: số đoán đúng chia cho tất cả",
+    "Đoán lười vẫn đúng 0,745 mà không tìm được ai"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần tiếp theo, Bài 9.1b, tách đúng và sai thành bốn ô, vì một con số accuracy đã giấu mất điều quan trọng."
+  }
+ ]
+}

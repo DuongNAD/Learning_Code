@@ -1,0 +1,206 @@
+{
+  "title": "Luyện: 5 bài tập Module 1",
+  "subtitle": "Bài 1.6c · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Luyện:\n++5 bài tập++ Module 1",
+      "subtitle": "Đến lượt bạn viết, máy chấm.",
+      "icon": "ph:barbell-duotone",
+      "notes": "Năm bài dùng đúng những gì đã học: đếm, trung bình, if, dict và lọc. Làm mỗi lần một hai bài cũng được."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.6b",
+      "cards": [
+        {
+          "front": "PASSED nghĩa là gì?",
+          "back": "Test qua"
+        },
+        {
+          "front": "NotImplementedError báo gì?",
+          "back": "Phần đó chưa được viết"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách làm",
+      "title": "Mỗi bài: đi từng bước nhỏ",
+      "code": "flowchart LR\n  A[\"Xem hình<br/>có gì, cần gì\"] --> B[\"Nghĩ trước<br/>trả lời ra giấy\"]\n  B --> C[\"Bước nhỏ<br/>từng ô một\"]\n  C --> D[\"Viết hàm\"]\n  D --> E([\"Ô chấm:<br/>Đúng rồi!\"])",
+      "steps": true,
+      "caption": "Tất cả nằm trong notebooks/bai-tap-m1.ipynb.",
+      "scene": "none",
+      "source": "Khóa học · [bai-tap-m1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi)",
+      "notes": "Bạn không cần tải file nào lên: mở bai-tap-m1.ipynb rồi làm từ trên xuống. Cách thứ hai, cho bạn nào muốn làm như người lập trình: viết vào code/m1_exercises.py rồi chạy python -m pytest test_m1_exercises.py. Trên Colab thì tải hai file lên bằng biểu tượng thư mục bên trái và chạy !python -m pytest test_m1_exercises.py -v. Dòng >>> trong docstring là ví dụ: gọi thế này thì ra dòng ngay dưới."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-6 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-6.ipynb?hl=vi), Phần c. Tập trên một hàm nhỏ như hình trước khi làm năm bài.",
+      "time": 600,
+      "hints": [
+        "Đọc docstring và ví dụ.",
+        "Đoán đáp số ra giấy."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-6.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-6.ipynb?hl=vi)",
+      "notes": "Đây là bước đệm; bỏ qua nếu bạn đã tự tin. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-6c.png",
+        "alt": "Hai lời gọi hàm tien_thua và tiền thối lại"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 1: đếm điểm đạt",
+      "level": "easy",
+      "problem": "Mở [bai-tap-m1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi), mục **Bài tập 1**. Làm các bước nhỏ, rồi viết hàm `dem_dat`.",
+      "time": 600,
+      "hints": [
+        "Mẫu nào ở Bài 1.4c trả lời câu 'có mấy cái'?",
+        "Biến đếm tạo trước for, trả về sau for.",
+        "So với nguong, không phải số 5 cố định."
+      ],
+      "answer": "Xong khi ô chấm của Bài tập 1 in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi)",
+      "notes": "Làm các bước nhỏ trước, mỗi bước một ô, rồi mới viết hàm dem_dat. Không có lời giải ở đâu cả: ô chấm là người chấm. Bí quá 10 phút thì quay lại slide có mẫu tương tự rồi tự viết lại. Cách thứ hai: viết hàm vào code/m1_exercises.py và chạy pytest, test tên test_bai1_dem_dat. Trong phép kiểm có lời gọi như dem_dat([1, 2, 3], nguong=2): viết tên tham số để đưa đối số vào đúng nguong.",
+      "image": {
+        "src": "../code/hinh/bt-1-1.png",
+        "alt": "Cho dãy điểm và ngưỡng, cần số điểm đạt"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 2: trung bình",
+      "level": "easy",
+      "problem": "Mở [bai-tap-m1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi), mục **Bài tập 2**. Làm các bước nhỏ, rồi viết hàm `trung_binh`.",
+      "time": 600,
+      "hints": [
+        "Trung bình gồm tổng và số phần tử.",
+        "List rỗng có mấy phần tử? Chia cho số đó được không?",
+        "Xử lý trường hợp rỗng bằng if trước."
+      ],
+      "answer": "Xong khi ô chấm của Bài tập 2 in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi)",
+      "notes": "Làm các bước nhỏ trước, mỗi bước một ô, rồi mới viết hàm trung_binh. Không có lời giải ở đâu cả: ô chấm là người chấm. Bí quá 10 phút thì quay lại slide có mẫu tương tự rồi tự viết lại. Cách thứ hai: viết hàm vào code/m1_exercises.py và chạy pytest, test tên test_bai2_trung_binh.",
+      "image": {
+        "src": "../code/hinh/bt-1-2.png",
+        "alt": "Cho dãy số và dãy rỗng, cần trung bình"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 3: phân loại nhiệt độ",
+      "level": "medium",
+      "problem": "Mở [bai-tap-m1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi), mục **Bài tập 3**. Làm các bước nhỏ, rồi viết hàm `phan_loai_nhiet_do`.",
+      "time": 600,
+      "hints": [
+        "Ba nhóm: cần mấy nhánh?",
+        "Thứ tự điều kiện quyết định kết quả ở mốc 15 và 25.",
+        "Trả về chuỗi đúng dấu như trong docstring."
+      ],
+      "answer": "Xong khi ô chấm của Bài tập 3 in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi)",
+      "notes": "Làm các bước nhỏ trước, mỗi bước một ô, rồi mới viết hàm phan_loai_nhiet_do. Không có lời giải ở đâu cả: ô chấm là người chấm. Bí quá 10 phút thì quay lại slide có mẫu tương tự rồi tự viết lại. Cách thứ hai: viết hàm vào code/m1_exercises.py và chạy pytest, test tên test_bai3_phan_loai_nhiet_do.",
+      "image": {
+        "src": "../code/hinh/bt-1-3.png",
+        "alt": "Trục nhiệt độ mốc 15 và 25, cần tên nhóm"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 4: đếm tần suất từ",
+      "level": "medium",
+      "problem": "Mở [bai-tap-m1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi), mục **Bài tập 4**. Làm các bước nhỏ, rồi viết hàm `dem_tan_suat`.",
+      "time": 600,
+      "hints": [
+        "Kết quả là kiểu gì? Bắt đầu từ cái rỗng của kiểu đó.",
+        "Xem lại slide dùng .get ở Bài 1.5c.",
+        "List rỗng thì kết quả là dict rỗng."
+      ],
+      "answer": "Xong khi ô chấm của Bài tập 4 in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi)",
+      "notes": "Làm các bước nhỏ trước, mỗi bước một ô, rồi mới viết hàm dem_tan_suat. Không có lời giải ở đâu cả: ô chấm là người chấm. Bí quá 10 phút thì quay lại slide có mẫu tương tự rồi tự viết lại. Cách thứ hai: viết hàm vào code/m1_exercises.py và chạy pytest, test tên test_bai4_dem_tan_suat.",
+      "image": {
+        "src": "../code/hinh/bt-1-4.png",
+        "alt": "Cho dãy từ, cần số lần của mỗi từ"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 5: lọc sản phẩm",
+      "level": "hard",
+      "problem": "Mở [bai-tap-m1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi), mục **Bài tập 5**. Làm các bước nhỏ, rồi viết hàm `loc_san_pham`.",
+      "time": 600,
+      "hints": [
+        "Đây là mẫu lọc: cần một list mới.",
+        "Mỗi phần tử là một dict: lấy giá bằng khóa nào?",
+        "Thêm tên, không thêm cả dict. So dấu cho đúng 'giá <='."
+      ],
+      "answer": "Xong khi ô chấm của Bài tập 5 in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m1.ipynb?hl=vi)",
+      "notes": "Làm các bước nhỏ trước, mỗi bước một ô, rồi mới viết hàm loc_san_pham. Không có lời giải ở đâu cả: ô chấm là người chấm. Bí quá 10 phút thì quay lại slide có mẫu tương tự rồi tự viết lại. Cách thứ hai: viết hàm vào code/m1_exercises.py và chạy pytest, test tên test_bai5_loc_san_pham.",
+      "image": {
+        "src": "../code/hinh/bt-1-5.png",
+        "alt": "Cho bảng sản phẩm và giá tối đa, cần tên các món được giữ"
+      }
+    },
+    {
+      "type": "quiz",
+      "question": "Chạy test thấy `E  assert 2 == 3`. Số 2 là gì?",
+      "options": [
+        "Số thứ tự của test",
+        "Kết quả hàm của bạn trả về",
+        "Đáp số mong đợi",
+        "Số dòng bị lỗi"
+      ],
+      "answer": 1,
+      "explanation": "Bên trái là kết quả hàm bạn trả về, bên phải là giá trị test mong đợi. Nhiều người đọc ngược. Số dòng nằm ở dòng dạng file.py:10.",
+      "source": "Khóa học · pytest docs",
+      "notes": "Đọc dòng where ngay dưới để biết lời gọi nào sinh ra số sai.",
+      "scene": "none"
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "! Đọc lỗi: dòng cuối trước",
+        "Dòng File ngay trên: chỗ nổ",
+        "assert: sai thì dừng và báo",
+        "pytest: PASSED qua, FAILED chưa qua",
+        "Năm bước: đọc, đoán, viết, chạy, đọc lỗi"
+      ],
+      "source": "Khóa học · Python Tutorial 8, pytest docs",
+      "notes": "Dán mảnh giấy này cạnh máy trong lúc làm năm bài. Chép xong hãy gấp vở và tự nhắc lại từng dòng."
+    },
+    {
+      "type": "order",
+      "title": "Sắp xếp quy trình làm bài",
+      "items": [
+        "Đọc docstring",
+        "Đoán kết quả bằng tay",
+        "Viết từng dòng",
+        "Chạy test",
+        "Đọc lỗi và sửa"
+      ],
+      "source": "Khóa học · quy trình làm bài",
+      "explanation": "Hiểu đề trước, có đáp số đoán để so, rồi mới viết và để máy chấm.",
+      "notes": "Nói thêm với mỗi bước: nếu bỏ nó thì hay gặp rắc rối gì. Sắp xong hãy nhắm mắt và tự nhắc lại thứ tự."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Năm bài qua ô chấm là xong Module 1",
+        "Đọc lỗi từ dòng cuối",
+        "Không xem lời giải: máy là người chấm"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Module 2 bắt đầu ở Bài 2.1a với NumPy: tính cả dãy số một lúc."
+    }
+  ]
+}

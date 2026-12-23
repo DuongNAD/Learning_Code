@@ -1,0 +1,225 @@
+{
+  "title": "Khám tổng quát một bảng",
+  "subtitle": "Bài 7.1a · Module 7",
+  "lang": "vi",
+  "theme": "sunset",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Bảng này\n++khỏe không?++",
+      "subtitle": "Khám tổng quát một bảng trước khi tính bất cứ số nào.",
+      "icon": "ph:stethoscope-duotone",
+      "notes": "Bài này dùng file code/data/nha_dat_tho.csv: danh sách nhà rao bán. Đây là dữ liệu MÔ PHỎNG, không phải giá nhà thật, và được tạo ra có lỗi cố ý để bạn tập tìm. Hôm nay chỉ khám, chưa sửa gì."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Module 6",
+      "cards": [
+        {
+          "front": "GROUP BY làm gì?",
+          "back": "Xếp hàng cùng loại vào một ngăn, mỗi ngăn ra một hàng"
+        },
+        {
+          "front": "Tìm ô trống trong SQL bằng cách nào?",
+          "back": "WHERE cột IS NULL"
+        },
+        {
+          "front": "LEFT JOIN giữ những hàng nào?",
+          "back": "Mọi hàng bảng bên trái; chỗ không khớp để NULL"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Chủ sàn nhà đất hỏi bạn",
+      "text": "\"Giá nhà trung bình là bao nhiêu?\" Bạn đã biết mean(). Nhưng file họ gửi có giá viết là **1.738 triệu**.",
+      "items": [
+        "Có ô bỏ trống",
+        "Chưa biết còn gì sai nữa",
+        "Tính ngay thì dễ ra số sai"
+      ],
+      "notes": "Một file người khác gửi hiếm khi sạch sẵn. Có lỗi làm chương trình dừng, có lỗi chỉ lặng lẽ cho ra con số sai. Vì vậy bước đầu tiên không phải là tính, mà là nhìn.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "icon": "ph:question-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "EDA (exploratory data analysis)",
+          "Khám dữ liệu: nhìn kỹ trước khi kết luận",
+          "Đếm ô trống"
+        ],
+        [
+          "Danh sách kiểm tra (checklist)",
+          "Việc cần làm, làm đủ theo thứ tự",
+          "Các phép kiểm hôm nay"
+        ],
+        [
+          "Hàng trùng (duplicate)",
+          "Một hàng xuất hiện hơn một lần",
+          "Một căn nhập hai lần"
+        ],
+        [
+          "Sai kiểu",
+          "Số bị lưu thành chữ",
+          "\"2.850 triệu\""
+        ]
+      ],
+      "notes": "Ô trống (NaN) bạn đã gặp ở Bài 3.1. Bốn từ này là mới. Đừng cố thuộc ngay, cả bài sẽ dùng lại chúng nhiều lần. EDA giống việc bác sĩ khám trước khi kê thuốc.",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "bullets",
+      "eyebrow": "Bước 0",
+      "title": "Viết câu hỏi trước khi mở file",
+      "items": [
+        {
+          "text": "Một hàng là một cái gì?",
+          "detail": "Một căn nhà đang rao"
+        },
+        {
+          "text": "Mỗi cột đo gì, đơn vị nào?",
+          "detail": "Diện tích: m2. Giá: triệu đồng"
+        },
+        {
+          "text": "Giá trị nào là vô lý?",
+          "detail": "Nhà ở 5 m2, hay 800 m2 giá rẻ"
+        },
+        {
+          "text": "Có thể thiếu hoặc trùng ở đâu?",
+          "detail": "Người nhập bỏ ô, bấm lưu hai lần"
+        }
+      ],
+      "source": "Khóa học · ROADMAP.md M7, khởi động",
+      "notes": "Viết ra trước giúp bạn không bị con số dẫn đi. Ví dụ bạn đã tự hỏi giá trị nào là vô lý, thì khi thấy 780 m2 bạn dừng lại ngay. Viết mười câu hỏi cho một bộ dữ liệu mới là bài khởi động đáng làm."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: khám một bảng",
+      "code": "flowchart LR\n  A[\"Câu hỏi\"] --> B[\"Kích thước<br/>Kiểu cột\"]\n  B --> C[\"Ô trống<br/>Hàng trùng\"]\n  C --> D[\"Giá trị lạ\"]\n  D --> E([\"Bệnh án\"])",
+      "caption": "Hôm nay: ba ô đầu. Bài 7.1b: hai ô cuối. Bệnh án là bảng ghi các lỗi tìm được.",
+      "steps": true,
+      "notes": "Đây là danh sách bạn có thể dùng lại cho bất kỳ bảng nào: bảng điểm, đơn hàng, chi tiêu. Thứ tự đi từ cái chung (bảng to cỡ nào) đến cái riêng (từng giá trị có hợp lý không).",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Bốn phép kiểm",
+      "title": "Bốn câu lệnh đầu tiên",
+      "file": "../code/m7_examples.py",
+      "lines": "19-23",
+      "filename": "m7_examples.py",
+      "steps": [
+        {
+          "lines": "20",
+          "text": "**shape**: bảng có bao nhiêu hàng, bao nhiêu cột."
+        },
+        {
+          "lines": "21",
+          "text": "**dtypes**: mỗi cột là số hay chữ."
+        },
+        {
+          "lines": "22",
+          "text": "**isna().sum()**: đếm ô trống từng cột."
+        },
+        {
+          "lines": "23",
+          "text": "**duplicated()**: True ở hàng giống hệt một hàng đứng trước; sum() đếm số True."
+        }
+      ],
+      "notes": "df là bảng đọc bằng pd.read_csv. duplicated() là phép mới: lần đầu một hàng xuất hiện nó được False, các lần lặp sau được True. Vì vậy sum() cho số hàng thừa.",
+      "source": "Khóa học · code/m7_examples.py"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Kích thước và kiểu cột",
+      "question": "File có 7 cột. Cột gia được pandas coi là số hay chữ?",
+      "lang": "python",
+      "code": "print(df.shape)\nprint(df.dtypes)",
+      "output": "(412, 7)\nma_nha             object\nquan               object\ndien_tich         float64\nphong_ngu           int64\ncach_trung_tam    float64\ntuoi_nha          float64\ngia                object\ndtype: object",
+      "explain": "412 hàng, 7 cột. **object** nghĩa là cột chứa chữ. Cột **gia** là chữ: đây là lỗi **sai kiểu**.",
+      "hints": [
+        "Giá trong file được viết kèm chữ triệu."
+      ],
+      "notes": "Nếu máy bạn dùng pandas 3, cột chữ hiện là str thay vì object, ý nghĩa như nhau. float64 là số thực: cột có ô trống NaN thì pandas lưu dạng số thực.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ô trống và hàng trùng",
+      "question": "Cột nào có ô trống? Có hàng trùng không?",
+      "lang": "python",
+      "code": "print(df.isna().sum())\nprint(df.duplicated().sum())",
+      "output": "ma_nha             0\nquan               0\ndien_tich         28\nphong_ngu          0\ncach_trung_tam     0\ntuoi_nha          47\ngia                0\ndtype: int64\n12",
+      "explain": "**28** ô diện tích trống, **47** ô tuổi nhà trống. **12** hàng là bản sao. Số 47 đang tính cả bản sao.",
+      "hints": [
+        "isna() bạn đã học ở Bài 3.1."
+      ],
+      "notes": "Hàng trùng làm một căn nhà được đếm hai lần, nên trung bình bị kéo về phía căn đó. Hai bản sao có cùng mã nhà ma_nha, đó là bằng chứng đây là cùng một căn.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)"
+    },
+    {
+      "type": "trace",
+      "id": "trace-dem-trung",
+      "eyebrow": "Mô phỏng bằng Python",
+      "title": "Đếm hàng trùng từng bước",
+      "player": "../code/mira/m7-dem-trung/index.html",
+      "caption": "Chạy thật dem_trung với 5 mã nhà. Bấm Esc để quay lại điều khiển slide.",
+      "notes": "duplicated() làm việc này nhanh hơn, nhưng ý tưởng y vậy: giữ một danh sách những gì đã thấy. Gặp lại thì cộng 1. Khác một điểm: duplicated() so cả hàng, ở đây chỉ so một mã cho dễ nhìn.",
+      "source": "Khóa học · vết chạy thật bằng Mira"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Tính trung bình khi chưa khám",
+      "question": "Cột gia là chữ. Gọi mean() trên nó thì sao?",
+      "lang": "python",
+      "code": "print(df[\"gia\"].mean())",
+      "output": "TypeError: Could not convert string\n'1.738 triệu3.356 triệu2.368 triệu\n...' to numeric",
+      "explain": "pandas cố **cộng** các chữ, tức nối chúng thành một chuỗi dài, rồi không đổi được thành số. Thấy lỗi này: **xem dtypes trước**.",
+      "hints": [
+        "Cộng hai chuỗi bằng dấu + thì được gì?"
+      ],
+      "notes": "Đọc từ dòng cuối như Bài 1.6. Thông báo thật rất dài vì nó in cả chuỗi nối; chỉ cần đọc đầu và cuối. Có lỗi còn nguy hiểm hơn vì không báo gì, bài sau sẽ gặp.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3) · thông báo đã rút ngắn"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-1, Phần a",
+      "problem": "Mở [bai-7-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-1.ipynb?hl=vi), Phần a: chạy ví dụ, điền chỗ ____, rồi đếm ô trống cả bảng nhà đất.",
+      "hints": [
+        "Đếm ô trống và đếm hàng trùng là hai phép khác nhau."
+      ],
+      "answer": "Các ô chấm in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-1.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-1a.png",
+        "alt": "Cho bảng nhỏ có ba ô trống, cần ra tổng số ô trống"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "Viết câu hỏi trước, mở file sau",
+        "shape, dtypes: bảng to cỡ nào, cột kiểu gì",
+        "isna, duplicated: thiếu và thừa ở đâu"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Bài 7.1b nhìn vào từng giá trị: chữ viết lệch, số quá lớn, và ghi tất cả vào bệnh án."
+    }
+  ]
+}

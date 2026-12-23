@@ -1,0 +1,221 @@
+{
+  "title": "f-string và đổi kiểu",
+  "subtitle": "Bài 1.2b · Module 1",
+  "lang": "vi",
+  "theme": "ocean",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Chèn số\n++vào câu chữ++",
+      "subtitle": "f-string và đổi qua lại giữa chữ và số.",
+      "icon": "ph:brackets-curly-duotone",
+      "notes": "Phiếu tính tiền cần cả chữ và số trên một dòng. Phần này làm việc đó."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.2a",
+      "cards": [
+        {
+          "front": "Chỉ số đầu tiên là mấy?",
+          "back": "0"
+        },
+        {
+          "front": "\"10\" + \"5\" ra gì?",
+          "back": "Chuỗi 105"
+        },
+        {
+          "front": "len đếm dấu cách không?",
+          "back": "Có"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Chữ và số không dán được",
+      "text": "Chị Lan viết `\"Số ly: \" + so_ly` và nhận **chữ đỏ**. so_ly là số, còn dấu + chỉ dán chữ với chữ.",
+      "icon": "ph:warning-circle-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Đây là tình huống rất hay gặp. Có hai cách chữa: đổi số thành chữ, hoặc dùng f-string. Phần này dạy cả hai."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "f-string",
+          "Chuỗi có f phía trước, chèn được giá trị",
+          "f\"{so_ly} ly\""
+        ],
+        [
+          "Đổi kiểu",
+          "Làm ra giá trị kiểu khác",
+          "int(\"2\")"
+        ],
+        [
+          "TypeError",
+          "Lỗi dùng sai kiểu",
+          "\"2\" + 2"
+        ],
+        [
+          ":.1f",
+          "Giữ 1 chữ số sau dấu chấm",
+          "26666.7"
+        ]
+      ],
+      "source": "Mở rộng · Python Tutorial 7.1.1, Formatted string literals",
+      "notes": "Chữ f đặt ngay trước dấu nháy mở, không cách. Trong ngoặc nhọn { } là tên biến hoặc một phép tính, máy thay bằng giá trị của nó."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Nhìn là thấy",
+      "title": "Khuôn câu có chỗ trống",
+      "text": "f-string giống mẫu phiếu in sẵn: mỗi **{ }** là một chỗ trống, máy điền giá trị của tên vào đó.",
+      "image": {
+        "src": "../code/hinh/y-1-2b.png",
+        "alt": "Khuôn chữ có hai ngoặc nhọn được điền số ly và tên món",
+        "fit": "contain"
+      },
+      "source": "Mở rộng · Python Tutorial 7.1.1, Formatted string literals · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Nhìn cột trái: một khuôn câu và hai nhãn tên đang giữ giá trị. Nhìn cột phải: mỗi ngoặc nhọn đã được thay bằng giá trị, phần chữ còn lại giữ nguyên. Đổi so_ly thành 5 rồi chạy lại dòng tạo câu thì câu sẽ ghi 5 ly."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Chèn giá trị",
+      "title": "f-string làm gọn câu",
+      "file": "../code/m1b_examples.py",
+      "lines": "30-33",
+      "filename": "m1b_examples.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "so_ly được gán lại là 2."
+        },
+        {
+          "lines": "2",
+          "text": "**{so_ly}** và **{ten_mon}** được thay bằng giá trị."
+        },
+        {
+          "lines": "3",
+          "text": "80000 chia 3 ra số dài."
+        },
+        {
+          "lines": "4",
+          "text": "**:.1f** làm tròn còn 1 chữ số sau dấu chấm."
+        }
+      ],
+      "output": "2 ly Trà đào\nTrung bình một đơn: 26666.7 đồng",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Ba đơn tổng 80000 đồng thì trung bình là 26666 phẩy sáu sáu sáu, kéo dài mãi. Ký hiệu :.1f chỉ đổi cách hiện ra, biến trung_binh vẫn giữ số đầy đủ. ten_mon vẫn là Trà đào từ phần trước.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đổi kiểu",
+      "title": "Chữ sang số, số sang chữ",
+      "file": "../code/m1b_examples.py",
+      "lines": "34-35",
+      "filename": "m1b_examples.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "**chu** là chuỗi \"2\", chưa tính được."
+        },
+        {
+          "lines": "2",
+          "text": "**int(chu)** thành số 2 để cộng. **str(2)** thành chữ để nối. **float(\"7.5\")** thành số thập phân."
+        }
+      ],
+      "output": "4 22 7.5",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Ba kết quả in ra: 2 cộng 2 bằng 4, chữ 2 nối chữ 2 thành 22, và số 7.5. int chỉ đọc được chuỗi toàn chữ số, chuỗi như ba mươi nghìn viết bằng chữ thì báo lỗi.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "TypeError: dán chữ với số",
+      "lang": "text",
+      "filename": "Lời nhắn thật",
+      "code": "    print(\"2\" + 2)\n          ~~~~^~~\nTypeError: can only concatenate str\n(not \"int\") to str",
+      "steps": [
+        {
+          "lines": "3-4",
+          "text": "**TypeError**: sai kiểu. Máy chỉ nối được str với str, không nối str với int."
+        },
+        {
+          "lines": "1-2",
+          "text": "Mũi tên chỉ đúng phép + gây lỗi. Nhìn hai bên nó: bên nào là chữ, bên nào là số?"
+        }
+      ],
+      "source": "Khóa học · kết quả chạy thật trên Python 3.11",
+      "notes": "concatenate nghĩa là nối. Cách chữa: int(\"2\") + 2 nếu muốn cộng, hoặc \"2\" + str(2) nếu muốn nối. Máy không tự đoán bạn muốn cái nào."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Cộng hay nối?",
+      "question": "Hai dòng này in ra gì?",
+      "lang": "python",
+      "code": "gia = \"30000\"\nprint(gia * 2)\nprint(int(gia) * 2)",
+      "output": "3000030000\n60000",
+      "explain": "gia là **chuỗi**, nên nhân 2 là lặp chuỗi hai lần. int(gia) đổi thành số rồi nhân mới ra 60000.",
+      "hints": [
+        "gia nằm trong nháy. Với chữ, dấu * làm gì? Đoán sai cũng được."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Dữ liệu đọc từ file thường ở dạng chữ, nên lỗi này sẽ còn gặp lại khi làm với bảng. Không có chữ đỏ, chỉ có kết quả sai.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "Muốn in `3 ly` từ `so_ly = 3`, dòng nào đúng?",
+      "options": [
+        "print(\"so_ly ly\")",
+        "print(f\"{so_ly} ly\")",
+        "print(\"{so_ly} ly\")",
+        "print(so_ly + \" ly\")"
+      ],
+      "answer": 1,
+      "explanation": "Cần chữ f trước nháy thì ngoặc nhọn mới được thay. Không có f thì in đúng chữ {so_ly}. Không có ngoặc nhọn thì in chữ so_ly. Cộng số với chuỗi gây TypeError.",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Quên chữ f là lỗi không báo đỏ: màn hình hiện nguyên ngoặc nhọn. Thấy ngoặc nhọn trên phiếu thì tìm chữ f."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-2.ipynb?hl=vi), Phần b. Điền hai ngoặc nhọn trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Dùng tên biến đã có, không gõ tay con số."
+      ],
+      "answer": "Đạt khi các ô chấm của Phần b in Đúng rồi!",
+      "source": "Khóa học · sổ tay [bai-1-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-2.ipynb?hl=vi)",
+      "notes": "Có một việc sửa dòng TypeError: hãy đọc dòng cuối lời nhắn trước khi sửa.",
+      "image": {
+        "src": "../code/hinh/tn-1-2b.png",
+        "alt": "Dòng ghép chữ với số bị lỗi, cần một câu chữ hoàn chỉnh"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "f-string chèn giá trị vào câu chữ bằng ngoặc nhọn",
+        ":.1f giữ 1 chữ số sau dấu chấm",
+        "int, float, str đổi qua lại giữa chữ và số",
+        "TypeError: hai kiểu không làm được phép đó"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 1.2c: hỏi máy câu đúng hay sai."
+    }
+  ]
+}

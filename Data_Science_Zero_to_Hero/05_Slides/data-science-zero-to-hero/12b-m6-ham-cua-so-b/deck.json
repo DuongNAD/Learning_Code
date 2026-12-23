@@ -1,0 +1,255 @@
+{
+ "title": "SQL 3b: Đánh số trong nhóm",
+ "subtitle": "Bài 6.3b · Module 6",
+ "lang": "vi",
+ "theme": "titanium",
+ "scene": "code",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Ai đứng đầu\n++mỗi nhóm?++",
+   "subtitle": "Đánh số trong từng nhóm, rồi chỉ giữ số 1. Phần mở rộng.",
+   "icon": "ph:ranking-duotone",
+   "notes": "Phần mở rộng. Bạn sẽ học đánh số thứ tự bên trong từng nhóm, thứ rất hay gặp khi làm bảng xếp hạng."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 6.3a",
+   "cards": [
+    {
+     "front": "Hàm cửa sổ khác GROUP BY thế nào?",
+     "back": "Giữ nguyên từng hàng"
+    },
+    {
+     "front": "PARTITION BY làm gì?",
+     "back": "Chia các hàng thành nhóm"
+    }
+   ],
+   "source": "Khóa học · Bài 6.3a"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Đơn lớn nhất của mỗi danh mục",
+   "text": "Bạn muốn **một đơn mua nhiều nhất** ở mỗi danh mục. LIMIT chỉ cắt cả bảng, không cắt riêng từng nhóm.",
+   "items": [
+    "Đánh số 1, 2, 3 **trong từng nhóm**",
+    "Giữ lại số 1"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270' font-family='system-ui, sans-serif'><g font-size='21' text-anchor='middle' fill='#e2e8f0'><rect x='20' y='20' width='200' height='230' rx='12' fill='#0f2a44' stroke='#38bdf8' stroke-width='3'/><text x='120' y='55' font-weight='700'>Văn phòng phẩm</text><text x='120' y='110'>1: 20 cái</text><text x='120' y='150'>2: 10 cái</text><text x='120' y='190'>3: 8 cái</text><rect x='260' y='20' width='200' height='230' rx='12' fill='#0f2a44' stroke='#38bdf8' stroke-width='3'/><text x='360' y='55' font-weight='700'>Điện tử</text><text x='360' y='110'>1: 2 cái</text><text x='360' y='150'>2: 2 cái</text><text x='360' y='190'>3: 1 cái</text></g></svg>",
+    "alt": "Hai ngăn, mỗi ngăn đánh số đơn riêng từ 1",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "side": "right",
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "scene": "none",
+   "notes": "Giống bảng điểm của nhiều lớp: mỗi lớp tự xếp hạng nhất, nhì, ba. Số hạng bắt đầu lại từ 1 ở mỗi lớp."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "ROW_NUMBER",
+     "Đánh số 1, 2, 3 trong nhóm",
+     "stt"
+    ],
+    [
+     "WITH tên AS",
+     "Đặt tên cho một bước để dùng tiếp",
+     "da_danh_so"
+    ]
+   ],
+   "notes": "Hai công cụ mới. Một để đánh số, một để chia câu hỏi dài thành hai bước dễ đọc.",
+   "source": "Khóa học · SQLite: Window Functions và SELECT"
+  },
+  {
+   "type": "trace",
+   "id": "trace-row-number",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Mỗi nhóm đếm riêng",
+   "player": "../code/mira/m6b-danh-so/index.html",
+   "caption": "6 đơn đã xếp sẵn từ lớn đến bé; hàm đếm riêng cho từng nhóm. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Đây là một hàm Python nhỏ làm việc giống ROW_NUMBER. Các đơn đã được xếp sẵn, hàm chỉ việc đếm: gặp nhóm mới thì bắt đầu lại từ 1. Chỗ dem.get là mẫu đếm bằng dict của Bài 1.5c."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Đọc thành lời",
+   "title": "ROW_NUMBER trong SQL",
+   "file": "../code/m6b_examples.py",
+   "lines": "24-32",
+   "filename": "m6b_examples.py",
+   "steps": [
+    {
+     "lines": "27",
+     "text": "**PARTITION BY**: chia theo danh_muc."
+    },
+    {
+     "lines": "28",
+     "text": "**ORDER BY** bên trong OVER: mua nhiều đứng trước; hòa thì theo ma_don."
+    },
+    {
+     "lines": "26-29",
+     "text": "ROW_NUMBER() đánh số theo đúng thứ tự đó, cột tên là stt."
+    }
+   ],
+   "source": "Khóa học · SQLite: Window Functions",
+   "notes": "Có hai chữ ORDER BY: cái bên trong OVER quyết định đánh số, cái ở cuối câu quyết định cách in bảng. Đánh số hòa nhau thì mỗi đơn vẫn nhận một số khác nhau, nên ta thêm ma_don để kết quả lần nào cũng như nhau."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Lỗi hay gặp: lọc số vừa đánh",
+   "lang": "sql",
+   "code": "SELECT ma_don,\n  ROW_NUMBER() OVER (ORDER BY so_luong DESC) AS stt\nFROM don_hang\nWHERE stt <= 3",
+   "output": "DatabaseError: ... misuse of aliased window function stt",
+   "text": "WHERE chạy **trước** khi có cột stt. Muốn lọc theo stt, phải đánh số ở một bước, rồi lọc ở bước sau.",
+   "source": "Khóa học · lỗi chạy thật trên SQLite",
+   "notes": "Nhớ thứ tự ở Bài 6.1b: FROM, WHERE rồi mới SELECT. Số thứ tự được tính ở bước SELECT, nên WHERE chưa nhìn thấy nó. Slide sau chỉ cách chia hai bước."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Hai bước",
+   "title": "WITH: đặt tên cho bước một",
+   "file": "../code/m6b_examples.py",
+   "lines": "34-47",
+   "filename": "m6b_examples.py",
+   "steps": [
+    {
+     "lines": "35-42",
+     "text": "Bước một: đánh số, đặt tên cả bước là **da_danh_so**."
+    },
+    {
+     "lines": "43-46",
+     "text": "Bước hai: hỏi bảng da_danh_so như một bảng thường, giữ **stt = 1**."
+    }
+   ],
+   "source": "Khóa học · SQLite: SELECT (WITH)",
+   "notes": "Hãy coi da_danh_so là một bảng nháp chỉ tồn tại trong câu hỏi này. Đọc câu từ trong ra ngoài: đánh số trước, lọc sau."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Ba đơn nào đứng đầu?",
+   "question": "Lớn nhất: Thời trang 4 (D13), VPP 20 (D14), Điện tử 2 (D04, D16). Bước hai in gì?",
+   "file": "../code/m6b_examples.py",
+   "lines": "43-46",
+   "filename": "m6b_examples.py",
+   "command": "python -c \"from m6b_examples import *; print(hoi(tao_csdl(), SQL_NHAT_NHOM))\"",
+   "output": "  ma_don        danh_muc  so_luong\n0    D13      Thời trang         4\n1    D14  Văn phòng phẩm        20\n2    D04         Điện tử         2",
+   "explain": "Mỗi danh mục giữ đúng một đơn có stt bằng 1. Điện tử có hai đơn cùng 2 cái, D04 đứng đầu vì mã nhỏ nhất.",
+   "hints": [
+    "Hòa thì ma_don nhỏ đứng trước."
+   ],
+   "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
+   "scene": "none",
+   "notes": "Muốn lấy ba đơn đầu của mỗi nhóm, chỉ cần đổi stt = 1 thành stt <= 3. Hãy nhớ mẫu hai bước này, bạn sẽ dùng nó trong thử thách."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Hàm cửa sổ",
+    {
+     "term": "OVER",
+     "def": "tính trên nhóm mà vẫn giữ từng hàng"
+    },
+    {
+     "term": "PARTITION BY",
+     "def": "chia các hàng thành nhóm"
+    },
+    {
+     "term": "ROW_NUMBER",
+     "def": "đánh số 1, 2, 3 lại trong mỗi nhóm"
+    },
+    "WITH tên AS (...): bước một; câu sau hỏi bước đó",
+    "! WHERE không lọc được cột vừa đánh số"
+   ],
+   "source": "Khóa học · SQLite: Window Functions"
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-6-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-3.ipynb?hl=vi), **Phần b**. Làm ba bước; hình là câu đầu của Bước 3.",
+   "time": 420,
+   "hints": [
+    "Tên hàm gồm hai từ nối bằng dấu gạch dưới.",
+    "Số bắt đầu lại từ 1 khi nào? Đó là cột chia nhóm."
+   ],
+   "answer": "Xong khi ô chấm của Phần b in **Đúng rồi!**",
+   "notes": "Nhìn cột mới: mỗi khách hay mỗi danh mục bắt đầu lại từ 1. Đó là dấu hiệu bạn chia nhóm đúng.",
+   "source": "Khóa học · [bai-6-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-3.ipynb?hl=vi)",
+   "image": {
+    "src": "../code/hinh/tn-6-3b.png",
+    "alt": "Có bảng đơn; cần đánh số trong từng danh mục",
+    "fit": "contain",
+    "frame": "rounded"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Thử thách: top 3 sản phẩm mỗi tháng",
+   "level": "hard",
+   "problem": "Mở [bai-6-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-3.ipynb?hl=vi), mục **Thử thách**: mỗi tháng tìm 3 sản phẩm thu nhiều nhất trong bảng **ban_hang**.",
+   "time": 1800,
+   "hints": [
+    "Bước một: tổng doanh thu theo tháng và sản phẩm; tháng lấy bằng substr(ngay, 6, 2), nghĩa là 2 ký tự từ ký tự thứ 6.",
+    "Bước hai: đánh số trong từng tháng, doanh thu lớn đứng trước, hòa thì theo san_pham. Có thể viết hai bước sau WITH, cách nhau bằng dấu phẩy.",
+    "Bằng pandas: xếp theo tháng và doanh thu rồi lấy head(3) của mỗi nhóm."
+   ],
+   "answer": "Đạt khi có **36 hàng** (12 tháng, mỗi tháng 3) và sản phẩm của từng tháng khớp với cách làm bằng pandas.",
+   "source": "Khóa học · SQLite: Window Functions và SELECT",
+   "notes": "Thử thách này không có lời giải trong khóa học. Làm từng bước và in kết quả sau mỗi bước. Bí một lúc lâu cũng bình thường; làm được thì bạn đã vượt mức cần thiết của khóa này.",
+   "image": {
+    "src": "../code/hinh/tn-6-3tt.png",
+    "alt": "Có tổng doanh thu theo tháng và sản phẩm; mỗi tháng giữ ba sản phẩm",
+    "fit": "contain",
+    "frame": "rounded"
+   }
+  },
+  {
+   "type": "match",
+   "title": "Nhớ lại: ai làm việc gì?",
+   "pairs": [
+    {
+     "left": "OVER",
+     "right": "Tính trên nhóm, giữ từng hàng"
+    },
+    {
+     "left": "PARTITION BY",
+     "right": "Chia nhóm"
+    },
+    {
+     "left": "ROW_NUMBER",
+     "right": "Đánh số trong nhóm"
+    },
+    {
+     "left": "WITH",
+     "right": "Đặt tên cho một bước"
+    }
+   ],
+   "explanation": "Đây là bốn mảnh của mẫu 'top đầu mỗi nhóm'.",
+   "source": "Khóa học · SQLite: Window Functions",
+   "notes": "Nối xong, thử kể lại mẫu hai bước bằng lời của bạn."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "ROW_NUMBER đánh số lại trong mỗi nhóm",
+    "WHERE không lọc được số vừa đánh",
+    "WITH chia câu hỏi thành hai bước"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây, Module 6 đã xong. Tiếp theo là Bài 7.1a: khám một bảng dữ liệu lạ trước khi tin nó."
+  }
+ ]
+}

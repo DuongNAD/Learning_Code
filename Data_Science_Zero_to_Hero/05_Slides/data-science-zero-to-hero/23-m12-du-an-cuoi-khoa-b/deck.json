@@ -1,0 +1,269 @@
+{
+  "title": "Dự án 2: làm và trình bày",
+  "subtitle": "Bài 12.1b · Module 12",
+  "lang": "vi",
+  "theme": "titanium",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Làm và kể lại\n++trong 6 bước++",
+      "subtitle": "Một kế hoạch nhỏ, mỗi bước có sản phẩm và giờ dừng.",
+      "icon": "ph:flag-checkered-duotone",
+      "notes": "Phần cuối cùng của khóa học. Bạn đã có câu hỏi và dữ liệu; giờ đi từng bước cho đến khi người khác xem được."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 12.1a",
+      "cards": [
+        {
+          "front": "Câu hỏi tốt nói rõ ba điều gì?",
+          "back": "Đo gì, nhóm nào, thời gian nào"
+        },
+        {
+          "front": "Trước khi dùng dữ liệu kiểm gì?",
+          "back": "Giấy phép, ý nghĩa cột, kích thước"
+        }
+      ],
+      "source": "Khóa học · Bài 12.1a"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Ba tuần sau vẫn dang dở",
+      "text": "Làm một mình, không có hạn, ta dễ sa vào một chi tiết: chỉnh màu biểu đồ hàng giờ khi dữ liệu còn chưa sạch.",
+      "items": [
+        "Cần **thứ tự việc**",
+        "Cần **giờ dừng** cho mỗi việc"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 260' font-family='system-ui, sans-serif'><circle cx='240' cy='130' r='105' fill='#0f2a44' stroke='#38bdf8' stroke-width='4'/><line x1='240' y1='130' x2='240' y2='55' stroke='#e2e8f0' stroke-width='6'/><line x1='240' y1='130' x2='300' y2='160' stroke='#38bdf8' stroke-width='6'/></svg>",
+        "alt": "Một chiếc đồng hồ",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "side": "right",
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "scene": "none",
+      "notes": "Giờ dừng nghĩa là hết giờ thì chốt bản đang có rồi sang bước sau. Bản đơn giản mà xong tốt hơn bản đẹp mà không ai được xem."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Sản phẩm nhỏ",
+          "Thứ cầm được sau mỗi bước",
+          "một bảng sạch"
+        ],
+        [
+          "Cắt phạm vi",
+          "Bỏ bớt việc để kịp xong",
+          "bỏ phần mô hình"
+        ],
+        [
+          "README",
+          "Trang giới thiệu dự án",
+          "câu hỏi, cách chạy, kết quả"
+        ],
+        [
+          "Tự chấm",
+          "Soát theo danh sách trước khi nộp",
+          "chạy lại từ đầu"
+        ]
+      ],
+      "notes": "Bốn từ này là cách người làm nghề giữ dự án không trôi.",
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa"
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "../code/hinh/du-an-duong-slide.png",
+        "alt": "Con đường sáu bước: hiểu bài toán cầm câu hỏi, hiểu dữ liệu cầm bảng thô, chuẩn bị cầm bảng sạch, phân tích cầm biểu đồ, đánh giá cầm phát hiện và giới hạn, trình bày cầm README và 5 slide",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "kenburns": false,
+      "overlay": "none",
+      "source": "Mở rộng · Wikipedia: CRISP-DM, mục Major phases; hình của khóa học",
+      "notes": "Đây là vòng bạn gặp ở Bài 0.1b. Mỗi ô là một bước, dòng màu xanh là thứ bạn cầm trong tay khi xong bước đó. Đọc từ trái sang phải, rồi xuống hàng dưới. Kết quả chưa ổn thì được quay lại bước trước, đó là chuyện bình thường. Với dự án cá nhân, trình bày nghĩa là đưa kết quả cho người khác xem."
+    },
+    {
+      "type": "table",
+      "title": "Kế hoạch: sản phẩm và giờ dừng",
+      "headers": [
+        "Bước",
+        "Sản phẩm nhỏ",
+        "Giờ dừng gợi ý"
+      ],
+      "rows": [
+        [
+          "1. Bài toán",
+          "câu hỏi viết ra giấy",
+          "1 giờ"
+        ],
+        [
+          "2. Dữ liệu",
+          "bảng ghi chú cột, lỗi thấy được",
+          "2 giờ"
+        ],
+        [
+          "3. Chuẩn bị",
+          "hàm làm sạch chạy lại được",
+          "3 giờ"
+        ],
+        [
+          "4. Phân tích",
+          "2-3 biểu đồ hoặc 1 mô hình",
+          "3 giờ"
+        ],
+        [
+          "5. Đánh giá",
+          "câu trả lời và giới hạn",
+          "1 giờ"
+        ],
+        [
+          "6. Trình bày",
+          "README và 5 slide",
+          "2 giờ"
+        ]
+      ],
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "notes": "Số giờ là gợi ý để bạn có điểm bắt đầu, không phải chuẩn. Nếu chia mỗi lần 30 phút thì dự án trải ra nhiều ngày, hãy ghi cuối mỗi buổi: đã xong gì, làm gì tiếp."
+    },
+    {
+      "type": "steps",
+      "title": "Bí thì cắt, theo thứ tự này",
+      "items": [
+        {
+          "title": "Thu hẹp câu hỏi",
+          "text": "Một nhóm, một năm thay vì tất cả."
+        },
+        {
+          "title": "Bỏ mô hình",
+          "text": "Biểu đồ và trung vị trả lời rõ cũng là một dự án."
+        },
+        {
+          "title": "Đổi dữ liệu",
+          "text": "Chỉ khi cột cần thiết không có; làm lại từ bước 2."
+        }
+      ],
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "notes": "Đặt luật cho mình: kẹt một việc quá 45 phút thì chọn một trong ba cách này. Cắt bớt không phải thất bại, đó là quyết định nghề nghiệp. Ghi điều đã cắt vào mục Giới hạn."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: chạy ô lộn xộn",
+      "lang": "python",
+      "code": "# Ô tạo df_sach chưa được chạy lại\nprint(df_sach.head())",
+      "output": "NameError: name 'df_sach' is not defined",
+      "text": "Notebook nhớ những ô **đã chạy**, không theo thứ tự trên trang. Trước khi nộp: **khởi động lại** và **chạy tất cả** từ trên xuống.",
+      "source": "Khóa học · lỗi chạy thật; Bài 0.2b",
+      "notes": "Đây là cách kiểm quan trọng nhất của dự án. Trong Colab: menu Runtime, chọn Restart session and run all. Trong Jupyter: menu Kernel, chọn Restart and Run All. Nếu lỗi, sửa thứ tự ô rồi chạy lại cho đến khi sạch."
+    },
+    {
+      "type": "compare",
+      "title": "README và 5 slide",
+      "columns": [
+        {
+          "title": "README (người làm nghề đọc)",
+          "icon": "ph:file-text-duotone",
+          "items": [
+            "Câu hỏi và nguồn dữ liệu",
+            "Cách chạy lại",
+            "Kết quả chính",
+            "Giới hạn"
+          ]
+        },
+        {
+          "title": "5 slide (người không chuyên xem)",
+          "icon": "ph:presentation-chart-duotone",
+          "items": [
+            "1. Câu hỏi",
+            "2. Dữ liệu",
+            "3-4. Hai phát hiện, mỗi cái một biểu đồ",
+            "5. Giới hạn và đề xuất"
+          ]
+        }
+      ],
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "notes": "Mỗi slide một ý, tiêu đề là câu trả lời như ở Bài 4.2a. Tránh từ như MAE hay recall nếu không giải thích được bằng lời thường. Giới hạn viết thật: dữ liệu từ đâu, thiếu gì, chưa kết luận được gì; tương quan không phải nhân quả."
+    },
+    {
+      "type": "quiz",
+      "question": "Dự án thấy quán bán nhiều hơn vào những tháng có quảng cáo. Câu nào trung thực nhất để đưa lên slide?",
+      "options": [
+        "Quảng cáo làm doanh số tăng",
+        "Tháng có quảng cáo bán nhiều hơn; dữ liệu này chưa chứng minh quảng cáo là nguyên nhân",
+        "Cứ quảng cáo là chắc chắn lãi",
+        "Không nên nói gì vì dữ liệu có giới hạn"
+      ],
+      "answer": 1,
+      "explanation": "Hai thứ đi cùng nhau chưa phải nhân quả: tháng quảng cáo có thể trùng mùa lễ. 'Chắc chắn lãi' hứa quá điều dữ liệu cho thấy. Im lặng cũng không giúp: cứ nói phát hiện kèm giới hạn.",
+      "source": "Khóa học · Bài 7.3b",
+      "notes": "Người nghe nhớ tiêu đề của bạn. Viết tiêu đề đúng mức chắc chắn mà bạn có."
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Dự án 6 bước",
+        "Bài toán, dữ liệu, chuẩn bị, phân tích, đánh giá, trình bày",
+        "Mỗi bước có một sản phẩm và một giờ dừng",
+        "! Bí thì thu hẹp câu hỏi trước",
+        "Trước khi nộp: khởi động lại, chạy tất cả",
+        "! Nói cả giới hạn, không chỉ kết quả"
+      ],
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Trong **06_Du_An_Cuoi_Khoa**, chép hai file mẫu. Điền Câu hỏi và Kế hoạch trong **mau_README.md**. Sổ dự án: [mau_du_an trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/06_Du_An_Cuoi_Khoa/mau_du_an.ipynb?hl=vi).",
+      "time": 600,
+      "hints": [
+        "Sao chép hai file mẫu sang thư mục riêng trước khi sửa."
+      ],
+      "answer": "Xong khi mỗi bước có một sản phẩm và một ngày bạn định làm.",
+      "notes": "File mau_du_an.ipynb có sẵn tiêu đề 6 bước và câu hỏi gợi ý. Cuối dự án, chấm bằng danh sách trong README.md.",
+      "source": "Khóa học · 06_Du_An_Cuoi_Khoa/README.md",
+      "image": {
+        "src": "../code/hinh/tn-12-1b.png",
+        "alt": "Cho bảng kế hoạch còn trống, cần điền mỗi bước một sản phẩm và một ngày"
+      }
+    },
+    {
+      "type": "order",
+      "title": "Nhớ lại: thứ tự 6 bước",
+      "items": [
+        "Hiểu bài toán",
+        "Hiểu dữ liệu",
+        "Chuẩn bị dữ liệu",
+        "Phân tích, mô hình",
+        "Đánh giá",
+        "Trình bày"
+      ],
+      "explanation": "Vẫn được quay lại bước trước khi cần.",
+      "source": "Mở rộng · Wikipedia: CRISP-DM",
+      "notes": "Sáu bước này dùng được cho dự án sau của bạn, không chỉ dự án này."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Sáu bước, mỗi bước một sản phẩm và giờ dừng",
+        "Notebook phải chạy lại được từ đầu",
+        "README cho người làm nghề, 5 slide cho người không chuyên",
+        "Giới hạn viết thật"
+      ],
+      "notes": "Bạn đã đi hết khóa học. Bạn có thể nghỉ ở đây rồi bắt đầu dự án khi sẵn sàng; việc ôn lại nên làm sau vài ngày."
+    }
+  ]
+}

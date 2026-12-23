@@ -1,0 +1,192 @@
+{
+ "title": "Một dòng cho mỗi khách",
+ "subtitle": "Bài 11.2a · Module 11",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Từ 656 đơn hàng\n++tới 120 khách++",
+   "subtitle": "Mỗi khách một dòng: RFM",
+   "icon": "ph:users-three-duotone",
+   "notes": "Dữ liệu là code/data/ban_hang.csv: 656 đơn hàng MÔ PHỎNG năm 2025 của khoảng 120 khách, đơn giá tính bằng nghìn đồng. Phần này biến bảng đơn thành bảng khách."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 11.1b",
+   "cards": [
+    {
+     "front": "Vì sao phải chuẩn hóa trước k-means?",
+     "back": "Để cột số to không lấn át cột số nhỏ"
+    },
+    {
+     "front": "Elbow là gì?",
+     "back": "Chỗ inertia hết giảm mạnh"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Bảng đơn không phải bảng khách",
+   "text": "Mỗi hàng là **một đơn**. Một khách nằm rải ở nhiều hàng.",
+   "items": [
+    "Muốn chia nhóm khách, cần mỗi khách **một hàng**",
+    "Gần đây khách còn mua không?",
+    "Khách mua bao nhiêu lần?",
+    "Khách đã chi bao nhiêu?"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 280' font-family='system-ui,sans-serif' font-size='24' fill='white'><g fill='#1e3a8a'><rect x='20' y='30' width='160' height='44'/><rect x='20' y='80' width='160' height='44'/><rect x='20' y='130' width='160' height='44'/><rect x='20' y='180' width='160' height='44'/></g><g text-anchor='middle'><text x='100' y='60'>đơn K001</text><text x='100' y='110'>đơn K028</text><text x='100' y='160'>đơn K001</text><text x='100' y='210'>đơn K001</text></g><text x='215' y='140' font-size='50' fill='#94a3b8'>&#8594;</text><rect x='270' y='105' width='150' height='50' fill='#047857'/><text x='345' y='138' text-anchor='middle'>khách K001</text></svg>",
+    "alt": "Nhiều đơn của khách K001 gom thành một dòng",
+    "fit": "contain"
+   },
+   "source": "Khóa học · dữ liệu mô phỏng ban_hang.csv",
+   "notes": "Đây là việc gom nhóm bạn đã học ở Bài 3.2a. Cái mới là chọn đúng ba con số để mô tả một khách."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Recency",
+     "Số ngày từ lần mua cuối",
+     "13 ngày"
+    ],
+    [
+     "Frequency",
+     "Số đơn đã mua",
+     "7 đơn"
+    ],
+    [
+     "Monetary",
+     "Tổng tiền đã chi",
+     "4.095 nghìn đồng"
+    ],
+    [
+     "RFM",
+     "Ba con số trên, viết tắt",
+     "Một dòng cho mỗi khách"
+    ]
+   ],
+   "source": "Mở rộng · Wikipedia: RFM (market research) · ví dụ: khách K001 trong dữ liệu mô phỏng",
+   "notes": "RFM là cách mô tả khách hàng quen thuộc trong bán lẻ. Số ngày càng nhỏ nghĩa là khách vừa mua. Hai số còn lại càng lớn nghĩa là khách mua nhiều, chi nhiều."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Mô phỏng các bước",
+   "title": "Mô phỏng các bước: từ đơn tới cụm",
+   "code": "flowchart LR\n  A[\"Bảng đơn<br/>656 hàng\"] --> B[\"Gom theo khách<br/>120 hàng\"]\n  B --> C[\"Ba cột RFM\"]\n  C --> D[\"Chuẩn hóa\"]\n  D --> E[\"k-means\"]",
+   "steps": true,
+   "caption": "Gom trước, chuẩn hóa, rồi mới chia cụm.",
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Mỗi mũi tên là một việc bạn đã biết: gom nhóm, tạo cột, chuẩn hóa, k-means. Ở đây không chia train và test vì không có đáp án để chấm; ta đang mô tả khách hiện có."
+  },
+  {
+   "type": "trace",
+   "id": "m112-rfm",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Gom đơn thành sổ khách",
+   "player": "../code/mira/m11-rfm-bang-tay/index.html",
+   "caption": "Năm đơn, ba khách, mốc là ngày 20. Nhấn Esc để về slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Mỗi đơn có ba phần: mã khách, ngày mua, số tiền; vòng for gán lần lượt vào ba tên. Trong sổ, mỗi khách có ba số. Khi gặp đơn mới hơn, số ngày từ lần mua cuối nhỏ đi."
+  },
+  {
+   "type": "code",
+   "eyebrow": "pandas",
+   "title": "Cùng việc đó cho 120 khách",
+   "file": "../code/m11_examples.py",
+   "lines": "102-111",
+   "filename": "m11_examples.py",
+   "steps": [
+    {
+     "lines": "104-108",
+     "text": "**agg**: mỗi khách lấy ngày mua cuối, số đơn và tổng tiền."
+    },
+    {
+     "lines": "109",
+     "text": "Trừ hai ngày ra khoảng thời gian giữa chúng."
+    },
+    {
+     "lines": "110",
+     "text": "**.dt.days** đổi khoảng thời gian ra số ngày."
+    },
+    {
+     "lines": "111",
+     "text": "Giữ ba cột RFM."
+    }
+   ],
+   "source": "Khóa học · pandas User Guide, groupby · code/m11_examples.py",
+   "notes": "Ngày mốc là 2026-01-01, ngày ngay sau năm dữ liệu. Chọn mốc khác thì số ngày của mọi khách dịch đi như nhau."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Chia mấy cụm",
+   "title": "Khuỷu quanh 3 cụm",
+   "text": "Chuẩn hóa ba cột, rồi tính inertia cho 1 đến 8 cụm.",
+   "items": [
+    "Từ 1 sang 3 cụm: giảm mạnh",
+    "Sau 3 cụm: giảm chậm hơn nhiều",
+    "Khuỷu không gắt: 4 cụm cũng bảo vệ được",
+    "Ta chọn **3** vì dễ hành động"
+   ],
+   "image": {
+    "src": "../code/hinh/m11_rfm_elbow.png",
+    "fit": "contain",
+    "alt": "Khuỷu quanh 3 cụm"
+   },
+   "source": "Khóa học · dữ liệu mô phỏng ban_hang.csv, kết quả chạy thật m11_examples.py",
+   "notes": "Các số chạy thật là 360, 206, 134, 111, 95, 80, 73, 66. Dữ liệu thật hiếm khi gãy gọn như ví dụ 90 điểm ở Bài 11.1b. Chọn 3 là một quyết định, có lý do, chứ không phải một phát hiện."
+  },
+  {
+   "type": "quiz",
+   "question": "Bạn chia cụm trên ba cột RFM mà quên chuẩn hóa. Điều gì dễ xảy ra nhất?",
+   "options": [
+    "Máy báo lỗi ngay",
+    "Cột tổng tiền gần như quyết định cụm một mình",
+    "Số đơn quyết định cụm vì nó quan trọng nhất",
+    "Không khác gì, k-means tự cân bằng"
+   ],
+   "answer": 1,
+   "explanation": "Tổng tiền lên tới hàng nghìn, số đơn chỉ vài đơn, nên khoảng cách gần như là chênh lệch tiền. Máy không báo lỗi. Máy không biết cột nào quan trọng, và k-means không tự cân bằng.",
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Đây là bài học ở Bài 11.1b xuất hiện lại trên dữ liệu gần với công việc."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-11-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-2.ipynb?hl=vi), **Phần a**: gom đơn thành bảng khách, rồi chuẩn hóa và chia 3 cụm.",
+   "time": 420,
+   "hints": [
+    "Gom theo cột mã khách. Đếm là count, cộng là sum.",
+    "Chuẩn hóa trước, rồi mới gọi KMeans."
+   ],
+   "answer": "Đạt khi hai ô chấm của Phần a in Đúng rồi!",
+   "source": "Khóa học · [bai-11-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-2.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-11-2a.png",
+    "alt": "Có bảng RFM sáu khách, cần ra ba cụm",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "RFM: số ngày, số đơn, tổng tiền cho mỗi khách",
+    "Gom đơn theo khách rồi mới phân cụm",
+    "Chuẩn hóa trước; chọn 3 cụm và nói rõ lý do"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 11.2b đọc ba cụm này, đặt tên cho chúng và đề xuất việc cần làm."
+  }
+ ]
+}

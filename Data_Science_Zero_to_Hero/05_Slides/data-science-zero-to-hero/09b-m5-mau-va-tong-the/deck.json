@@ -1,0 +1,233 @@
+{
+  "title": "Nếm một muỗng canh",
+  "subtitle": "Bài 5.2a · Module 5",
+  "lang": "vi",
+  "theme": "titanium",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Ít dữ liệu\n++nói gì về tất cả?++",
+      "subtitle": "Tổng thể, mẫu, và may rủi mà máy có thể làm giả.",
+      "icon": "ph:coin-duotone",
+      "notes": "Phần này không có phép tính khó. Bạn học ba ý: phần và tất cả, chọn ngẫu nhiên, và con số từ phần luôn nhảy một chút."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 5.1b",
+      "cards": [
+        {
+          "front": "Độ lệch chuẩn đo gì?",
+          "back": "Khoảng cách thường thấy tới trung bình"
+        },
+        {
+          "front": "Dấu tổng nghĩa là gì?",
+          "back": "Cộng hết lại"
+        }
+      ],
+      "source": "Khóa học · bài 5.1b"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Năm sau có còn 581?",
+      "text": "Đơn năm 2025 trung bình **581** nghìn. Chủ quán hỏi: \"Vậy nói chung **một đơn của quán** trung bình 581 phải không?\"",
+      "items": [
+        "Bạn chỉ có đơn của một năm",
+        "Năm khác sẽ là những đơn khác"
+      ],
+      "icon": "ph:calendar-duotone",
+      "source": "Khóa học · số liệu chạy thật (dữ liệu mô phỏng)",
+      "notes": "581 là chắc chắn cho 656 đơn này. Câu hỏi là về nhiều hơn thế.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Tổng thể (population)",
+          "Tất cả những gì ta muốn biết",
+          "Mọi đơn, kể cả đơn chưa có"
+        ],
+        [
+          "Mẫu (sample)",
+          "Phần ta thật sự có trong tay",
+          "656 đơn năm 2025"
+        ],
+        [
+          "Ngẫu nhiên (random)",
+          "Không đoán trước được từng lần",
+          "Tung đồng xu"
+        ],
+        [
+          "Seed",
+          "Số mở đầu để máy lặp lại được",
+          "seed=7"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Bốn từ này dùng suốt các phần sau. Đọc qua một lượt, chưa cần thuộc. Mỗi dòng sẽ gặp lại ở các slide sau."
+    },
+    {
+      "type": "analogy",
+      "title": "Nếm một muỗng canh",
+      "known": {
+        "label": "Nồi canh",
+        "icon": "ph:bowl-food-duotone"
+      },
+      "concept": {
+        "label": "Dữ liệu",
+        "icon": "ph:users-three-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Cả nồi canh",
+          "concept": "Tổng thể: mọi thứ ta muốn biết"
+        },
+        {
+          "known": "Một muỗng nếm thử",
+          "concept": "Mẫu: phần ta có trong tay"
+        },
+        {
+          "known": "Khuấy đều rồi mới múc",
+          "concept": "Lấy ngẫu nhiên"
+        },
+        {
+          "known": "Muỗng này mặn hơn muỗng kia một chút",
+          "concept": "Mẫu khác cho con số hơi khác"
+        }
+      ],
+      "limit": "Nồi canh khuấy đều thì một muỗng đã giống cả nồi. Con người và đơn hàng khác nhau nhiều hơn nước canh, nên cần mẫu lớn hơn.",
+      "source": "Mở rộng · ví dụ tự soạn",
+      "notes": "Bạn không cần uống hết nồi để biết canh mặn hay nhạt. Nhưng nếu không khuấy, muỗng múc trên mặt có thể nhạt hơn đáy: lấy mẫu lệch."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: từ tổng thể tới ước lượng",
+      "code": "flowchart LR\n  A[\"Tổng thể<br/>mọi đơn, cả đơn chưa có\"] --> B[\"Lấy mẫu<br/>656 đơn của 2025\"]\n  B --> C[\"Tính trên mẫu<br/>trung bình 581\"]\n  C --> D([\"Ước lượng<br/>cho tổng thể\"])",
+      "caption": "581 là của mẫu. Số của tổng thể ta không biết chắc.",
+      "steps": true,
+      "scene": "none",
+      "source": "Mở rộng · ví dụ trên dữ liệu mô phỏng",
+      "notes": "656 đơn của năm 2025 là một mẫu: năm sau, khách khác, đơn khác. Câu hỏi thật của quán là về mọi đơn nói chung, nên con số tính được chỉ là ước lượng (đoán có căn cứ). Ta tạm coi 656 đơn như được rút ngẫu nhiên. Nếu năm sau giá hay khách đổi hẳn thì ước lượng này không còn đúng."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Mô phỏng: tung đồng xu",
+      "title": "Máy tung đồng xu giùm bạn",
+      "file": "../code/m5_examples.py",
+      "lines": "33-42",
+      "filename": "m5_examples.py",
+      "steps": [
+        {
+          "lines": "35",
+          "text": "Máy sinh số ngẫu nhiên. **Cùng seed thì cùng chuỗi kết quả**: chạy lại ra y hệt."
+        },
+        {
+          "lines": "39",
+          "text": "rng.integers(0, 2) cho 0 hoặc 1, mỗi số một nửa cơ hội."
+        },
+        {
+          "lines": "40-41",
+          "text": "Cộng dồn số lần ngửa, ghi tỉ lệ ngửa sau mỗi lần tung."
+        }
+      ],
+      "source": "Khóa học · code/m5_examples.py",
+      "notes": "Mô phỏng nghĩa là cho máy làm giả một việc ngẫu nhiên rất nhiều lần để xem điều gì xảy ra. range(1, so_lan + 1) đếm từ 1 tới so_lan. Bạn không cần thuộc lệnh, chỉ cần hiểu: mỗi vòng là một lần tung."
+    },
+    {
+      "type": "trace",
+      "id": "trace-tung-xu",
+      "eyebrow": "Dò code",
+      "title": "Tỉ lệ ngửa qua 30 lần tung",
+      "player": "../code/mira/m5-examples-tung-xu-30-seed-7/index.html",
+      "caption": "Chạy thật tung_xu(30, seed=7): xem đường tỉ lệ ngửa nhảy rồi dịu dần. 3 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Seed 7 cho 7 lần đầu toàn ngửa: một chuỗi trông bất thường nhưng hoàn toàn do may rủi. Nhớ cảm giác này, sau này ta sẽ hỏi một chênh lệch có phải chỉ là may rủi không."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Cùng seed, cùng kết quả",
+      "question": "Tung xúc xắc 5 lần, hai lần dùng seed 7. Hai dòng ra gì?",
+      "lang": "python",
+      "code": "import numpy as np\nrng = np.random.default_rng(7)\nprint(rng.integers(1, 7, 5))\nrng = np.random.default_rng(7)\nprint(rng.integers(1, 7, 5))",
+      "output": "[6 4 5 6 4]\n[6 4 5 6 4]",
+      "explain": "**Seed** là số mở đầu của máy sinh số. Cùng seed thì cùng chuỗi: hai dòng **giống hệt**. Nhờ vậy người khác chạy lại ra đúng kết quả của bạn. Đổi seed thì chuỗi khác.",
+      "hints": [
+        "Seed giống số trang mở cuốn sổ số ngẫu nhiên."
+      ],
+      "source": "Khóa học · kết quả chạy thật (NumPy 2.2)",
+      "notes": "integers(1, 7, 5) cho 5 số nguyên từ 1 tới 6; số 7 ở cuối không được lấy, giống range.",
+      "scene": "none"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Kết quả chạy thật",
+      "title": "1000 lần tung: dao động nhỏ dần",
+      "text": "Cùng seed 7: 7 lần đầu toàn ngửa, tỉ lệ 1,0. Sau 30 lần còn 0,5; sau 1000 lần là **0,516**. Tung ít thì tỉ lệ nhảy mạnh; tung nhiều thì nó ở **sát 0,5**.",
+      "items": [
+        "Trục ngang: 1, 10, 100, 1000 được đặt cách đều"
+      ],
+      "image": {
+        "src": "../code/hinh/tung_xu.png",
+        "alt": "Đường tỉ lệ mặt ngửa sau 1 đến 1000 lần tung: bắt đầu ở 1,0, dao động mạnh rồi dịu dần quanh 0,5",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "left",
+      "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_tung_xu",
+      "notes": "Đây là ý nền của cả phần thống kê: một con số tính từ mẫu luôn dao động, và mẫu càng lớn thì dao động càng nhỏ. Tỉ lệ thật của đồng xu công bằng là 0,5.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "Đồng xu công bằng vừa ra ngửa 7 lần liền. Lần thứ 8 thế nào?",
+      "options": [
+        "Dễ ra sấp hơn, để bù lại",
+        "Dễ ra ngửa hơn, vì đang có đà",
+        "Vẫn một nửa ngửa, một nửa sấp",
+        "Chắc chắn đồng xu bị hỏng"
+      ],
+      "answer": 2,
+      "explanation": "Đồng xu **không nhớ** lần trước. Tỉ lệ về gần 0,5 vì rất nhiều lần tung sau này làm 7 lần đầu trở nên nhỏ bé, không phải vì máy bù lại. 7 ngửa liền hiếm nhưng vẫn xảy ra.",
+      "source": "Mở rộng · ví dụ tự soạn",
+      "notes": "Đây là một trong những nhầm lẫn phổ biến nhất về may rủi. Đọc kỹ lời giải thích của cả những phương án bạn không chọn."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-5-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-2.ipynb?hl=vi), **Phần a**, làm tới **Bước 3**: đâu là tổng thể, đâu là mẫu?",
+      "hints": [
+        "Tất cả những gì muốn biết là tổng thể."
+      ],
+      "answer": "Đạt khi các ô chấm của Phần a in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-5-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-2.ipynb?hl=vi), Phần a",
+      "notes": "So hai kết quả: khác nhau dù đồng xu giống nhau. Tự làm trước ít nhất vài phút rồi mới mở gợi ý.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-5-2a.png",
+        "alt": "Có một lớp 30 bạn, hỏi 5 bạn; cần ra số của tổng thể và của mẫu"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Tổng thể là tất cả; mẫu là phần ta có",
+        "Con số từ mẫu dao động; mẫu lớn dao động ít",
+        "Cùng seed thì máy cho cùng kết quả"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 5.2b: vì sao mẫu nhỏ thường trông hẹp hơn thật, và chuyện chia n hay n - 1."
+    }
+  ]
+}

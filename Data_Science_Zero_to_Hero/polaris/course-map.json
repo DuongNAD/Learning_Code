@@ -1,204 +1,780 @@
 {
-  "courseDir": "/Volumes/KINGSTON/02_Learning_Knowledge/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero",
-  "updated": "2026-11-30",
+  "courseDir": "D:/02_Learning_Knowledge/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero",
+  "updated": "2026-12-23",
   "lessons": [
     {
+      "module": "M0",
+      "part": "1a",
+      "dir": "00-m0-data-science-la-gi",
+      "title": "Dữ liệu là gì?",
+      "theme": "aurora",
+      "icon": "ph:compass-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M0",
+      "part": "1b",
+      "dir": "00-m0-data-science-la-gi-b",
+      "title": "Người làm dữ liệu làm gì?",
+      "theme": "forest",
+      "icon": "ph:compass-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M0",
+      "part": "2a",
+      "dir": "00b-m0-chay-dong-code-dau-tien",
+      "title": "Mở Colab, chạy ô đầu tiên",
+      "theme": "daylight",
+      "icon": "ph:play-circle-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M0",
+      "part": "2b",
+      "dir": "00b-m0-chay-dong-code-dau-tien-b",
+      "title": "Hai lỗi đầu tiên",
+      "theme": "ocean",
+      "icon": "ph:play-circle-duotone",
+      "minutes": 10
+    },
+    {
       "module": "M1",
-      "part": "a",
+      "part": "1a",
       "dir": "01-m1-nhap-mon-data-science-la-gi-va-python-can-ban-a",
-      "title": "M1 - Nhập môn: Data Science là gì và Python căn bản: Khái niệm cốt lõi",
-      "theme": "aurora",
-      "icon": "ph:arrows-clockwise-duotone",
-      "minutes": 20
+      "title": "Biến: đặt tên cho giá trị",
+      "theme": "titanium",
+      "icon": "ph:tag-duotone",
+      "minutes": 10
     },
     {
       "module": "M1",
-      "part": "b",
+      "part": "1b",
+      "dir": "01-m1-nhap-mon-data-science-la-gi-va-python-can-ban-a-b",
+      "title": "Phép tính và kiểu số",
+      "theme": "ocean",
+      "icon": "ph:tag-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "2a",
+      "dir": "01b-m1-chuoi-va-so-sanh",
+      "title": "Chuỗi: làm việc với chữ",
+      "theme": "liquid",
+      "icon": "ph:text-aa-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "2b",
+      "dir": "01b-m1-chuoi-va-so-sanh-b",
+      "title": "f-string và đổi kiểu",
+      "theme": "ocean",
+      "icon": "ph:text-aa-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "2c",
+      "dir": "01b-m1-chuoi-va-so-sanh-c",
+      "title": "Đúng hay sai",
+      "theme": "paper",
+      "icon": "ph:text-aa-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "3a",
+      "dir": "01c-m1-list-va-dict",
+      "title": "List: nhiều giá trị, một tên",
+      "theme": "sunset",
+      "icon": "ph:list-numbers-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "3b",
+      "dir": "01c-m1-list-va-dict-b",
+      "title": "Thêm, cắt, tính nhanh",
+      "theme": "aurora",
+      "icon": "ph:list-numbers-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "3c",
+      "dir": "01c-m1-list-va-dict-c",
+      "title": "Dict: ngăn kéo có nhãn",
+      "theme": "sunset",
+      "icon": "ph:list-numbers-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "4a",
+      "dir": "01d-m1-if-va-vong-for",
+      "title": "if: máy biết chọn",
+      "theme": "forest",
+      "icon": "ph:repeat-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "4b",
+      "dir": "01d-m1-if-va-vong-for-b",
+      "title": "for: làm lại nhiều lần",
+      "theme": "sunset",
+      "icon": "ph:repeat-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "4c",
+      "dir": "01d-m1-if-va-vong-for-c",
+      "title": "Ba mẫu vòng lặp",
+      "theme": "forest",
+      "icon": "ph:repeat-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "5a",
       "dir": "02-m1-nhap-mon-data-science-la-gi-va-python-can-ban-b",
-      "title": "M1 - Nhập môn: Data Science là gì và Python căn bản: Thực hành và Mổ xẻ",
-      "theme": "daylight",
-      "icon": "ph:bug-beetle-duotone",
-      "minutes": 25
+      "title": "Hàm: công thức dùng lại",
+      "theme": "liquid",
+      "icon": "ph:function-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "5b",
+      "dir": "02-m1-nhap-mon-data-science-la-gi-va-python-can-ban-b-b",
+      "title": "return khác print",
+      "theme": "forest",
+      "icon": "ph:function-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "5c",
+      "dir": "02-m1-nhap-mon-data-science-la-gi-va-python-can-ban-b-c",
+      "title": "import và đếm bằng dict",
+      "theme": "liquid",
+      "icon": "ph:function-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "6a",
+      "dir": "02b-m1-doc-loi-va-cham-bai",
+      "title": "Đọc thông báo lỗi",
+      "theme": "paper",
+      "icon": "ph:check-circle-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "6b",
+      "dir": "02b-m1-doc-loi-va-cham-bai-b",
+      "title": "Để máy chấm bài",
+      "theme": "titanium",
+      "icon": "ph:check-circle-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M1",
+      "part": "6c",
+      "dir": "02b-m1-doc-loi-va-cham-bai-c",
+      "title": "Luyện: 5 bài tập Module 1",
+      "theme": "paper",
+      "icon": "ph:check-circle-duotone",
+      "minutes": 10
     },
     {
       "module": "M2",
-      "part": "a",
+      "part": "1a",
       "dir": "03-m2-numpy-tinh-toan-tren-ca-mang-a",
-      "title": "M2 - NumPy: tính toán trên cả mảng: Khái niệm cốt lõi",
+      "title": "Mảng: tính cả dãy một lúc",
       "theme": "titanium",
-      "icon": "ph:wrench-duotone",
-      "minutes": 20
+      "icon": "ph:grid-four-duotone",
+      "minutes": 10
     },
     {
       "module": "M2",
-      "part": "b",
+      "part": "1b",
+      "dir": "03-m2-numpy-tinh-toan-tren-ca-mang-a-b",
+      "title": "Lọc mảng bằng câu hỏi",
+      "theme": "midnight",
+      "icon": "ph:grid-four-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M2",
+      "part": "1c",
+      "dir": "03-m2-numpy-tinh-toan-tren-ca-mang-a-c",
+      "title": "Bảng số và axis",
+      "theme": "titanium",
+      "icon": "ph:grid-four-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M2",
+      "part": "2a",
       "dir": "04-m2-numpy-tinh-toan-tren-ca-mang-b",
-      "title": "M2 - NumPy: tính toán trên cả mảng: Thực hành và Mổ xẻ",
+      "title": "Độ lệch chuẩn và chuẩn hóa",
       "theme": "ocean",
-      "icon": "ph:shield-check-duotone",
-      "minutes": 25
+      "icon": "ph:lightning-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M2",
+      "part": "2b",
+      "dir": "04-m2-numpy-tinh-toan-tren-ca-mang-b-b",
+      "title": "Luyện: 5 bài tập Module 2",
+      "theme": "midnight",
+      "icon": "ph:lightning-duotone",
+      "minutes": 10
     },
     {
       "module": "M3",
-      "part": "a",
+      "part": "1a",
       "dir": "05-m3-pandas-lam-viec-voi-bang-du-lieu-a",
-      "title": "M3 - pandas: làm việc với bảng dữ liệu: Khái niệm cốt lõi",
+      "title": "Mở một bảng từ file",
       "theme": "sunset",
-      "icon": "ph:cpu-duotone",
-      "minutes": 20
+      "icon": "ph:table-duotone",
+      "minutes": 10
     },
     {
       "module": "M3",
-      "part": "b",
+      "part": "1b",
+      "dir": "05-m3-pandas-lam-viec-voi-bang-du-lieu-a-b",
+      "title": "Chọn cột, lọc hàng",
+      "theme": "titanium",
+      "icon": "ph:table-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M3",
+      "part": "1c",
+      "dir": "05-m3-pandas-lam-viec-voi-bang-du-lieu-a-c",
+      "title": "Ô trống",
+      "theme": "sunset",
+      "icon": "ph:table-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M3",
+      "part": "2a",
       "dir": "06-m3-pandas-lam-viec-voi-bang-du-lieu-b",
-      "title": "M3 - pandas: làm việc với bảng dữ liệu: Thực hành và Mổ xẻ",
+      "title": "groupby: tính theo nhóm",
       "theme": "forest",
-      "icon": "ph:plugs-connected-duotone",
-      "minutes": 25
+      "icon": "ph:stack-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M3",
+      "part": "2b",
+      "dir": "06-m3-pandas-lam-viec-voi-bang-du-lieu-b-b",
+      "title": "merge: ghép hai bảng",
+      "theme": "paper",
+      "icon": "ph:stack-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M3",
+      "part": "2c",
+      "dir": "06-m3-pandas-lam-viec-voi-bang-du-lieu-b-c",
+      "title": "Luyện: 5 bài tập Module 3",
+      "theme": "forest",
+      "icon": "ph:stack-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M3",
+      "part": "3a",
+      "dir": "06b-m3-ngay-thang-va-cot-moi",
+      "title": "Cột mới, nhiều điều kiện",
+      "theme": "daylight",
+      "icon": "ph:calendar-dots-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M3",
+      "part": "3b",
+      "dir": "06b-m3-ngay-thang-va-cot-moi-b",
+      "title": "Ngày tháng",
+      "theme": "titanium",
+      "icon": "ph:calendar-dots-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M3",
+      "part": "3c",
+      "dir": "06b-m3-ngay-thang-va-cot-moi-c",
+      "title": "Tháng nào bán chạy nhất?",
+      "theme": "daylight",
+      "icon": "ph:calendar-dots-duotone",
+      "minutes": 10
     },
     {
       "module": "M4",
-      "part": "a",
+      "part": "1a",
       "dir": "07-m4-truc-quan-hoa-chon-dung-bieu-do-a",
-      "title": "M4 - Trực quan hóa: chọn đúng biểu đồ: Khái niệm cốt lõi",
+      "title": "Biểu đồ đầu tiên",
       "theme": "paper",
-      "icon": "ph:magnifying-glass-duotone",
-      "minutes": 20
+      "icon": "ph:chart-bar-duotone",
+      "minutes": 10
     },
     {
       "module": "M4",
-      "part": "b",
-      "dir": "08-m4-truc-quan-hoa-chon-dung-bieu-do-b",
-      "title": "M4 - Trực quan hóa: chọn đúng biểu đồ: Thực hành và Mổ xẻ",
-      "theme": "liquid",
-      "icon": "ph:code-duotone",
-      "minutes": 25
-    },
-    {
-      "module": "M5",
-      "part": "a",
-      "dir": "09-m5-thong-ke-cho-data-science-a",
-      "title": "M5 - Thống kê cho Data Science: Khái niệm cốt lõi",
-      "theme": "aurora",
-      "icon": "ph:cloud-sun-duotone",
-      "minutes": 20
-    },
-    {
-      "module": "M5",
-      "part": "b",
-      "dir": "10-m5-thong-ke-cho-data-science-b",
-      "title": "M5 - Thống kê cho Data Science: Thực hành và Mổ xẻ",
-      "theme": "daylight",
-      "icon": "ph:tree-structure-duotone",
-      "minutes": 25
-    },
-    {
-      "module": "M6",
-      "part": "a",
-      "dir": "11-m6-sql-hoi-co-so-du-lieu-a",
-      "title": "M6 - SQL: hỏi cơ sở dữ liệu: Khái niệm cốt lõi",
-      "theme": "titanium",
-      "icon": "ph:shield-warning-duotone",
-      "minutes": 20
-    },
-    {
-      "module": "M6",
-      "part": "b",
-      "dir": "12-m6-sql-hoi-co-so-du-lieu-b",
-      "title": "M6 - SQL: hỏi cơ sở dữ liệu: Thực hành và Mổ xẻ",
-      "theme": "ocean",
-      "icon": "ph:flag-checkered-duotone",
-      "minutes": 25
-    },
-    {
-      "module": "M7",
-      "part": "a",
-      "dir": "13-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-a",
-      "title": "M7 - EDA và làm sạch dữ liệu từ đầu đến cuối: Khái niệm cốt lõi",
+      "part": "1b",
+      "dir": "07-m4-truc-quan-hoa-chon-dung-bieu-do-a-b",
+      "title": "Histogram: dữ liệu trải thế nào",
       "theme": "sunset",
-      "icon": "ph:books-duotone",
-      "minutes": 20
+      "icon": "ph:chart-bar-duotone",
+      "minutes": 10
     },
     {
-      "module": "M7",
-      "part": "b",
-      "dir": "14-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-b",
-      "title": "M7 - EDA và làm sạch dữ liệu từ đầu đến cuối: Thực hành và Mổ xẻ",
-      "theme": "forest",
-      "icon": "ph:arrows-clockwise-duotone",
-      "minutes": 25
-    },
-    {
-      "module": "M8",
-      "part": "a",
-      "dir": "15-m8-machine-learning-1-hoi-quy-va-train-test-a",
-      "title": "M8 - Machine Learning 1: hồi quy và train/test: Khái niệm cốt lõi",
+      "module": "M4",
+      "part": "1c",
+      "dir": "07-m4-truc-quan-hoa-chon-dung-bieu-do-a-c",
+      "title": "Scatter và box plot",
       "theme": "paper",
-      "icon": "ph:bug-beetle-duotone",
-      "minutes": 20
+      "icon": "ph:chart-bar-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M4",
+      "part": "2a",
+      "dir": "08-m4-truc-quan-hoa-chon-dung-bieu-do-b",
+      "title": "Biểu đồ tự nói được",
+      "theme": "liquid",
+      "icon": "ph:chart-line-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M4",
+      "part": "2b",
+      "dir": "08-m4-truc-quan-hoa-chon-dung-bieu-do-b-b",
+      "title": "Trục bị cắt và 5 bài tập",
+      "theme": "sunset",
+      "icon": "ph:chart-line-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "1a",
+      "dir": "09-m5-thong-ke-cho-data-science-a",
+      "title": "Trung bình hay trung vị?",
+      "theme": "aurora",
+      "icon": "ph:function-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "1b",
+      "dir": "09-m5-thong-ke-cho-data-science-a-b",
+      "title": "Độ lệch chuẩn, tính bằng tay",
+      "theme": "paper",
+      "icon": "ph:function-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "2a",
+      "dir": "09b-m5-mau-va-tong-the",
+      "title": "Nếm một muỗng canh",
+      "theme": "titanium",
+      "icon": "ph:dice-five-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "2b",
+      "dir": "09b-m5-mau-va-tong-the-b",
+      "title": "Chia n hay n - 1?",
+      "theme": "sunset",
+      "icon": "ph:dice-five-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "3a",
+      "dir": "10-m5-thong-ke-cho-data-science-b",
+      "title": "Trung bình mẫu biết nhảy",
+      "theme": "daylight",
+      "icon": "ph:arrows-out-line-horizontal-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "3b",
+      "dir": "10-m5-thong-ke-cho-data-science-b-b",
+      "title": "Khoảng tin cậy 95%",
+      "theme": "forest",
+      "icon": "ph:arrows-out-line-horizontal-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "4a",
+      "dir": "10b-m5-p-value",
+      "title": "Nếu không có gì khác nhau thì sao?",
+      "theme": "ocean",
+      "icon": "ph:scales-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M5",
+      "part": "4b",
+      "dir": "10b-m5-p-value-b",
+      "title": "Đọc p-value cho đúng",
+      "theme": "titanium",
+      "icon": "ph:scales-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M6",
+      "part": "1a",
+      "dir": "11-m6-sql-hoi-co-so-du-lieu-a",
+      "title": "Hỏi cơ sở dữ liệu câu đầu tiên",
+      "theme": "liquid",
+      "icon": "ph:database-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M6",
+      "part": "1b",
+      "dir": "11-m6-sql-hoi-co-so-du-lieu-a-b",
+      "title": "Lọc và sắp xếp",
+      "theme": "titanium",
+      "icon": "ph:database-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M6",
+      "part": "1c",
+      "dir": "11-m6-sql-hoi-co-so-du-lieu-a-c",
+      "title": "NULL và COUNT",
+      "theme": "ocean",
+      "icon": "ph:database-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M6",
+      "part": "2a",
+      "dir": "12-m6-sql-hoi-co-so-du-lieu-b",
+      "title": "GROUP BY và HAVING",
+      "theme": "sunset",
+      "icon": "ph:git-merge-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M6",
+      "part": "2b",
+      "dir": "12-m6-sql-hoi-co-so-du-lieu-b-b",
+      "title": "JOIN: ghép hai bảng",
+      "theme": "paper",
+      "icon": "ph:git-merge-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M6",
+      "part": "3a",
+      "dir": "12b-m6-ham-cua-so",
+      "title": "Giữ từng dòng, vẫn biết tổng nhóm",
+      "theme": "forest",
+      "icon": "ph:squares-four-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M6",
+      "part": "3b",
+      "dir": "12b-m6-ham-cua-so-b",
+      "title": "Đánh số trong nhóm",
+      "theme": "liquid",
+      "icon": "ph:squares-four-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "1a",
+      "dir": "13-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-a",
+      "title": "Khám tổng quát một bảng",
+      "theme": "aurora",
+      "icon": "ph:magnifying-glass-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "1b",
+      "dir": "13-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-a-b",
+      "title": "Tìm giá trị lạ, viết bệnh án",
+      "theme": "liquid",
+      "icon": "ph:magnifying-glass-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "2a",
+      "dir": "14-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-b",
+      "title": "Giá dạng chữ thành số",
+      "theme": "forest",
+      "icon": "ph:broom-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "2b",
+      "dir": "14-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-b-b",
+      "title": "Trùng, nhãn lệch, số lạ, ô trống",
+      "theme": "sunset",
+      "icon": "ph:broom-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "2c",
+      "dir": "14-m7-eda-va-lam-sach-du-lieu-tu-dau-den-cuoi-b-c",
+      "title": "Một hàm làm sạch chạy lại được",
+      "theme": "forest",
+      "icon": "ph:broom-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "3a",
+      "dir": "14b-m7-tuong-quan-va-ke-chuyen",
+      "title": "Hai cột có đi cùng nhau?",
+      "theme": "paper",
+      "icon": "ph:chats-circle-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "3b",
+      "dir": "14b-m7-tuong-quan-va-ke-chuyen-b",
+      "title": "Tương quan không phải nhân quả",
+      "theme": "ocean",
+      "icon": "ph:chats-circle-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M7",
+      "part": "3c",
+      "dir": "14b-m7-tuong-quan-va-ke-chuyen-c",
+      "title": "Kể ba phát hiện",
+      "theme": "paper",
+      "icon": "ph:chats-circle-duotone",
+      "minutes": 10
     },
     {
       "module": "M8",
-      "part": "b",
-      "dir": "16-m8-machine-learning-1-hoi-quy-va-train-test-b",
-      "title": "M8 - Machine Learning 1: hồi quy và train/test: Thực hành và Mổ xẻ",
-      "theme": "liquid",
-      "icon": "ph:wrench-duotone",
-      "minutes": 25
-    },
-    {
-      "module": "M9",
-      "part": "a",
-      "dir": "17-m9-machine-learning-2-phan-loai-va-danh-gia-a",
-      "title": "M9 - Machine Learning 2: phân loại và đánh giá: Khái niệm cốt lõi",
-      "theme": "aurora",
-      "icon": "ph:shield-check-duotone",
-      "minutes": 20
-    },
-    {
-      "module": "M9",
-      "part": "b",
-      "dir": "18-m9-machine-learning-2-phan-loai-va-danh-gia-b",
-      "title": "M9 - Machine Learning 2: phân loại và đánh giá: Thực hành và Mổ xẻ",
-      "theme": "daylight",
-      "icon": "ph:cpu-duotone",
-      "minutes": 25
-    },
-    {
-      "module": "M10",
-      "part": "a",
-      "dir": "19-m10-pipeline-dac-trung-va-ro-ri-du-lieu-a",
-      "title": "M10 - Pipeline, đặc trưng và rò rỉ dữ liệu: Khái niệm cốt lõi",
-      "theme": "titanium",
-      "icon": "ph:plugs-connected-duotone",
-      "minutes": 20
-    },
-    {
-      "module": "M10",
-      "part": "b",
-      "dir": "20-m10-pipeline-dac-trung-va-ro-ri-du-lieu-b",
-      "title": "M10 - Pipeline, đặc trưng và rò rỉ dữ liệu: Thực hành và Mổ xẻ",
+      "part": "1a",
+      "dir": "15-m8-machine-learning-1-hoi-quy-va-train-test-a",
+      "title": "Đoán giá nhà bằng một đường thẳng",
       "theme": "ocean",
-      "icon": "ph:magnifying-glass-duotone",
-      "minutes": 25
+      "icon": "ph:trend-up-duotone",
+      "minutes": 10
     },
     {
-      "module": "M11",
-      "part": "a",
-      "dir": "21-m11-hoc-khong-giam-sat-phan-cum-a",
-      "title": "M11 - Học không giám sát: phân cụm: Khái niệm cốt lõi",
+      "module": "M8",
+      "part": "1b",
+      "dir": "15-m8-machine-learning-1-hoi-quy-va-train-test-a-b",
+      "title": "Đoán sai bao nhiêu?",
       "theme": "sunset",
-      "icon": "ph:code-duotone",
-      "minutes": 20
+      "icon": "ph:trend-up-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M8",
+      "part": "2a",
+      "dir": "16-m8-machine-learning-1-hoi-quy-va-train-test-b",
+      "title": "fit và predict",
+      "theme": "liquid",
+      "icon": "ph:house-line-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M8",
+      "part": "2b",
+      "dir": "16-m8-machine-learning-1-hoi-quy-va-train-test-b-b",
+      "title": "Đề luyện và đề thi",
+      "theme": "sunset",
+      "icon": "ph:house-line-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M8",
+      "part": "3a",
+      "dir": "16b-m8-overfitting",
+      "title": "Học vẹt và học hiểu",
+      "theme": "liquid",
+      "icon": "ph:student-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M8",
+      "part": "3b",
+      "dir": "16b-m8-overfitting-b",
+      "title": "Thêm đặc trưng, đọc hai con số lỗi",
+      "theme": "sunset",
+      "icon": "ph:student-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M9",
+      "part": "1a",
+      "dir": "17-m9-machine-learning-2-phan-loai-va-danh-gia-a",
+      "title": "Đúng 75% mà vô dụng",
+      "theme": "aurora",
+      "icon": "ph:target-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M9",
+      "part": "1b",
+      "dir": "17-m9-machine-learning-2-phan-loai-va-danh-gia-a-b",
+      "title": "Bốn ô của ma trận nhầm lẫn",
+      "theme": "titanium",
+      "icon": "ph:target-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M9",
+      "part": "1c",
+      "dir": "17-m9-machine-learning-2-phan-loai-va-danh-gia-a-c",
+      "title": "Precision và recall",
+      "theme": "aurora",
+      "icon": "ph:target-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M9",
+      "part": "2a",
+      "dir": "17b-m9-logistic-va-nguong",
+      "title": "Từ điểm số tới xác suất",
+      "theme": "daylight",
+      "icon": "ph:sliders-horizontal-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M9",
+      "part": "2b",
+      "dir": "17b-m9-logistic-va-nguong-b",
+      "title": "Ngưỡng là một núm vặn",
+      "theme": "liquid",
+      "icon": "ph:sliders-horizontal-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M9",
+      "part": "3a",
+      "dir": "18-m9-machine-learning-2-phan-loai-va-danh-gia-b",
+      "title": "Cây quyết định",
+      "theme": "forest",
+      "icon": "ph:tree-structure-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M9",
+      "part": "3b",
+      "dir": "18-m9-machine-learning-2-phan-loai-va-danh-gia-b-b",
+      "title": "Thi năm lần thay vì một lần",
+      "theme": "paper",
+      "icon": "ph:tree-structure-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M10",
+      "part": "1a",
+      "dir": "19-m10-pipeline-dac-trung-va-ro-ri-du-lieu-a",
+      "title": "Rò rỉ: biết trước đáp án",
+      "theme": "titanium",
+      "icon": "ph:flow-arrow-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M10",
+      "part": "1b",
+      "dir": "19-m10-pipeline-dac-trung-va-ro-ri-du-lieu-a-b",
+      "title": "Pipeline: dây chuyền đúng thứ tự",
+      "theme": "ocean",
+      "icon": "ph:flow-arrow-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M10",
+      "part": "2a",
+      "dir": "20-m10-pipeline-dac-trung-va-ro-ri-du-lieu-b",
+      "title": "Biến chữ thành cột 0/1",
+      "theme": "liquid",
+      "icon": "ph:pipe-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M10",
+      "part": "2b",
+      "dir": "20-m10-pipeline-dac-trung-va-ro-ri-du-lieu-b-b",
+      "title": "ColumnTransformer: hai làn xe",
+      "theme": "ocean",
+      "icon": "ph:pipe-duotone",
+      "minutes": 10
     },
     {
       "module": "M11",
-      "part": "b",
+      "part": "1a",
+      "dir": "21-m11-hoc-khong-giam-sat-phan-cum-a",
+      "title": "k-means từng bước",
+      "theme": "sunset",
+      "icon": "ph:circles-three-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M11",
+      "part": "1b",
+      "dir": "21-m11-hoc-khong-giam-sat-phan-cum-a-b",
+      "title": "Mấy cụm là vừa?",
+      "theme": "titanium",
+      "icon": "ph:circles-three-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M11",
+      "part": "2a",
       "dir": "22-m11-hoc-khong-giam-sat-phan-cum-b",
-      "title": "M11 - Học không giám sát: phân cụm: Thực hành và Mổ xẻ",
+      "title": "Một dòng cho mỗi khách",
       "theme": "forest",
-      "icon": "ph:cloud-sun-duotone",
-      "minutes": 25
+      "icon": "ph:users-three-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M11",
+      "part": "2b",
+      "dir": "22-m11-hoc-khong-giam-sat-phan-cum-b-b",
+      "title": "Đặt tên cụm và đề xuất",
+      "theme": "ocean",
+      "icon": "ph:users-three-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M12",
+      "part": "1a",
+      "dir": "23-m12-du-an-cuoi-khoa",
+      "title": "Chọn câu hỏi và dữ liệu",
+      "theme": "midnight",
+      "icon": "ph:flag-checkered-duotone",
+      "minutes": 10
+    },
+    {
+      "module": "M12",
+      "part": "1b",
+      "dir": "23-m12-du-an-cuoi-khoa-b",
+      "title": "Làm và trình bày trong 6 bước",
+      "theme": "aurora",
+      "icon": "ph:flag-checkered-duotone",
+      "minutes": 10
     }
   ]
 }

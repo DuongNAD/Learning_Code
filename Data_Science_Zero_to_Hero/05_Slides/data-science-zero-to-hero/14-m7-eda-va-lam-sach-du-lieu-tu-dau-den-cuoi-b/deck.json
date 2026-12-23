@@ -1,0 +1,205 @@
+{
+  "title": "Giá dạng chữ thành số",
+  "subtitle": "Bài 7.2a · Module 7",
+  "lang": "vi",
+  "theme": "forest",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Chữ \"2.850 triệu\"\n++thành số++",
+      "subtitle": "Chữa bệnh đầu tiên: giá đang là chữ.",
+      "icon": "ph:text-aa-duotone",
+      "notes": "Bài 7.1 đã ghi bệnh án của bảng nhà đất mô phỏng. Phần này chữa một dòng trong đó: cột gia là chữ, nên không cộng hay so sánh được."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.1b",
+      "cards": [
+        {
+          "front": "Bệnh án gồm ba cột nào?",
+          "back": "Bệnh, bằng chứng, số hàng"
+        },
+        {
+          "front": "Cột gia bị bệnh gì?",
+          "back": "Sai kiểu: số bị lưu thành chữ"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Muốn cộng mà không cộng được",
+      "text": "Bạn có giá **\"1.738 triệu\"** và **\"3.356 triệu\"**. Cộng hai chữ chỉ nối chúng lại. Bạn cần số 1738 và 3356.",
+      "items": [
+        "Bỏ chữ triệu",
+        "Bỏ dấu chấm ngăn nghìn",
+        "Đổi chữ thành số"
+      ],
+      "notes": "Trong tiếng Việt dấu chấm ngăn hàng nghìn, còn Python lại hiểu dấu chấm là dấu thập phân. Nên phải bỏ chấm trước khi đổi. Đây là cách làm: chia việc lớn thành ba bước nhỏ.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "icon": "ph:calculator-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "strip",
+          "Gọt khoảng trắng ở hai đầu chuỗi",
+          "\" 5 \" thành \"5\""
+        ],
+        [
+          "replace",
+          "Thay đoạn chữ này bằng đoạn chữ khác",
+          "\"a.b\" thành \"ab\""
+        ],
+        [
+          "astype (đổi kiểu cả cột)",
+          "Đổi mọi ô của cột sang kiểu khác",
+          "chữ thành int"
+        ],
+        [
+          "ValueError",
+          "Lỗi: giá trị không đổi được",
+          "int(\"5 triệu\")"
+        ]
+      ],
+      "notes": "Với một chuỗi, bạn gọi chu.strip() và chu.replace(). Với cả một cột, thêm chữ .str ở giữa: cot.str.strip(). Cùng ý nghĩa, áp cho mọi ô.",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Mô phỏng các bước: từ chữ thành số",
+      "code": "flowchart LR\n  A[\"' 2.850 triệu '\"] --> B[\"strip<br/>'2.850 triệu'\"]\n  B --> C[\"bỏ ' triệu'<br/>'2.850'\"]\n  C --> D[\"bỏ '.'<br/>'2850'\"]\n  D --> E([\"int<br/>2850\"])",
+      "caption": "Thử trên một giá trị trước, rồi mới áp cho cả cột.",
+      "steps": true,
+      "notes": "Mỗi ô là kết quả sau một bước. Dấu nháy đơn cho bạn thấy đâu là đầu và cuối chuỗi, kể cả khoảng trắng. Số cuối cùng không còn dấu nháy vì đã là số.",
+      "source": "Khóa học · code/m7_examples.py"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Một giá trị trước",
+      "title": "Đổi một giá",
+      "file": "../code/m7_examples.py",
+      "lines": "54-63",
+      "filename": "m7_examples.py",
+      "steps": [
+        {
+          "lines": "60",
+          "text": "**strip**: gọt khoảng trắng hai đầu."
+        },
+        {
+          "lines": "61",
+          "text": "**replace(\" triệu\", \"\")**: thay chữ triệu bằng chuỗi rỗng, tức là xóa."
+        },
+        {
+          "lines": "62",
+          "text": "Xóa dấu chấm ngăn nghìn."
+        },
+        {
+          "lines": "63",
+          "text": "**int** đổi chuỗi chỉ còn chữ số thành số."
+        }
+      ],
+      "notes": "Luôn thử trên một giá trị bạn nhìn thấy được. Nếu một bước sai, bạn biết ngay sai ở đâu. Chuỗi rỗng là hai dấu nháy liền nhau, không có gì ở giữa.",
+      "source": "Khóa học · code/m7_examples.py"
+    },
+    {
+      "type": "trace",
+      "id": "trace-doi-gia",
+      "eyebrow": "Dò code",
+      "title": "Đổi một giá từng dòng",
+      "player": "../code/mira/m7-doi-gia/index.html",
+      "caption": "Chạy thật doi_mot_gia(\" 2.850 triệu \"). Bấm Esc để quay lại điều khiển slide.",
+      "notes": "Ở mỗi điểm dừng, viết ra chuỗi bạn đoán trước khi xem. Chú ý khoảng trắng đứng trước chữ triệu cũng bị xóa cùng chữ đó.",
+      "source": "Khóa học · vết chạy thật bằng Mira"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Cả cột",
+      "title": "Cùng ba bước, thêm .str",
+      "file": "../code/m7_examples.py",
+      "lines": "66-70",
+      "filename": "m7_examples.py",
+      "steps": [
+        {
+          "lines": "67",
+          "text": "**cot.str.strip()**: gọt mọi ô."
+        },
+        {
+          "lines": "68-69",
+          "text": "**cot.str.replace**: thay trong mọi ô."
+        },
+        {
+          "lines": "70",
+          "text": "**astype(int)**: đổi cả cột sang số nguyên."
+        }
+      ],
+      "notes": "Mỗi bước trả về một cột mới, ta đặt tên cho nó rồi làm bước tiếp. Cột ban đầu không đổi. Bạn cũng có thể nối các bước bằng dấu chấm như Bài 3.3.",
+      "source": "Khóa học · code/m7_examples.py"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Còn sót một dấu chấm",
+      "question": "Chỉ bỏ chữ triệu, quên bỏ dấu chấm. astype(int) làm gì?",
+      "lang": "python",
+      "code": "gon = df[\"gia\"].str.replace(\" triệu\", \"\")\nprint(gon.astype(int))",
+      "output": "ValueError: invalid literal for\nint() with base 10: '1.738'",
+      "explain": "**ValueError**: chuỗi '1.738' không phải số nguyên. Thông báo cho bạn xem đúng giá trị gây lỗi: đọc phần trong dấu nháy, tìm ký tự còn sót.",
+      "hints": [
+        "int() chỉ nhận chữ số, không nhận dấu chấm."
+      ],
+      "notes": "Nếu quên bỏ chữ triệu, thông báo cũng là ValueError nhưng hiện '1738 triệu'. Dòng cuối của traceback luôn đáng đọc nhất.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3) · thông báo đã rút ngắn"
+    },
+    {
+      "type": "quiz",
+      "question": "Một bạn viết .astype(float) thay vì astype(int) khi còn dấu chấm. Chuyện gì xảy ra?",
+      "options": [
+        "Báo ValueError như trước",
+        "Chạy êm, nhưng 1.738 bị hiểu là một phẩy bảy ba tám",
+        "Chạy đúng, vì float đọc được dấu chấm nghìn",
+        "Cột trở lại thành chữ"
+      ],
+      "answer": 1,
+      "explanation": "float() coi dấu chấm là dấu thập phân, nên 1.738 triệu thành 1,738, nhỏ hơn đúng một nghìn lần và không có lỗi nào. Đây là lỗi im lặng: sau khi đổi kiểu, hãy xem min và max.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "notes": "Đọc cả bốn đáp án trước khi chọn. Sau khi chọn, đọc lời giải thích của cả những đáp án sai, vì đó là các hiểu lầm hay gặp."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-2, Phần a",
+      "problem": "Mở [bai-7-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-2.ipynb?hl=vi), Phần a: đổi giá và phí viết bằng chữ thành số, như trong hình.",
+      "hints": [
+        "Thử trên một giá trị trước.",
+        "Đơn vị ở đây là \" đ\", không phải \" triệu\"."
+      ],
+      "answer": "Các ô chấm in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-2.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-2a.png",
+        "alt": "Cho cột phí viết bằng chữ, cần ra cột số và tổng"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "Thử một giá trị, rồi áp cho cột",
+        "strip, replace, rồi mới astype",
+        "Đổi xong phải xem min và max"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 7.2b chữa bốn bệnh còn lại: hàng trùng, nhãn lệch, diện tích gấp mười và ô trống."
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+ "title": "Bảng số và axis",
+ "subtitle": "Bài 2.1c · Module 2",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Tính theo ++hàng++ hay theo ++cột++?",
+   "subtitle": "Một bảng điểm, và một chữ quyết định hướng tính: axis.",
+   "notes": "Phần này dành nhiều hình cho axis, chỗ người mới hay nhầm nhất. Hãy đi chậm.",
+   "icon": "ph:grid-four-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 2.1b",
+   "cards": [
+    {
+     "front": "a[a > 5] làm gì?",
+     "back": "Giữ các ô lớn hơn 5"
+    },
+    {
+     "front": "(a > 5).sum() cho gì?",
+     "back": "Số ô lớn hơn 5"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "title": "Bảng điểm 3 bạn, 4 môn",
+   "items": [
+    "Trung bình **mỗi môn** là bao nhiêu?",
+    "Trung bình **mỗi bạn** là bao nhiêu?",
+    "Một dãy số không đủ, cần một bảng"
+   ],
+   "eyebrow": "Vấn đề",
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "notes": "Hai câu hỏi dùng cùng một bảng nhưng tính theo hai hướng khác nhau. Trong Excel bạn kéo công thức sang ngang hoặc xuống dưới. Ở đây bạn chọn hướng bằng một chữ."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "2 chiều",
+     "Bảng có hàng và cột",
+     "bang"
+    ],
+    [
+     "shape",
+     "Mấy hàng, mấy cột",
+     "(3, 4)"
+    ],
+    [
+     "axis",
+     "Hướng bị gộp lại",
+     "axis=0"
+    ],
+    [
+     "mean, sum, max",
+     "Trung bình, tổng, số lớn nhất",
+     "bang.max()"
+    ]
+   ],
+   "source": "Khóa học · NumPy: absolute basics",
+   "notes": "Số hàng đứng trước, số cột đứng sau. Nhớ thứ tự đó thì axis sẽ dễ."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Tạo mảng",
+   "title": "Bảng số: hàng và cột",
+   "file": "../code/m2_examples.py",
+   "lines": "8-11",
+   "filename": "m2_examples.py",
+   "steps": [
+    {
+     "lines": "2",
+     "text": "Mỗi list bên trong là **một hàng**: một học sinh."
+    },
+    {
+     "lines": "3-4",
+     "text": "Hàng nào cũng 4 số: mảng **hai chiều**, 3 hàng, 4 cột."
+    }
+   ],
+   "source": "Khóa học · NumPy: absolute basics, What is an array?",
+   "notes": "Một list gồm các list, hàng nào cũng dài bằng nhau, sẽ thành bảng hai chiều. Ở đây mỗi hàng là một học sinh, mỗi cột là một môn. Số liệu là mô phỏng để học."
+  },
+  {
+   "type": "table",
+   "title": "Hỏi mảng về chính nó",
+   "headers": [
+    "Thuộc tính",
+    "Ý nghĩa",
+    "bang cho ra"
+   ],
+   "rows": [
+    [
+     "bang.ndim",
+     "Số chiều: 1 là dãy, 2 là bảng",
+     "2"
+    ],
+    [
+     "bang.shape",
+     "Số hàng, số cột",
+     "(3, 4)"
+    ],
+    [
+     "bang.size",
+     "Tổng số ô: 3 × 4",
+     "12"
+    ],
+    [
+     "bang.dtype",
+     "Loại của mọi ô",
+     "float64"
+    ]
+   ],
+   "source": "Khóa học · NumPy: absolute basics, Array attributes · kết quả chạy thật",
+   "notes": "Thuộc tính là một thông tin gắn sẵn với mảng, viết sau dấu chấm và không có ngoặc tròn. shape là thứ bạn sẽ xem nhiều nhất. (3, 4) đọc là 3 hàng, 4 cột: số hàng đứng trước. Mọi ô cùng một loại: chỉ cần một số có phần lẻ, cả mảng thành số thực."
+  },
+  {
+   "type": "split",
+   "eyebrow": "axis, hình 1",
+   "title": "axis=0: ép từ trên xuống",
+   "text": "Bảng có **3 hàng** (học sinh) và **4 cột** (môn). axis=0 gộp các số **cùng cột**, cùng màu.",
+   "items": [
+    "3 hàng biến mất",
+    "Còn lại 4 số, mỗi môn một số"
+   ],
+   "image": {
+    "src": "../code/hinh/axis0.png",
+    "fit": "contain",
+    "alt": "Bảng 3 hàng 4 cột, cộng dọc mỗi cột ra bốn tổng"
+   },
+   "source": "Khóa học · NumPy: absolute basics, More useful array operations · kết quả chạy thật",
+   "notes": "Nhìn cột đầu tiên: 7 + 5.5 + 9 = 21.5. Đó là tổng Môn 1 của ba học sinh. Làm tương tự cho ba cột còn lại. Cách nhớ: axis=0 là chiều hàng, và chiều đó bị ép dẹp đi. Muốn điểm trung bình thay vì tổng thì dùng mean."
+  },
+  {
+   "type": "split",
+   "eyebrow": "axis, hình 2",
+   "title": "axis=1: ép từ trái sang",
+   "text": "axis=1 gộp các số **cùng hàng**, cùng màu.",
+   "items": [
+    "4 cột biến mất",
+    "Còn lại 3 số, mỗi học sinh một số",
+    "Không ghi axis: cả bảng ra **một** số"
+   ],
+   "image": {
+    "src": "../code/hinh/axis1.png",
+    "fit": "contain",
+    "alt": "Bảng 3 hàng 4 cột, cộng ngang mỗi hàng ra ba tổng"
+   },
+   "source": "Khóa học · NumPy: absolute basics, More useful array operations · kết quả chạy thật",
+   "notes": "Hàng đầu: 7 + 8.5 + 6 + 9 = 30.5, là tổng điểm của học sinh 1. shape (3, 4) có hai số: số ở vị trí 0 là 3, số ở vị trí 1 là 4. axis=0 làm mất số thứ 0, axis=1 làm mất số thứ 1. Không ghi axis thì bang.sum() cộng cả 12 ô, ra 91.0."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Đoán: trung bình theo cột và theo hàng",
+   "question": "bang có 3 hàng (học sinh), 4 cột (môn). Mỗi dòng in ra mấy con số, và mỗi số nói về ai?",
+   "file": "../code/m2_examples.py",
+   "lines": "34-35",
+   "filename": "m2_examples.py",
+   "command": "python m2_examples.py",
+   "output": "[7.16666667 8.         7.16666667 8.        ]\n[7.625 6.75  8.375]",
+   "explain": "**mean(axis=0)** cho 4 số: điểm trung bình của từng **môn**. **mean(axis=1)** cho 3 số: điểm trung bình của từng **học sinh**.",
+   "hints": [
+    "axis là chiều bị gộp lại rồi biến mất."
+   ],
+   "source": "Khóa học · NumPy: More useful array operations · kết quả chạy thật (dòng 7-8 của output)",
+   "notes": "mean là trung bình cộng, sum là tổng, max là số lớn nhất; cả ba đều nhận axis như nhau. Hãy đếm số con số trong kết quả trước, rồi mới kiểm giá trị. Số con số sai thì gần như chắc bạn đã chọn nhầm axis."
+  },
+  {
+   "type": "table",
+   "eyebrow": "Đọc dòng cuối",
+   "title": "Lỗi hay gặp",
+   "headers": [
+    "Máy in",
+    "Nghĩa bằng lời thường",
+    "Xem trước"
+   ],
+   "rows": [
+    [
+     "NameError: name 'np' is not defined",
+     "Chưa biết np là gì",
+     "Đã chạy ô import chưa?"
+    ],
+    [
+     "TypeError: can only concatenate list (not \"float\") to list",
+     "Bạn đang cộng số vào list, không phải mảng",
+     "Đã bọc np.array chưa?"
+    ],
+    [
+     "AxisError: axis 1 is out of bounds for array of dimension 1",
+     "Mảng một chiều không có axis=1",
+     "In a.shape ra xem"
+    ],
+    [
+     "ValueError: operands could not be broadcast together with shapes (3,) (2,)",
+     "Hai mảng dài 3 và 2, không ghép cặp được",
+     "So shape hai mảng"
+    ]
+   ],
+   "source": "Khóa học · thông báo lỗi chạy thật (NumPy 2.2)",
+   "notes": "Một hiểu lầm nữa không báo lỗi gì: tưởng cộng hai mảng là nối chúng lại. Máy vẫn chạy, chỉ là kết quả khác điều bạn nghĩ, nên khó thấy hơn lỗi đỏ. Khi nghi ngờ, in shape và vài ô đầu ra xem. Câu chữ của lỗi có thể hơi khác ở phiên bản NumPy khác."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-2-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-2-1.ipynb?hl=vi), làm **Phần c**.\n\nHình này là việc tự làm ở cuối phần.",
+   "hints": [
+    "Mỗi người là một hàng.",
+    "Cần một số cho mỗi hàng: ép chiều nào?"
+   ],
+   "answer": "Xong khi các ô chấm của phần này in **Đúng rồi!**",
+   "source": "Khóa học · [bai-2-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-2-1.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "In shape của bảng trước khi chọn axis. Chạy ô kiểm tra ngay bên dưới để biết mình đúng chưa.",
+   "image": {
+    "src": "../code/hinh/tn-2-1c.png",
+    "alt": "Bảng số bước của 2 người trong 3 ngày; cần ra mỗi người một số trung bình"
+   }
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Mảng NumPy",
+    "import numpy as np  ·  a = np.array([1, 2, 3])",
+    "a.shape: (số hàng, số cột)",
+    "a[a > 5]: hỏi True/False trước, lọc sau",
+    "mảng + số: số đó lan ra mọi ô",
+    "axis=0: mỗi cột một số · axis=1: mỗi hàng một số",
+    "! mảng + mảng cộng từng cặp, list + list thì nối"
+   ],
+   "source": "Khóa học · NumPy: absolute basics",
+   "notes": "Chép bằng tay, không cần y hệt. Chỗ có dấu chấm than là chỗ dễ nhầm nhất."
+  },
+  {
+   "type": "match",
+   "title": "Nối thao tác với việc nó làm",
+   "pairs": [
+    {
+     "left": "np.array(ds)",
+     "right": "Biến list thành mảng"
+    },
+    {
+     "left": "a.shape",
+     "right": "Cho biết số hàng, số cột"
+    },
+    {
+     "left": "a[a > 5]",
+     "right": "Giữ các ô lớn hơn 5"
+    },
+    {
+     "left": "a + 0.5",
+     "right": "Cộng 0.5 vào mọi ô"
+    },
+    {
+     "left": "a.sum(axis=0)",
+     "right": "Mỗi cột một tổng"
+    },
+    {
+     "left": "a.sum(axis=1)",
+     "right": "Mỗi hàng một tổng"
+    }
+   ],
+   "source": "Khóa học · NumPy: absolute basics",
+   "notes": "Nói thành tiếng từng cặp trước khi bấm. Cặp nào ngập ngừng thì mở lại slide tương ứng.",
+   "explanation": "Mỗi thao tác trả lời một việc: tạo mảng, hỏi hình dạng, lọc, tính cả mảng, gộp theo một chiều."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Bảng hai chiều có shape (hàng, cột)",
+    "axis=0: mỗi cột một số",
+    "axis=1: mỗi hàng một số"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 2.2 thêm một thước đo mới là độ lệch chuẩn, rồi cho bạn luyện 5 bài tập."
+  }
+ ]
+}

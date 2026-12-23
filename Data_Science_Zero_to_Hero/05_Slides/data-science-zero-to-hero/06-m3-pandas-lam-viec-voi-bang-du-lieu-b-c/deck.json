@@ -1,0 +1,277 @@
+{
+ "title": "Luyện: 5 bài tập Module 3",
+ "subtitle": "Bài 3.2c · Module 3",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Luyện: ++sổ bán hàng++",
+   "subtitle": "Năm bài tập pandas có máy chấm, trên bảng 16 đơn hàng.",
+   "notes": "Bạn làm năm bài trong sổ notebooks/bai-tap-m3.ipynb. Dữ liệu đã nằm sẵn trong sổ, không cần tải file nào.",
+   "icon": "ph:flask-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 3.2b",
+   "cards": [
+    {
+     "front": "inner khác left thế nào?",
+     "back": "inner bỏ hàng không khớp, left giữ hàng bên trái"
+    },
+    {
+     "front": "Sau merge nên kiểm gì?",
+     "back": "Số hàng trước và sau"
+    }
+   ]
+  },
+  {
+   "type": "hotspots",
+   "eyebrow": "Vấn đề",
+   "title": "Sếp hỏi năm câu",
+   "image": {
+    "src": "../code/hinh/y-3-2c.png",
+    "alt": "Năm câu hỏi và hình dạng bảng trước, sau của mỗi câu",
+    "fit": "contain"
+   },
+   "points": [
+    {
+     "x": 11,
+     "y": 6,
+     "label": "Mỗi đơn thu bao nhiêu?",
+     "text": "Bảng thêm một cột."
+    },
+    {
+     "x": 30,
+     "y": 6,
+     "label": "Đơn nào thuộc một danh mục?",
+     "text": "Bảng còn ít hàng hơn."
+    },
+    {
+     "x": 47,
+     "y": 6,
+     "label": "Cột nào thiếu nhiều dữ liệu?",
+     "text": "Mỗi cột ra một tỉ lệ."
+    },
+    {
+     "x": 65,
+     "y": 6,
+     "label": "Danh mục nào thu nhiều nhất?",
+     "text": "Mỗi nhóm một tổng, lớn đứng trước."
+    },
+    {
+     "x": 86,
+     "y": 6,
+     "label": "Thành phố nào thu nhiều nhất?",
+     "text": "Ghép hai bảng rồi cộng theo thành phố."
+    }
+   ],
+   "source": "Khóa học · kết quả tính thật · dữ liệu mô phỏng",
+   "notes": "Năm câu này đúng là năm bài tập. Nhìn hình dạng bảng trước và sau để biết mình đang đi đâu. Làm theo thứ tự, vì Bài tập 5 dùng lại ý của Bài tập 1 và Bài tập 4."
+  },
+  {
+   "type": "table",
+   "title": "Chuẩn bị: mở sổ bài tập",
+   "headers": [
+    "Việc",
+    "Cách làm"
+   ],
+   "rows": [
+    [
+     "Mở sổ",
+     "notebooks/bai-tap-m3.ipynb"
+    ],
+    [
+     "Lấy dữ liệu",
+     "chạy ô chuẩn bị ở đầu sổ"
+    ],
+    [
+     "Làm từng bài",
+     "các bước nhỏ trước, viết hàm sau"
+    ],
+    [
+     "Chấm",
+     "chạy ô chấm ngay dưới hàm"
+    ]
+   ],
+   "source": "Khóa học · [bai-tap-m3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi)",
+   "notes": "Bạn không phải tải file nào lên. Ô chấm đầu tiên của mỗi hàm sẽ báo lỗi Chưa làm cho tới khi bạn viết hàm. Cách khác, không bắt buộc, dành cho người muốn chạy máy chấm: tải m3_exercises.py và test_m3_exercises.py lên Colab, tạo thư mục data chứa don_hang.csv và khach_hang.csv, rồi chạy !python -m pytest test_m3_exercises.py -v."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Cần biết trước khi làm",
+   "title": "Thêm một cột mới, không sửa bảng gốc",
+   "question": "Bảng nho có 2 món. Ta chép nó, thêm cột tien vào bản chép. Hai lệnh print cho ra gì?",
+   "file": "../code/m3b_examples.py",
+   "lines": "109-115",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "    mon  so_ly  gia  tien\n0   trà      2   30    60\n1  bánh      3   15    45\n['mon', 'so_ly', 'gia']",
+   "explain": "copy() tạo bản riêng. Cột mới nằm ở ban_sao; danh sách cột của nho vẫn là ba cột cũ.",
+   "source": "Khóa học · 10 minutes to pandas · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "Muốn thêm cột, viết tên cột mới trong ngoặc vuông rồi gán một phép tính giữa các cột. Phép tính làm theo từng hàng, giống mảng NumPy. copy nghĩa là chép ra bản mới để bảng gốc còn nguyên. Bài 3.3a nói kỹ hơn. Muốn tập trước, mở notebooks/bai-3-2.ipynb, làm Phần c."
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 1: thêm cột doanh thu",
+   "level": "easy",
+   "time": 420,
+   "problem": "Mở [bai-tap-m3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi), mục **Bài tập 1**. Viết `them_doanh_thu`: bản chép có thêm cột doanh_thu = so_luong × don_gia.",
+   "hints": [
+    "Phép nhân hai cột là nhân từng hàng.",
+    "Ô chấm kiểm bảng gốc không bị thêm cột: nhớ chép trước."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 1** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Ô trống nhân với số vẫn ra ô trống. Ô chấm chờ 2 ô doanh_thu trống. Cách khác, không bắt buộc: viết trong code/m3_exercises.py rồi chạy python -m pytest test_m3_exercises.py -k bai1.",
+   "image": {
+    "src": "../code/hinh/bt-3-1.png",
+    "alt": "Bảng 3 món; cần bản mới có cột doanh_thu, ô trống vẫn trống"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 2: lọc theo danh mục",
+   "level": "easy",
+   "time": 420,
+   "problem": "Mở [bai-tap-m3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi), mục **Bài tập 2**. Viết `loc_danh_muc`: giữ các hàng thuộc danh mục `ten`.",
+   "hints": [
+    "Xem lại hai bước lọc ở Bài 3.1b."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 2** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Danh mục không có trong bảng thì kết quả là bảng 0 hàng, không phải lỗi. Cách khác, không bắt buộc: viết trong code/m3_exercises.py rồi chạy python -m pytest test_m3_exercises.py -k bai2.",
+   "image": {
+    "src": "../code/hinh/bt-3-2.png",
+    "alt": "Bảng 3 món; cần giữ hai món Đồ uống"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 3: tỉ lệ ô trống",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-tap-m3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi), mục **Bài tập 3**. Viết `ti_le_thieu`: tỉ lệ ô trống của mỗi cột, từ 0 đến 1.",
+   "hints": [
+    "Đếm ô trống mỗi cột như Bài 3.1c.",
+    "Tỉ lệ là số ô trống chia cho số hàng."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 3** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Ví dụ một cột có 2 ô trống trên 10 hàng thì tỉ lệ là 2 / 10, tức 0,2. Đây chỉ là ví dụ về cách tính tỉ lệ. Cách khác, không bắt buộc: viết trong code/m3_exercises.py rồi chạy python -m pytest test_m3_exercises.py -k bai3.",
+   "image": {
+    "src": "../code/hinh/bt-3-3.png",
+    "alt": "Bảng có ô trống; cần ra tỉ lệ 0; 0,25; 0,5"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 4: doanh thu theo danh mục",
+   "level": "medium",
+   "time": 600,
+   "problem": "Mở [bai-tap-m3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi), mục **Bài tập 4**. Viết `dt_theo_danh_muc`: tổng doanh thu mỗi danh mục, giảm dần.",
+   "hints": [
+    "Cùng kiểu với ví dụ mỗi khách đặt bao nhiêu đơn ở Bài 3.2a.",
+    "Doanh thu cần cộng, không phải đếm."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 4** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Bảng đưa vào đã có sẵn cột doanh_thu, test thêm nó trước khi gọi hàm của bạn. Cách khác, không bắt buộc: viết trong code/m3_exercises.py rồi chạy python -m pytest test_m3_exercises.py -k bai4.",
+   "image": {
+    "src": "../code/hinh/bt-3-4.png",
+    "alt": "Bảng doanh thu; cần tổng mỗi danh mục, lớn trước"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Bài tập 5: doanh thu theo thành phố",
+   "level": "hard",
+   "time": 900,
+   "problem": "Mở [bai-tap-m3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi), mục **Bài tập 5**. Viết `dt_theo_thanh_pho`: doanh thu mỗi thành phố, chỉ tính khách có trong `kh`, giảm dần.",
+   "hints": [
+    "\"Chỉ giữ đơn có khách trong kh\" là kiểu how nào?",
+    "Dùng lại hàm bài tập 1 sau khi merge.",
+    "Kiểm số hàng trước và sau merge."
+   ],
+   "answer": "Xong khi ô chấm của **Bài tập 5** in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Ô chấm chờ Hà Nội đứng đầu và không có Huế. Nếu Huế xuất hiện, xem lại kiểu ghép. Cách khác, không bắt buộc: viết trong code/m3_exercises.py rồi chạy python -m pytest test_m3_exercises.py -k bai5.",
+   "image": {
+    "src": "../code/hinh/bt-3-5.png",
+    "alt": "Bảng đơn và bảng khách; cần doanh thu mỗi thành phố"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Thử thách: những hàng biến mất",
+   "level": "hard",
+   "problem": "Sau Bài tập 5, viết 3-4 câu: hai tổng chênh bao nhiêu, **đơn nào** gây ra, nên báo sếp thế nào?",
+   "time": 900,
+   "hints": [
+    "So sánh len() trước và sau merge.",
+    "Thử how=\"left\" rồi lọc hàng có thanh_pho trống."
+   ],
+   "answer": "Đoạn giải thích có con số chênh lệch, mã đơn gây ra nó và đề xuất xử lý (báo thiếu dữ liệu khách, hoặc gộp vào nhóm \"Chưa rõ\").",
+   "source": "Khóa học · [bai-tap-m3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m3.ipynb?hl=vi), Thử thách · dữ liệu mô phỏng",
+   "notes": "Đây là kiểu câu hỏi bạn sẽ gặp khi đi làm: con số của hai báo cáo không khớp nhau. Câu trả lời tốt nêu được con số chênh, nguyên nhân và cách xử lý.",
+   "image": {
+    "src": "../code/hinh/bt-3-thu.png",
+    "alt": "Tổng cả bảng đơn khác tổng theo thành phố; cần giải thích vì sao"
+   }
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Theo nhóm và ghép bảng",
+    "df.groupby(\"nhóm\")[\"cột\"].sum(): tách, tính, gộp",
+    ".sort_values(ascending=False): lớn nhất lên đầu",
+    "a.merge(b, on=\"khóa\", how=\"inner\")",
+    {
+     "term": "how",
+     "def": "inner chỉ hàng khớp · left giữ bên trái"
+    },
+    "! In len() trước và sau mỗi lần merge"
+   ],
+   "source": "Khóa học · 10 minutes to pandas, Grouping · pandas: Merge types",
+   "notes": "Chép sau khi làm xong bài tập. Dòng cuối là thói quen đáng giữ nhất."
+  },
+  {
+   "type": "match",
+   "title": "Nối câu hỏi với thao tác",
+   "pairs": [
+    {
+     "left": "Mỗi nhóm một tổng",
+     "right": "groupby rồi sum"
+    },
+    {
+     "left": "Xếp lớn trước",
+     "right": "sort_values giảm dần"
+    },
+    {
+     "left": "Thêm tên từ bảng khác",
+     "right": "merge"
+    },
+    {
+     "left": "Giữ mọi đơn",
+     "right": "how left"
+    },
+    {
+     "left": "Phát hiện mất hàng",
+     "right": "So len trước và sau"
+    }
+   ],
+   "source": "Khóa học · 10 minutes to pandas",
+   "explanation": "Nhận ra câu hỏi thuộc loại nào trước khi viết code.",
+   "notes": "Đọc từng câu hỏi và tự nghĩ thao tác trước khi nối. Đây là cách ôn lại cả Module 3."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "5 bài tập Module 3 in Đúng rồi!",
+    "groupby cho câu hỏi theo nhóm, merge cho dữ liệu ở hai bảng"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 3.3 dạy tạo cột mới, ghép nhiều điều kiện và làm việc với ngày tháng trên cả một năm bán hàng."
+  }
+ ]
+}

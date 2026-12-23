@@ -1,0 +1,229 @@
+{
+  "title": "return khác print",
+  "subtitle": "Bài 1.5b · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "++return++ khác print",
+      "subtitle": "Đưa kết quả về để dùng tiếp, không chỉ để nhìn.",
+      "icon": "ph:arrow-u-up-left-duotone",
+      "notes": "Đây là chỗ người mới nhầm nhiều nhất. In ra màn hình và trả kết quả về trông giống nhau nhưng là hai việc khác nhau."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.5a",
+      "cards": [
+        {
+          "front": "Định nghĩa hàm bắt đầu bằng gì?",
+          "back": "def"
+        },
+        {
+          "front": "\"An\" trong chao(\"An\") gọi là gì?",
+          "back": "Đối số"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Tính tiền rồi còn làm tiếp",
+      "headers": [
+        "Muốn",
+        "print đủ không?"
+      ],
+      "rows": [
+        [
+          "Xem số tiền",
+          "đủ"
+        ],
+        [
+          "Cộng tiền hai bàn",
+          "không đủ"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Chữ trên màn hình thì máy không lấy lại để tính được. Muốn tính tiếp, hàm phải đưa giá trị về cho chỗ gọi.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "return",
+          "đưa một giá trị về chỗ đã gọi",
+          "return a + b"
+        ],
+        [
+          "None",
+          "giá trị có nghĩa là không có gì",
+          "x = in_tong(2, 3)"
+        ],
+        [
+          "giá trị mặc định",
+          "dùng khi bạn không đưa đối số",
+          "so_ly=1"
+        ],
+        [
+          "docstring",
+          "câu mô tả hàm, giữa ba dấu nháy",
+          "\"\"\"Tính tiền.\"\"\""
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 4.8",
+      "notes": "Bốn từ này đi cùng nhau trong một hàm viết gọn gàng. Đọc từng hàng và tự nghĩ thêm một ví dụ của riêng bạn.",
+      "scene": "none"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: return đưa về, print hiện ra",
+      "code": "flowchart LR\n  A[\"gọi hàm\"] --> B[\"chạy thân hàm\"]\n  B -->|print| C[\"màn hình\"]\n  B -->|return| D([\"chỗ đã gọi\"])",
+      "caption": "print cho bạn nhìn, return cho chương trình dùng tiếp.",
+      "steps": true,
+      "source": "Khóa học · Python Tutorial 4.8",
+      "notes": "Từ thân hàm có hai lối ra khác nhau. print đưa chữ lên màn hình rồi thôi. return đưa một giá trị về đúng chỗ đã gọi, để bạn cất vào biến hoặc tính tiếp.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "return và mặc định",
+      "title": "Hàm trả tiền về",
+      "file": "../code/m1c_examples.py",
+      "lines": "101-109",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "101",
+          "text": "**so_ly=1**: không đưa thì dùng 1."
+        },
+        {
+          "lines": "102",
+          "text": "Docstring: nói hàm làm gì."
+        },
+        {
+          "lines": "103-104",
+          "text": "Tính rồi **return** đưa kết quả về."
+        },
+        {
+          "lines": "107-108",
+          "text": "hoa_don giữ 60, rồi in."
+        },
+        {
+          "lines": "109",
+          "text": "Chỉ đưa giá: so_ly là 1, ra 25."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.8 · kết quả chạy thật m1c_examples.py",
+      "notes": "return kết thúc hàm và giao kết quả cho chỗ gọi, như nhân viên đưa hóa đơn lại cho bạn. Bạn có thể cất nó vào biến, cộng tiếp, hoặc in.",
+      "scene": "none",
+      "output": "60\n25"
+    },
+    {
+      "type": "code",
+      "eyebrow": "So sánh",
+      "title": "In ra khác trả về",
+      "file": "../code/m1c_examples.py",
+      "lines": "112-123",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "112-113",
+          "text": "in_tong chỉ **in**, không return."
+        },
+        {
+          "lines": "116-117",
+          "text": "tra_tong chỉ **return**, không in."
+        },
+        {
+          "lines": "120-121",
+          "text": "x và y nhận thứ hàm trả về."
+        },
+        {
+          "lines": "122-123",
+          "text": "x là **None**, y là 5."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.8 · kết quả chạy thật",
+      "notes": "Dòng 120 làm hiện số 5 trên màn hình, nhưng x không nhận được 5. Hàm không có return thì trả về None. print là nói to lên, return là đưa tận tay.",
+      "scene": "none",
+      "output": "5\nNone\n5"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: cộng với None",
+      "file": "../code/m1c_loi/none_cong.py",
+      "lines": "1-7",
+      "filename": "none_cong.py",
+      "steps": [
+        {
+          "lines": "5",
+          "text": "in_tong in 5 nhưng trả về None."
+        },
+        {
+          "lines": "7",
+          "text": "None + 1 không tính được: **TypeError**."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.8 · lỗi chạy thật none_cong.py",
+      "notes": "Thấy chữ NoneType trong lỗi thì hãy nghĩ ngay: một hàm nào đó quên return. Tìm biến đang là None rồi xem hàm tạo ra nó.",
+      "scene": "none",
+      "output": "5\nNone\nTypeError: unsupported operand type(s)\nfor +: 'NoneType' and 'int'"
+    },
+    {
+      "type": "quiz",
+      "question": "`x = in_tong(2, 3)`. Sau dòng này x là gì?",
+      "options": [
+        "5",
+        "None",
+        "\"5\"",
+        "Báo lỗi ngay"
+      ],
+      "answer": 1,
+      "explanation": "in_tong chỉ in số 5 và không có return, nên trả về None. Chọn 5 là tưởng in ra nghĩa là trả về. Chuỗi \"5\" không được tạo ra. Dòng này chưa gây lỗi, lỗi chỉ đến khi đem x đi tính.",
+      "source": "Khóa học · Python Tutorial 4.8",
+      "notes": "Hỏi hai câu riêng: màn hình hiện gì, và biến nhận gì. Chọn xong hãy nói thành lời vì sao, rồi mới xem giải thích.",
+      "scene": "none",
+      "code": {
+        "file": "../code/m1c_examples.py",
+        "lines": "112-113"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-5 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-5.ipynb?hl=vi), Phần b. Điền từ khóa **trả kết quả** trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Từ khóa đưa giá trị về.",
+        "Nó đứng đầu dòng cuối của thân hàm."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-5.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-5.ipynb?hl=vi)",
+      "notes": "Sau đó tự viết một hàm có giá trị mặc định ở bước 3. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-5b.png",
+        "alt": "Hai lời gọi hàm tien_ship và số tiền cần trả về"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "return đưa giá trị về, print chỉ hiện ra",
+        "Không có return thì nhận None",
+        "Giá trị mặc định dùng khi bỏ đối số"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 1.5c đặt các mẫu vòng lặp vào trong hàm và dùng hàm của file khác."
+    }
+  ]
+}

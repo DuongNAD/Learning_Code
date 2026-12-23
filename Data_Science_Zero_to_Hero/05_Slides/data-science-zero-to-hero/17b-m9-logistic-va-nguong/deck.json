@@ -1,0 +1,241 @@
+{
+ "title": "Từ điểm số tới xác suất",
+ "subtitle": "Bài 9.2a · Module 9",
+ "lang": "vi",
+ "theme": "ocean",
+ "scene": "network",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Khách này có\n++bao nhiêu khả năng++ rời đi?",
+   "subtitle": "Từ một điểm số tới một con số giữa 0 và 1.",
+   "icon": "ph:percent-duotone",
+   "notes": "Đến giờ mô hình chỉ trả lời đi hoặc ở. Phần này cho nó trả lời mềm hơn: khả năng là bao nhiêu. Dữ liệu vẫn là khách MÔ PHỎNG."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 9.1c",
+   "cards": [
+    {
+     "front": "Precision trả lời câu hỏi gì?",
+     "back": "Trong những người mình báo, bao nhiêu đúng"
+    },
+    {
+     "front": "Recall trả lời câu hỏi gì?",
+     "back": "Trong những người đi thật, tìm được bao nhiêu"
+    }
+   ],
+   "source": "Khóa học · Bài 9.1c"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Chỉ gọi được 20 người",
+   "text": "Đội chăm sóc có giờ gọi **20 khách**. Mô hình chỉ nói đi hoặc ở thì **ai được gọi trước**?",
+   "items": [
+    "Cần biết ai dễ đi hơn ai",
+    "Một con số cho mỗi khách sẽ giúp xếp thứ tự"
+   ],
+   "icon": "ph:phone-call-duotone",
+   "source": "Mở rộng · tình huống tự soạn",
+   "notes": "Hai khách cùng bị đoán là đi nhưng một người gần như chắc, một người chỉ hơi nghiêng. Câu trả lời đi hoặc ở làm mất sự khác nhau đó. Ta cần một con số."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Xác suất dự đoán (predicted probability)",
+     "Mức khả năng mô hình ước chừng, từ 0 đến 1",
+     "0,52"
+    ],
+    [
+     "Hàm logistic (logistic function)",
+     "Công thức ép một điểm số vào khoảng 0 đến 1",
+     "đường chữ S"
+    ],
+    [
+     "predict_proba",
+     "Lệnh hỏi mô hình xác suất",
+     "mỗi khách hai số"
+    ],
+    [
+     "stratify",
+     "Chia train và test giữ cùng tỉ lệ người rời đi",
+     "khoảng 1/4 ở cả hai"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn: LogisticRegression",
+   "notes": "Xác suất 0 là gần như không, 1 là gần như có. Logistic regression tên có chữ hồi quy nhưng dùng cho phân loại: nó tính một con số rồi đổi thành khả năng."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Ví dụ trước",
+   "title": "Mỗi khách một điểm số",
+   "text": "Mô hình nhân mỗi đặc trưng với một hệ số đã học, cộng hết lại, rồi cộng một số nền. Tổng là **điểm**.",
+   "items": [
+    "Gọi hỗ trợ nhiều: điểm tăng",
+    "Đã dùng nhiều tháng: điểm giảm",
+    "Ba khách: điểm 0,09 rồi -3,22 rồi -0,95"
+   ],
+   "icon": "ph:calculator-duotone",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Ý này giống đường thẳng y = a*x + b ở Bài 8.1, chỉ là có bốn đặc trưng nên có bốn hệ số, còn số nền chính là b. Hệ số cho biết mô hình dựa vào đâu để đoán, không chứng minh rằng gọi hỗ trợ làm khách bỏ đi. Điểm có thể âm hoặc lớn hơn 1, nên chưa gọi là khả năng được."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Đường chữ S",
+   "title": "Ép điểm vào khoảng 0 đến 1",
+   "text": "Điểm càng lớn, xác suất càng gần **1**. Điểm càng âm, càng gần **0**. Điểm 0 cho đúng **0,5**.",
+   "items": [
+    "Điểm 0,09 ra 0,52",
+    "Điểm -3,22 ra 0,04",
+    "Điểm -0,95 ra 0,28"
+   ],
+   "image": {
+    "src": "../code/hinh/m9_duong_s.png",
+    "alt": "Đường cong hình chữ S đổi điểm thành xác suất",
+    "fit": "contain"
+   },
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Nhìn trục ngang là điểm, trục đứng là xác suất. Đường cong đi lên mà không vượt quá 1 và không xuống dưới 0. Đoạn giữa dốc: thêm một chút điểm đổi xác suất nhiều. Hai đầu gần như phẳng."
+  },
+  {
+   "type": "formula",
+   "eyebrow": "Công thức, xem một lần",
+   "title": "Hàm logistic",
+   "formula": "p = \\frac{1}{1 + e^{-z}}",
+   "legend": [
+    {
+     "symbol": "z",
+     "meaning": "điểm của khách"
+    },
+    {
+     "symbol": "p",
+     "meaning": "xác suất rời đi"
+    },
+    {
+     "symbol": "e",
+     "meaning": "một số cố định, khoảng 2,718"
+    }
+   ],
+   "text": "Lấy e lũy thừa âm z, cộng 1, rồi lấy 1 chia cho kết quả. Bạn không cần thuộc.",
+   "source": "Mở rộng · Wikipedia: Logistic function",
+   "notes": "Thử z = 0: e mũ 0 bằng 1, nên p = 1 / 2 = 0,5. Thử z rất lớn: e mũ âm z gần 0, p gần 1. Máy tính hộ, bạn chỉ cần nhớ hình chữ S."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Cách hoạt động",
+   "title": "Cách hoạt động: từ khách tới xác suất",
+   "code": "flowchart LR\n  A[\"Một khách\"] --> B[\"Cộng dồn<br/>thành điểm z\"]\n  B --> C[\"Đường chữ S\"]\n  C --> D[\"Xác suất p\"]",
+   "steps": true,
+   "caption": "Hệ số để tính điểm là thứ mô hình học từ dữ liệu train.",
+   "scene": "none",
+   "source": "Khóa học · scikit-learn: LogisticRegression",
+   "notes": "Khi bạn gọi fit, máy tìm các hệ số sao cho xác suất hợp với sự thật trên dữ liệu train nhất. Khi hỏi một khách mới, nó chỉ làm lại ba bước này."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Chia train và test",
+   "title": "stratify giữ tỉ lệ",
+   "file": "../code/m9_examples.py",
+   "lines": "53-59",
+   "filename": "m9_examples.py",
+   "steps": [
+    {
+     "lines": "54-55",
+     "text": "Đọc bảng, **bỏ các hàng thiếu số**. Cách xử lý tử tế sẽ học ở Module 10."
+    },
+    {
+     "lines": "56-57",
+     "text": "X là bốn cột số, y là cột roi_bo."
+    },
+    {
+     "lines": "58-59",
+     "text": "**stratify=y**: train và test cùng có khoảng một phần tư người rời đi."
+    }
+   ],
+   "scene": "none",
+   "source": "Khóa học · code/m9_examples.py",
+   "notes": "Cột ngay_huy không dùng được vì chỉ biết nó sau khi khách đã đi. Cột chữ hop_dong cũng tạm bỏ, Module 10 sẽ học cách dùng. Sau khi bỏ hàng thiếu còn 903 khách: 677 để train, 226 để test."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Học và hỏi",
+   "title": "fit rồi predict_proba",
+   "file": "../code/m9_examples.py",
+   "lines": "73-78",
+   "filename": "m9_examples.py",
+   "steps": [
+    {
+     "lines": "74",
+     "text": "Lấy bốn phần dữ liệu đã chia."
+    },
+    {
+     "lines": "75",
+     "text": "Tạo mô hình. max_iter: cho máy thêm lượt để tìm hệ số."
+    },
+    {
+     "lines": "76",
+     "text": "**fit**: học trên train, như Bài 8.2."
+    },
+    {
+     "lines": "77",
+     "text": "**predict_proba**: xác suất cho mỗi khách test. [:, 1] lấy cột thứ hai, khả năng rời đi."
+    }
+   ],
+   "scene": "none",
+   "source": "Khóa học · code/m9_examples.py",
+   "notes": "Dấu [:, 1] đọc là: mọi hàng, cột số 1. Bạn đã gặp mảng 2 chiều ở Bài 2.1c. Cột 0 là khả năng ở lại, cột 1 là khả năng rời đi."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Ba khách thật trong test",
+   "question": "Ba khách có điểm 0,09 rồi -3,22 rồi -0,95. Mỗi hàng là [ở lại, rời đi]. Cột rời đi khoảng bao nhiêu? Ai cao nhất?",
+   "lang": "python",
+   "code": "print(mo_hinh.predict_proba(\n    X_test.head(3)).round(3))",
+   "command": "python m9_examples.py  (phần Bài 9.2)",
+   "output": "[[0.477 0.523]\n [0.961 0.039]\n [0.721 0.279]]",
+   "explain": "Khách đầu cao nhất: **0,523**. Hai số trên một hàng cộng lại bằng 1. Cả ba khách này thật ra đã **ở lại**: 0,523 không phải là chắc chắn đi.",
+   "hints": [
+    "Điểm gần 0 thì xác suất gần một nửa."
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Đọc 0,523 thế này: theo mô hình, trong 100 khách giống vậy khoảng 52 người sẽ đi. Ba khách: hàng 3 có 2 cuộc gọi và 15 tháng, hàng 83 không gọi và 25 tháng, hàng 303 có 1 cuộc gọi và 17 tháng. Khách gọi nhiều hơn có xác suất cao hơn."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-9-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-2.ipynb?hl=vi), **Phần a**: đổi điểm thành xác suất, rồi tự tính khi điểm bằng 0.",
+   "time": 240,
+   "hints": [
+    "Điểm đứng sau dấu trừ, trong np.exp."
+   ],
+   "answer": "Xong khi ô chấm in **Đúng rồi!**",
+   "source": "Khóa học · [bai-9-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-2.ipynb?hl=vi)",
+   "notes": "np.exp(x) là e lũy thừa x. Thử đoán xác suất trước khi chạy: điểm dương thì trên 0,5.",
+   "image": {
+    "src": "../code/hinh/tn-9-2a.png",
+    "alt": "Có một điểm số, qua đường chữ S cần ra xác suất",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Logistic regression cho mỗi khách một xác suất",
+    "Đường chữ S đổi điểm thành số giữa 0 và 1",
+    "stratify giữ cùng tỉ lệ người rời đi ở train và test"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 9.2b trả lời câu hỏi còn lại: từ xác suất bao nhiêu trở lên thì ta báo khách này?"
+  }
+ ]
+}

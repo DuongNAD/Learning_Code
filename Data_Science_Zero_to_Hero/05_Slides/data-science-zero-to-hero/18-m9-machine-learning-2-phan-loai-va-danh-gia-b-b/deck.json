@@ -1,0 +1,241 @@
+{
+ "title": "Thi năm lần thay vì một lần",
+ "subtitle": "Bài 9.3b · Module 9",
+ "lang": "vi",
+ "theme": "forest",
+ "scene": "network",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Một lần thi\n++có thể gặp may++",
+   "subtitle": "Cross-validation là thi thử nhiều lần, rồi mới so hai mô hình.",
+   "icon": "ph:arrows-clockwise-duotone",
+   "notes": "Đây là phần cuối của Module 9. Bạn sẽ so logistic regression với cây, và viết kết luận cho người quản lý."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 9.3a",
+   "cards": [
+    {
+     "front": "Cây không giới hạn có gì sai?",
+     "back": "Học vẹt: đúng hết trên train, kém trên test"
+    },
+    {
+     "front": "max_depth là gì?",
+     "back": "Số câu hỏi tối đa trên một đường đi"
+    }
+   ],
+   "source": "Khóa học · Bài 9.3a"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Đổi đề thi thử, đổi điểm",
+   "text": "Cùng một mô hình logistic, chỉ đổi cách cắt **đề thi thử** từ train **10 lần**.",
+   "items": [
+    "Recall thấp nhất: 0,27",
+    "Recall cao nhất: 0,45",
+    "Thi thử một lần: tin con số nào?"
+   ],
+   "icon": "ph:dice-five-duotone",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Số này đến từ vòng lặp đổi random_state từ 0 đến 9, ở cuối file m9_examples.py. Đề thi thật không bị đụng tới. Cách học giống hệt, chỉ khác những khách nào rơi vào đề thi thử. Giống như đề thi trúng tủ."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "k-fold cross-validation",
+     "Thi thử nhiều lần: k phần thay phiên làm đề",
+     "k = 5"
+    ],
+    [
+     "Lượt (fold)",
+     "Một lần thi với một phần làm đề",
+     "lượt 1"
+    ],
+    [
+     "So sánh mô hình (model comparison)",
+     "Chấm hai mô hình trên cùng các lượt",
+     "logistic và cây"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn: cross-validation",
+   "notes": "Trung bình và độ lệch chuẩn bạn đã biết từ Bài 5.1. Ở đây ta lấy chúng trên 5 điểm số của 5 lượt."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Cách hoạt động",
+   "title": "Cách hoạt động: 5 lượt xoay vòng",
+   "code": "flowchart LR\n  A[\"Phần train<br/>chia 5 phần\"] --> B[\"Lượt 1<br/>thử phần 1\"]\n  B --> C[\"Lượt 2<br/>thử phần 2\"]\n  C --> D[\"Lượt 3, 4<br/>tương tự\"]\n  D --> E[\"Lượt 5<br/>thử phần 5\"]\n  E --> F[\"Trung bình<br/>5 điểm\"]",
+   "steps": true,
+   "caption": "Mỗi lượt học trên 4 phần còn lại. Ai cũng được làm đề đúng một lần.",
+   "scene": "none",
+   "source": "Khóa học · scikit-learn: cross-validation, mục 3.1",
+   "notes": "Năm phần này cắt từ phần train. Phần test để riêng, dành cho lần chấm cuối cùng. Mỗi lượt là một mô hình học mới từ đầu."
+  },
+  {
+   "type": "trace",
+   "id": "trace-chia-phan",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Chia 10 khách thành 5 lượt",
+   "player": "../code/mira/m9-examples-chia-phan/index.html",
+   "caption": "Chạy thật chia_phan(10, 5). 5 điểm dừng. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Mỗi khách chỉ làm đề đúng một lần trong 5 lượt, và đi học 4 lần. i % k là số dư của i chia 5, như ở Bài 1.1. Khách nào có số dư bằng số lượt thì làm đề, còn lại đi học. Thư viện thật còn giữ tỉ lệ người rời đi trong mỗi phần."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Năm điểm recall của logistic",
+   "question": "cross_val_score chạy 5 lượt và trả về 5 điểm recall. Bạn nghĩ 5 số này gần như bằng nhau, hay chênh nhau nhiều?",
+   "lang": "python",
+   "code": "diem = cross_val_score(\n    mo_hinh, X_train, y_train,\n    cv=5, scoring=\"recall\")\nprint(\"recall\", diem.round(2),\n      round(diem.mean(), 2),\n      round(diem.std(), 2))",
+   "output": "recall [0.51 0.31 0.26 0.17 0.43] 0.34 0.12",
+   "explain": "Chênh nhiều: từ 0,17 đến 0,51. Trung bình **0,34**, độ lệch chuẩn **0,12**. Một lượt riêng lẻ có thể làm bạn lạc quan hoặc bi quan quá.",
+   "hints": [
+    "Nhớ 10 lần chia ở slide đầu."
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "cv=5 là 5 lượt. scoring=\"recall\" là chấm bằng recall. File m9_examples.py lặp thêm cho precision và f1. Hai số cuối trong dòng in ra là trung bình và độ lệch chuẩn."
+  },
+  {
+   "type": "table",
+   "title": "Hai mô hình, cùng 5 lượt",
+   "headers": [
+    "Chỉ số (trung bình, độ lệch chuẩn)",
+    "Logistic",
+    "Cây độ sâu 3"
+   ],
+   "rows": [
+    [
+     "Precision",
+     "0,65 (0,13)",
+     "0,53 (0,11)"
+    ],
+    [
+     "Recall",
+     "0,34 (0,12)",
+     "0,27 (0,09)"
+    ],
+    [
+     "F1",
+     "0,44 (0,12)",
+     "0,35 (0,10)"
+    ]
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Logistic cao hơn ở cả ba hàng. Nhưng chênh lệch nhỏ hơn mức dao động giữa các lượt, nên đừng nói là thắng rõ ràng. Cả hai còn sót nhiều người ở ngưỡng 0,5."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Viết cho quản lý",
+   "title": "Hai câu là đủ",
+   "text": "Nói **con số**, **mức dao động** và **điều chưa chắc**.",
+   "items": [
+    "\"Qua 5 lượt, logistic tìm được trung bình 34 trong 100 khách sắp đi, cây độ sâu 3 tìm được 27.\"",
+    "\"Tôi chọn logistic, nhưng chênh lệch còn nhỏ hơn mức dao động, và cần hạ ngưỡng để bớt sót.\""
+   ],
+   "icon": "ph:note-pencil-duotone",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Người quản lý không cần biết code. Họ cần biết bạn chọn gì, vì sao, và chỗ nào còn yếu. Test để dành cho lần chấm cuối sau khi đã chọn."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Cây quyết định và cross-validation",
+    "Cây: chuỗi câu hỏi có hoặc không",
+    "! Cây quá sâu thì học vẹt",
+    {
+     "term": "5-fold",
+     "def": "5 lượt, mỗi phần làm đề một lần"
+    },
+    "So mô hình bằng trung bình và độ lệch chuẩn các lượt",
+    "Test giữ cho lần chấm cuối"
+   ],
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Chép bằng tay. Đọc lại rồi tự hỏi: vì sao một lần chia chưa đủ?"
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-9-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-3.ipynb?hl=vi), **Phần b**: tìm khách làm đề lượt 0, rồi tính trung bình và đếm lượt thấp.",
+   "time": 240,
+   "hints": [
+    "Dùng số dư khi chia cho 5.",
+    "Trung bình trước, rồi mới đếm."
+   ],
+   "answer": "Xong khi ô chấm in **Đúng rồi!**",
+   "source": "Khóa học · [bai-9-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-3.ipynb?hl=vi)",
+   "notes": "Đối chiếu kết quả với vết chạy chia_phan bạn vừa xem. Nếu ô chấm báo lỗi, đọc dòng cuối để biết cần xem lại gì.",
+   "image": {
+    "src": "../code/hinh/tn-9-3b-2.png",
+    "alt": "Có điểm của năm lượt, cần ra số lượt thấp hơn trung bình",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "Năm bài tập của Module 9",
+   "level": "medium",
+   "problem": "Mở [bai-tap-m9 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m9.ipynb?hl=vi), làm **Bài tập 1** đến **Bài tập 5**, mỗi ngày một, hai bài.",
+   "time": 1500,
+   "hints": [
+    "Bài tập 1, 2 dùng bốn ô: xem lại Bài 9.1.",
+    "Bài tập 3, 4 dùng ngưỡng và chi phí: xem lại Bài 9.2.",
+    "Bài tập 5 chỉ cần sum, len, max, min."
+   ],
+   "answer": "Xong khi cả năm bài in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m9.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m9.ipynb?hl=vi)",
+   "notes": "Sổ bài tập đã có hình, câu hỏi nghĩ trước và các bước nhỏ cho từng bài. Bạn không cần tải file nào. Không cần làm cả năm trong một lần ngồi. Ai muốn chấm thêm bằng pytest (không bắt buộc): chép hàm vào code/m9_exercises.py rồi chạy python -m pytest test_m9_exercises.py.",
+   "image": {
+    "src": "../code/hinh/bt-9-tong.png",
+    "alt": "Bản đồ năm bài tập của Module 9",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "match",
+   "title": "Ôn lại cả Module 9",
+   "pairs": [
+    {
+     "left": "Recall",
+     "right": "Người đi thật, tìm được bao nhiêu"
+    },
+    {
+     "left": "Hạ ngưỡng",
+     "right": "Ít sót hơn, báo nhầm nhiều hơn"
+    },
+    {
+     "left": "Cây quá sâu",
+     "right": "Train cao, test kém"
+    },
+    {
+     "left": "5-fold",
+     "right": "Thi 5 lượt rồi lấy trung bình"
+    }
+   ],
+   "explanation": "Bốn ý này đi từ chấm điểm, tới chọn ngưỡng, tới chọn mô hình.",
+   "source": "Khóa học · ROADMAP.md M9",
+   "notes": "Nói thành lời từng cặp trước khi nối. Cặp nào lưỡng lự thì mở lại đúng phần đó."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Một lần chia có thể gặp may",
+    "5-fold: thi thử 5 lần, mỗi phần làm đề một lần",
+    "So mô hình bằng trung bình và mức dao động"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Module 10 xử lý những việc đã tạm bỏ qua: ô trống, cột chữ, và cột ngay_huy làm lộ đáp án."
+  }
+ ]
+}
