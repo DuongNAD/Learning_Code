@@ -1,0 +1,232 @@
+{
+  "title": "Mở Colab, chạy ô đầu tiên",
+  "subtitle": "Bài 0.2a · Module 0",
+  "lang": "vi",
+  "theme": "daylight",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Dòng code\n++đầu tiên++",
+      "subtitle": "Mở Colab, chạy ô đầu tiên của bạn.",
+      "icon": "ph:play-circle-duotone",
+      "notes": "Bài này cần một máy tính có mạng và một tài khoản Google. Đọc hết các slide, sau đó mở sổ tay thực hành bai-0-2 để tự gõ. Gõ bằng tay, đừng chép dán: ngón tay cũng cần học."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 0.1b",
+      "cards": [
+        {
+          "front": "CRISP-DM bắt đầu bằng bước nào?",
+          "back": "Hiểu bài toán"
+        },
+        {
+          "front": "Sổ lỗi ghi ba điều gì?",
+          "back": "Mình nghĩ gì, thật ra là gì, quy tắc rút ra"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Đếm tay không nổi nữa",
+      "text": "Sổ của chị Lan có ngày càng nhiều đơn. Chị muốn **máy** đọc và tính giúp. Máy làm được, nhưng cần lệnh viết đúng quy ước.",
+      "items": [
+        "Danh sách lệnh viết sẵn gọi là **chương trình**",
+        "Ngôn ngữ để viết lệnh ở khóa này: **Python**",
+        "Hôm nay: bảo máy hiện một dòng chữ"
+      ],
+      "icon": "ph:terminal-window-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Chương trình giống công thức nấu ăn: từng bước, theo thứ tự. Khác một điểm: người nấu đoán được ý khi công thức viết thiếu, còn máy thì không đoán. Nó làm đúng điều được viết, nên viết sai một dấu là nó dừng lại và hỏi."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Chương trình (program)",
+          "Danh sách lệnh cho máy",
+          "Vài dòng in chữ"
+        ],
+        [
+          "Python",
+          "Một ngôn ngữ viết lệnh",
+          "print(...)"
+        ],
+        [
+          "Sổ tay (notebook) trên Colab",
+          "Sổ gồm các ô; Colab là trang của Google để mở và chạy nó",
+          "Tệp bai-0-2"
+        ],
+        [
+          "Ô code, ô chữ (cell)",
+          "Ô để chạy lệnh, ô để đọc",
+          "Shift + Enter"
+        ]
+      ],
+      "source": "Mở rộng · Google Colab FAQ, The Basics",
+      "notes": "Trong ngoặc là tên tiếng Anh, vì giao diện và tài liệu hay dùng chúng. Sổ tay ở đây là sổ trên máy, khác cuốn vở giấy của bạn. Tệp sổ tay có đuôi .ipynb. Chạy ô nghĩa là bảo máy làm lệnh trong ô đó."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Từng bước một",
+      "title": "Mở sổ tay trên Colab",
+      "items": [
+        "Bấm [mở bai-0-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-0-2.ipynb?hl=vi). Cần có mạng",
+        "Số 1: **Đăng nhập** tài khoản Google để chạy được ô code",
+        "Link không mở được? Vào **colab.research.google.com**, bấm số 2 rồi chọn file **bai-0-2.ipynb**"
+      ],
+      "image": {
+        "src": "../code/hinh/colab_mo_so.jpg",
+        "alt": "Trang chủ Google Colab: số 1 là nút Đăng nhập ở góc trên bên phải, số 2 là nút Tải sổ tay lên",
+        "fit": "contain"
+      },
+      "source": "Ảnh chụp trang Google Colab bản tiếng Việt, 23/12/2026",
+      "notes": "Colab chạy trên mạng nên bạn không phải cài gì. Bấm link là sổ mở ngay trong trình duyệt; nút Đăng nhập nằm ở góc trên bên phải. Lần chạy ô đầu tiên, Colab có thể hỏi lại vì sổ này không do Google viết: cứ chọn chạy tiếp. Muốn giữ bài đã làm, bấm Sao chép vào Drive ở thanh phía trên: bạn có một bản riêng trong Google Drive, lần sau mở bản đó để làm tiếp. Nếu phải dùng cách thứ hai, file nằm trên máy bạn: mở thư mục khóa học, vào 05_Slides, data-science-zero-to-hero, rồi notebooks. Trang tiếng Anh thì các nút tên là Sign in, Copy to Drive và Upload notebook. Các bài sau cũng có link mở sổ ngay trong slide bài tập, chỉ khác tên sổ."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Nhìn một ô",
+      "title": "Ô code gồm ba phần",
+      "items": [
+        "Số 1: **nút tam giác** để chạy ô, hoặc nhấn **Shift + Enter**",
+        "Số 2: chỗ viết **lệnh Python**",
+        "Số 3: **kết quả** hiện ngay bên dưới",
+        "Còn **ô chữ** chỉ để đọc, không phải lệnh"
+      ],
+      "image": {
+        "src": "../code/hinh/colab_o_code.jpg",
+        "alt": "Một ô code trên Colab: số 1 nút chạy, số 2 code, số 3 kết quả 86400 hiện dưới ô",
+        "fit": "contain"
+      },
+      "side": "right",
+      "source": "Ảnh chụp sổ tay mẫu của Google Colab, 23/12/2026",
+      "notes": "Ô trong hình tính số giây của một ngày: 24 giờ nhân 60 phút nhân 60 giây, ra 86400. Bạn chưa cần hiểu code đó, chỉ cần nhận ra ba phần. Giữ phím Shift rồi nhấn Enter sẽ chạy ô đang chọn và nhảy xuống ô kế tiếp. Lần chạy đầu có thể chờ vài giây vì Colab đang chuẩn bị máy: khi còn thấy vòng tròn quay thì cứ chờ."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lệnh đầu tiên",
+      "title": "print() đưa chữ lên màn hình",
+      "file": "../code/m0_examples.py",
+      "lines": "1-4",
+      "filename": "m0_examples.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "Dòng bắt đầu bằng **#** là **chú thích** cho người đọc. Máy bỏ qua."
+        },
+        {
+          "lines": "2",
+          "text": "**print** nghĩa là in ra. Chữ cần in nằm giữa hai dấu nháy, tất cả nằm trong ngoặc tròn."
+        },
+        {
+          "lines": "3",
+          "text": "Mỗi lệnh một dòng. Máy làm **từ trên xuống**."
+        },
+        {
+          "lines": "4",
+          "text": "Số thì viết thẳng, không cần nháy."
+        }
+      ],
+      "output": "Xin chào, mình bắt đầu học\nTrà sữa chị Lan\n30000",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Nhìn kỹ bốn thứ: chữ print viết thường, ngoặc mở và đóng, nháy mở và đóng. Màn hình không hiện chữ print, không hiện nháy. Trong Python, cặp dấu nháy chỉ để đánh dấu chỗ bắt đầu và kết thúc dòng chữ."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Dấu # làm gì?",
+      "question": "Màn hình hiện những gì?",
+      "lang": "python",
+      "code": "# print(\"Trà đào\")\nprint(\"Matcha\")  # món mới",
+      "output": "Matcha",
+      "explain": "Cả dòng đầu nằm sau dấu **#** nên bị bỏ qua. Ở dòng hai, máy chạy lệnh trước dấu # và bỏ phần chú thích phía sau.",
+      "hints": [
+        "Máy đọc phần nào sau dấu # ?"
+      ],
+      "source": "Khóa học · Python Tutorial 3, chú thích · kết quả chạy thật",
+      "notes": "Ghi dự đoán vào vở trước khi bấm. Dấu # còn dùng để tạm tắt một lệnh mà không xóa nó. Dấu # nằm trong cặp nháy thì chỉ là một ký tự bình thường."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đặt tên",
+      "title": "Cất dòng chữ dưới một cái tên",
+      "file": "../code/m0_examples.py",
+      "lines": "6-7",
+      "filename": "m0_examples.py",
+      "steps": [
+        {
+          "lines": "6",
+          "text": "Từ giờ **ten_quan** là tên của dòng chữ bên phải. Dòng này không in gì."
+        },
+        {
+          "lines": "7",
+          "text": "Không có nháy: Python đi tìm thứ mà tên đó đang giữ, rồi in ra."
+        }
+      ],
+      "output": "Trà sữa chị Lan",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Tạm hiểu tên giống nhãn dán lên một món đồ. Bài 1.1 sẽ giải thích kỹ dấu = và cách đặt tên. Hôm nay chỉ cần nhớ: viết có nháy là chữ, viết không nháy là gọi tên."
+    },
+    {
+      "type": "trace",
+      "id": "trace-dong-code-dau-tien",
+      "eyebrow": "Dò code",
+      "title": "Máy chạy từng dòng",
+      "player": "../code/mira/m0-dong-code-dau-tien/index.html",
+      "caption": "Chạy thật tệp m0_examples.py, 3 điểm dừng để bạn đoán. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Mũi tên trong khung bên trái cho biết dòng sắp chạy. Bấm nút bước để đi từng dòng. Khi khung hỏi, hãy chọn đáp án trước rồi mới xem. Bảng bên cạnh cho thấy tên nào đang giữ gì."
+    },
+    {
+      "type": "quiz",
+      "question": "Sau dòng `mon = \"Trà đào\"`, lệnh `print(\"mon\")` in ra gì?",
+      "options": [
+        "Trà đào",
+        "mon",
+        "\"mon\" kèm cả dấu nháy",
+        "Báo lỗi"
+      ],
+      "answer": 1,
+      "explanation": "Có nháy nghĩa là in đúng mấy chữ trong nháy: mon. Muốn thấy Trà đào thì bỏ nháy. Dấu nháy không được in ra, và lệnh này viết đúng nên không lỗi.",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Đây là chỗ người mới hay lẫn nhất hôm nay. Hãy tự nói: nháy là chữ nguyên văn, không nháy là tên. Sau đó thử cả hai trong Colab."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-0-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-0-2.ipynb?hl=vi), Phần a. Chạy `print(\"Xin chào\")` trước, rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Mở tệp: bấm Tải sổ tay lên, tìm trong thư mục notebooks của khóa.",
+        "Chạy ô: Shift + Enter."
+      ],
+      "answer": "Đạt khi màn hình hiện đúng chữ bạn gõ, và các ô chấm của Phần a in Đúng rồi!",
+      "source": "Khóa học · sổ tay [bai-0-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-0-2.ipynb?hl=vi)",
+      "notes": "Đổi chữ trong nháy rồi chạy lại để thấy máy làm đúng theo chữ bạn viết. Ô chấm là ô viết sẵn ngay dưới bài làm để máy kiểm giúp bạn: chỉ cần chạy nó. Nếu ô chấm báo lỗi, đọc câu tiếng Việt ở dòng cuối.",
+      "image": {
+        "src": "../code/hinh/tn-0-2a.png",
+        "alt": "Một câu chào được gắn tên rồi hiện lên màn hình"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Chương trình là danh sách lệnh, Python là ngôn ngữ viết lệnh",
+        "Colab mở sổ tay trên mạng, chạy ô bằng Shift + Enter",
+        "print() đưa chữ lên màn hình, # là chú thích",
+        "Có nháy là chữ, không nháy là gọi tên"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 0.2b: cố ý làm sai để gặp hai lỗi đầu tiên và học cách đọc chúng."
+    }
+  ]
+}

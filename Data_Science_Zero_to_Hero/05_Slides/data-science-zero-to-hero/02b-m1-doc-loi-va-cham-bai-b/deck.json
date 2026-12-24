@@ -1,0 +1,266 @@
+{
+  "title": "Để máy chấm bài",
+  "subtitle": "Bài 1.6b · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Ai chấm bài\n++cho bạn++?",
+      "subtitle": "assert và pytest: máy kiểm tra giúp bạn.",
+      "icon": "ph:check-circle-duotone",
+      "notes": "Bạn học một mình nên cần một người chấm. Người chấm đó là các bài test viết sẵn."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.6a",
+      "cards": [
+        {
+          "front": "Đọc traceback từ đâu?",
+          "back": "Từ dòng cuối"
+        },
+        {
+          "front": "Dòng cuối cho biết gì?",
+          "back": "Loại lỗi và mô tả"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Không có lời giải để so",
+      "headers": [
+        "Cách kiểm",
+        "Nhược điểm"
+      ],
+      "rows": [
+        [
+          "Tự nhìn kết quả",
+          "dễ bỏ sót"
+        ],
+        [
+          "Để máy so với đáp số",
+          "không mệt, không sót"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Khóa này không đưa lời giải. Thay vào đó, mỗi bài tập có sẵn vài phép so đúng sai.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "assert",
+          "khẳng định: sai thì dừng và báo",
+          "assert tong == 15"
+        ],
+        [
+          "test",
+          "hàm chứa vài câu assert",
+          "test_tong_tien"
+        ],
+        [
+          "pytest",
+          "chương trình chạy các test",
+          "PASSED, FAILED"
+        ],
+        [
+          "NotImplementedError",
+          "bạn chưa viết phần này",
+          "raise ..."
+        ]
+      ],
+      "source": "Khóa học · pytest docs",
+      "notes": "PASSED nghĩa là qua, FAILED nghĩa là chưa qua. Đọc từng hàng và tự nghĩ thêm một ví dụ của riêng bạn.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "assert",
+      "title": "Khẳng định đúng thì im lặng",
+      "file": "../code/m1c_loi/assert_sai.py",
+      "lines": "1-6",
+      "filename": "assert_sai.py",
+      "steps": [
+        {
+          "lines": "2",
+          "text": "Đúng: không có gì xảy ra."
+        },
+        {
+          "lines": "4",
+          "text": "Sai: **AssertionError** kèm lời nhắn."
+        },
+        {
+          "lines": "5",
+          "text": "Dòng này không chạy tới."
+        }
+      ],
+      "source": "Khóa học · kết quả chạy thật assert_sai.py",
+      "notes": "assert giống người soát vé: đúng thì cho qua mà không nói gì, sai thì chặn lại. Lời nhắn sau dấu phẩy giúp bạn biết phép so nào hỏng.",
+      "scene": "none",
+      "output": "Qua được câu 1\nAssertionError: tong chưa phải 16"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Một test",
+      "title": "Test là hàm chứa assert",
+      "file": "../code/test_vi_du.py",
+      "lines": "1-10",
+      "filename": "test_vi_du.py",
+      "steps": [
+        {
+          "lines": "2",
+          "text": "**from** file **import** tên: lấy đúng hai hàm cần kiểm, rồi gọi thẳng tên, không cần viết tên file phía trước."
+        },
+        {
+          "lines": "5-6",
+          "text": "Test đúng: giá 30 giảm 5 còn 25."
+        },
+        {
+          "lines": "9-10",
+          "text": "Test này sẽ FAILED vì hàm viết sai."
+        }
+      ],
+      "source": "Khóa học · pytest docs · test_vi_du.py",
+      "notes": "pytest tự tìm các hàm có tên bắt đầu bằng test_ và chạy từng cái. Hai file tên gần giống nhau: vi_du_test.py chứa hai hàm, test_vi_du.py chứa test của chúng. File test_vi_du.py là ví dụ riêng của khóa, cố ý có một test hỏng.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Test nào FAILED?",
+      "question": "Đọc hàm tong_tien. Với [3, 2] nó trả về mấy?",
+      "file": "../code/vi_du_test.py",
+      "lines": "9-14",
+      "filename": "vi_du_test.py",
+      "command": "python -m pytest test_vi_du.py -v",
+      "output": "test_vi_du.py::test_gia_sau_giam PASSED\ntest_vi_du.py::test_tong_tien FAILED\n>   assert tong_tien([3, 2]) == 5\nE   assert 3 == 5\nE    +  where 3 = tong_tien([3, 2])\n1 failed, 1 passed",
+      "explain": "Dòng return thụt trong for nên hàm kết thúc ngay vòng đầu: trả 3. Dòng **where 3 = tong_tien([3, 2])** nói: số 3 đến từ lời gọi đó. assert 3 == 5 sai nên FAILED.",
+      "source": "Khóa học · pytest docs · kết quả chạy thật, rút gọn",
+      "notes": "Trong dòng assert 3 == 5, số bên trái là kết quả hàm của bạn, số bên phải là đáp số mong đợi.",
+      "scene": "none"
+    },
+    {
+      "type": "trace",
+      "id": "trace-test-failed",
+      "eyebrow": "Dò code",
+      "title": "Vì sao test FAILED?",
+      "player": "../code/mira/m1c-test-failed/index.html",
+      "caption": "Chạy thật tong_tien([3, 2]), 3 điểm dừng. Bấm Esc để quay lại slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Để ý vòng lặp không quay lại lần hai: return nằm trong for nên hàm thoát ngay. Muốn đúng, return phải lùi ra ngoài vòng for."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: NotImplementedError",
+      "file": "../code/m1c_loi/chua_lam.py",
+      "lines": "1-7",
+      "filename": "chua_lam.py",
+      "steps": [
+        {
+          "lines": "3-4",
+          "text": "Chỗ TODO: bạn chưa viết. **raise** nghĩa là chủ động báo lỗi."
+        },
+        {
+          "lines": "7",
+          "text": "Gọi hàm chưa viết: NotImplementedError."
+        }
+      ],
+      "source": "Khóa học · kết quả chạy thật chua_lam.py",
+      "notes": "Bài tập của khóa được đặt sẵn dòng này. Nó không phải hỏng máy: nó nhắc rằng phần này đang chờ bạn. Xóa dòng raise và viết code của bạn vào.",
+      "scene": "none",
+      "output": "NotImplementedError"
+    },
+    {
+      "type": "compare",
+      "title": "Hai cách chấm bài",
+      "columns": [
+        {
+          "title": "Ô chấm trong sổ tay",
+          "icon": "ph:notebook-duotone",
+          "items": [
+            "**Cách chính của khóa**",
+            "Viết hàm, chạy ô, chạy ô chấm",
+            "Thấy **Đúng rồi!** là xong"
+          ]
+        },
+        {
+          "title": "pytest",
+          "icon": "ph:terminal-window-duotone",
+          "items": [
+            "Cách của người lập trình, để sau cũng được",
+            "Viết hàm vào file .py",
+            "Lệnh: python -m pytest"
+          ]
+        }
+      ],
+      "source": "Khóa học · pytest docs",
+      "notes": "Ô chấm trong sổ tay và pytest đều dùng assert như bạn vừa học, nên cách nào cũng được. Người mới chỉ cần ô chấm: mở sổ tay, làm, chạy, không phải cài gì. Ai muốn thử pytest trong Colab: bấm biểu tượng thư mục bên trái, đưa hai file m1_exercises.py và test_m1_exercises.py lên, rồi chạy ô !python -m pytest test_m1_exercises.py -v. Dấu ! bảo Colab rằng đây là lệnh chạy bên ngoài Python; chữ -v xin in chi tiết từng test. Sửa file xong phải lưu (Ctrl + S) rồi chạy lại."
+    },
+    {
+      "type": "steps",
+      "title": "Năm bước cho mọi bài tập",
+      "steps": true,
+      "items": [
+        {
+          "title": "Đọc docstring",
+          "text": "Hàm nhận gì, trả gì"
+        },
+        {
+          "title": "Đoán bằng tay",
+          "text": "Tính ví dụ ra giấy"
+        },
+        {
+          "title": "Viết từng dòng",
+          "text": "Mỗi ý một dòng"
+        },
+        {
+          "title": "Chạy ô chấm",
+          "text": "Đúng rồi! hay báo lỗi"
+        },
+        {
+          "title": "Đọc lỗi",
+          "text": "Dòng cuối trước, rồi sửa"
+        }
+      ],
+      "source": "Khóa học · quy trình làm bài",
+      "notes": "Vòng này lặp lại cho tới khi mọi ô chấm của bài in Đúng rồi! (hoặc mọi test PASSED, nếu bạn dùng pytest). Báo lỗi không phải thất bại: nó chỉ ra chỗ tiếp theo cần nghĩ."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-6 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-6.ipynb?hl=vi), Phần b. Làm Bước 1 và 2, rồi sửa hàm hỏng như hình.",
+      "time": 600,
+      "hints": [
+        "Dòng return đang thụt ở đâu?",
+        "Nó phải chạy sau khi vòng for đã xong."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-6.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-6.ipynb?hl=vi)",
+      "notes": "Đây là hàm ví dụ của khóa, không phải bài tập chấm. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-6b.png",
+        "alt": "Hàm hỏng trả về thiếu, cần cộng đủ mọi giá"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "assert đúng thì im lặng, sai thì báo lỗi",
+        "pytest chạy test và báo PASSED hay FAILED",
+        "where ... cho biết giá trị sai đến từ lời gọi nào"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 1.6c là năm bài tập thật của Module 1."
+    }
+  ]
+}

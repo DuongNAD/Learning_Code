@@ -1,0 +1,256 @@
+{
+ "title": "Ô trống",
+ "subtitle": "Bài 3.1c · Module 3",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Ô ++trống++ thì làm sao?",
+   "subtitle": "Tìm ô trống, rồi quyết định bỏ hay điền, và biết mỗi cách đổi kết quả thế nào.",
+   "notes": "Bảng thật hầu như lúc nào cũng có ô trống. Điều quan trọng không phải là lệnh, mà là quyết định có lý do.",
+   "icon": "ph:selection-slash-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 3.1b",
+   "cards": [
+    {
+     "front": "df[\"cột\"] trả về gì?",
+     "back": "Một Series"
+    },
+    {
+     "front": "loc và iloc khác nhau?",
+     "back": "loc theo nhãn, iloc theo vị trí"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "title": "Hai đơn hàng thiếu thông tin",
+   "items": [
+    "Đơn D06 không ghi số lượng",
+    "Đơn D11 không ghi đơn giá",
+    "Tính trung bình thì tính thế nào?"
+   ],
+   "eyebrow": "Vấn đề",
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "notes": "Mở lại file thô ở Bài 3.1a: dòng D06 có hai dấu phẩy liền nhau, dòng D11 kết thúc bằng dấu phẩy. Máy đọc đúng như vậy: ở đó không có gì."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "NaN",
+     "Dấu máy ghi vào ô trống",
+     "10.0, NaN"
+    ],
+    [
+     "isna",
+     "Hỏi ô nào trống",
+     "df.isna()"
+    ],
+    [
+     "dropna",
+     "Bỏ chỗ có ô trống",
+     "df.dropna()"
+    ],
+    [
+     "fillna",
+     "Điền giá trị vào ô trống",
+     "s.fillna(0)"
+    ]
+   ],
+   "source": "Khóa học · Working with missing data",
+   "notes": "Ba lệnh đều đọc theo tên: is NA, drop NA, fill NA. NA là cách pandas gọi một ô không có giá trị."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Đếm ô trống mỗi cột",
+   "question": "so_luong và don_gia mỗi cột trống một ô (D06 và D11), năm cột còn lại đủ. df.isna().sum() in ra gì?",
+   "file": "../code/m3_examples.py",
+   "lines": "38",
+   "filename": "m3_examples.py",
+   "command": "python m3_examples.py",
+   "output": "ma_don      0\nngay        0\nma_kh       0\nsan_pham    0\ndanh_muc    0\nso_luong    1\ndon_gia     1\ndtype: int64",
+   "explain": "**isna()** cho một bảng True/False cùng kích thước; **sum()** cộng theo từng cột, mỗi True tính là 1. Hai cột số mỗi cột có một ô trống.",
+   "source": "Khóa học · Working with missing data · kết quả chạy thật",
+   "notes": "isna đọc là 'is NA', nghĩa là có trống không. NA và NaN đều chỉ ô không có giá trị. Đếm ô trống là việc nên làm ngay sau khi đọc file."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Trung bình bỏ qua ô trống",
+   "file": "../code/m3b_examples.py",
+   "lines": "44-52",
+   "filename": "m3b_examples.py",
+   "steps": [
+    {
+     "lines": "1-2",
+     "text": "Nhận một list, trong đó None là ô trống."
+    },
+    {
+     "lines": "3-4",
+     "text": "Hai biến: tổng và số ô có số."
+    },
+    {
+     "lines": "5-8",
+     "text": "Chỉ cộng và đếm khi ô **không** trống."
+    },
+    {
+     "lines": "9",
+     "text": "Chia tổng cho số ô có số."
+    }
+   ],
+   "source": "Khóa học · mô phỏng bằng Python",
+   "notes": "pandas làm đúng việc này bên trong khi bạn gọi mean(). None bạn gặp ở Bài 1.5b. is not None nghĩa là không phải ô trống."
+  },
+  {
+   "type": "trace",
+   "id": "trace-bo-trong",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Dò hàm bỏ qua ô trống",
+   "player": "../code/mira/m3b-mean-bo-trong/index.html",
+   "caption": "3 điểm dừng. Đoán tong và dem. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Chú ý vòng lặp đi qua None mà tong và dem không đổi. Vì vậy trung bình được chia cho 3, không phải 4."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Một ô trống, ba con số",
+   "question": "gia = [10, 20, trống, 30]. Ba dòng print in ra gì?",
+   "file": "../code/m3b_examples.py",
+   "lines": "37-42",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "20.0\n20.0\n15.0",
+   "explain": "mean() bỏ qua ô trống: 60 / 3 = 20. dropna() rồi mean cũng là 20. Điền 0 thì 60 / 4 = **15**: con số tụt xuống vì ta bịa ra một món giá 0.",
+   "source": "Khóa học · Working with missing data · kết quả chạy thật · dữ liệu mô phỏng",
+   "notes": "pd.Series tạo một cột từ list; None trong đó thành NaN. Đây là lý do phải nghĩ trước khi điền: giá trị điền vào tham gia mọi phép tính sau đó."
+  },
+  {
+   "type": "compare",
+   "title": "Bỏ hay điền ô trống?",
+   "columns": [
+    {
+     "title": "dropna()",
+     "icon": "ph:trash-duotone",
+     "items": [
+      "Bỏ hàng (hoặc cột) có ô trống",
+      "Nhanh, nhưng mất dữ liệu",
+      "Ổn khi ít ô trống và trống ngẫu nhiên"
+     ]
+    },
+    {
+     "title": "fillna()",
+     "icon": "ph:paint-bucket-duotone",
+     "items": [
+      "Điền giá trị thay thế",
+      "Giữ đủ hàng",
+      "Phải có lý do cho giá trị: trung bình, 0, ..."
+     ]
+    }
+   ],
+   "vs": true,
+   "source": "Khóa học · Working with missing data, Dropping and Filling",
+   "notes": "Trước khi chọn, xem tỉ lệ thiếu và lý do thiếu. Ô so_luong trống của đơn D06 không nên điền 0, vì đã là đơn thì bán ít nhất một món. Điền trung bình hay bỏ hàng đều có cái giá, hãy ghi lại bạn đã chọn gì. Hai lệnh này trả về bản mới, bảng gốc giữ nguyên: muốn giữ kết quả phải đặt tên cho nó."
+  },
+  {
+   "type": "quiz",
+   "question": "Cột thu_nhap trống 30%, phần lớn là khách trên 60 tuổi. Sau khi dropna(), thu nhập trung bình còn lại nói về ai?",
+   "options": [
+    "Toàn bộ khách: còn 70% hàng là đủ đại diện",
+    "Toàn bộ khách: dropna() chỉ xóa ô trống, giữ phần còn lại của hàng",
+    "Chủ yếu khách dưới 60 tuổi, nên con số bị lệch",
+    "Toàn bộ khách: dropna() điền số vào ô trống trước khi tính"
+   ],
+   "answer": 2,
+   "explanation": "dropna() bỏ **cả hàng** có ô trống, không điền gì cả (điền là việc của fillna). 30% hàng bị bỏ và phần lớn là khách lớn tuổi, nên trung bình còn lại chủ yếu nói về khách trẻ hơn. Còn nhiều hàng chưa chắc đã đại diện: trước khi bỏ hay điền, xem **ai** đang thiếu.",
+   "source": "Khóa học · Working with missing data",
+   "notes": "Nếu bắt buộc phải báo cáo con số này, ghi rõ nó chỉ tính trên 70% khách có khai thu nhập, và nhóm trên 60 tuổi bị thiếu nhiều. Không dùng fillna(0): khách không khai thu nhập không có nghĩa là thu nhập bằng 0."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-3-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-1.ipynb?hl=vi), làm **Phần c**.\n\nHình này là việc tự làm ở cuối phần.",
+   "hints": [
+    "Lệnh bỏ hàng thiếu đã có trong bài.",
+    "Số hàng mất liên quan gì tới số hàng trước và sau?"
+   ],
+   "answer": "Xong khi các ô chấm của phần này in **Đúng rồi!**",
+   "source": "Khóa học · [bai-3-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-1.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Một hàng chỉ cần trống một ô là bị bỏ. Vì vậy hãy luôn đếm xem mình mất bao nhiêu hàng trước khi báo cáo.",
+   "image": {
+    "src": "../code/hinh/tn-3-1c.png",
+    "alt": "Bảng có ô trống; cần bảng đủ dữ liệu và số hàng đã mất"
+   }
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# pandas cơ bản",
+    "df = pd.read_csv(\"đường dẫn\")",
+    "df.shape, df.head(), df.dtypes, df.describe()",
+    "df[\"cột\"]: một cột · df[điều kiện]: lọc hàng",
+    "loc theo nhãn · iloc theo vị trí",
+    "! mean() bỏ qua ô trống",
+    "! Xem tỉ lệ và lý do thiếu trước khi bỏ hay điền"
+   ],
+   "source": "Khóa học · 10 minutes to pandas",
+   "notes": "Chép bằng tay. Hai dòng có dấu chấm than là hai chỗ dễ làm sai con số mà không hề có lỗi đỏ."
+  },
+  {
+   "type": "match",
+   "title": "Nối việc với lệnh",
+   "pairs": [
+    {
+     "left": "Đọc file thành bảng",
+     "right": "read_csv"
+    },
+    {
+     "left": "Đếm hàng và cột",
+     "right": "shape"
+    },
+    {
+     "left": "Lấy theo nhãn",
+     "right": "loc"
+    },
+    {
+     "left": "Lấy theo vị trí",
+     "right": "iloc"
+    },
+    {
+     "left": "Bỏ hàng thiếu",
+     "right": "dropna"
+    },
+    {
+     "left": "Lấp ô thiếu",
+     "right": "fillna"
+    }
+   ],
+   "source": "Khóa học · 10 minutes to pandas",
+   "explanation": "Tên lệnh gợi ý việc nó làm: drop là bỏ, fill là lấp.",
+   "notes": "Tự nói tên lệnh trước rồi mới nối. Sai ở đâu thì xem lại đúng lệnh đó."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "isna tìm ô trống, sum đếm chúng",
+    "mean() bỏ qua ô trống",
+    "dropna hay fillna: chọn có lý do và ghi lại"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 3.2 đặt câu hỏi theo nhóm, ví dụ mỗi khách đặt bao nhiêu đơn."
+  }
+ ]
+}

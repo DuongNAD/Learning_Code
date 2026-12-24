@@ -1,38 +1,78 @@
 {
-  "title": "Trực quan hóa 2: thực hành",
-  "subtitle": "Bài 8 · Module 4",
+  "title": "Biểu đồ tự nói được",
+  "subtitle": "Bài 4.2a · Module 4",
   "lang": "vi",
+  "theme": "liquid",
   "scene": "waves",
   "slides": [
     {
       "type": "title",
-      "title": "Vẽ đúng,\n++ghi chú rõ++",
-      "subtitle": "Bốn điểm kiểm cho một biểu đồ, hai cái bẫy hay gặp, và năm bài vẽ có test chấm.",
+      "title": "Vẽ xong rồi,\n++người khác có hiểu?++",
+      "subtitle": "Tiêu đề, nhãn trục, đơn vị và lưu ảnh.",
       "icon": "ph:chart-line-duotone",
-      "notes": "Dữ liệu của bài vẫn là code/data/ban_hang.csv: 656 đơn hàng MÔ PHỎNG của năm 2025, đơn giá tính bằng nghìn đồng. Mọi biểu đồ trong slide là ảnh chạy thật của code/m4_examples.py."
+      "notes": "Dữ liệu vẫn là file bán hàng mô phỏng. Phần này không thêm loại biểu đồ nào; nó thêm những thứ quanh hình."
     },
     {
       "type": "flashcards",
-      "title": "Nhớ lại bài 7",
+      "title": "Nhớ lại Bài 4.1c",
       "cards": [
         {
-          "front": "Câu hỏi về xu hướng theo thời gian: biểu đồ gì?",
-          "back": "Đường, ax.plot"
-        },
-        {
-          "front": "Quan hệ giữa hai biến số: biểu đồ gì?",
+          "front": "Hai cột số đi cùng nhau: hình gì?",
           "back": "Phân tán, ax.scatter"
         },
         {
-          "front": "plt.subplots(1, 2) tạo mấy Axes?",
-          "back": "Hai Axes, cạnh nhau trên một hàng"
-        },
-        {
-          "front": "Figure khác Axes thế nào?",
-          "back": "Figure là cả khung hình; Axes là một vùng vẽ có hệ trục"
+          "front": "Vạch giữa trong hộp là gì?",
+          "back": "Giá trị đứng giữa hàng đã xếp"
         }
       ],
-      "source": "Khóa học · ROADMAP.md M4, Tự kiểm tra"
+      "source": "Khóa học · bài 4.1c"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Sếp hỏi: \"450 gì?\"",
+      "text": "Bạn gửi một biểu đồ không tiêu đề, trục không ghi gì. Sếp nhắn lại: \"Cái này đếm gì? **450** là đồng hay nghìn đồng? Em muốn nói gì?\"",
+      "items": [
+        "Hình đúng nhưng không tự giải thích",
+        "Bạn không ngồi cạnh để giải thích mãi"
+      ],
+      "icon": "ph:chat-circle-dots-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Một biểu đồ tốt được hiểu đúng khi người vẽ không có mặt. Đó là mục tiêu của phần này.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Tiêu đề (title)",
+          "Dòng chữ trên đầu hình",
+          "Đồ ăn bán nhiều nhất"
+        ],
+        [
+          "Nhãn trục (label)",
+          "Chữ ghi cạnh mỗi trục",
+          "Tháng; Số đơn"
+        ],
+        [
+          "Đơn vị (unit)",
+          "Con số đang đếm bằng gì",
+          "nghìn đồng, cái"
+        ],
+        [
+          "Lưu ảnh (savefig)",
+          "Ghi hình ra một file để gửi đi",
+          "do_an.png"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Ba thứ đầu là chữ trên hình. Thứ cuối giúp gửi hình cho người khác."
     },
     {
       "type": "steps",
@@ -62,7 +102,18 @@
       ],
       "steps": true,
       "source": "Khóa học · ROADMAP.md M4, Cốt lõi DoD",
-      "notes": "Test của bài tập kiểm ba điểm đầu bằng máy: tiêu đề và nhãn hai trục không được trống, và hầu hết các bài kiểm nhãn có chữ \"nghìn đồng\" hoặc \"cái\". Điểm thứ tư bạn tự kiểm bằng mắt, riêng bài 2 test kiểm cả thứ tự giảm dần."
+      "notes": "Test của bài tập ở phần sau kiểm ba điểm đầu bằng máy: tiêu đề và nhãn hai trục không được trống, và hầu hết các bài kiểm nhãn có chữ \"nghìn đồng\" hoặc \"cái\". Điểm thứ tư bạn tự kiểm bằng mắt."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: từ câu hỏi tới ảnh gửi đi",
+      "code": "flowchart LR\n  A[\"Viết câu hỏi\"] --> B[\"Vẽ đúng loại\"]\n  B --> C[\"Tiêu đề = câu trả lời\"]\n  C --> D[\"Nhãn trục, đơn vị\"]\n  D --> E([\"savefig: lưu ảnh\"])",
+      "caption": "Câu hỏi đứng đầu, lưu ảnh đứng cuối.",
+      "steps": true,
+      "scene": "none",
+      "source": "Khóa học · ROADMAP.md M4",
+      "notes": "Đi theo thứ tự này thì ít khi quên. Nếu chưa viết được câu hỏi, chưa nên vẽ. Nếu chưa nói được câu trả lời, hình chưa sẵn sàng để gửi."
     },
     {
       "type": "compare",
@@ -94,7 +145,7 @@
           ]
         }
       ],
-      "source": "Khóa học · ROADMAP.md M4, Cốt lõi DoD · hàm ve_xu_huong trong m4_examples.py",
+      "source": "Khóa học · ROADMAP.md M4 · hàm ve_xu_huong trong m4_examples.py",
       "notes": "Cách viết: trước khi vẽ, viết câu hỏi ra giấy (\"Số đơn đổi thế nào qua các tháng?\"). Vẽ xong, nhìn hình và trả lời câu hỏi đó bằng một câu ngắn. Câu trả lời ấy chính là tiêu đề."
     },
     {
@@ -111,7 +162,7 @@
         },
         {
           "lines": "34",
-          "text": "**median()**: trung vị, một nửa số đơn nhỏ hơn số này."
+          "text": "**median()**: số đứng giữa khi xếp 656 đơn từ nhỏ tới lớn."
         },
         {
           "lines": "35",
@@ -123,233 +174,95 @@
         }
       ],
       "source": "Khóa học · code/m4_examples.py, hàm ve_phan_phoi (kết quả chạy thật: 450)",
-      "notes": "Vì tiêu đề tính từ dữ liệu, đổi file dữ liệu thì tiêu đề tự đổi theo, không bao giờ nói sai số. Gõ tay \"dưới 450\" thì lần sau dữ liệu đổi, tiêu đề vẫn ghi 450."
+      "notes": "Vì tiêu đề tính từ dữ liệu, đổi file dữ liệu thì tiêu đề tự đổi theo, không bao giờ nói sai số. Gõ tay \"dưới 450\" thì lần sau dữ liệu đổi, tiêu đề vẫn ghi 450.",
+      "scene": "none"
     },
     {
-      "type": "section",
-      "title": "Bẫy hay gặp",
-      "subtitle": "Hình đúng số liệu nhưng vẫn làm người xem hiểu sai",
-      "icon": "ph:warning-duotone"
+      "type": "code",
+      "eyebrow": "Gửi đi được",
+      "title": "Ghi nhãn rồi lưu ảnh",
+      "lang": "python",
+      "filename": "ve_va_luu",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.bar([\"Sách\", \"Đồ ăn\"], [3, 5])\nax.set_title(\"Đồ ăn bán nhiều hơn Sách\")\nax.set_xlabel(\"Món\")\nax.set_ylabel(\"Số bán (phần)\")\nfig.savefig(\"do_an.png\")",
+      "steps": [
+        {
+          "lines": "3",
+          "text": "Vẽ cột như Bài 4.1."
+        },
+        {
+          "lines": "4",
+          "text": "**Tiêu đề** nói câu trả lời."
+        },
+        {
+          "lines": "5-6",
+          "text": "**Nhãn** hai trục, đơn vị trong ngoặc."
+        },
+        {
+          "lines": "7",
+          "text": "**savefig** ghi cả khung hình ra file do_an.png. Trên Colab, file nằm ở biểu tượng thư mục bên trái."
+        }
+      ],
+      "source": "Khóa học · Matplotlib Quick start guide",
+      "scene": "none",
+      "notes": "Lưu trên fig, không phải ax, vì file chứa cả khung. Nếu chữ ở mép bị cắt mất, thêm bbox_inches=\"tight\" vào trong ngoặc của savefig."
     },
     {
       "type": "split",
-      "eyebrow": "Bẫy 1: trục cắt",
-      "title": "Cùng ba con số, hai cảm giác",
-      "text": "Điện tử 141, Văn phòng phẩm 140, Thời trang 129 đơn. Trục y bắt đầu từ 125 thì cột Thời trang trông chỉ bằng **một phần tư** cột Điện tử. Thật ra nó bằng khoảng **91%**.",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi: gõ sai một chữ trong tên lệnh",
+      "text": "Gõ `set_xlable` thay vì `set_xlabel`, Python dừng và báo:\n\n`AttributeError: 'Axes' object has no attribute 'set_xlable'`",
       "items": [
-        "Cột đo bằng độ dài: trục y phải bắt đầu từ 0",
-        "Matplotlib tự để trục y của cột từ 0; chỉ lệch khi ai đó gọi set_ylim"
+        "Nghĩa là: vùng vẽ (Axes) không có lệnh nào tên set_xlable",
+        "Nhìn trước tiên: chính tả chữ trong dấu nháy cuối dòng lỗi",
+        "Quên nhãn thì không ai báo lỗi cả: phải tự soát"
       ],
-      "image": {
-        "src": "images/truc-cat-569038.png",
-        "alt": "Hai biểu đồ cột cùng số liệu: bên trái trục y từ 125 nên chênh lệch trông rất lớn, bên phải trục y từ 0 nên ba cột gần bằng nhau",
-        "fit": "contain",
-        "frame": "rounded"
-      },
-      "side": "right",
-      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm truc_cat_ngon (dữ liệu mô phỏng)",
-      "notes": "Bên trái: phần cột nhìn thấy là 141 - 125 = 16 và 129 - 125 = 4, nên 4/16 = 1/4. Bên phải: 129/141 là khoảng 0,91. Biểu đồ đường thì khác: nó cho thấy xu hướng bằng vị trí điểm, không bằng độ dài, nên trục y không nhất thiết từ 0.",
-      "scene": "none"
+      "icon": "ph:warning-duotone",
+      "source": "Khóa học · thông báo lỗi chạy thật (Matplotlib 3.10)",
+      "scene": "none",
+      "notes": "Python không đoán ý bạn. Tên lệnh sai một chữ là một lệnh không tồn tại. Còn biểu đồ thiếu đơn vị vẫn chạy bình thường, nên bạn phải tự soát bằng bốn điểm kiểm."
     },
     {
       "type": "quiz",
-      "question": "Cột A là 100, cột B là 90, trục y bắt đầu từ 80. Trên hình, cột B cao bằng mấy phần cột A?",
+      "question": "Bạn vẽ xong đường số đơn 12 tháng. Tiêu đề nào tốt nhất?",
       "options": [
-        "9 phần 10, đúng như số liệu",
-        "Một nửa",
-        "Gần bằng nhau, vì 90 gần 100",
-        "Một phần mười, vì B kém A 10"
+        "Biểu đồ đường",
+        "Số đơn theo tháng",
+        "Số đơn tăng vọt vào tháng 11 và 12",
+        "Dữ liệu bán hàng năm 2025"
       ],
-      "answer": 1,
-      "explanation": "Phần cột nhìn thấy là 100 - 80 = 20 và 90 - 80 = 10, nên B trông bằng một nửa A, dù thật ra B chỉ kém A 10%. Đó là lý do trục y của biểu đồ cột phải từ 0.",
-      "source": "Khóa học · ROADMAP.md M4, Hiểu lầm hay gặp"
+      "answer": 2,
+      "explanation": "Tiêu đề tốt là **câu trả lời**. Ba tiêu đề còn lại chỉ nói hình là loại gì, trục là gì, hay dữ liệu ở đâu; người xem vẫn phải tự tìm ý chính.",
+      "source": "Khóa học · ROADMAP.md M4",
+      "notes": "Cách thử: che hình đi, chỉ đọc tiêu đề. Bạn có biết kết luận không?"
     },
     {
-      "type": "split",
-      "eyebrow": "Bẫy 2: tròn nhiều lát",
-      "title": "Sáu lát gần bằng nhau",
-      "text": "Mắt người so **độ dài** tốt hơn **góc**. Với nhiều nhóm, nhất là khi chúng gần bằng nhau, dùng **cột đã sắp xếp** theo giá trị.",
-      "items": [
-        "Tròn chỉ hợp khi có 2 đến 3 phần và một phần trội hẳn",
-        "Nhiều nhóm: cột sắp giảm dần, ghi số nếu cần"
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-4-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-2.ipynb?hl=vi), **Phần a**. Điền ba lệnh đặt chữ, rồi tự làm việc trong hình.",
+      "hints": [
+        "Ba lệnh đặt chữ đều bắt đầu bằng set_."
       ],
+      "answer": "Đạt khi ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-4-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-2.ipynb?hl=vi), Phần a",
+      "notes": "Ô chấm đọc chữ trên hình của bạn, nên gõ đúng nhãn có đơn vị.",
+      "eyebrow": "Thử ngay",
       "image": {
-        "src": "images/tron-va-cot-4b7dbe.png",
-        "alt": "Cùng số đơn 6 danh mục: biểu đồ tròn khó so lát, biểu đồ cột sắp xếp thấy ngay thứ tự",
+        "src": "../code/hinh/tn-4-2a.png",
+        "alt": "Có bảng hai món; cần biểu đồ cột đủ chữ và file ảnh mon.png",
         "fit": "contain",
         "frame": "rounded"
-      },
-      "side": "left",
-      "source": "Khóa học · ROADMAP.md M4, Hiểu lầm · ảnh chạy thật m4_examples.py, hàm tron_va_cot",
-      "notes": "Bài 7 đã thấy hình này. Nhắc lại ở đây vì đây là lỗi hay gặp nhất khi làm báo cáo: biểu đồ tròn phổ biến, nhưng phổ biến không có nghĩa là dễ đọc.",
-      "scene": "none"
-    },
-    {
-      "type": "anchors",
-      "title": "Bốn hình ảnh để nhớ",
-      "items": [
-        {
-          "term": "Tiêu đề",
-          "hook": "Tít báo: đọc dòng đầu là biết chuyện gì xảy ra",
-          "meaning": "Tiêu đề là câu trả lời, không phải tên biểu đồ",
-          "icon": "ph:newspaper-duotone"
-        },
-        {
-          "term": "Đơn vị",
-          "hook": "Bảng giá ghi 450, không ghi gì thêm: 450 đồng hay 450 nghìn?",
-          "meaning": "Đơn vị nằm trong nhãn trục",
-          "icon": "ph:tag-duotone"
-        },
-        {
-          "term": "Trục từ 0",
-          "hook": "Đo chiều cao phải đứng trên sàn, không đứng trên ghế",
-          "meaning": "Cột đo bằng độ dài, nên trục y của cột bắt đầu từ 0",
-          "icon": "ph:chair-duotone"
-        },
-        {
-          "term": "Tròn nhiều lát",
-          "hook": "Pizza cắt 6 miếng gần bằng nhau: không ai chỉ ra được miếng to nhất",
-          "meaning": "Nhiều nhóm gần bằng nhau: dùng cột đã sắp xếp",
-          "icon": "ph:pizza-duotone"
-        }
-      ]
-    },
-    {
-      "type": "notebook",
-      "title": "Chép vào vở",
-      "lines": [
-        "# Biểu đồ đạt chuẩn",
-        "Tiêu đề = câu trả lời, tính từ dữ liệu: f\"... {giua:.0f} ...\"",
-        "ax.set_xlabel, ax.set_ylabel: đơn vị trong ngoặc",
-        {
-          "term": "Cột",
-          "def": "sắp giảm dần, trục y từ 0"
-        },
-        {
-          "term": "Nhiều nhóm",
-          "def": "cột đã sắp xếp, không dùng tròn"
-        },
-        "! Trục y của cột bị cắt: chênh lệch nhỏ trông thành lớn"
-      ],
-      "source": "Khóa học · ROADMAP.md M4"
-    },
-    {
-      "type": "section",
-      "title": "Thực hành",
-      "subtitle": "Năm biểu đồ, test là người chấm",
-      "icon": "ph:flask-duotone",
-      "notes": "Làm trong code/m4_exercises.py. Chạy test: python -m pytest test_m4_exercises.py. Xem hình của bạn: python m4_exercises.py, ảnh lưu ở code/hinh/bai_tap.png, ô nào chưa làm ghi \"chưa làm\"."
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 1: một đơn mua mấy cái?",
-      "level": "easy",
-      "problem": "Viết `ve_so_luong(bang, ax)` trong **code/m4_exercises.py**: histogram cột so_luong với **10 khoảng**, đủ tiêu đề và nhãn hai trục.",
-      "time": 300,
-      "hints": [
-        "Mẫu cần theo là hàm ve_phan_phoi trong m4_examples.py: đổi cột và số khoảng.",
-        "Test đếm số cột trên hình: số khoảng quyết định số cột.",
-        "Nhãn trục x phải có chữ \"cái\"."
-      ],
-      "answer": "Xong khi `test_bai1_ve_so_luong` báo **PASSED**.",
-      "source": "Khóa học · code/m4_exercises.py"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 2 và 3: doanh thu theo nhóm, theo tháng",
-      "level": "medium",
-      "problem": "**Bài 2** `ve_dt_danh_muc`: cột tổng doanh thu mỗi danh mục, cột cao nhất bên trái.\n\n**Bài 3** `ve_dt_theo_thang`: đường tổng doanh thu mỗi tháng, từ tháng 01 đến 12.\n\nCả hai: nhãn trục y ghi \"nghìn đồng\".",
-      "time": 600,
-      "hints": [
-        "Bài 2 là ví dụ ve_so_don, đổi cột tính và hàm: doanh thu cần sum, không phải count.",
-        "Bài 3 là ví dụ ve_xu_huong, đổi giống bài 2.",
-        "Nhìn hình bài 2: danh mục nào nhiều đơn thứ hai mà doanh thu lại thấp nhất? Vì sao?"
-      ],
-      "answer": "Xong khi `test_bai2_ve_dt_danh_muc` và `test_bai3_ve_dt_theo_thang` báo **PASSED**. Hình bài 2: Điện tử đứng đầu; Văn phòng phẩm nhiều đơn thứ hai nhưng doanh thu thấp nhất, vì hàng rẻ.",
-      "source": "Khóa học · code/m4_exercises.py · số liệu từ data/ban_hang.csv (mô phỏng)"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 5: hộp doanh thu",
-      "level": "medium",
-      "problem": "Viết `ve_hop_dt(bang, ax)` trong **code/m4_exercises.py**: biểu đồ hộp doanh thu mỗi đơn, **một hộp cho mỗi danh mục**, tên danh mục dưới hộp, nhãn trục y ghi \"nghìn đồng\".\n\nLàm bài này trước bài 4: nó gần ví dụ hơn.",
-      "time": 420,
-      "hints": [
-        "Mở hàm ve_hop trong m4_examples.py: chỉ một cột cần đổi.",
-        "Tên dài chồng lên nhau: xoay chữ trục x như ví dụ."
-      ],
-      "answer": "Xong khi `test_bai5_ve_hop_dt` báo **PASSED**.",
-      "source": "Khóa học · code/m4_exercises.py"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 4: mỗi khách một chấm",
-      "level": "hard",
-      "problem": "Viết `ve_khach(bang, ax)` trong **code/m4_exercises.py**: biểu đồ phân tán, **mỗi điểm là một khách**.\n\nTrục x: số đơn của khách. Trục y: tổng doanh thu của khách đó (nghìn đồng).",
-      "time": 900,
-      "hints": [
-        "Mỗi điểm là một khách, vậy nhóm theo cột nào?",
-        "Cần hai dãy số cùng thứ tự khách: một dãy đếm, một dãy cộng.",
-        "Test kiểm: 120 điểm, tổng các x là 656 (số đơn của cả bảng)."
-      ],
-      "answer": "Xong khi `test_bai4_ve_khach` báo **PASSED**. Đặt tiêu đề là điều bạn thấy: khách đặt nhiều đơn có luôn chi nhiều tiền không?",
-      "source": "Khóa học · code/m4_exercises.py"
-    },
-    {
-      "type": "exercise",
-      "title": "Thử thách: sửa một biểu đồ gây hiểu lầm",
-      "level": "hard",
-      "problem": "Tìm một biểu đồ gây hiểu lầm trên báo hoặc mạng xã hội: trục cắt, tròn nhiều lát, thiếu đơn vị, tiêu đề mô tả... Vẽ lại bằng Matplotlib cho đúng.",
-      "time": 1800,
-      "hints": [
-        "Soi theo bốn điểm kiểm: tiêu đề, nhãn hai trục, đơn vị, cột sắp xếp và trục từ 0.",
-        "Không có số liệu gốc thì đọc số từ hình, ghi rõ là số ước lượng."
-      ],
-      "answer": "Hai hình **trước và sau**, kèm **3 điểm đã sửa**: mỗi điểm nói sai ở đâu và vì sao bản mới đúng hơn.",
-      "source": "Khóa học · ROADMAP.md M4, Thử thách"
-    },
-    {
-      "type": "anchors",
-      "recall": true,
-      "title": "Bốn hình ảnh, nhớ lại ý nghĩa",
-      "items": [
-        {
-          "term": "Tiêu đề",
-          "hook": "Tít báo: đọc dòng đầu là biết chuyện gì xảy ra",
-          "meaning": "Tiêu đề là câu trả lời, không phải tên biểu đồ",
-          "icon": "ph:newspaper-duotone"
-        },
-        {
-          "term": "Đơn vị",
-          "hook": "Bảng giá ghi 450, không ghi gì thêm: 450 đồng hay 450 nghìn?",
-          "meaning": "Đơn vị nằm trong nhãn trục",
-          "icon": "ph:tag-duotone"
-        },
-        {
-          "term": "Trục từ 0",
-          "hook": "Đo chiều cao phải đứng trên sàn, không đứng trên ghế",
-          "meaning": "Cột đo bằng độ dài, nên trục y của cột bắt đầu từ 0",
-          "icon": "ph:chair-duotone"
-        },
-        {
-          "term": "Tròn nhiều lát",
-          "hook": "Pizza cắt 6 miếng gần bằng nhau: không ai chỉ ra được miếng to nhất",
-          "meaning": "Nhiều nhóm gần bằng nhau: dùng cột đã sắp xếp",
-          "icon": "ph:pizza-duotone"
-        }
-      ]
+      }
     },
     {
       "type": "summary",
-      "title": "Checkpoint Module 4",
+      "title": "Bạn vừa học",
       "items": [
-        "Chọn biểu đồ theo câu hỏi: phân phối, so sánh, xu hướng, quan hệ",
-        "Tiêu đề là câu trả lời, nhãn hai trục có đơn vị",
-        "Cột sắp giảm dần, trục y từ 0",
-        "Nhiều nhóm: cột đã sắp xếp, không dùng tròn",
-        "5 bài trong m4_exercises.py qua test"
+        "Tiêu đề là câu trả lời; nhãn hai trục có đơn vị",
+        "fig.savefig lưu cả khung hình ra file"
       ],
-      "notes": "Module tiếp theo: thống kê mô tả. Trung vị bạn vừa đưa vào tiêu đề histogram sẽ được học kỹ ở đó, cùng trung bình và độ lệch chuẩn."
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 4.2b: cái bẫy trục bị cắt, rồi năm bài tập của Module 4."
     }
   ]
 }

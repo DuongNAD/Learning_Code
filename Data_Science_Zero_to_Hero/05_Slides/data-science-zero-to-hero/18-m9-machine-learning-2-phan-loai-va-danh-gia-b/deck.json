@@ -1,0 +1,210 @@
+{
+ "title": "Cây quyết định",
+ "subtitle": "Bài 9.3a · Module 9",
+ "lang": "vi",
+ "theme": "forest",
+ "scene": "network",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Hỏi vài câu\n++có hoặc không++",
+   "subtitle": "Một mô hình bạn đọc được bằng mắt: cây quyết định.",
+   "icon": "ph:tree-structure-duotone",
+   "notes": "Phần này giới thiệu một loại mô hình thứ hai. Vẫn bảng khách MÔ PHỎNG đó, vẫn câu hỏi: khách có rời đi không."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 9.2b",
+   "cards": [
+    {
+     "front": "Ngưỡng là gì?",
+     "back": "Mức xác suất từ đó trở lên thì báo"
+    },
+    {
+     "front": "Hạ ngưỡng thì recall ra sao?",
+     "back": "Tăng, vì báo nhiều người hơn"
+    }
+   ],
+   "source": "Khóa học · Bài 9.2b"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Sếp hỏi: báo dựa vào đâu?",
+   "text": "Logistic regression đưa một con số. Sếp muốn một **quy tắc đọc được**: thấy gì thì gọi cho khách?",
+   "items": [
+    "Mấy lần gọi hỗ trợ?",
+    "Đã dùng mấy tháng?"
+   ],
+   "icon": "ph:question-duotone",
+   "source": "Mở rộng · tình huống tự soạn",
+   "notes": "Người làm việc với khách cần quy tắc họ nhắc lại được. Cây quyết định cho đúng loại quy tắc đó, đổi lại nó dễ học vẹt."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Cây quyết định (decision tree)",
+     "Chuỗi câu hỏi có hoặc không, dẫn tới câu trả lời",
+     "gọi hơn 1 lần?"
+    ],
+    [
+     "Lá (leaf)",
+     "Điểm cuối, nơi đưa ra câu trả lời",
+     "báo đi"
+    ],
+    [
+     "max_depth",
+     "Số câu hỏi tối đa trên một đường đi",
+     "2"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn: decision trees",
+   "notes": "Tưởng tượng trò đố chữ chỉ được hỏi có hoặc không. Mỗi câu hỏi tách nhóm khách thành hai nhóm nhỏ hơn."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Ví dụ trước",
+   "title": "Trò chơi hỏi có hay không",
+   "text": "Máy tự chọn câu hỏi nào **tách** khách đi và khách ở lại **rõ nhất**, rồi hỏi tiếp trong từng nhóm.",
+   "items": [
+    "Câu đầu: gọi hỗ trợ hơn 1 lần?",
+    "Câu sau: đã dùng hơn 10 tháng?",
+    "Đến lá thì trả lời theo số đông"
+   ],
+   "icon": "ph:chats-circle-duotone",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Bạn không phải viết các câu hỏi này. Máy đọc 677 khách train rồi tự tìm. Trong một lá, câu trả lời là nhóm đông hơn."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Mô phỏng các bước",
+   "title": "Cách hoạt động: cây độ sâu 2",
+   "code": "flowchart LR\n  A{\"Gọi hỗ trợ > 1 lần?\"} -->|không| B{\"Dùng > 10 tháng?\"}\n  A -->|có| C{\"Dùng > 10 tháng?\"}\n  B -->|không| D[\"Ở lại<br/>75 ở, 34 đi\"]\n  B -->|có| E[\"Ở lại<br/>284 ở, 34 đi\"]\n  C -->|không| F[\"Báo đi<br/>18 ở, 37 đi\"]\n  C -->|có| G[\"Ở lại<br/>125 ở, 70 đi\"]",
+   "steps": true,
+   "caption": "Cây học từ 677 khách train. Chỉ một lá báo đi.",
+   "scene": "none",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Đọc từ trái sang phải. Máy đặt mốc 1,5 lần gọi và 10,5 tháng, tức là hơn 1 lần và hơn 10 tháng. Số trong lá là khách train rơi vào đó. Chỉ lá gọi nhiều và mới dùng là có số đi đông hơn số ở."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Hai khách mới đi theo cây",
+   "question": "Cả hai khách gọi hỗ trợ 3 lần. Khách A dùng 5 tháng, khách B dùng 40 tháng. Theo sơ đồ cây, máy in gì? (1 là báo đi)",
+   "lang": "python",
+   "code": "# A: 3 lần gọi, 5 tháng\n# B: 3 lần gọi, 40 tháng\nprint(nho.predict(hai_khach))",
+   "output": "[1 0]",
+   "explain": "A: gọi hơn 1 lần, dùng không quá 10 tháng, tới lá **báo đi**. B: cũng gọi nhiều nhưng dùng lâu, tới lá **ở lại**.",
+   "hints": [
+    "Đi từ câu hỏi trên cùng, mỗi câu rẽ một lần."
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Trong code, nho là cây độ sâu 2 đã fit, hai_khach là bảng hai dòng có đúng bốn cột như lúc học. Chưa cần viết lại đoạn này: lấy ngón tay dò theo sơ đồ ở slide trước là đủ."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Kết quả chạy thật",
+   "title": "Cây càng sâu càng thuộc bài",
+   "text": "Cho cây hỏi nhiều câu hơn: điểm **train** tăng mãi, điểm **test** tăng rồi **giảm**.",
+   "items": [
+    "Đó là học vẹt của Bài 8.3"
+   ],
+   "image": {
+    "src": "../code/hinh/m9_do_sau.png",
+    "alt": "Accuracy train tăng còn test giảm khi cây sâu hơn",
+    "fit": "contain"
+   },
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Trục ngang là độ sâu tối đa, trục đứng là accuracy. Đường liền là train, đường nét đứt là test. Hai đường tách xa nhau là dấu hiệu học vẹt."
+  },
+  {
+   "type": "table",
+   "title": "Độ sâu và accuracy",
+   "headers": [
+    "max_depth",
+    "Train",
+    "Test"
+   ],
+   "rows": [
+    [
+     "1",
+     "0,742",
+     "0,739"
+    ],
+    [
+     "2",
+     "0,770",
+     "0,757"
+    ],
+    [
+     "4",
+     "0,812",
+     "0,765"
+    ],
+    [
+     "6",
+     "0,864",
+     "0,717"
+    ],
+    [
+     "Không giới hạn (sâu 15)",
+     "1,000",
+     "0,686"
+    ]
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Ở đây đoán lười ai cũng ở lại được 0,739 trên test. Cây độ sâu 1 không hơn gì. Đừng chọn độ sâu bằng điểm test: phần sau sẽ cho cách chọn đàng hoàng hơn."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Train đúng hết mà test kém",
+   "text": "Kết quả sai dễ làm mừng: cây không giới hạn đạt **1,000** trên train.",
+   "items": [
+    "Trên test chỉ 0,686, thấp hơn đoán lười 0,739",
+    "Nghĩa: cây đã thuộc từng khách train",
+    "Nhìn đầu tiên: so điểm train với điểm test",
+    "Cách chữa: đặt max_depth nhỏ"
+   ],
+   "icon": "ph:warning-circle-duotone",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Thư viện không báo lỗi gì cả, nên bạn phải tự nhìn. Điểm train cao một mình không nói được mô hình tốt."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-9-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-3.ipynb?hl=vi), **Phần a**: học cây 2 câu, rồi cây không giới hạn và chấm như hình.",
+   "time": 240,
+   "hints": [
+    "Tham số tên là max_depth.",
+    "Không giới hạn thì max_depth=None."
+   ],
+   "answer": "Xong khi ô chấm in **Đúng rồi!**",
+   "source": "Khóa học · [bai-9-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-3.ipynb?hl=vi)",
+   "notes": "Sau đó vẽ lại cây trên giấy từ phần in ra của export_text. Mỗi mức thụt vào là một câu hỏi sâu hơn.",
+   "image": {
+    "src": "../code/hinh/tn-9-3a.png",
+    "alt": "Có đoán của cây và sự thật trên đề thi thật, cần ra tỉ lệ đúng",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Cây quyết định là chuỗi câu hỏi có hoặc không",
+    "Đọc được bằng mắt, rẽ tới lá rồi trả lời",
+    "Cây quá sâu thì học vẹt: train cao, test kém"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 9.3b trả lời: so hai mô hình thế nào cho công bằng, khi một lần chia train và test có thể gặp may."
+  }
+ ]
+}

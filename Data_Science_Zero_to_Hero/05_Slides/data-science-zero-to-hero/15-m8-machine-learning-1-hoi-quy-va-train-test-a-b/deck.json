@@ -1,0 +1,285 @@
+{
+ "title": "Đoán sai bao nhiêu?",
+ "subtitle": "Bài 8.1b · Module 8",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "geometry",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đoán sai\n++bao nhiêu?++",
+   "subtitle": "Một con số để so hai đường, rồi để máy chọn đường tốt hơn.",
+   "icon": "ph:ruler-duotone",
+   "notes": "Phần trước bạn đã vẽ ba đường bằng mắt. Phần này bạn chấm điểm chúng. Vẫn là 5 căn nhà số làm tròn, không phải giá thật."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 8.1a",
+   "cards": [
+    {
+     "front": "X và y là gì?",
+     "back": "X: thông tin đã biết; y: cái cần đoán"
+    },
+    {
+     "front": "Trong y = a × X + b, a nghĩa là gì?",
+     "back": "Mỗi m2 thêm thì giá thêm bao nhiêu"
+    },
+    {
+     "front": "a = 35, b = 400: căn 60 m2 đoán bao nhiêu?",
+     "back": "2500 triệu"
+    }
+   ],
+   "source": "Khóa học · Bài 8.1a"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Hai người, hai đường: ai đúng hơn?",
+   "text": "An vẽ đường A, Bình vẽ đường B. Cả hai đều bảo đường của mình sát.",
+   "items": [
+    "Đường A: 30 × diện tích + 500",
+    "Đường B: 35 × diện tích + 400",
+    "Cần **một con số** để phân xử"
+   ],
+   "image": {
+    "src": "../code/hinh/m8_ba_duong.png",
+    "alt": "Ba đường thẳng đi qua vùng năm chấm giá nhà",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "source": "Khóa học · code/m8_examples.py · số làm tròn tự soạn · hình chạy thật",
+   "scene": "none",
+   "notes": "Cãi nhau bằng mắt không có hồi kết. Nếu mỗi đường có một điểm số đo độ lệch, ai cũng kiểm lại được. Đó là việc của phần này."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Sai số (error)",
+     "Đoán lệch giá thật bao nhiêu",
+     "đoán 1800, thật 1700: lệch 100"
+    ],
+    [
+     "abs( )",
+     "Lệnh bỏ dấu trừ của một số",
+     "abs(-50) ra 50"
+    ],
+    [
+     "MAE (mean absolute error)",
+     "Trung bình các độ lệch",
+     "MAE = 90 triệu"
+    ]
+   ],
+   "source": "Mở rộng · Wikipedia: Mean absolute error",
+   "notes": "Mean là trung bình, absolute là bỏ dấu, error là sai số. abs là lệnh có sẵn của Python, không cần import. abs viết tắt của absolute value: số mét bạn đi lạc, bất kể lạc sang trái hay sang phải."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Đo độ lệch",
+   "title": "Sai số ở từng căn nhà",
+   "text": "**Sai số** = giá đoán trừ giá thật. Ta chỉ quan tâm **lệch bao xa**, nên bỏ dấu trừ.",
+   "items": [
+    "Đường B, căn 40 m2: đoán 1800, thật 1700, lệch **100**",
+    "Căn 100 m2: đoán 3900, thật 3900, lệch **0**"
+   ],
+   "image": {
+    "src": "../code/hinh/m8_sai_so.png",
+    "alt": "Đường B với đoạn đỏ nối mỗi chấm tới đường, ghi độ lệch 100, 125, 50, 175, 0",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "source": "Khóa học · code/m8_examples.py · số làm tròn tự soạn · hình chạy thật",
+   "scene": "none",
+   "notes": "Đoạn đỏ là khoảng cách theo chiều dọc từ chấm (giá thật) tới đường (giá đoán). Đoạn càng dài, đoán càng sai ở căn đó."
+  },
+  {
+   "type": "table",
+   "eyebrow": "Tính tay",
+   "title": "MAE: trung bình các độ lệch",
+   "headers": [
+    "Đường",
+    "Độ lệch ở 5 căn",
+    "Tổng",
+    "MAE = tổng / 5"
+   ],
+   "rows": [
+    [
+     "A",
+     "0, 50, 200, 150, 400",
+     "800",
+     "160"
+    ],
+    [
+     "B",
+     "100, 125, 50, 175, 0",
+     "450",
+     "==90=="
+    ],
+    [
+     "C",
+     "200, 300, 300, 500, 400",
+     "1700",
+     "340"
+    ]
+   ],
+   "source": "Khóa học · code/m8_examples.py · số làm tròn tự soạn · kết quả chạy thật",
+   "notes": "Lấy 450 chia 5 được 90: đường B đoán lệch trung bình khoảng 90 triệu đồng mỗi căn, không phải căn nào cũng lệch đúng 90. MAE cùng đơn vị với giá nên dễ kể cho người khác. MAE nhỏ hơn là đoán sát hơn. Hãy tự cộng lại một hàng để chắc bạn hiểu."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Quên abs: đoán sai mà tưởng đúng",
+   "question": "Một căn đoán cao 100, một căn đoán thấp 100. Hai dòng print in ra gì?",
+   "lang": "python",
+   "code": "e0 = 1800 - 1700   # đoán trừ thật\ne1 = 2100 - 2200\nprint((e0 + e1) / 2)\nprint((abs(e0) + abs(e1)) / 2)",
+   "output": "0.0\n100.0",
+   "explain": "Cộng thẳng thì +100 và -100 **triệt tiêu**, ra 0 như thể đoán hoàn hảo. Có abs mới ra đúng: lệch trung bình **100**. Thấy MAE bằng 0 hoặc **âm**, hãy tìm chỗ quên abs trước.",
+   "source": "Mở rộng · kết quả chạy thật",
+   "scene": "none",
+   "notes": "Lỗi này không làm chương trình dừng, nên nguy hiểm hơn lỗi có chữ đỏ. MAE là trung bình của những số không âm, nên nó không thể âm. Con số đẹp bất thường là lý do để kiểm tra lại, không phải để mừng."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Mô phỏng các bước: tìm đường tốt hơn",
+   "title": "Thử nhiều độ dốc, chọn đáy",
+   "text": "Giữ b = 400, đổi a, tính MAE cho từng đường.",
+   "items": [
+    "a quá nhỏ: đường thấp hơn các chấm, lệch nhiều",
+    "a quá lớn: đường cao hơn, cũng lệch nhiều",
+    "Ở giữa có **đáy**: a = 35, MAE 90"
+   ],
+   "image": {
+    "src": "../code/hinh/m8_mae_theo_a.png",
+    "alt": "Biểu đồ MAE theo a: 610, 260, 90, 440, 790; thấp nhất tại a bằng 35",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "source": "Khóa học · code/m8_examples.py · số làm tròn tự soạn · hình chạy thật",
+   "scene": "none",
+   "notes": "Đây là ý quan trọng nhất hôm nay. Máy học ở mức này nghĩa là: thử nhiều quy luật, đo xem mỗi quy luật sai bao nhiêu, giữ cái sai ít nhất."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Việc thử đó viết thành code",
+   "title": "Đo một đường, rồi chọn đường",
+   "file": "../code/m8_examples.py",
+   "lines": "20-39",
+   "filename": "m8_examples.py",
+   "steps": [
+    {
+     "lines": "22-26",
+     "text": "Đi qua từng căn: đoán giá, trừ giá thật, **abs** bỏ dấu, cộng dồn."
+    },
+    {
+     "lines": "27",
+     "text": "Chia cho số căn: ra **MAE**."
+    },
+    {
+     "lines": "32-33",
+     "text": "Tạm coi độ dốc **đầu tiên** là tốt nhất."
+    },
+    {
+     "lines": "34-38",
+     "text": "Thử từng độ dốc; chỉ thay khi MAE **nhỏ hơn**."
+    },
+    {
+     "lines": "39",
+     "text": "Trả về dict gồm độ dốc tốt nhất và MAE của nó."
+    }
+   ],
+   "source": "Khóa học · code/m8_examples.py",
+   "notes": "Đây là mẫu cộng dồn và mẫu tìm cái nhỏ nhất. ds_x là list diện tích, ds_y là list giá thật, cùng thứ tự nên vị trí i của hai list là cùng một căn. doan_gia ở ngay phía trên trong file chỉ là a * diện tích + b."
+  },
+  {
+   "type": "trace",
+   "id": "trace-tim-do-doc",
+   "eyebrow": "Dò code",
+   "title": "Thử ba độ dốc từng bước",
+   "player": "../code/mira/m8-examples-tim-do-doc-30-35-40-400-dien-tich-gia/index.html",
+   "caption": "Đoán trước ở mỗi điểm dừng. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "DIEN_TICH và GIA là hai list 5 căn nhà ở đầu file; tên viết HOA là thói quen cho những giá trị cố định. Theo dõi hai ô a tốt nhất và MAE tốt nhất: chúng chỉ đổi khi tìm được đường sai ít hơn."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "problem": "Mở [bai-8-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-1.ipynb?hl=vi), **Phần b**, làm tới **Bước 3**: đo MAE của đường B.",
+   "time": 600,
+   "hints": [
+    "Mỗi que đỏ là một sai số.",
+    "Lệnh nào bỏ dấu trừ?"
+   ],
+   "answer": "Xong khi các ô chấm của Phần b in **Đúng rồi!** và bạn đọc được MAE kèm đơn vị.",
+   "source": "Khóa học · [bai-8-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-1.ipynb?hl=vi)",
+   "notes": "Nếu ô chấm báo lỗi, đọc câu tiếng Việt ở dòng cuối: nó chỉ chỗ cần nhìn. Được xem lại slide, nhưng hãy tự gõ.",
+   "image": {
+    "src": "../code/hinh/tn-8-1b.png",
+    "alt": "Có vài điểm và một đường; cần ra MAE"
+   }
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Đoán bằng đường thẳng",
+    {
+     "term": "X, y",
+     "def": "X: cái đã biết; y: cái cần đoán"
+    },
+    "giá đoán = a × diện tích + b",
+    "Sai số: giá đoán trừ giá thật, bỏ dấu",
+    "MAE: trung bình các sai số đã bỏ dấu",
+    "! MAE nhỏ hơn: đoán sát hơn",
+    "Học: thử nhiều đường, giữ đường MAE nhỏ nhất"
+   ],
+   "source": "Khóa học · Bài 8.1",
+   "notes": "Chép bằng tay giúp nhớ lâu hơn đọc. Chép xong, che vở và tự nói lại MAE được tính thế nào."
+  },
+  {
+   "type": "match",
+   "title": "Nhớ lại: nối từ với nghĩa",
+   "pairs": [
+    {
+     "left": "X",
+     "right": "Thông tin đã biết"
+    },
+    {
+     "left": "y",
+     "right": "Cái cần đoán"
+    },
+    {
+     "left": "a",
+     "right": "Mỗi m2 thêm bao nhiêu tiền"
+    },
+    {
+     "left": "b",
+     "right": "Giá nền"
+    },
+    {
+     "left": "MAE",
+     "right": "Đoán lệch trung bình bao nhiêu"
+    }
+   ],
+   "explanation": "Đặc trưng vào, đường thẳng tính, giá đoán ra, MAE chấm điểm.",
+   "source": "Khóa học · Bài 8.1",
+   "notes": "Nhắm mắt nói lại năm cặp này bằng lời của bạn trước khi kéo thả."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Sai số: đoán lệch thật bao nhiêu, bỏ dấu",
+    "MAE: lệch trung bình, cùng đơn vị với giá",
+    "Tìm đường tốt: thử, đo, giữ cái sai ít nhất"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 8.2a giao việc thử đường cho thư viện scikit-learn: nó tìm cả a lẫn b cho 400 căn nhà trong chớp mắt."
+  }
+ ]
+}

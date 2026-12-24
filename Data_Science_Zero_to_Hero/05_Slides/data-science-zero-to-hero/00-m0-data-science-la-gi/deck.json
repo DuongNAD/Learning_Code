@@ -1,0 +1,240 @@
+{
+  "title": "Dữ liệu là gì?",
+  "subtitle": "Bài 0.1a · Module 0",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "network",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Dữ liệu\n++là gì?++",
+      "subtitle": "Bắt đầu từ cuốn sổ ghi đơn của một quán trà sữa. Chưa cần viết code.",
+      "icon": "ph:compass-duotone",
+      "notes": "Bài này dành cho người chưa từng lập trình và chưa học thống kê. Bạn chỉ cần một cuốn vở và một cây bút. Bấm mũi tên phải hoặc phím Space để sang trang. Bấm N để đọc lời giải thích như đoạn bạn đang đọc."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Một chuyện nhỏ",
+      "title": "Chị Lan có một cuốn sổ",
+      "text": "Quán đông. Chị Lan ghi từng đơn vào sổ. Cuối tuần chị hỏi: **món nào bán nhiều ly nhất?** Lật từng trang để đếm thì lâu và dễ sót.",
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' font-family='system-ui, sans-serif'><rect x='20' y='10' width='600' height='370' rx='14' fill='#fef9c3'/><text x='50' y='60' font-size='28' font-weight='700' fill='#1f2937' text-anchor='start'>SỔ GHI ĐƠN - quán chị Lan</text><text x='50' y='120' font-size='24' font-weight='500' fill='#1f2937' text-anchor='start'>T7: 2 trà sữa trân châu, 30k/ly</text><line x1='40' y1='135' x2='600' y2='135' stroke='#93c5fd' stroke-width='2'/><text x='50' y='175' font-size='24' font-weight='500' fill='#1f2937' text-anchor='start'>T7: 1 trà đào, 25k</text><line x1='40' y1='190' x2='600' y2='190' stroke='#93c5fd' stroke-width='2'/><text x='50' y='230' font-size='24' font-weight='500' fill='#1f2937' text-anchor='start'>T7: 1 trân châu, 30k</text><line x1='40' y1='245' x2='600' y2='245' stroke='#93c5fd' stroke-width='2'/><text x='50' y='285' font-size='24' font-weight='500' fill='#1f2937' text-anchor='start'>CN: 2 matcha sữa, 35k/ly</text><line x1='40' y1='300' x2='600' y2='300' stroke='#93c5fd' stroke-width='2'/><text x='50' y='340' font-size='24' font-weight='500' fill='#1f2937' text-anchor='start'>CN: 1 trà đào, 25k</text><line x1='40' y1='355' x2='600' y2='355' stroke='#93c5fd' stroke-width='2'/></svg>",
+        "alt": "Trang sổ ghi năm đơn hàng viết tay",
+        "fit": "contain"
+      },
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Hãy tưởng tượng cuốn sổ có vài trăm dòng thay vì năm dòng. Mỗi dòng viết một kiểu: chỗ ghi 'trà sữa trân châu', chỗ chỉ ghi 'trân châu'. Người đọc còn hiểu được, nhưng đếm thì rất mệt. Đây là vấn đề mà bài hôm nay bắt đầu gỡ."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Dữ liệu (data)",
+          "Điều được ghi lại để xem và tính",
+          "Sổ ghi đơn"
+        ],
+        [
+          "Bảng (table)",
+          "Dữ liệu xếp ô ngay ngắn",
+          "Một trang Excel"
+        ],
+        [
+          "Hàng và cột (row, column)",
+          "Hàng: dòng ngang. Cột: dòng dọc",
+          "Đơn D01; cột Món"
+        ],
+        [
+          "File CSV",
+          "Tệp chữ chứa một bảng",
+          "don_hang.csv"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Đừng cố học thuộc ngay, mỗi từ sẽ có ví dụ. Chữ trong ngoặc là tên tiếng Anh, bạn sẽ gặp trên mạng nên nhìn cho quen. File, hay tệp, là thứ được lưu trong máy, giống một tấm ảnh hay một bài hát. Dòng sổ của chị Lan, ảnh chụp, tin nhắn đều là dữ liệu. Điều chị Lan chỉ nhớ trong đầu thì người khác không xem và tính được."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động: từ sổ đến bảng",
+      "title": "Cách hoạt động: sổ giấy thành bảng",
+      "code": "flowchart LR\n  A[\"Trang sổ<br/>chữ viết tay\"] --> B[\"Chọn thông tin<br/>cần giữ\"]\n  B --> C[\"Đặt tên<br/>cho từng cột\"]\n  C --> D[\"Mỗi đơn<br/>một hàng\"]\n  D --> E([\"Bảng<br/>đếm được\"])",
+      "steps": true,
+      "caption": "Cùng một thông tin, nhưng xếp lại để đếm được.",
+      "source": "Khóa học · ví dụ tự soạn",
+      "scene": "none",
+      "notes": "Bước khó nhất thường là bước thứ hai: giữ thông tin nào. Với câu hỏi món bán chạy, ta cần ngày, món và số ly. Sau đó đặt tên cột, rồi chép mỗi đơn vào đúng một hàng. Ai từng nhập liệu Excel đã làm việc này rồi."
+    },
+    {
+      "type": "table",
+      "title": "Năm đơn đầu tiên thành bảng",
+      "headers": [
+        "Mã đơn",
+        "Ngày",
+        "Món",
+        "Số ly",
+        "Giá một ly (đồng)"
+      ],
+      "rows": [
+        [
+          "D01",
+          "Thứ Bảy",
+          "Trà sữa trân châu",
+          "2",
+          "30 000"
+        ],
+        [
+          "D02",
+          "Thứ Bảy",
+          "Trà đào",
+          "1",
+          "25 000"
+        ],
+        [
+          "D03",
+          "Thứ Bảy",
+          "Trà sữa trân châu",
+          "1",
+          "30 000"
+        ],
+        [
+          "D04",
+          "Chủ nhật",
+          "Matcha sữa",
+          "2",
+          "35 000"
+        ],
+        [
+          "D05",
+          "Chủ nhật",
+          "Trà đào",
+          "1",
+          "25 000"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Đây là ví dụ tự soạn, không phải số liệu của quán thật. Hãy đọc hàng D01 thành câu: thứ Bảy, khách mua 2 ly trà sữa trân châu, mỗi ly 30 000 đồng. Mỗi hàng đều đọc thành một câu như vậy được."
+    },
+    {
+      "type": "compare",
+      "title": "Hàng và cột",
+      "columns": [
+        {
+          "title": "Hàng: đọc ngang",
+          "items": [
+            "Kể về **một** đơn",
+            "D04: Chủ nhật, matcha sữa, 2 ly",
+            "Thêm đơn mới là thêm hàng"
+          ],
+          "icon": "ph:arrows-horizontal-duotone"
+        },
+        {
+          "title": "Cột: đọc dọc",
+          "items": [
+            "Một **loại** thông tin",
+            "Cột Số ly: 2, 1, 1, 2, 1",
+            "Cột có tên ở trên cùng"
+          ],
+          "icon": "ph:arrows-vertical-duotone"
+        }
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Che các hàng khác bằng tay và chỉ nhìn một hàng: bạn thấy toàn bộ câu chuyện của một đơn. Che các cột khác và chỉ nhìn một cột: bạn thấy cùng một loại thông tin của mọi đơn. Cộng cột Số ly được 7 ly."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Lưu bảng vào máy",
+      "title": "File CSV là một bảng viết bằng chữ",
+      "text": "Mỗi dòng là một hàng. **Dấu phẩy** ngăn các cột. Dòng đầu ghi tên cột. Excel mở được loại file này.",
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360' font-family='system-ui, sans-serif'><rect x='20' y='10' width='600' height='340' rx='14' fill='#0f172a'/><text x='45' y='55' font-size='20' font-weight='500' fill='#94a3b8' text-anchor='start'>don_hang.csv  (mở bằng trình soạn chữ)</text><text x='45' y='105' font-size='23' font-weight='500' fill='#fbbf24' text-anchor='start'>ma_don,ngay,mon,so_ly,gia_mot_ly</text><text x='45' y='147' font-size='23' font-weight='500' fill='#f8fafc' text-anchor='start'>D01,T7,Trà sữa trân châu,2,30000</text><text x='45' y='189' font-size='23' font-weight='500' fill='#f8fafc' text-anchor='start'>D02,T7,Trà đào,1,25000</text><text x='45' y='231' font-size='23' font-weight='500' fill='#f8fafc' text-anchor='start'>D03,T7,Trà sữa trân châu,1,30000</text><text x='45' y='273' font-size='23' font-weight='500' fill='#f8fafc' text-anchor='start'>D04,CN,Matcha sữa,2,35000</text><text x='45' y='315' font-size='23' font-weight='500' fill='#f8fafc' text-anchor='start'>D05,CN,Trà đào,1,25000</text></svg>",
+        "alt": "Nội dung file CSV: dòng tên cột và năm dòng đơn hàng ngăn bằng dấu phẩy",
+        "fit": "contain"
+      },
+      "source": "Mở rộng · định dạng CSV",
+      "notes": "CSV là viết tắt của comma-separated values, nghĩa là các giá trị ngăn cách bằng dấu phẩy. Đây không phải code, chỉ là chữ thường. Tên cột thường viết không dấu và nối bằng dấu gạch dưới để máy đọc dễ hơn: so_ly nghĩa là số ly."
+    },
+    {
+      "type": "compare",
+      "eyebrow": "Câu hỏi dữ liệu",
+      "title": "Bảng trả lời được gì, không được gì?",
+      "columns": [
+        {
+          "title": "Trả lời được",
+          "items": [
+            "Món nào bán **nhiều ly** nhất?",
+            "Đếm: trân châu 3, matcha 2, trà đào 2",
+            "Trả lời: trà sữa trân châu"
+          ],
+          "tone": "good"
+        },
+        {
+          "title": "Chưa trả lời được",
+          "items": [
+            "Vì sao khách **không quay lại**?",
+            "Bảng không ghi khách là ai",
+            "Cũng không ghi khách nghĩ gì"
+          ],
+          "tone": "bad"
+        }
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Câu hỏi dữ liệu là câu hỏi mà ta có thể trả lời bằng cách nhìn và tính trên dữ liệu. Câu bên trái được vì bảng có cột Món và cột Số ly. Câu bên phải thì phải ghi thêm thông tin mới, ví dụ hỏi khách hoặc ghi số điện thoại khi họ đồng ý."
+    },
+    {
+      "type": "statement",
+      "text": "Có bảng rồi thì hỏi gì cũng trả lời được? ==Chưa chắc.== Bảng chỉ biết ++những gì đã ghi++.",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Đây là hiểu lầm rất phổ biến. Trước khi tính, hãy hỏi: cột nào chứa câu trả lời? Nếu không chỉ ra được cột nào thì chưa đủ dữ liệu. Lỗi gần giống: thấy năm đơn mà kết luận cả năm quán bán trân châu chạy nhất. Năm đơn là quá ít.",
+      "eyebrow": "Lỗi hay gặp"
+    },
+    {
+      "type": "quiz",
+      "question": "Chị Lan muốn biết **khách thích ngọt hay ít đường**. Bảng năm đơn ở trên thì sao?",
+      "options": [
+        "Trả lời được, vì có cột Món",
+        "Chưa trả lời được, vì không ghi mức đường",
+        "Trả lời được nếu thêm nhiều hàng giống vậy",
+        "Trả lời được nếu dùng máy tính mạnh hơn"
+      ],
+      "answer": 1,
+      "explanation": "Không có cột nào ghi mức đường. Tên món không cho biết khách chọn ngọt hay nhạt. Thêm hàng mà vẫn thiếu cột đó thì vẫn thiếu. Máy mạnh không tạo ra thông tin chưa được ghi.",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Muốn trả lời câu này, chị Lan cần thêm cột Mức đường và ghi từ hôm nay. Đó là bước hiểu dữ liệu trong quy trình: kiểm xem mình có đủ thông tin chưa."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Trên giấy: tính tiền từng đơn như trong hình, D01 đến D05, rồi cộng lại.",
+      "time": 300,
+      "hints": [
+        "Tìm đúng hàng theo mã đơn.",
+        "Tiền một đơn là số ly nhân giá một ly."
+      ],
+      "answer": "Kiểm: tính đủ D01 đến D05 rồi cộng lại phải ra 210 000 đồng.",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Dấu x ở đây là phép nhân. Viết vào vở cả năm dòng tính. Con số tổng ở đáp án là cách tự chấm: nếu tổng của bạn khác, có một dòng nhìn nhầm hàng hoặc nhân nhầm. Đây là việc bạn sẽ bảo máy làm ở các phần sau.",
+      "image": {
+        "src": "../code/hinh/tn-0-1a.png",
+        "alt": "Có bảng năm đơn, cần tiền từng đơn và tổng"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Dữ liệu là điều được ghi lại để xem và tính",
+        "Bảng: hàng là một đơn, cột là một loại thông tin",
+        "File CSV là bảng viết bằng chữ, ngăn bằng dấu phẩy",
+        "Bảng chỉ trả lời được từ những gì đã ghi"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 0.1b: ai làm việc với dữ liệu, và một dự án đi qua những bước nào."
+    }
+  ]
+}

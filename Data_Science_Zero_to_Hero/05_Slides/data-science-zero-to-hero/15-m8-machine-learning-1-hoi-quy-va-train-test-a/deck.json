@@ -1,0 +1,202 @@
+{
+  "title": "Đoán giá nhà bằng một đường thẳng",
+  "subtitle": "Bài 8.1a · Module 8",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Đoán giá nhà bằng\n++một đường thẳng++",
+      "subtitle": "Máy \"học từ dữ liệu\" thật ra làm gì?",
+      "icon": "ph:chart-line-up-duotone",
+      "notes": "Hôm nay không có phép màu nào: chỉ có nhân và cộng. Bạn sẽ đoán giá một căn nhà từ diện tích của nó. Dữ liệu nhà trong module này là MÔ PHỎNG, không phải giá thật."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.3c",
+      "cards": [
+        {
+          "front": "Kể một phát hiện cho người không chuyên cần gì?",
+          "back": "Con số kèm đơn vị, một biểu đồ, một câu nói thẳng"
+        },
+        {
+          "front": "Vì sao phải ghi giới hạn của phát hiện?",
+          "back": "Để người đọc không kết luận quá điều dữ liệu cho phép"
+        }
+      ],
+      "source": "Khóa học · Bài 7.3c"
+    },
+    {
+      "type": "statement",
+      "kicker": "Bài toán",
+      "text": "Khách hỏi: ==nhà 80 m2== giá khoảng bao nhiêu? Bảng của bạn ++không có căn nào đúng 80 m2++.",
+      "source": "Mở rộng · tình huống tự soạn",
+      "notes": "Lọc bảng, groupby hay vẽ biểu đồ đều chỉ trả lời về những căn ĐÃ CÓ trong bảng. Câu hỏi này đòi đoán cho một trường hợp mới. Người môi giới lâu năm làm được vì họ đã xem nhiều căn và rút ra một quy luật trong đầu. Ta sẽ rút quy luật đó từ bảng."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Học máy (machine learning)",
+          "Máy rút quy luật từ ví dụ cũ, rồi đoán ca mới",
+          "Đoán giá căn chưa có trong bảng"
+        ],
+        [
+          "Đặc trưng (feature), X",
+          "Thông tin đã biết, dùng để đoán",
+          "diện tích"
+        ],
+        [
+          "Mục tiêu (target), y",
+          "Cái cần đoán",
+          "giá"
+        ],
+        [
+          "Mô hình (model)",
+          "Quy luật dùng để đoán",
+          "giá = 35 × diện tích + 400"
+        ]
+      ],
+      "source": "Mở rộng · Wikipedia: Supervised learning",
+      "notes": "Đừng học thuộc bảng này ngay: mỗi từ được giải thích lại bằng ví dụ ở các slide sau. Chữ X viết hoa và y viết thường là thói quen chung của người làm học máy."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động: học từ dữ liệu",
+      "title": "Ca cũ, quy luật, ca mới",
+      "steps": true,
+      "scene": "none",
+      "code": "flowchart LR\n  A[\"Ca cũ đã biết giá\"] --> B[\"Tìm quy luật khớp\"]\n  B --> C[\"Quy luật<br/>(mô hình)\"]\n  D[\"Ca mới: 80 m2\"] --> C\n  C --> E([\"Giá đoán\"])",
+      "caption": "Quy luật chỉ là một phép tính.",
+      "source": "Mở rộng · Wikipedia: Supervised learning",
+      "notes": "Đọc từ trái sang phải. Trước hết cần các ca CÓ ĐÁP ÁN: những căn đã bán, biết cả diện tích và giá. Sau đó tìm một phép tính khớp với các ca đó. Cuối cùng đem phép tính ấy dùng cho ca chưa có đáp án. Giống học sinh làm đề có lời giải rồi đi thi đề mới."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Hai loại cột",
+      "title": "X là cái đã biết, y là cái cần đoán",
+      "headers": [
+        "dien_tich (X)",
+        "gia, triệu đồng (y)"
+      ],
+      "rows": [
+        [
+          "40",
+          "1700"
+        ],
+        [
+          "55",
+          "2200"
+        ],
+        [
+          "70",
+          "2800"
+        ],
+        [
+          "85",
+          "3200"
+        ],
+        [
+          "100",
+          "3900"
+        ],
+        [
+          "80",
+          "?"
+        ]
+      ],
+      "source": "Khóa học · code/m8_examples.py · số làm tròn tự soạn",
+      "notes": "Mỗi hàng là một căn nhà. Cột trái là thông tin ta có sẵn khi khách hỏi, gọi là đặc trưng X. Cột phải là cái ta muốn đoán, gọi là mục tiêu y. Hàng cuối là ca mới: biết X, chưa biết y. Một mô hình có thể dùng nhiều cột X cùng lúc; hôm nay chỉ dùng một."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Quy luật đơn giản nhất",
+      "title": "Giống cước taxi: y = a × X + b",
+      "text": "Cước = **giá mỗi km** x số km + **tiền mở cửa**. Giá nhà cũng viết được như vậy.",
+      "items": [
+        "**a**: mỗi m2 thêm thì giá thêm bao nhiêu (độ dốc)",
+        "**b**: giá nền, phần cộng thêm cố định",
+        "a = 35, b = 400: căn 80 m2 đoán 35 × 80 + 400 = **3200** triệu"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 420' font-family='system-ui,sans-serif'><line x1='60' y1='360' x2='560' y2='360' stroke='#94a3b8' stroke-width='4'/><line x1='60' y1='360' x2='60' y2='30' stroke='#94a3b8' stroke-width='4'/><line x1='60' y1='300' x2='520' y2='70' stroke='#3b82f6' stroke-width='8'/><circle cx='60' cy='300' r='12' fill='#f59e0b'/><text x='80' y='335' font-size='28' fill='#f59e0b'>b: điểm bắt đầu</text><path d='M260 200 H380 V140' fill='none' stroke='#f59e0b' stroke-width='5'/><text x='265' y='236' font-size='26' fill='#94a3b8'>sang 1 bước</text><text x='395' y='180' font-size='26' fill='#f59e0b'>lên a</text><text x='420' y='400' font-size='26' fill='#94a3b8'>diện tích</text><text x='75' y='50' font-size='26' fill='#94a3b8'>giá</text></svg>",
+        "alt": "Đường thẳng đi lên, bắt đầu ở độ cao b, mỗi bước ngang tăng thêm a",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Mở rộng · Wikipedia: Linear equation · số tự soạn",
+      "scene": "none",
+      "notes": "Đi taxi: chưa chạy đã mất tiền mở cửa, đó là b; mỗi km thêm một khoản như nhau, đó là a. Đường thẳng trên hình là tập hợp mọi giá đoán. Muốn đoán căn 80 m2 thì tìm 80 ở trục ngang, đi lên chạm đường, đọc giá. Giá nền b không nhất thiết là giá của một căn 0 m2 có thật."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vẽ bằng mắt",
+      "title": "Ba đường qua 5 căn nhà",
+      "text": "Mỗi chấm đen là một căn đã biết giá.",
+      "items": [
+        "Đường A: 30 × diện tích + 500",
+        "Đường B: 35 × diện tích + 400",
+        "Đường C: 40 × diện tích + 300"
+      ],
+      "image": {
+        "src": "../code/hinh/m8_ba_duong.png",
+        "alt": "Năm chấm giá nhà và ba đường thẳng A, B, C; đường B đi sát các chấm nhất",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Khóa học · code/m8_examples.py · số làm tròn tự soạn · hình chạy thật",
+      "scene": "none",
+      "notes": "5 căn này là số làm tròn để dễ nhẩm. Đường A thấp dần so với các chấm, đường C cao hẳn, đường B đi giữa. Nhìn bằng mắt thì hai người có thể thấy khác nhau: phần sau sẽ đo bằng con số."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Dùng đường B cho ca mới",
+      "question": "Đường B có a = 35, b = 400. Hai dòng print in ra gì?",
+      "lang": "python",
+      "code": "a = 35\nb = 400\nprint(a * 80 + b)\nprint(a * 60 + b)",
+      "output": "3200\n2500",
+      "explain": "35 × 80 + 400 = **3200**; 35 × 60 + 400 = **2500** (triệu đồng). Cả hai căn đều không có trong bảng: đó là **dự đoán**. Nếu dòng đầu bạn ra 16 800 thì đã cộng trước, nhân sau.",
+      "hints": [
+        "Nhân trước, cộng sau."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Đây là lúc mô hình được dùng thật: đưa diện tích mới vào, nhận giá đoán. Các căn đã biết rộng từ 40 đến 100 m2. Đoán cho căn 500 m2 thì vẫn ra một số, nhưng không có gì bảo đảm số đó hợp lý."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-8-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-1.ipynb?hl=vi), **Phần a**, làm tới **Bước 3**: đoán số ly cho từng ngày.",
+      "time": 420,
+      "hints": [
+        "Đi qua từng nhiệt độ, tính rồi thêm vào list."
+      ],
+      "answer": "Xong khi các ô chấm của Phần a in **Đúng rồi!**",
+      "source": "Khóa học · [bai-8-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-1.ipynb?hl=vi)",
+      "notes": "Phần a có ví dụ để xem, chỗ trống để điền và một việc tự làm. Dừng lại khi hết Phần a, chưa cần làm Phần b.",
+      "image": {
+        "src": "../code/hinh/tn-8-1a.png",
+        "alt": "Có ba nhiệt độ và một công thức; cần ra ba số ly đoán"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Học máy: rút quy luật từ ca có đáp án để đoán ca mới",
+        "X là cái đã biết, y là cái cần đoán",
+        "Đường thẳng: y = a × X + b"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau, Bài 8.1b, trả lời câu còn bỏ ngỏ: ba đường A, B, C, đường nào tốt hơn, đo bằng con số nào?"
+    }
+  ]
+}

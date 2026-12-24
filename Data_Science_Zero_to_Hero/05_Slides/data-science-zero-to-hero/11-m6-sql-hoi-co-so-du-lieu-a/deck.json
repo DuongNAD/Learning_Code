@@ -1,487 +1,226 @@
 {
-  "title": "SQL 1: SELECT và WHERE",
-  "subtitle": "Bài 11 · Module 6",
-  "lang": "vi",
-  "theme": "titanium",
-  "scene": "code",
-  "slides": [
+ "title": "SQL 1a: Câu hỏi đầu tiên",
+ "subtitle": "Bài 6.1a · Module 6",
+ "lang": "vi",
+ "theme": "titanium",
+ "scene": "code",
+ "slides": [
+  {
+   "type": "title",
+   "title": "SQL:\n++hỏi cơ sở dữ liệu++",
+   "subtitle": "Viết một câu hỏi, máy trả về đúng những dòng bạn cần.",
+   "icon": "ph:database-duotone",
+   "notes": "SQL đọc là 'ét-kiu-eo'. Đó là ngôn ngữ để đặt câu hỏi cho một kho dữ liệu dùng chung. Hôm nay bạn dùng nó trên chính bảng đơn hàng đã gặp ở Module 3. Dữ liệu là mô phỏng, giá tính bằng nghìn đồng."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 5.4b",
+   "cards": [
     {
-      "type": "title",
-      "title": "SQL:\n++hỏi cơ sở dữ liệu++",
-      "subtitle": "SELECT, WHERE, ORDER BY trên chính bảng đơn hàng của Module 3, và cái bẫy NULL.",
-      "icon": "ph:database-duotone",
-      "notes": "Dữ liệu: code/data/don_hang.csv (16 đơn) và khach_hang.csv (7 khách) của Module 3, đều MÔ PHỎNG, đơn giá nghìn đồng. SQLite có sẵn trong Python (thư viện sqlite3), không phải cài gì thêm. Mọi kết quả trên slide là chạy thật code/m6_examples.py (SQLite 3.53.1)."
+     "front": "p-value nhỏ có nghĩa là khác biệt lớn không?",
+     "back": "Không; độ lớn của khác biệt phải xem riêng"
     },
     {
-      "type": "flashcards",
-      "title": "Nhớ lại Module 3",
-      "cards": [
-        {
-          "front": "df[df[\"danh_muc\"] == \"Điện tử\"] làm gì?",
-          "back": "Lọc hàng: giữ các đơn Điện tử"
-        },
-        {
-          "front": "Ô trống trong pandas hiện ra thế nào, tìm bằng gì?",
-          "back": "NaN; tìm bằng isna()"
-        },
-        {
-          "front": "Đơn D06 và D11 có gì đặc biệt?",
-          "back": "D06 thiếu so_luong, D11 thiếu don_gia"
-        }
-      ],
-      "source": "Khóa học · bài 5, bài 6"
-    },
-    {
-      "type": "statement",
-      "kicker": "Vì sao học SQL",
-      "text": "Dữ liệu nằm trong ==cơ sở dữ liệu==. SQL là cách ==hỏi==: bạn nói ++muốn gì++, máy tự lo cách lấy.",
-      "source": "Khóa học · ROADMAP.md M6, Vì sao học",
-      "notes": "SQL là kỹ năng gần như mọi tin tuyển dữ liệu đều yêu cầu. Tin vui: bạn đã biết các câu hỏi (lọc, đếm, nhóm, nối) từ pandas; bài này và bài 12 viết lại chúng bằng SQL rồi so kết quả."
-    },
-    {
-      "type": "section",
-      "title": "Bảng và cơ sở dữ liệu",
-      "subtitle": "Phần nền trước khi viết câu SQL đầu tiên",
-      "icon": "ph:database-duotone"
-    },
-    {
-      "type": "compare",
-      "title": "File CSV và cơ sở dữ liệu",
-      "vs": true,
-      "columns": [
-        {
-          "title": "File CSV",
-          "icon": "ph:file-csv-duotone",
-          "items": [
-            "Một file, một bảng",
-            "Đọc hết vào bộ nhớ rồi mới lọc",
-            "Hỏi bằng code pandas"
-          ]
-        },
-        {
-          "title": "Cơ sở dữ liệu",
-          "icon": "ph:database-duotone",
-          "items": [
-            "Nhiều bảng, nối với nhau bằng khóa",
-            "Chỉ trả về phần bạn hỏi",
-            "Hỏi bằng SQL, ngôn ngữ chung của nhiều hệ thống"
-          ]
-        }
-      ],
-      "source": "Mở rộng",
-      "notes": "SQLite lưu cả cơ sở dữ liệu trong một file (hoặc trong RAM như bài này), rất hợp để học. Công ty thường dùng hệ thống chạy trên máy chủ như PostgreSQL hay MySQL; câu SELECT cơ bản viết giống nhau."
-    },
-    {
-      "type": "code",
-      "eyebrow": "Nạp dữ liệu",
-      "title": "Từ CSV sang SQLite",
-      "file": "../code/m6_examples.py",
-      "lines": "16-27",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "18",
-          "text": "Tạo cơ sở dữ liệu **trong RAM**: tắt chương trình là mất, đủ để học."
-        },
-        {
-          "lines": "20-21",
-          "text": "Đọc CSV bằng pandas, rồi `to_sql` ghi thành một bảng cùng tên."
-        },
-        {
-          "lines": "25-27",
-          "text": "`hoi` gửi một câu SQL, nhận về một DataFrame quen thuộc."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py",
-      "notes": "convert_dtypes giữ so_luong là số nguyên dù có ô trống; ô trống vào SQLite thành NULL."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Câu SQL đầu tiên",
-      "question": "SQL_XEM = \"SELECT * FROM don_hang LIMIT 5\". Bảng có 16 đơn, 7 cột. Kết quả có mấy hàng, mấy cột?",
-      "lang": "python",
-      "code": "from m6_examples import *\nconn = tao_csdl()\nkq = hoi(conn, SQL_XEM)\nprint(kq.shape)\nprint(list(kq.columns))",
-      "output": "(5, 7)\n['ma_don', 'ngay', 'ma_kh', 'san_pham', 'danh_muc', 'so_luong', 'don_gia']",
-      "explain": "`*` là **mọi cột** (7). `LIMIT 5` là **tối đa 5 hàng**. Không có ORDER BY thì SQLite không hứa thứ tự nào: ở đây ra D01 đến D05 vì đó là thứ tự nạp vào.",
-      "hints": [
-        "LIMIT đặt giới hạn trên cho số hàng."
-      ],
-      "source": "Khóa học · SQLite: SELECT, mục 4 và 5 · kết quả chạy thật",
-      "scene": "none"
-    },
-    {
-      "type": "diagram",
-      "eyebrow": "Cách các thứ hoạt động",
-      "title": "Viết một đằng, chạy một nẻo",
-      "code": "flowchart LR\n  A[\"FROM<br/>lấy bảng\"] --> B[\"WHERE<br/>lọc từng hàng\"]\n  B --> C[\"GROUP BY, HAVING<br/>nhóm, lọc nhóm\"]\n  C --> D[\"SELECT<br/>tính các cột\"]\n  D --> E[\"DISTINCT<br/>bỏ hàng trùng\"]\n  E --> F[\"ORDER BY<br/>xếp\"]\n  F --> G([\"LIMIT<br/>cắt bớt\"])",
-      "caption": "Câu SQL viết SELECT đầu tiên, nhưng FROM và WHERE chạy trước. GROUP BY và HAVING học ở bài 12.",
-      "steps": true,
-      "source": "Khóa học · SQLite: SELECT, mục 2, 4, 5",
-      "notes": "Đây là thứ tự logic mà tài liệu SQLite dùng để mô tả ý nghĩa câu SELECT: bốn bước FROM, WHERE, GROUP BY/HAVING/cột kết quả, DISTINCT; rồi ORDER BY xếp và LIMIT đặt giới hạn số hàng. Bên trong, SQLite có thể làm khác để chạy nhanh hơn, nhưng kết quả luôn như thể đã làm theo thứ tự này. Hệ quả thực tế: WHERE chạy trước SELECT nên nó lọc trên dữ liệu gốc.",
-      "scene": "none"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Đọc theo thứ tự chạy",
-      "title": "Lọc và xếp",
-      "file": "../code/m6_examples.py",
-      "lines": "32-37",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "34",
-          "text": "**1. FROM**: lấy bảng don_hang, 16 hàng."
-        },
-        {
-          "lines": "35",
-          "text": "**2. WHERE**: giữ hàng có so_luong từ 8 trở lên."
-        },
-        {
-          "lines": "33",
-          "text": "**3. SELECT**: chỉ giữ ba cột."
-        },
-        {
-          "lines": "36",
-          "text": "**4. ORDER BY**: xếp so_luong giảm dần (DESC). Mặc định là tăng dần (ASC)."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py · SQLite: SELECT, mục 4"
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Đơn nào, thứ tự nào?",
-      "question": "D01 có 10 cái, D09 có 8, D14 có 20; các đơn khác dưới 8. SQL_LOC trả về những đơn nào, theo thứ tự nào?",
-      "file": "../code/m6_examples.py",
-      "lines": "32-37",
-      "filename": "m6_examples.py",
-      "command": "python -c \"from m6_examples import *; conn = tao_csdl(); print(hoi(conn, SQL_LOC))\"",
-      "output": "  ma_don      san_pham  so_luong\n0    D14        Bút bi        20\n1    D01        Bút bi        10\n2    D09  Vở 200 trang         8",
-      "explain": "WHERE giữ **3** hàng (8 >= 8 cũng đúng). ORDER BY ... DESC đưa số lớn lên đầu: **D14, D01, D09**. pandas tương đương: lọc bằng điều kiện rồi sort_values(..., ascending=False).",
-      "hints": [
-        ">= gồm cả dấu bằng."
-      ],
-      "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
-      "scene": "none"
-    },
-    {
-      "type": "section",
-      "title": "WHERE và NULL",
-      "subtitle": "Ô trống không đúng cũng không sai",
-      "icon": "ph:shield-warning-duotone"
-    },
-    {
-      "type": "table",
-      "title": "Logic ba giá trị",
-      "headers": [
-        "Biểu thức",
-        "SQLite trả về",
-        "Ý nghĩa"
-      ],
-      "rows": [
-        [
-          "5 > 2",
-          "1",
-          "đúng"
-        ],
-        [
-          "1 > 2",
-          "0",
-          "sai"
-        ],
-        [
-          "NULL > 2",
-          "NULL",
-          "không biết"
-        ],
-        [
-          "NULL = NULL",
-          "NULL",
-          "không biết, kể cả hai bên đều NULL"
-        ],
-        [
-          "NULL IS NULL",
-          "1",
-          "đúng: IS NULL hỏi 'ô này trống không?'"
-        ]
-      ],
-      "source": "Mở rộng · kết quả chạy thật SELECT 5 > 2, 1 > 2, NULL > 2, NULL = NULL, NULL IS NULL trên SQLite 3.53.1",
-      "notes": "NULL nghĩa là 'không biết giá trị'. Một số không biết có lớn hơn 2 không? Không biết. Hai số không biết có bằng nhau không? Cũng không biết. SQLite viết đúng là 1, sai là 0."
-    },
-    {
-      "type": "code",
-      "eyebrow": "Mô phỏng bằng Python",
-      "title": "So sánh kiểu SQL",
-      "file": "../code/m6_examples.py",
-      "lines": "98-104",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "100-101",
-          "text": "Một bên là NULL (None): không so, trả về **NULL**."
-        },
-        {
-          "lines": "102-103",
-          "text": "Cả hai có giá trị: so bình thường, ra True hoặc False."
-        },
-        {
-          "lines": "104",
-          "text": "Phép `=` cũng theo đúng luật đó."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py, phần mô phỏng",
-      "notes": "Các hàm mô phỏng viết bằng Python thuần để XEM từng bước. SQLite thật làm khác và nhanh hơn nhiều, nhưng với các câu hỏi đơn giản này kết quả giống nhau: where(...) cho ['D01', 'D02', 'D05'] đúng như WHERE so_luong > 2 trên 6 đơn đầu."
-    },
-    {
-      "type": "code",
-      "eyebrow": "Mô phỏng bằng Python",
-      "title": "WHERE xét từng hàng",
-      "file": "../code/m6_examples.py",
-      "lines": "107-114",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "110",
-          "text": "Đi qua từng hàng của bảng."
-        },
-        {
-          "lines": "111",
-          "text": "Tính điều kiện cho riêng hàng này."
-        },
-        {
-          "lines": "112-113",
-          "text": "Chỉ giữ khi kết quả **là True**. False bị loại, NULL cũng bị loại."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py · SQLite: SELECT, mục 2.3"
-    },
-    {
-      "type": "trace",
-      "id": "trace-where",
-      "eyebrow": "Dò code",
-      "title": "WHERE so_luong > 2 trên 6 đơn",
-      "player": "../code/mira/m6-examples-where-doc-bang-don-hang-ma-don-so-luong-6-so-luo/index.html",
-      "caption": "Chạy thật where trên 6 đơn đầu, trong đó D06 thiếu so_luong. 4 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
-      "source": "Khóa học · vết chạy thật bằng Mira",
-      "notes": "Theo dõi ô 'Hàng đang xét' và danh sách 'Hàng được giữ'. Đến D06, so_sanh trả về None và dòng append bị bỏ qua: đúng cái bẫy của slide sau."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "= NULL hay IS NULL?",
-      "question": "Chỉ D06 thiếu so_luong. SQL_NULL_SAI dùng = NULL, SQL_NULL_DUNG dùng IS NULL. Mỗi câu tìm được những đơn nào?",
-      "file": "../code/m6_examples.py",
-      "lines": "39-47",
-      "filename": "m6_examples.py",
-      "command": "python -c \"from m6_examples import *; conn = tao_csdl(); print(len(hoi(conn, SQL_NULL_SAI))); print(hoi(conn, SQL_NULL_DUNG))\"",
-      "output": "0\n  ma_don\n0    D06",
-      "explain": "`so_luong = NULL` cho **NULL** ở mọi hàng, kể cả D06, nên WHERE loại hết: **0 hàng**, không báo lỗi. `IS NULL` hỏi 'ô này có trống không' và trả lời đúng: **D06**.",
-      "hints": [
-        "Nhìn lại dòng NULL = NULL trong bảng logic ba giá trị."
-      ],
-      "source": "Khóa học · SQLite: SELECT, mục 2.3 · kết quả chạy thật",
-      "notes": "Đây là lỗi nguy hiểm vì nó im lặng: câu SQL chạy bình thường, chỉ trả về bảng rỗng. Nếu bạn không biết trước là có ô trống, bạn sẽ kết luận sai là dữ liệu đầy đủ.",
-      "scene": "none"
-    },
-    {
-      "type": "quiz",
-      "question": "Muốn tìm các đơn thiếu don_gia, viết WHERE thế nào?",
-      "options": [
-        "WHERE don_gia = NULL",
-        "WHERE don_gia IS NULL",
-        "WHERE don_gia = 0",
-        "WHERE don_gia = ''"
-      ],
-      "answer": 1,
-      "explanation": "So sánh với NULL bằng `=` luôn cho NULL, nên hàng bị loại: câu trả về bảng rỗng. NULL cũng không phải 0 hay chuỗi rỗng: đó là những giá trị thật. Chỉ `IS NULL` tìm được D11.",
-      "source": "Khóa học · ROADMAP.md M6, Hiểu lầm 1"
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Đếm hàng hay đếm giá trị?",
-      "question": "Bảng có 16 đơn, D06 thiếu so_luong. COUNT(*) và COUNT(so_luong) cho mấy?",
-      "file": "../code/m6_examples.py",
-      "lines": "49-52",
-      "filename": "m6_examples.py",
-      "command": "python -c \"from m6_examples import *; conn = tao_csdl(); print(hoi(conn, SQL_DEM))\"",
-      "output": "   moi_hang  co_so_luong\n0        16           15",
-      "explain": "`COUNT(*)` đếm **hàng**: 16. `COUNT(so_luong)` đếm **giá trị không NULL** trong cột: 15. Giống `len(df)` và `df[\"so_luong\"].count()` trong pandas.",
-      "hints": [
-        "Chữ trong ngoặc nói COUNT đếm cái gì."
-      ],
-      "source": "Khóa học · kết quả chạy thật",
-      "scene": "none"
-    },
-    {
-      "type": "quiz",
-      "question": "Đơn D11 thiếu don_gia. Nó có được đếm trong SELECT COUNT(*) FROM don_hang WHERE don_gia > 100 không?",
-      "options": [
-        "Có, vì COUNT(*) đếm mọi hàng",
-        "Không: NULL > 100 cho NULL, WHERE loại hàng trước khi đếm",
-        "Câu SQL báo lỗi vì gặp NULL",
-        "Có, vì NULL được coi là rất lớn"
-      ],
-      "answer": 1,
-      "explanation": "WHERE chạy trước, COUNT(*) chỉ đếm những hàng còn lại. Kết quả chạy thật là **10**: đúng 10 đơn có đơn giá trên 100, không có D11.",
-      "source": "Khóa học · ROADMAP.md M6, Tự kiểm tra 1 · kết quả chạy thật"
-    },
-    {
-      "type": "analogy",
-      "title": "WHERE giống người soát vé",
-      "known": {
-        "label": "Người soát vé ở cửa",
-        "icon": "ph:ticket-duotone"
-      },
-      "concept": {
-        "label": "Mệnh đề WHERE",
-        "icon": "ph:funnel-duotone"
-      },
-      "pairs": [
-        {
-          "known": "Kiểm từng người một",
-          "concept": "Xét từng hàng"
-        },
-        {
-          "known": "Vé hợp lệ: cho vào",
-          "concept": "Điều kiện đúng: giữ hàng"
-        },
-        {
-          "known": "Vé sai: không cho vào",
-          "concept": "Điều kiện sai: loại"
-        },
-        {
-          "known": "Không có vé, không biết đúng sai: cũng không cho vào",
-          "concept": "Điều kiện NULL: loại"
-        }
-      ],
-      "limit": "Người soát vé có thể hỏi thêm; WHERE thì không. Muốn giữ cả hàng NULL, phải nói rõ trong điều kiện: ... OR cot IS NULL.",
-      "source": "Khóa học · SQLite: SELECT, mục 2.3"
-    },
-    {
-      "type": "palace",
-      "id": "sql",
-      "title": "Một câu SELECT:\nmột vòng quanh nhà",
-      "subtitle": "Đi theo thứ tự câu SQL thật sự chạy",
-      "stations": [
-        {
-          "place": "Cửa chính, cửa kho",
-          "item": "FROM: lấy bảng",
-          "hook": "Phải mở kho lấy hàng ra trước đã, chưa chọn gì cả.",
-          "icon": "ph:door-open-duotone"
-        },
-        {
-          "place": "Phòng khách, người soát vé",
-          "item": "WHERE: lọc từng hàng",
-          "hook": "Không có vé, tức NULL, cũng không được vào.",
-          "icon": "ph:ticket-duotone"
-        },
-        {
-          "place": "Bàn làm việc",
-          "item": "SELECT: chọn và tính cột",
-          "hook": "Trên bàn chỉ bày những cột đã gọi tên.",
-          "icon": "ph:table-duotone"
-        },
-        {
-          "place": "Giá sách",
-          "item": "ORDER BY: xếp",
-          "hook": "Không ai xếp thì sách nằm lộn xộn: không có ORDER BY, thứ tự không được hứa.",
-          "icon": "ph:sort-ascending-duotone"
-        },
-        {
-          "place": "Cửa sổ nhỏ",
-          "item": "LIMIT: cắt bớt",
-          "hook": "Cửa sổ chỉ vừa đưa ra 5 cuốn.",
-          "icon": "ph:frame-corners-duotone"
-        }
-      ],
-      "source": "Khóa học · SQLite: SELECT, mục 2, 4, 5"
-    },
-    {
-      "type": "notebook",
-      "title": "Chép vào vở",
-      "lines": [
-        "# SQL: SELECT và WHERE",
-        "Viết: SELECT, FROM, WHERE, ORDER BY, LIMIT",
-        "Chạy: FROM, WHERE, SELECT, ORDER BY, LIMIT",
-        {
-          "term": "WHERE",
-          "def": "xét từng hàng, chỉ giữ hàng cho kết quả đúng"
-        },
-        "! So sánh với NULL cho NULL nên hàng bị loại: dùng IS NULL",
-        {
-          "term": "COUNT(*)",
-          "def": "đếm hàng; COUNT(cot) bỏ qua NULL"
-        },
-        "! Không có ORDER BY thì thứ tự không xác định"
-      ],
-      "source": "Khóa học · ROADMAP.md M6 · SQLite: SELECT"
-    },
-    {
-      "type": "section",
-      "title": "Thực hành",
-      "subtitle": "Khởi động và hai bài đầu của Module 6",
-      "icon": "ph:flask-duotone",
-      "notes": "Làm trong code/m6_exercises.py: mỗi hàm trả về MỘT chuỗi SQL, test chạy câu của bạn rồi so với kết quả pandas. Chạy test: python -m pytest test_m6_exercises.py. Xem bảng kết quả: python m6_exercises.py. Bài 3, 4, 5 ở bài 12."
-    },
-    {
-      "type": "exercise",
-      "title": "Khởi động: câu SQL trong notebook",
-      "level": "easy",
-      "problem": "Trong notebook: đọc data/don_hang.csv bằng pandas, nạp vào SQLite bằng `to_sql`, rồi chạy `SELECT * FROM don_hang LIMIT 5` bằng `pd.read_sql`.",
-      "time": 600,
-      "hints": [
-        "Xem tao_csdl và hoi trong m6_examples.py: chỉ cần vài dòng.",
-        "sqlite3.connect(\":memory:\") tạo cơ sở dữ liệu trong RAM."
-      ],
-      "answer": "Xong khi truy vấn chạy trong notebook và in ra **5 hàng, 7 cột**.",
-      "source": "Khóa học · ROADMAP.md M6, Khởi động"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 1: các đơn Điện tử",
-      "level": "easy",
-      "problem": "`bai1_sql()` trả về một chuỗi SQL: các đơn danh mục 'Điện tử', cột **ma_don, san_pham, so_luong**, xếp theo ma_don.",
-      "time": 420,
-      "hints": [
-        "Chuỗi trong SQL dùng nháy đơn: 'Điện tử'. Trong Python, bọc cả câu bằng ba dấu nháy kép như SQL_LOC.",
-        "Tăng dần là mặc định, không cần viết ASC."
-      ],
-      "answer": "Xong khi `test_bai1_dien_tu` báo **PASSED**. 6 đơn: D03, D04, D07, D10, D12, D16.",
-      "source": "Khóa học · code/m6_exercises.py"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 2: đơn thiếu dữ liệu",
-      "level": "easy",
-      "problem": "`bai2_sql()`: đơn nào thiếu so_luong **hoặc** thiếu don_gia? Cột ma_don, xếp theo ma_don.",
-      "time": 420,
-      "hints": [
-        "Hai điều kiện nối bằng OR.",
-        "Nhớ slide '= NULL hay IS NULL?'."
-      ],
-      "answer": "Xong khi `test_bai2_thieu` báo **PASSED**. 2 đơn: D06 (thiếu so_luong), D11 (thiếu don_gia).",
-      "source": "Khóa học · code/m6_exercises.py"
-    },
-    {
-      "type": "palace",
-      "from": "sql",
-      "mode": "recall",
-      "title": "Đi lại một vòng quanh nhà",
-      "subtitle": "Mỗi chỗ dừng: nói ra mệnh đề và việc của nó trước khi lật"
-    },
-    {
-      "type": "summary",
-      "title": "Bạn vừa học",
-      "items": [
-        "SQLite có sẵn trong Python; to_sql nạp bảng, read_sql hỏi",
-        "Câu SELECT chạy: FROM, WHERE, SELECT, ORDER BY, LIMIT",
-        "WHERE giữ hàng cho đúng; sai và NULL đều bị loại",
-        "= NULL không bao giờ đúng: dùng IS NULL",
-        "COUNT(*) đếm hàng, COUNT(cot) bỏ qua NULL"
-      ],
-      "notes": "Bài 12: GROUP BY và HAVING (tổng hợp theo nhóm), JOIN (nối bảng đơn với bảng khách), và điểm kiểm Module 6: năm câu SQL khớp pandas."
+     "front": "p-value đếm cái gì?",
+     "back": "Tỉ lệ lần xáo ra chênh lệch ít nhất bằng chênh lệch thật"
     }
-  ]
+   ],
+   "source": "Khóa học · Bài 5.4b"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Ba người cùng cần một bảng đơn",
+   "text": "Quán của bạn lớn lên. Chủ quán, thu ngân và kế toán đều cần dữ liệu đơn hàng. Nếu mỗi người giữ một file CSV riêng, chẳng mấy chốc ba file **khác nhau**.",
+   "items": [
+    "**Cơ sở dữ liệu** giống một tủ hồ sơ chung",
+    "Mỗi ngăn tủ là một **bảng**",
+    "Ai cần gì thì **hỏi** tủ, không chép cả tủ về"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360' font-family='system-ui, sans-serif'><rect x='200' y='20' width='240' height='220' rx='16' fill='#0f2a44' stroke='#38bdf8' stroke-width='3'/><text x='320' y='54' font-size='22' font-weight='700' text-anchor='middle' fill='#e2e8f0'>cơ sở dữ liệu</text><g fill='#13395c' stroke='#38bdf8' stroke-width='2'><rect x='224' y='72' width='192' height='44' rx='8'/><rect x='224' y='126' width='192' height='44' rx='8'/><rect x='224' y='180' width='192' height='44' rx='8'/></g><g font-size='19' text-anchor='middle' fill='#e2e8f0'><text x='320' y='101'>bảng don_hang</text><text x='320' y='155'>bảng khach_hang</text><text x='320' y='209'>bảng ban_hang</text></g><g stroke='#94a3b8' stroke-width='3'><line x1='110' y1='300' x2='240' y2='244'/><line x1='320' y1='300' x2='320' y2='244'/><line x1='530' y1='300' x2='400' y2='244'/></g><g font-size='20' text-anchor='middle' fill='#e2e8f0'><text x='110' y='330'>chủ quán</text><text x='320' y='330'>thu ngân</text><text x='530' y='330'>kế toán</text></g></svg>",
+    "alt": "Một tủ hồ sơ chung có ba ngăn là ba bảng; chủ quán, thu ngân và kế toán cùng hỏi tủ đó",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "side": "right",
+   "source": "Mở rộng · hình minh họa",
+   "notes": "Hãy hình dung một tủ hồ sơ đặt giữa quán. Mọi người hỏi cùng một tủ nên thấy cùng một số liệu. Người hỏi chỉ nhận về những dòng mình cần. Ở công ty, tủ này thường nằm trên một máy chủ; hôm nay ta dựng một tủ nhỏ ngay trong máy của bạn.",
+   "scene": "none"
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Cơ sở dữ liệu (database)",
+     "Tủ chung chứa nhiều bảng",
+     "tủ của quán"
+    ],
+    [
+     "Bảng (table)",
+     "Một ngăn tủ, có hàng và cột",
+     "don_hang"
+    ],
+    [
+     "SQL",
+     "Ngôn ngữ để hỏi tủ",
+     "SELECT ..."
+    ],
+    [
+     "Câu truy vấn (query)",
+     "Một câu hỏi viết bằng SQL",
+     "lấy tên khách"
+    ]
+   ],
+   "notes": "Đừng học thuộc bảng này ngay. Bạn sẽ gặp từng từ kèm ví dụ ở các slide sau.",
+   "source": "Khóa học · SQLite: SELECT"
+  },
+  {
+   "type": "table",
+   "eyebrow": "Nhìn dữ liệu trước",
+   "title": "Ngăn don_hang trông thế này",
+   "headers": [
+    "ma_don",
+    "ma_kh",
+    "san_pham",
+    "so_luong",
+    "don_gia"
+   ],
+   "rows": [
+    [
+     "D01",
+     "K01",
+     "Bút bi",
+     "10",
+     "5"
+    ],
+    [
+     "D02",
+     "K02",
+     "Vở 200 trang",
+     "5",
+     "18"
+    ],
+    [
+     "D03",
+     "K03",
+     "Tai nghe",
+     "1",
+     "350"
+    ],
+    [
+     "D06",
+     "K02",
+     "Bút bi",
+     "(trống)",
+     "5"
+    ],
+    [
+     "D11",
+     "K04",
+     "Mũ lưỡi trai",
+     "2",
+     "(trống)"
+    ]
+   ],
+   "source": "Khóa học · code/data/don_hang.csv (dữ liệu mô phỏng)",
+   "notes": "Đây là năm trong số 16 đơn, bảng đầy đủ còn có thêm cột ngay và danh_muc. Mỗi hàng là một đơn, mỗi cột là một thông tin. D06 thiếu số lượng, D11 thiếu đơn giá; bạn đã gặp hai ô trống này ở Module 3."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Phần đường ống: xem một lần rồi dùng",
+   "title": "Dựng tủ và gửi câu hỏi",
+   "file": "../code/m6_examples.py",
+   "lines": "16-27",
+   "filename": "m6_examples.py",
+   "steps": [
+    {
+     "lines": "16-18",
+     "text": "`tao_csdl` dựng một tủ **trong bộ nhớ**. `conn` là đường nối tới tủ đó."
+    },
+    {
+     "lines": "19-22",
+     "text": "Đọc ba file CSV, cất mỗi file vào một ngăn cùng tên, rồi trả `conn` về."
+    },
+    {
+     "lines": "25-27",
+     "text": "`hoi(conn, sql)` gửi câu hỏi qua đường nối và nhận về một **DataFrame**."
+    }
+   ],
+   "source": "Khóa học · code/m6_examples.py",
+   "notes": "Bạn không cần hiểu từng dòng trong này. Chỉ cần nhớ hai việc: tao_csdl() cho bạn đường nối conn, và hoi(conn, câu_hỏi) trả lại bảng kết quả. Câu hỏi SQL được viết như một chuỗi trong Python, còn convert_dtypes và to_sql là việc kỹ thuật đã làm sẵn. Trong bộ nhớ nghĩa là tắt chương trình thì tủ biến mất."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Câu hỏi đầu tiên",
+   "title": "Đọc thành lời rồi mới chạy",
+   "file": "../code/m6b_examples.py",
+   "lines": "10-13",
+   "filename": "m6b_examples.py",
+   "steps": [
+    {
+     "lines": "11",
+     "text": "**SELECT**: 'hãy lấy cho tôi' cột ten và thanh_pho."
+    },
+    {
+     "lines": "12",
+     "text": "**FROM**: 'từ ngăn' khach_hang."
+    }
+   ],
+   "output": "     ten thanh_pho\n0     An    Hà Nội\n1   Bình   Đà Nẵng\n2    Chi    Hà Nội\n3   Dũng    TP HCM\n4  Giang    TP HCM\n5    Hòa   Cần Thơ\n6  Khánh       Huế",
+   "source": "Khóa học · SQLite: SELECT · kết quả chạy thật",
+   "notes": "Đọc cả câu thành tiếng Việt: lấy tên và thành phố, từ bảng khách hàng. Ba dấu nháy kép giúp viết một chuỗi trên nhiều dòng, giống docstring ở Bài 1.5b. Chữ viết hoa là từ khóa của SQL; viết thường cũng chạy, viết hoa để dễ đọc."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Dấu * là gì?",
+   "question": "Bảng don_hang có 16 đơn, 7 cột. Câu SELECT * FROM don_hang trả về mấy hàng, mấy cột?",
+   "lang": "python",
+   "code": "from m6_examples import *\nconn = tao_csdl()\nkq = hoi(conn, \"SELECT * FROM don_hang\")\nprint(kq.shape)\nprint(list(kq.columns))",
+   "output": "(16, 7)\n['ma_don', 'ngay', 'ma_kh', 'san_pham', 'danh_muc', 'so_luong', 'don_gia']",
+   "explain": "Dấu `*` nghĩa là **mọi cột** (7). Câu này không bỏ hàng nào nên đủ **16 hàng**.",
+   "hints": [
+    "Dấu * đứng ở chỗ tên cột."
+   ],
+   "source": "Khóa học · SQLite: SELECT · kết quả chạy thật",
+   "notes": "SELECT * là cách xem nhanh một bảng khi bạn chưa biết nó có cột gì. Với bảng rất lớn, người ta thường chỉ xin vài hàng đầu, bạn sẽ học ở phần sau. Dòng from m6_examples import * lấy mọi hàm viết sẵn trong file m6_examples.py; dấu * ở dòng này là của Python, khác dấu * trong câu SQL.",
+   "scene": "none"
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-6-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-1.ipynb?hl=vi), **Phần a**. Làm ba bước; hình là việc của Bước 3.",
+   "time": 300,
+   "hints": [
+    "Một từ nói lấy gì, một từ nói lấy từ đâu."
+   ],
+   "answer": "Xong khi ô chấm của Phần a in **Đúng rồi!**",
+   "notes": "Chạy ô chuẩn bị dữ liệu ở đầu sổ trước, rồi chạy ô nạp dữ liệu của phần a. Bạn không cần tải file nào. Bảng trong hình là ví dụ nhỏ; câu SQL của bạn chạy trên bảng thật.",
+   "source": "Khóa học · [bai-6-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-1.ipynb?hl=vi)",
+   "image": {
+    "src": "../code/hinh/tn-6-1a.png",
+    "alt": "Có bảng đơn; cần hai cột mã đơn và sản phẩm",
+    "fit": "contain",
+    "frame": "rounded"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Cơ sở dữ liệu là tủ chung gồm nhiều bảng",
+    "SELECT nói lấy cột nào, FROM nói bảng nào",
+    "hoi(conn, câu_hỏi) trả về bảng kết quả"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần tiếp theo là Bài 6.1b: chỉ lấy những hàng bạn cần và xếp chúng cho dễ nhìn."
+  }
+ ]
 }

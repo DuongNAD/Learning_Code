@@ -1,0 +1,240 @@
+{
+  "title": "Tìm giá trị lạ, viết bệnh án",
+  "subtitle": "Bài 7.1b · Module 7",
+  "lang": "vi",
+  "theme": "sunset",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Con số nào\n++đáng nghi?++",
+      "subtitle": "Tìm giá trị lạ trong bảng và viết bệnh án.",
+      "icon": "ph:magnifying-glass-duotone",
+      "notes": "Vẫn bảng nhà đất mô phỏng có 412 hàng. Lần này bạn không đếm hàng nữa mà đọc từng loại giá trị: chữ viết thế nào, số lớn nhất là bao nhiêu."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.1a",
+      "cards": [
+        {
+          "front": "Vì sao mean() trên cột gia báo lỗi?",
+          "back": "Cột gia là chữ, không phải số"
+        },
+        {
+          "front": "duplicated().sum() đếm gì?",
+          "back": "Số hàng giống hệt một hàng đứng trước"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Bảng đủ cột, vẫn có thể sai",
+      "text": "Cột quận có chữ, cột diện tích có số, không ô nào báo lỗi. Nhưng chủ sàn bảo: \"Tôi chỉ có 4 quận, sao báo cáo ra nhiều thế?\"",
+      "items": [
+        "Lỗi im lặng: không có thông báo",
+        "Chỉ thấy khi bạn nhìn vào giá trị"
+      ],
+      "notes": "Đây là loại lỗi khó nhất: chương trình vẫn chạy và trả về con số. Cách duy nhất để bắt nó là xem có những giá trị nào trong mỗi cột, rồi hỏi: ngoài đời có hợp lý không.",
+      "source": "Khóa học · ROADMAP.md M7, dữ liệu mô phỏng",
+      "icon": "ph:ghost-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Nhãn viết lệch",
+          "Một thứ, viết nhiều kiểu",
+          "Quận B và \" Quận B\""
+        ],
+        [
+          "Ngoại lai (outlier)",
+          "Giá trị nằm rất xa đám còn lại",
+          "Căn hộ 780 m2"
+        ],
+        [
+          "Phân phối",
+          "Giá trị dồn về đâu, trải ra sao",
+          "Histogram ở Bài 4.1"
+        ],
+        [
+          "Bệnh án",
+          "Bảng ghi lỗi, bằng chứng, số hàng",
+          "Trùng: 12 hàng"
+        ]
+      ],
+      "notes": "Ngoại lai bạn đã gặp ở Bài 5.1. Bệnh án là cách gọi của khóa này cho bảng ghi chép khám dữ liệu.",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Giá trị cột chữ",
+      "title": "Có mấy quận?",
+      "question": "Ngoài đời chỉ có 4 quận: A, B, C, D. Lệnh này in ra mấy tên?",
+      "lang": "python",
+      "code": "dem = df[\"quan\"].value_counts()\nprint(list(dem.index))",
+      "output": "['Quận C', 'Quận B', 'Quận D',\n 'Quận A', ' Quận B', 'QUẬN C',\n 'quận a']",
+      "explain": "**7** cách viết cho 4 quận. Máy coi ' Quận B' (có khoảng trắng đầu), 'QUẬN C' và 'quận a' là quận khác. Đây là **nhãn viết lệch**. groupby lúc này ra 7 nhóm mà không báo lỗi.",
+      "hints": [
+        "Máy so chữ theo từng ký tự, kể cả khoảng trắng."
+      ],
+      "notes": "value_counts bạn đã học ở Bài 3.3. list(dem.index) in tên kèm dấu nháy, nhờ vậy bạn thấy khoảng trắng thừa. Ba kiểu lạ có 15, 13 và 6 hàng, tổng 34 hàng.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3) · output đã xuống dòng cho vừa màn hình"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Số nhỏ nhất, lớn nhất, phân phối",
+      "title": "Một đám lẻ ở rất xa",
+      "text": "describe() của dien_tich: nhỏ nhất **28**, trung vị **76**, lớn nhất **780** m2. Vẽ histogram để thấy.",
+      "items": [
+        "Đám chính liền nhau",
+        "Vài cột bé xíu tít bên phải"
+      ],
+      "notes": "Trục ngang là diện tích, trục dọc là số hàng. Lớn nhất gấp hơn 10 lần trung vị là tín hiệu đáng nghi. Cột cách trung tâm lớn nhất 25 km và phòng ngủ lớn nhất 6 thì vẫn có thể xảy ra: hiếm không phải là sai.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3) · df.describe() và ax.hist",
+      "image": {
+        "src": "../code/hinh/m7_dien_tich_tho.png",
+        "alt": "Histogram diện tích: đám lớn bên trái, vài giá trị lẻ từ 440 đến 780 m2",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "So với đời thường",
+      "title": "Hai cột có khớp nhau không?",
+      "question": "Lọc các căn trên 300 m2. Giá của chúng cao cỡ nào?",
+      "lang": "python",
+      "code": "la = df[df[\"dien_tich\"] > 300]\nprint(la[[\"ma_nha\", \"dien_tich\", \"gia\"]])",
+      "output": "    ma_nha  dien_tich          gia\n256   N105      720.0  2.521 triệu\n264   N275      440.0  2.074 triệu\n336   N090      780.0  2.618 triệu\n368   N312      540.0  1.713 triệu",
+      "explain": "**4** căn, giá chỉ ngang nhà bình thường. Có thể người nhập gõ **thừa một số 0** (72 thành 720). Đó là **giả thuyết**, phải ghi rõ như vậy.",
+      "hints": [
+        "Trung vị diện tích là 76 m2."
+      ],
+      "notes": "Bằng chứng nằm ở chỗ hai cột không khớp nhau: rộng gấp mười mà giá không cao hơn. Ngưỡng 300 là do ta chọn sau khi nhìn histogram, không phải hằng số chung.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)"
+    },
+    {
+      "type": "quiz",
+      "question": "Bạn thấy cột tuổi nhà có giá trị 250. Làm gì trước khi xóa?",
+      "options": [
+        "Xóa luôn, số lạ là số sai",
+        "Tìm nguồn gốc: lỗi nhập, đơn vị khác, hay mã đặc biệt",
+        "Đổi thành trung bình cho bảng đẹp",
+        "Giữ nguyên và không ghi gì"
+      ],
+      "answer": 1,
+      "explanation": "Ngoại lai chưa chắc là lỗi: có thể là nhà cổ thật, hoặc 250 là mã \"không rõ\". Xóa ngay làm mất dữ liệu đúng; đổi thầm hay im lặng làm người khác không kiểm được.",
+      "source": "Khóa học · ROADMAP.md M7, Tự kiểm tra 1",
+      "notes": "Đọc cả bốn đáp án trước khi chọn. Sau khi chọn, đọc lời giải thích của cả những đáp án sai, vì đó là các hiểu lầm hay gặp."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Kết quả khám",
+      "title": "Bệnh án của bảng nhà đất",
+      "headers": [
+        "Bệnh",
+        "Bằng chứng",
+        "Số hàng"
+      ],
+      "rows": [
+        [
+          "Giá lưu thành chữ",
+          "dtypes: gia là object",
+          "412"
+        ],
+        [
+          "Diện tích trống",
+          "isna().sum()",
+          "28"
+        ],
+        [
+          "Tuổi nhà trống",
+          "isna().sum()",
+          "47 (gồm bản sao)"
+        ],
+        [
+          "Hàng trùng",
+          "duplicated().sum()",
+          "12"
+        ],
+        [
+          "Tên quận viết lệch",
+          "7 cách viết cho 4 quận",
+          "34"
+        ],
+        [
+          "Diện tích gấp 10",
+          "780 m2 mà giá như nhà nhỏ",
+          "4"
+        ]
+      ],
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "notes": "Ba cột: bệnh, bằng chứng, số hàng. Ai đọc cũng kiểm lại được bằng cùng một lệnh. Bài 7.2 sẽ chữa từng dòng trong bảng này. Phòng ngủ 6 hay cách trung tâm 25 km không được ghi vì không có bằng chứng là sai."
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Khám dữ liệu (EDA)",
+        "! Viết câu hỏi trước, mở file sau.",
+        "shape, dtypes, isna, duplicated.",
+        "value_counts cho cột chữ.",
+        "describe và histogram cho cột số.",
+        "So đời thường: hai cột có khớp không?",
+        "! Khám xong mới chữa. Ghi bệnh án."
+      ],
+      "source": "Khóa học · Bài 7.1",
+      "notes": "Chép bằng tay. Danh sách này theo bạn suốt các bài sau và cả dự án cuối khóa."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-1, Phần b",
+      "problem": "Mở [bai-7-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-1.ipynb?hl=vi), Phần b: đếm số cách viết quận, số nhà diện tích lạ, rồi ghi bệnh án.",
+      "hints": [
+        "Bảng đếm của value_counts có mỗi cách viết một dòng.",
+        "Lọc trước, rồi đếm hàng bằng len()."
+      ],
+      "answer": "Các ô chấm in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-1.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-1b.png",
+        "alt": "Cho cột quận viết lệch và cột diện tích có số rất lớn, cần đếm số cách viết và số nhà lạ"
+      }
+    },
+    {
+      "type": "order",
+      "title": "Sắp lại danh sách khám",
+      "items": [
+        "Viết câu hỏi",
+        "Xem kích thước và kiểu cột",
+        "Đếm ô trống và hàng trùng",
+        "Xem giá trị từng cột",
+        "So với đời thường",
+        "Ghi bệnh án"
+      ],
+      "explanation": "Đi từ chung đến riêng, và ghi bằng chứng ở cuối.",
+      "source": "Khóa học · Bài 7.1",
+      "notes": "Kéo các ô cho đúng thứ tự mà không xem lại. Nếu nhầm, mở lại slide sơ đồ ở Bài 7.1a."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "value_counts bắt nhãn viết lệch",
+        "min, max, histogram bắt số lạ",
+        "Bệnh án: bệnh, bằng chứng, số hàng"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Bài 7.2a bắt đầu chữa từ bệnh đầu tiên: đổi giá dạng chữ thành số, vì muốn tính gì cũng cần nó."
+    }
+  ]
+}

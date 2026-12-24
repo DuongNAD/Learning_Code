@@ -1,0 +1,203 @@
+{
+ "title": "SQL 3a: Tổng nhóm trên từng dòng",
+ "subtitle": "Bài 6.3a · Module 6",
+ "lang": "vi",
+ "theme": "titanium",
+ "scene": "code",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đơn và tổng,\n++cùng một hàng++",
+   "subtitle": "Phần mở rộng: có thể bỏ qua lần đầu.",
+   "icon": "ph:app-window-duotone",
+   "notes": "Đây là phần mở rộng, không cần cho các bài sau. Nếu hôm nay bạn đã mệt, hãy sang Bài 7.1a và quay lại khi rảnh."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 6.2b",
+   "cards": [
+    {
+     "front": "INNER JOIN giữ những hàng nào?",
+     "back": "Chỉ những cặp khớp khóa"
+    },
+    {
+     "front": "LEFT JOIN khác ở đâu?",
+     "back": "Giữ đủ bảng bên trái, thiếu thì NULL"
+    }
+   ],
+   "source": "Khóa học · Bài 6.2b"
+  },
+  {
+   "type": "table",
+   "eyebrow": "Vấn đề",
+   "title": "Muốn thấy cả đơn lẫn tổng",
+   "headers": [
+    "ma_don",
+    "danh_muc",
+    "so_luong",
+    "tổng của danh mục"
+   ],
+   "rows": [
+    [
+     "D01",
+     "Văn phòng phẩm",
+     "10",
+     "43"
+    ],
+    [
+     "D02",
+     "Văn phòng phẩm",
+     "5",
+     "43"
+    ],
+    [
+     "D03",
+     "Điện tử",
+     "1",
+     "8"
+    ],
+    [
+     "D04",
+     "Điện tử",
+     "2",
+     "8"
+    ]
+   ],
+   "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Chủ quán muốn biết mỗi đơn chiếm bao nhiêu trong danh mục của nó. GROUP BY cho con số 43 nhưng làm mất từng đơn. Ta cần giữ cả hai trên cùng một hàng."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Hàm cửa sổ (window function)",
+     "Tính trên cả nhóm mà vẫn giữ từng hàng",
+     "SUM ... OVER"
+    ],
+    [
+     "OVER",
+     "Báo rằng đây là phép tính trên một nhóm hàng",
+     "OVER (...)"
+    ],
+    [
+     "PARTITION BY",
+     "Chia hàng thành các nhóm",
+     "theo danh_muc"
+    ]
+   ],
+   "notes": "Tên 'cửa sổ' gợi hình: mỗi hàng nhìn qua một ô cửa thấy cả nhóm của mình.",
+   "source": "Khóa học · SQLite: Window Functions"
+  },
+  {
+   "type": "compare",
+   "title": "GROUP BY và hàm cửa sổ",
+   "vs": true,
+   "columns": [
+    {
+     "title": "GROUP BY",
+     "icon": "ph:archive-duotone",
+     "items": [
+      "Gộp mỗi nhóm thành một hàng",
+      "16 đơn còn 3 hàng",
+      "Mất mã đơn"
+     ]
+    },
+    {
+     "title": "Hàm cửa sổ",
+     "icon": "ph:app-window-duotone",
+     "items": [
+      "Giữ nguyên từng hàng",
+      "16 đơn vẫn 16 hàng",
+      "Thêm một cột tổng của nhóm"
+     ]
+    }
+   ],
+   "source": "Khóa học · SQLite: Window Functions, mục 1",
+   "notes": "Điểm khác duy nhất bạn cần nhớ là số hàng. GROUP BY làm bảng ngắn lại, còn hàm cửa sổ chỉ làm bảng rộng thêm một cột."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Mô phỏng các bước",
+   "title": "Mô phỏng các bước: nhìn cả nhóm, ghi vào hàng",
+   "code": "flowchart LR\n  A[\"16 đơn\"] --> B[\"Chia nhóm<br/>theo danh mục\"]\n  B --> C[\"Cộng so_luong<br/>trong nhóm\"]\n  C --> D[\"Ghi tổng<br/>vào từng đơn\"]\n  D --> E[\"Vẫn 16 hàng\"]",
+   "caption": "Chia, cộng, rồi trả con số về cho từng hàng.",
+   "steps": true,
+   "source": "Khóa học · SQLite: Window Functions, mục 2.1",
+   "scene": "none",
+   "notes": "Ba việc: chia nhóm, tính trong nhóm, dán kết quả lên từng hàng. Việc chia nhóm do PARTITION BY nói, việc tính do SUM nói."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Đọc thành lời",
+   "title": "SUM ... OVER (PARTITION BY ...)",
+   "file": "../code/m6_examples.py",
+   "lines": "75-80",
+   "filename": "m6_examples.py",
+   "steps": [
+    {
+     "lines": "77",
+     "text": "'Cộng so_luong, **trong phạm vi** các hàng cùng danh_muc, đặt tên tong_dm'."
+    },
+    {
+     "lines": "76-79",
+     "text": "Các cột khác lấy bình thường. Không có GROUP BY nên đủ 16 hàng."
+    }
+   ],
+   "source": "Khóa học · code/m6_examples.py · SQLite: Window Functions",
+   "notes": "Đọc OVER là 'tính trên', PARTITION BY là 'chia theo'. Bằng pandas, bạn làm được việc tương tự bằng groupby rồi merge tổng trở lại bảng gốc, như ở Bài 3.2b. COUNT cũng đi được với OVER."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Mỗi hàng mang tổng của nhóm",
+   "question": "Văn phòng phẩm: so_luong 10, 5, NULL, 8, 20. Điện tử: 1, 2, 1, 1, 1, 2. Bốn hàng đầu có tong_dm là bao nhiêu?",
+   "file": "../code/m6_examples.py",
+   "lines": "75-80",
+   "filename": "m6_examples.py",
+   "command": "python -c \"from m6_examples import *; conn = tao_csdl(); print(hoi(conn, SQL_CUA_SO).head(4))\"",
+   "output": "  ma_don        danh_muc  so_luong  tong_dm\n0    D01  Văn phòng phẩm      10.0       43\n1    D02  Văn phòng phẩm       5.0       43\n2    D03         Điện tử       1.0        8\n3    D04         Điện tử       2.0        8",
+   "explain": "Văn phòng phẩm: 10 + 5 + 8 + 20 = **43** (bỏ NULL). Điện tử: **8**. Mỗi hàng mang tổng của nhóm mình, và bảng vẫn đủ 16 hàng.",
+   "hints": [
+    "SUM vẫn bỏ qua NULL."
+   ],
+   "source": "Khóa học · kết quả chạy thật",
+   "notes": "Số 10.0 có dấu chấm vì cột so_luong có ô trống, pandas đổi sang số thực khi hiển thị. Chú ý D01 và D02 cùng mang số 43 vì cùng danh mục.",
+   "scene": "none"
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-6-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-3.ipynb?hl=vi), **Phần a**. Làm ba bước; hình là việc của Bước 3.",
+   "time": 420,
+   "hints": [
+    "Hai từ bên trong OVER nghĩa là 'chia theo'."
+   ],
+   "answer": "Xong khi ô chấm của Phần a in **Đúng rồi!**",
+   "notes": "Sau khi đúng, đếm lại số hàng: vẫn phải là 16. Nếu chỉ còn vài hàng, bạn đã gộp nhóm thay vì dùng hàm cửa sổ.",
+   "source": "Khóa học · [bai-6-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-3.ipynb?hl=vi)",
+   "image": {
+    "src": "../code/hinh/tn-6-3a.png",
+    "alt": "Có bảng đơn; cần mỗi đơn kèm số đơn của khách đó",
+    "fit": "contain",
+    "frame": "rounded"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Hàm cửa sổ giữ từng hàng và thêm kết quả của nhóm",
+    "OVER báo phép tính trên nhóm hàng",
+    "PARTITION BY chia nhóm"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần tiếp theo là Bài 6.3b: đánh số 1, 2, 3 trong từng nhóm để lấy ra những đơn đứng đầu."
+  }
+ ]
+}

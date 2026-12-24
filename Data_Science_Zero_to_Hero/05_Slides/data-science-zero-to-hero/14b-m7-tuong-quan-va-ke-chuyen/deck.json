@@ -1,0 +1,191 @@
+{
+  "title": "Hai cột có đi cùng nhau?",
+  "subtitle": "Bài 7.3a · Module 7",
+  "lang": "vi",
+  "theme": "ocean",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Nhà rộng hơn\n++có đắt hơn?++",
+      "subtitle": "Đo xem hai cột số đi cùng nhau tới đâu.",
+      "icon": "ph:chart-scatter-duotone",
+      "notes": "Từ bài này ta dùng bản sạch code/data/nha_dat.csv: 400 căn, dữ liệu MÔ PHỎNG, không phải giá nhà thật."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.2c",
+      "cards": [
+        {
+          "front": "Vì sao viết hàm làm sạch?",
+          "back": "Chạy lại được từ file gốc, đúng thứ tự"
+        },
+        {
+          "front": "assert dùng để làm gì ở dữ liệu?",
+          "back": "Dừng ngay khi bảng còn lỗi"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Chủ sàn hỏi",
+      "text": "\"Diện tích có liên quan tới giá không? Liên quan **nhiều hay ít**?\" Vẽ scatter thấy đám điểm đi lên, nhưng \"đi lên\" tới mức nào thì chưa có con số.",
+      "items": [
+        "Nhìn bằng mắt trước",
+        "Rồi mới đo bằng một số"
+      ],
+      "notes": "Scatter bạn đã học ở Bài 4.1: mỗi căn là một chấm, ngang là diện tích, dọc là giá. Hai người nhìn cùng một hình có thể nói khác nhau, nên ta cần một con số.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "icon": "ph:chats-circle-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Tương quan (correlation)",
+          "Hai cột số cùng thay đổi theo nhau tới đâu",
+          "Diện tích và giá"
+        ],
+        [
+          "Hệ số tương quan r",
+          "Một số từ -1 đến 1 đo mức đi cùng theo đường thẳng",
+          "r = 0,87"
+        ],
+        [
+          "Đường cong",
+          "Liên hệ đi lên rồi đi xuống, không thẳng",
+          "Trời quá nóng thì vắng"
+        ]
+      ],
+      "notes": "r là chữ người ta hay dùng để gọi hệ số tương quan. pandas tính nó bằng corr().",
+      "source": "Mở rộng · pandas: DataFrame.corr"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Nhìn trước",
+      "title": "Đám điểm đi lên",
+      "text": "400 căn: diện tích càng lớn, giá càng cao, dù mỗi mức diện tích vẫn có căn rẻ căn đắt. Hệ số tương quan là **0,87**.",
+      "items": [
+        "Điểm bám sát một đường thẳng: r gần 1",
+        "Điểm tản khắp nơi: r gần 0"
+      ],
+      "notes": "Hãy tự hỏi: nếu vẽ một đường thẳng xuyên qua đám điểm, các điểm có nằm gần nó không. Càng gần thì r càng xa số 0.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "image": {
+        "src": "../code/hinh/m7_dien_tich_gia.png",
+        "alt": "Scatter diện tích và giá: các điểm đi lên từ trái sang phải",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Thang đo",
+      "title": "r chạy từ -1 đến 1",
+      "text": "Dấu cho biết **chiều**. Độ xa số 0 cho biết **chặt hay lỏng**. r = -0,9 chặt hơn r = 0,3.",
+      "items": [
+        "r = -0,20: xa trung tâm, giá giảm nhẹ",
+        "r = 0,87: khá chặt, cùng tăng"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 260' font-family='system-ui, sans-serif'><line x1='40' y1='120' x2='600' y2='120' stroke='#94a3b8' stroke-width='6' stroke-linecap='round'/><circle cx='40' cy='120' r='14' fill='#3b82f6'/><circle cx='320' cy='120' r='14' fill='#94a3b8'/><circle cx='600' cy='120' r='14' fill='#f59e0b'/><text x='40' y='75' font-size='30' font-weight='700' text-anchor='middle' fill='#3b82f6'>-1</text><text x='320' y='75' font-size='30' font-weight='700' text-anchor='middle' fill='#94a3b8'>0</text><text x='600' y='75' font-size='30' font-weight='700' text-anchor='middle' fill='#f59e0b'>1</text><text x='20' y='175' font-size='20' fill='#3b82f6'>cái này tăng,</text><text x='20' y='202' font-size='20' fill='#3b82f6'>cái kia giảm</text><text x='320' y='175' font-size='20' text-anchor='middle' fill='#94a3b8'>không theo</text><text x='320' y='202' font-size='20' text-anchor='middle' fill='#94a3b8'>đường thẳng</text><text x='620' y='175' font-size='20' text-anchor='end' fill='#f59e0b'>cùng tăng</text></svg>",
+        "alt": "Thanh từ -1 qua 0 đến 1: -1 là cái này tăng cái kia giảm, 1 là cùng tăng",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "side": "right",
+      "source": "Mở rộng · Wikipedia: Correlation",
+      "notes": "Không có mốc chung nào để gọi là mạnh hay yếu cho mọi lĩnh vực. r cũng không cho biết giá tăng bao nhiêu triệu cho mỗi m2: đó là việc của đường thẳng ở Bài 8.1."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: máy tính r thế nào",
+      "code": "flowchart LR\n  A[\"Trừ trung bình<br/>mỗi cột\"] --> B[\"Nhân hai độ lệch<br/>từng căn\"]\n  B --> C[\"Cộng các tích\"]\n  C --> D[\"Chia cho độ trải<br/>của hai cột\"]\n  D --> E([\"r từ -1 đến 1\"])",
+      "caption": "Cùng phía với trung bình thì tích dương, trái phía thì âm.",
+      "steps": true,
+      "notes": "Độ lệch là giá trị trừ trung bình, như ở Bài 5.1. Nhà rộng hơn trung bình mà giá cũng cao hơn trung bình: hai độ lệch cùng dương, tích dương. Cùng nhỏ hơn trung bình: hai số âm, tích vẫn dương.",
+      "source": "Mở rộng · Wikipedia: Correlation"
+    },
+    {
+      "type": "trace",
+      "id": "trace-dau-lech",
+      "eyebrow": "Mô phỏng bằng Python",
+      "title": "Cùng phía hay trái phía?",
+      "player": "../code/mira/m7-dau-do-lech/index.html",
+      "caption": "Năm căn nhà, số tự đặt để tính nhẩm. Bấm Esc để quay lại điều khiển slide.",
+      "notes": "Trung bình diện tích là 70, trung bình giá là 2700. Ở dòng tích, nhẩm dx nhân dy trước khi xem. Tổng tích dương lớn nên r gần 1. Bạn không cần thuộc công thức: pandas làm hộ, bạn cần hiểu dấu.",
+      "source": "Khóa học · vết chạy thật bằng Mira"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Một dòng pandas",
+      "title": "Đo trên 400 căn",
+      "question": "Gọi corr giữa diện tích và giá. Đoán con số.",
+      "lang": "python",
+      "code": "r = df[\"dien_tich\"].corr(df[\"gia\"])\nprint(round(r, 2))",
+      "output": "0.87",
+      "explain": "**0,87**: cùng tăng khá chặt. Cột thứ nhất gọi **.corr(** cột thứ hai **)**. Đổi chỗ hai cột vẫn ra cùng số.",
+      "hints": [
+        "Đám điểm đi lên và khá gọn."
+      ],
+      "notes": "df lúc này là bảng đọc từ nha_dat.csv. Muốn xem mọi cặp cột số một lúc, dùng df.corr(numeric_only=True). numeric_only=True nghĩa là chỉ lấy cột số.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "r = 0 không có nghĩa là vô can",
+      "text": "Ví dụ tự đặt: trời mát quá hay nóng quá đều ít người ra công viên. Liên hệ rất rõ, nhưng r tính ra **0**.",
+      "items": [
+        "r chỉ đo kiểu đường thẳng",
+        "Luôn nhìn hình trước khi tin r"
+      ],
+      "notes": "Nửa đầu đi lên, nửa sau đi xuống, hai phần triệt tiêu nhau. Nếu chỉ đọc r, bạn sẽ kết luận sai là nhiệt độ không liên quan. pandas có thể in -0.0, đó cũng là 0.",
+      "source": "Mở rộng · Wikipedia: Correlation · số tự đặt, vẽ bằng matplotlib",
+      "image": {
+        "src": "../code/hinh/m7_duong_cong.png",
+        "alt": "Sáu điểm hình vòm: số người tăng rồi giảm theo nhiệt độ",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-3, Phần a",
+      "problem": "Mở [bai-7-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-3.ipynb?hl=vi), Phần a: tính r. Xong thì làm **Bài tập 5** trong [bai-tap-m7 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m7.ipynb?hl=vi).",
+      "hints": [
+        "corr được gọi từ một cột, truyền cột kia vào trong ngoặc.",
+        "Bài tập 5 đi từng bước nhỏ; làm lần lượt, đừng nhảy tới viết hàm.",
+        "abs(x) bỏ dấu trừ của x, ví dụ abs(-0.9) là 0.9."
+      ],
+      "answer": "Ô chấm của Phần a và của Bài tập 5 in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-3.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-3a.png",
+        "alt": "Cho bảng nhỏ khoảng cách và giá, cần ra hệ số r làm tròn hai chữ số"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "r từ -1 đến 1: chiều và độ chặt",
+        "Chỉ đo liên hệ kiểu đường thẳng",
+        "Vẽ scatter trước, đọc r sau"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 7.3b hỏi câu khó hơn: cùng tăng thì có phải cái này gây ra cái kia."
+    }
+  ]
+}

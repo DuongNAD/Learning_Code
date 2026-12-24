@@ -1,0 +1,216 @@
+{
+  "title": "for: làm lại nhiều lần",
+  "subtitle": "Bài 1.4b · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Làm một việc\n++nhiều lần++",
+      "subtitle": "for: đi qua từng phần tử, không cần gõ lại.",
+      "icon": "ph:arrows-clockwise-duotone",
+      "notes": "Bạn đã có list. Phần này dạy máy xem lần lượt từng phần tử của nó và làm một việc với mỗi cái."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.4a",
+      "cards": [
+        {
+          "front": "Dòng nào thuộc về if?",
+          "back": "Các dòng thụt vào ngay dưới nó"
+        },
+        {
+          "front": "elif chạy khi nào?",
+          "back": "Khi các điều kiện trước False và của nó True"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "In từng đơn hàng",
+      "headers": [
+        "Số đơn",
+        "Nếu gõ tay"
+      ],
+      "rows": [
+        [
+          "4 đơn",
+          "4 dòng print"
+        ],
+        [
+          "400 đơn",
+          "400 dòng print"
+        ]
+      ],
+      "source": "Khóa học · dữ liệu mô phỏng",
+      "notes": "Quán trà sữa có list tiền từng đơn: [45, 120, 30, 80], đơn vị nghìn đồng. Viết một dòng cho mỗi đơn thì không lớn lên nổi.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "vòng lặp (loop)",
+          "làm lại một khối nhiều lần",
+          "for tien in don:"
+        ],
+        [
+          "vòng (một lượt)",
+          "một lần chạy khối",
+          "vòng 1: tien = 45"
+        ],
+        [
+          "range()",
+          "dãy số đếm sẵn",
+          "range(3): 0, 1, 2"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 4.2, 4.3",
+      "notes": "Mỗi lượt của vòng lặp gọi tắt là một vòng. Đếm vòng giúp bạn lần theo chương trình bằng giấy bút.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Vòng for",
+      "title": "for: lần lượt từng phần tử",
+      "file": "../code/m1c_examples.py",
+      "lines": "72-74",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "72",
+          "text": "Bốn đơn hàng (nghìn đồng)."
+        },
+        {
+          "lines": "73",
+          "text": "Mỗi vòng, **tien** nhận phần tử kế tiếp. Cuối dòng có dấu hai chấm."
+        },
+        {
+          "lines": "74",
+          "text": "Khối thụt vào chạy một lần cho mỗi phần tử."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.2 · kết quả chạy thật",
+      "notes": "Tên tien do bạn đặt, Python gán giá trị mới ở mỗi vòng: 45, rồi 120, rồi 30, rồi 80. Hết phần tử thì dừng. Không cần gõ don[0], don[1] nữa.",
+      "scene": "none",
+      "output": "Đơn 45\nĐơn 120\nĐơn 30\nĐơn 80"
+    },
+    {
+      "type": "table",
+      "title": "Giá trị từng vòng",
+      "headers": [
+        "Vòng",
+        "tien",
+        "Màn hình thêm"
+      ],
+      "rows": [
+        [
+          "1",
+          "45",
+          "Đơn 45"
+        ],
+        [
+          "2",
+          "120",
+          "Đơn 120"
+        ],
+        [
+          "3",
+          "30",
+          "Đơn 30"
+        ],
+        [
+          "4",
+          "80",
+          "Đơn 80"
+        ]
+      ],
+      "source": "Khóa học · kết quả chạy thật m1c_examples.py",
+      "notes": "Bảng này gọi là bảng giá trị từng vòng. Khi code khó hiểu, hãy tự kẻ một bảng như vậy trên giấy.",
+      "scene": "none"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Mô phỏng các bước: một vòng for",
+      "code": "flowchart LR\n  A{\"Còn phần tử?\"} -->|có| B[\"Gán vào tien\"]\n  B --> C[\"Chạy khối thụt\"]\n  C --> A\n  A -->|hết| D([\"Đi tiếp\"])",
+      "caption": "Vòng lặp quay lại cho đến khi hết phần tử.",
+      "steps": true,
+      "source": "Khóa học · Python Tutorial 4.2",
+      "notes": "Theo mũi tên: hỏi còn phần tử không, gán, chạy khối, quay lại hỏi. Chỉ khi hết phần tử mới đi xuống dòng sát lề phía sau.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "range",
+      "title": "range: khi cần đếm số",
+      "file": "../code/m1c_examples.py",
+      "lines": "75-76",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "75",
+          "text": "range(3) cho 0, 1, 2: dừng **trước** 3."
+        },
+        {
+          "lines": "76",
+          "text": "i là tên hay dùng cho biến đếm."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.3 · kết quả chạy thật",
+      "notes": "range(1, 5) cho 1, 2, 3, 4: số đầu được tính, số cuối không, giống cắt lát ở Bài 1.3b. range hữu ích khi bạn muốn làm một việc đúng 3 lần mà chưa có list nào.",
+      "scene": "none",
+      "output": "0\n1\n2"
+    },
+    {
+      "type": "quiz",
+      "question": "`range(1, 5)` cho ra những số nào?",
+      "options": [
+        "1, 2, 3, 4, 5",
+        "1, 2, 3, 4",
+        "0, 1, 2, 3, 4",
+        "0, 1, 2, 3, 4, 5"
+      ],
+      "answer": 1,
+      "explanation": "Bắt đầu từ 1, dừng trước 5. Có số 5 là nghĩ điểm kết thúc được tính. Bắt đầu từ 0 chỉ đúng khi viết một số, như range(5).",
+      "source": "Khóa học · Python Tutorial 4.3",
+      "notes": "Viết range với hai số: số đầu là chỗ bắt đầu, số sau là chỗ dừng. Chọn xong hãy nói thành lời vì sao, rồi mới xem giải thích.",
+      "scene": "none"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-4.ipynb?hl=vi), Phần b. Điền chỗ trống mở vòng lặp trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Câu lệnh mở vòng lặp có chữ nào?",
+        "Tên list đứng sau chữ in."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-4.ipynb?hl=vi)",
+      "notes": "Nhớ thụt lề dòng trong vòng for. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-4b.png",
+        "alt": "List rỗng được bỏ vào lần lượt từng số qua ba vòng"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "for gán lần lượt từng phần tử rồi chạy khối",
+        "range(a, b) dừng trước b",
+        "Kẻ bảng từng vòng để lần theo code"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 1.4c ghép if và for thành ba mẫu bạn sẽ dùng rất nhiều: cộng dồn, đếm, lọc."
+    }
+  ]
+}

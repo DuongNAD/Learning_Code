@@ -1,0 +1,209 @@
+{
+ "title": "Bốn ô của ma trận nhầm lẫn",
+ "subtitle": "Bài 9.1b · Module 9",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "geometry",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đúng và sai,\n++mỗi thứ có hai kiểu++",
+   "subtitle": "Đếm mỗi khách vào một trong bốn ô, bằng tay.",
+   "icon": "ph:grid-four-duotone",
+   "notes": "Phần trước cho thấy accuracy một mình không đủ. Phần này bạn đếm kỹ hơn. Dữ liệu vẫn là khách MÔ PHỎNG."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 9.1a",
+   "cards": [
+    {
+     "front": "Accuracy tính thế nào?",
+     "back": "Số lần đoán đúng chia cho tất cả"
+    },
+    {
+     "front": "Vì sao mô hình lười vô dụng?",
+     "back": "Nó không báo ai, nên không tìm được người sắp đi"
+    }
+   ],
+   "source": "Khóa học · Bài 9.1a"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Bài toán",
+   "title": "Hai mô hình cùng đúng 7/10",
+   "text": "Mô hình thứ hai **có báo** vài khách. Accuracy của nó cũng là 0,7. Hai mô hình có tốt như nhau không?",
+   "items": [
+    "Lười: 0000000000",
+    "Mô hình 2: 0101000011",
+    "Sự thật: 0100100010"
+   ],
+   "icon": "ph:question-duotone",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Hãy so từng vị trí của hai dãy với sự thật trước khi đi tiếp. Mô hình 2 có báo ở vị trí 1, 3, 8 và 9. Accuracy không cho bạn thấy sự khác nhau giữa hai mô hình."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Báo đúng (true positive)",
+     "Mình báo đi, khách đi thật",
+     "vị trí 1"
+    ],
+    [
+     "Báo nhầm (false positive)",
+     "Mình báo đi, khách ở lại",
+     "vị trí 3"
+    ],
+    [
+     "Bỏ sót (false negative)",
+     "Mình không báo, khách đi",
+     "vị trí 4"
+    ],
+    [
+     "Yên tâm đúng (true negative)",
+     "Mình không báo, khách ở lại",
+     "vị trí 0"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn: model evaluation",
+   "notes": "Bốn tên đời thường này là đủ để hiểu. Tên tiếng Anh để bạn nhận ra khi đọc tài liệu."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Cách hoạt động",
+   "title": "Cách hoạt động: xếp mỗi khách vào một ô",
+   "code": "flowchart LR\n  A{\"Mình báo đi?\"} -->|có| B{\"Đi thật?\"}\n  A -->|không| C{\"Đi thật?\"}\n  B -->|có| E[\"Báo đúng\"]\n  B -->|không| F[\"Báo nhầm\"]\n  C -->|có| G[\"Bỏ sót\"]\n  C -->|không| H[\"Yên tâm đúng\"]",
+   "steps": true,
+   "caption": "Đúng hay sai có hai kiểu mỗi bên, nên có bốn ô.",
+   "scene": "none",
+   "source": "Khóa học · scikit-learn: model evaluation",
+   "notes": "Hỏi hai câu cho mỗi khách: mình có báo không, và khách có đi thật không. Báo nhầm là gọi điện làm phiền một khách vẫn định ở lại. Bỏ sót là khách đi mất mà mình không hay. Hai kiểu sai này khác hẳn nhau, còn accuracy gộp chúng làm một."
+  },
+  {
+   "type": "table",
+   "title": "Ma trận nhầm lẫn (confusion matrix)",
+   "headers": [
+    "",
+    "Báo đi",
+    "Báo ở lại"
+   ],
+   "rows": [
+    [
+     "Đi thật (3 người)",
+     "2: báo đúng",
+     "1: bỏ sót"
+    ],
+    [
+     "Ở lại thật (7 người)",
+     "2: báo nhầm",
+     "5: yên tâm đúng"
+    ]
+   ],
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Bảng này gọi là ma trận nhầm lẫn: ma trận chỉ là bảng số có hàng và cột. Mô hình thứ hai đoán 0,1,0,1,0,0,0,0,1,1. Nó đúng 2 + 5 = 7 khách, bằng hệt mô hình lười. Nhưng nó tìm được 2 trong 3 người sắp đi."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Đếm bằng Python",
+   "title": "Bốn bộ đếm",
+   "file": "../code/m9_examples.py",
+   "lines": "35-49",
+   "filename": "m9_examples.py",
+   "steps": [
+    {
+     "lines": "36-39",
+     "text": "Bốn bộ đếm, ban đầu đều bằng 0."
+    },
+    {
+     "lines": "40",
+     "text": "Đi qua từng khách theo vị trí i."
+    },
+    {
+     "lines": "41-42",
+     "text": "Báo đi và đi thật: **báo đúng**."
+    },
+    {
+     "lines": "43-44",
+     "text": "Còn lại mà có báo: **báo nhầm**."
+    },
+    {
+     "lines": "45-46",
+     "text": "Không báo mà đi thật: **bỏ sót**."
+    },
+    {
+     "lines": "47-48",
+     "text": "Còn lại: **yên tâm đúng**."
+    },
+    {
+     "lines": "49",
+     "text": "Trả về list bốn số theo đúng thứ tự đó."
+    }
+   ],
+   "scene": "none",
+   "source": "Khóa học · code/m9_examples.py",
+   "notes": "Thứ tự các nhánh quan trọng. Tới dòng elif đầu tiên thì ta đã biết không phải trường hợp báo đúng, nên báo đi lúc này chỉ có thể là báo nhầm."
+  },
+  {
+   "type": "trace",
+   "id": "trace-bon-o",
+   "eyebrow": "Dò code",
+   "title": "Bốn ô đầy dần",
+   "player": "../code/mira/m9-examples-dem-bon-o/index.html",
+   "caption": "Chạy thật dem_bon_o(THAT, DOAN). 5 điểm dừng để bạn đoán. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira (dữ liệu mô phỏng)",
+   "notes": "Nhìn hai hàng ô: that và doan. Con trỏ i chỉ khách đang xét. Sau mỗi khách, đúng một bộ đếm tăng thêm 1. Cuối cùng bốn số cộng lại phải bằng 10."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Máy kiểm lại phép đếm",
+   "title": "Lỗi hay gặp: đọc nhầm góc",
+   "question": "Bốn ô là: đúng 2, nhầm 2, sót 1, yên tâm 5. confusion_matrix xếp hàng là sự thật (0 rồi 1), cột là điều đã báo (0 rồi 1). Bảng in ra thế nào?",
+   "file": "../code/m9_examples.py",
+   "lines": "183",
+   "command": "python -c \"from m9_examples import *; print(confusion_matrix(THAT, DOAN))\"",
+   "output": "[[5 2]\n [1 2]]",
+   "explain": "Hàng đầu: khách ở lại (5 yên tâm, 2 báo nhầm). Hàng sau: khách đi (1 sót, 2 báo đúng). Ô **báo đúng nằm góc dưới bên phải**, không phải góc trên bên trái.",
+   "hints": [
+    "Ô trên cùng bên trái là số khách ở lại và không bị báo."
+   ],
+   "scene": "none",
+   "source": "Khóa học · code/m9_examples.py, kết quả chạy thật (dữ liệu mô phỏng)",
+   "notes": "Lỗi hay gặp là lấy số góc trên bên trái làm số báo đúng, trong khi đó là yên tâm đúng. Thư viện xếp lớp 0 đứng trước. Khi đọc bảng, hỏi: hàng này là sự thật gì, cột này là điều báo gì?"
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-9-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-1.ipynb?hl=vi), **Phần b**: đếm khách **báo nhầm**, rồi tự đếm khách **bỏ sót** như hình.",
+   "time": 240,
+   "hints": [
+    "Báo nhầm: được báo (1) nhưng sự thật là 0.",
+    "Bỏ sót thì ngược lại: đi thật mà không được báo."
+   ],
+   "answer": "Xong khi ô chấm in **Đúng rồi!**",
+   "source": "Khóa học · [bai-9-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-9-1.ipynb?hl=vi)",
+   "notes": "Nếu ô chấm báo lỗi, đọc dòng cuối: nó nói cần xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-9-1b.png",
+    "alt": "Có thật và đoán của sáu khách, cần ra số khách bỏ sót",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Bốn ô: báo đúng, báo nhầm, bỏ sót, yên tâm đúng",
+    "Hai mô hình cùng accuracy có thể rất khác nhau",
+    "scikit-learn để ô báo đúng ở góc dưới bên phải"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 9.1c biến bốn số này thành hai câu hỏi dễ nhớ: báo có trúng không, và tìm được bao nhiêu."
+  }
+ ]
+}

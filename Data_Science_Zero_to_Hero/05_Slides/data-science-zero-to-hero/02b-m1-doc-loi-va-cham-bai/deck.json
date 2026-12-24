@@ -1,0 +1,205 @@
+{
+  "title": "Đọc thông báo lỗi",
+  "subtitle": "Bài 1.6a · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Màn hình\n++đầy chữ đỏ++?",
+      "subtitle": "Đọc thông báo lỗi từ dòng cuối lên.",
+      "icon": "ph:warning-circle-duotone",
+      "notes": "Thông báo lỗi trông đáng sợ nhưng nó là tờ chỉ đường. Phần này dạy bạn đọc nó theo một thứ tự cố định."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.5c",
+      "cards": [
+        {
+          "front": "import math cho bạn điều gì?",
+          "back": "Dùng được hàm trong module math"
+        },
+        {
+          "front": "dem.get(\"A\", 0) khi chưa có A?",
+          "back": "0"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Mười dòng chữ, đọc dòng nào?",
+      "headers": [
+        "Cách đọc",
+        "Kết quả"
+      ],
+      "rows": [
+        [
+          "Từ trên xuống",
+          "lạc giữa nhiều dòng"
+        ],
+        [
+          "Từ dòng cuối",
+          "biết ngay loại lỗi"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 8",
+      "notes": "Người mới thường đọc từ đầu và bỏ cuộc giữa chừng. Người quen việc nhìn dòng cuối trước.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "traceback",
+          "danh sách đường đi tới chỗ lỗi",
+          "Traceback (most recent call last)"
+        ],
+        [
+          "file .py",
+          "file chữ chứa code Python",
+          "m1_exercises.py"
+        ],
+        [
+          "loại lỗi",
+          "tên lỗi ở dòng cuối",
+          "IndexError"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 8.2, 6",
+      "notes": "Traceback đọc là 'trây-bách': dấu vết gọi ngược. most recent call last nghĩa là lần gọi mới nhất nằm cuối.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "File .py khác notebook",
+      "headers": [
+        "",
+        "Notebook .ipynb",
+        "File .py"
+      ],
+      "rows": [
+        [
+          "Gồm",
+          "ô code và ô chữ",
+          "chỉ code và chú thích"
+        ],
+        [
+          "Chạy",
+          "từng ô",
+          "cả file, hoặc được import"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 6",
+      "notes": "Bài tập của khóa nằm trong file .py, ở thư mục code của khóa học. Bạn mở nó bằng trình soạn chữ hoặc bấm đúp trong khung file của Colab để sửa.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Ví dụ hai tầng",
+      "title": "Lỗi nằm sâu hai tầng gọi",
+      "file": "../code/m1c_loi/hai_tang.py",
+      "lines": "1-11",
+      "filename": "hai_tang.py",
+      "steps": [
+        {
+          "lines": "1-2",
+          "text": "Hàm trong cùng lấy phần tử đầu."
+        },
+        {
+          "lines": "5-7",
+          "text": "bao_cao gọi hàm trên."
+        },
+        {
+          "lines": "10",
+          "text": "Lần gọi đầu chạy tốt, in Lan: 8."
+        },
+        {
+          "lines": "11",
+          "text": "List rỗng: không có ô 0, lỗi bật ra ở dòng 2."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 8 · kết quả chạy thật hai_tang.py, đường dẫn đã rút gọn",
+      "notes": "Code chạy từ dòng 11, vào bao_cao, rồi vào lay_diem_dau và gặp lỗi. Traceback kể lại đúng đường đi đó, mỗi tầng một dòng File.",
+      "scene": "none",
+      "output": "Lan: 8\nTraceback (most recent call last):\n  File \"hai_tang.py\", line 11\n  File \"hai_tang.py\", line 6, in bao_cao\n  File \"hai_tang.py\", line 2, in lay_diem_dau\nIndexError: list index out of range"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: đọc traceback",
+      "code": "flowchart TD\n  A[\"1. Dòng cuối: loại lỗi\"] --> B[\"2. File ngay trên: dòng hỏng\"]\n  B --> C[\"3. Đi lên: ai đã gọi\"]\n  C --> D[\"4. Sửa nơi sai thật\"]",
+      "caption": "Đọc từ dưới lên.",
+      "steps": true,
+      "source": "Khóa học · Python Tutorial 8",
+      "notes": "Bước 4 quan trọng: dòng nổ lỗi chưa chắc là dòng viết sai. Ở ví dụ này dòng 2 nổ, nhưng nguyên nhân là dòng 11 đưa vào list rỗng.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "Trong traceback trên, dòng nào cho biết **chuyện gì** đã xảy ra?",
+      "options": [
+        "Dòng Traceback đầu tiên",
+        "File hai_tang.py, line 11",
+        "Dòng cuối: IndexError",
+        "Dòng in Lan: 8"
+      ],
+      "answer": 2,
+      "explanation": "Dòng cuối nêu loại lỗi và mô tả. Dòng đầu chỉ báo sắp liệt kê. Dòng line 11 là nơi bắt đầu đường đi, không phải chuyện gì xảy ra. Lan: 8 là kết quả của lần gọi chạy tốt.",
+      "source": "Khóa học · Python Tutorial 8.2",
+      "notes": "Nhớ thứ tự: cái gì trước (dòng cuối), ở đâu sau (các dòng File).",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: sửa nhầm chỗ",
+      "file": "../code/m1c_loi/hai_tang.py",
+      "lines": "10-11",
+      "filename": "hai_tang.py",
+      "steps": [
+        {
+          "lines": "11",
+          "text": "Dòng 2 nổ lỗi, nhưng nguyên nhân là ở đây: list **rỗng**."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 8 · hai_tang.py",
+      "notes": "Nếu bạn sửa dòng 2 cho hết lỗi bằng cách bỏ ds[0] đi thì chương trình không còn lấy điểm nữa. Hãy hỏi: dữ liệu đưa vào có đúng không?",
+      "scene": "none"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-6 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-6.ipynb?hl=vi), Phần a. Điền tên lỗi và số dòng trước (Bước 2). Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Loại lỗi ở dòng cuối.",
+        "Số dòng nằm ở dòng File ngay trên dòng cuối."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-6.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-6.ipynb?hl=vi)",
+      "notes": "Bạn chưa cần chạy gì cả: chỉ đọc. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-6a.png",
+        "alt": "Dãy điểm, cần lấy điểm đứng cuối"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Đọc dòng cuối trước: loại lỗi",
+        "Dòng File ngay trên chỉ chỗ nổ",
+        "Nguyên nhân có thể nằm ở tầng gọi phía trên"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 1.6b để máy chấm bài giúp bạn bằng assert và pytest."
+    }
+  ]
+}

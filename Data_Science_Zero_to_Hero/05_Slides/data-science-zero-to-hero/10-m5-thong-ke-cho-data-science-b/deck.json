@@ -1,48 +1,84 @@
 {
-  "title": "Thống kê 2: khoảng tin cậy và p-value",
-  "subtitle": "Bài 10 · Module 5",
+  "title": "Trung bình mẫu biết nhảy",
+  "subtitle": "Bài 5.3a · Module 5",
   "lang": "vi",
   "theme": "daylight",
   "scene": "waves",
   "slides": [
     {
       "type": "title",
-      "title": "Chắc đến đâu,\n++thật hay may rủi?++",
-      "subtitle": "Đo xem một con số từ mẫu dao động bao xa, rồi hỏi một chênh lệch có vượt quá dao động đó không.",
-      "icon": "ph:tree-structure-duotone",
-      "notes": "Dữ liệu của bài vẫn là code/data/ban_hang.csv: 656 đơn hàng MÔ PHỎNG năm 2025, đơn giá nghìn đồng. Mọi hình và con số trong slide là chạy thật code/m5_examples.py. Các slide 'Dò code' là vết chạy thật ghi bằng Mira: đoán trước ở mỗi điểm dừng rồi mới xem."
+      "title": "Trung bình của bạn\n++nhảy bao xa?++",
+      "subtitle": "Đo độ dao động của một trung bình.",
+      "icon": "ph:waves-duotone",
+      "notes": "Phần này dùng mô phỏng để thấy tận mắt một con số tính từ mẫu nhảy tới đâu."
     },
     {
       "type": "flashcards",
-      "title": "Nhớ lại bài 9",
+      "title": "Nhớ lại Bài 5.2b",
       "cards": [
         {
-          "front": "Dữ liệu lệch phải: trung bình hay trung vị lớn hơn?",
-          "back": "Trung bình: 581 so với trung vị 450"
+          "front": "pandas .std() chia cho gì?",
+          "back": "n - 1"
         },
         {
-          "front": "np.std và pandas .std() khác nhau ở đâu?",
-          "back": "np.std chia n; pandas .std() chia n - 1"
-        },
-        {
-          "front": "Tung xu 7 lần đầu toàn ngửa, 1000 lần còn 0,516. Ý nền là gì?",
-          "back": "Con số từ mẫu luôn dao động; mẫu lớn dao động ít"
+          "front": "Mẫu nhỏ chia n thì độ trải thế nào?",
+          "back": "Thấp hơn thật"
         }
       ],
-      "source": "Khóa học · bài 9"
+      "source": "Khóa học · bài 5.2b"
     },
     {
-      "type": "statement",
-      "kicker": "Câu hỏi của bài",
-      "text": "Con số từ mẫu luôn ==dao động==. Đo được ==bao xa==, ta mới biết chênh lệch là ++thật hay may rủi++.",
-      "source": "Khóa học · ROADMAP.md M5, Vì sao học",
-      "notes": "Hai công cụ của bài: khoảng tin cậy (con số này chắc đến đâu) và p-value (chênh lệch này có thể chỉ là may rủi không). Cả hai đều xây trên cùng một ý: trung bình mẫu dao động, và ta đo được độ dao động đó."
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Chỉ xem 30 đơn thì sao?",
+      "text": "Sếp chỉ kịp xem **30 đơn** và tính trung bình. Người khác xem 30 đơn khác ra số khác. Lệch nhau cỡ nào là bình thường?",
+      "items": [
+        "Một số là 600, số kia 520: lạ không?",
+        "Cần một thước đo độ nhảy"
+      ],
+      "icon": "ph:arrows-left-right-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "600 và 520 là ví dụ giả định để đặt câu hỏi. Con số thật về độ nhảy sẽ do máy đo.",
+      "scene": "none"
     },
     {
-      "type": "section",
-      "title": "Trung bình mẫu dao động bao xa",
-      "subtitle": "Phần nền cho cả bài",
-      "icon": "ph:waves-duotone"
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Trung bình mẫu",
+          "Trung bình tính từ một mẫu",
+          "Trung bình 30 đơn"
+        ],
+        [
+          "Sai số chuẩn (standard error)",
+          "Trung bình mẫu thường lệch bao xa",
+          "Mẫu 30 đơn: khoảng 100 nghìn"
+        ],
+        [
+          "Căn bậc hai",
+          "Số nhân với chính nó ra số đã cho",
+          "Căn 25 là 5"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Sai số chuẩn là độ lệch chuẩn của các trung bình mẫu. Đọc qua một lượt, chưa cần thuộc. Mỗi dòng sẽ gặp lại ở các slide sau."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Mô phỏng các bước: rút nhiều mẫu",
+      "code": "flowchart LR\n  A[\"656 đơn<br/>coi là tổng thể\"] --> B[\"Rút 30 đơn<br/>ngẫu nhiên\"]\n  B --> C[\"Tính trung bình<br/>của 30 đơn\"]\n  C -->|lặp 1000 lần| B\n  C --> D([\"1000 trung bình:<br/>xem chúng trải ra sao\"])",
+      "caption": "Ngoài đời bạn chỉ rút một lần. Máy rút giùm 1000 lần để thấy độ nhảy.",
+      "steps": true,
+      "scene": "none",
+      "source": "Mở rộng · mô phỏng trong m5_examples.py",
+      "notes": "Đây là thí nghiệm tưởng tượng làm được bằng máy. Ta giả vờ 656 đơn là tất cả, rồi xem một người chỉ có 30 đơn sẽ tính ra trung bình bao nhiêu."
     },
     {
       "type": "code",
@@ -69,7 +105,9 @@
           "text": "Trả về mảng các trung bình mẫu. Vẽ histogram của nó là thấy độ dao động."
         }
       ],
-      "source": "Khóa học · code/m5_examples.py"
+      "source": "Khóa học · code/m5_examples.py",
+      "scene": "none",
+      "notes": "rng.choice là lệnh rút ngẫu nhiên. Dấu _ trong vòng for là tên biến đặt cho có, vì ta chỉ cần lặp. replace=False nghĩa là không rút trùng một đơn hai lần trong cùng mẫu. Kết quả trả về là một mảng gồm so_lan trung bình."
     },
     {
       "type": "trace",
@@ -79,27 +117,59 @@
       "player": "../code/mira/m5-examples-trung-binh-mau-np-array-2-4-4-4-5-5-7-9-n-3-so-l/index.html",
       "caption": "Chạy thật trung_binh_mau trên 8 số [2, 4, 4, 4, 5, 5, 7, 9], mỗi mẫu 3 số. 3 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
       "source": "Khóa học · vết chạy thật bằng Mira",
-      "notes": "8 số này là dữ liệu bài khởi động ở bài 9, trung bình 5. Xem đồ thị các trung bình mẫu: chúng nhảy quanh 5 nhưng không bao giờ ra tới 2 hay 9. Slide sau làm đúng việc này với 656 đơn thật và 1000 mẫu."
+      "notes": "8 số này là 2, 4, 4, 4, 5, 5, 7, 9, trung bình 5. Xem các trung bình mẫu: chúng nhảy quanh 5 nhưng không ra tới 2 hay 9. Slide sau làm đúng việc này với 656 đơn và 1000 mẫu. Phím mũi tên đi từng bước, Esc trả bàn phím."
     },
     {
       "type": "split",
       "eyebrow": "Kết quả chạy thật",
       "title": "Trung bình mẫu: hẹp và gần đối xứng",
-      "text": "Trái: 656 đơn lệch phải, trải từ vài nghìn tới 2,9 triệu. Phải: **1000 trung bình** của mẫu 30 đơn: dồn quanh 582, độ lệch chuẩn chỉ **99,7** so với **547** của từng đơn.",
+      "text": "Trái: 656 đơn lệch phải, trải tới 2,9 triệu. Phải: **1000 trung bình** của mẫu 30 đơn: dồn quanh 582, độ lệch chuẩn chỉ **99,7** so với **547** của từng đơn.",
       "items": [
-        "Vạch đỏ: trung bình thật 581 của 656 đơn",
-        "Dữ liệu lệch, nhưng trung bình mẫu gần hình chuông"
+        "Vạch đỏ: trung bình 581 của 656 đơn",
+        "Hình bên phải giống cái chuông"
       ],
       "image": {
-        "src": "images/tb-mau-df9459.png",
+        "src": "../code/hinh/tb_mau.png",
         "alt": "Hai histogram: trái là doanh thu 656 đơn lệch phải và trải rộng; phải là 1000 trung bình mẫu 30 đơn, hẹp, gần đối xứng quanh 581",
         "fit": "contain",
         "frame": "rounded"
       },
       "side": "right",
       "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_tb_mau (dữ liệu mô phỏng)",
-      "notes": "Hình chuông này có tên: định lý giới hạn trung tâm. Với mẫu đủ lớn, trung bình mẫu có phân phối gần chuẩn dù dữ liệu gốc lệch. Đó là lý do công thức khoảng tin cậy ở phần sau dùng được con số 1,96 của phân phối chuẩn.",
+      "notes": "Trung bình của nhiều đơn ít nhảy hơn từng đơn, vì đơn to và đơn nhỏ bù cho nhau. Người ta thấy điều này ở rất nhiều loại dữ liệu khi mẫu đủ lớn.",
       "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Tính sai số chuẩn bằng số nhỏ",
+      "headers": [
+        "Độ lệch chuẩn s",
+        "Cỡ mẫu n",
+        "Căn n",
+        "s chia căn n"
+      ],
+      "rows": [
+        [
+          "10",
+          "4",
+          "2",
+          "5"
+        ],
+        [
+          "10",
+          "100",
+          "10",
+          "1"
+        ],
+        [
+          "547",
+          "30",
+          "khoảng 5,48",
+          "khoảng 99,9"
+        ]
+      ],
+      "source": "Mở rộng · công thức sai số chuẩn · số liệu chạy thật m5_examples.py",
+      "notes": "Căn 4 là 2 vì 2 nhân 2 bằng 4. Dòng cuối là dữ liệu của chúng ta: công thức cho 99,9, gần khớp 99,7 của 1000 lần rút thử."
     },
     {
       "type": "formula",
@@ -117,12 +187,12 @@
         },
         {
           "symbol": "SE",
-          "meaning": "độ lệch chuẩn của trung bình mẫu"
+          "meaning": "trung bình mẫu thường nhảy bao xa (ước lượng)"
         }
       ],
-      "text": "Doanh thu: 547 / căn 30 ≈ **99,9**. Mô phỏng 1000 mẫu cho **99,7**: khớp.",
+      "text": "Đúng phép tính vừa làm trong bảng: **547 chia căn 30, khoảng 99,9**.",
       "source": "Mở rộng · số liệu chạy thật m5_examples.py",
-      "notes": "Sai số chuẩn trả lời: nếu lấy mẫu khác, trung bình mẫu thường lệch bao xa. Công thức cho thấy hai cách làm trung bình chắc hơn: dữ liệu ít phân tán hơn (s nhỏ), hoặc mẫu lớn hơn (n lớn). Mô phỏng rút không hoàn lại từ đúng 656 đơn nên con số có thể hơi nhỏ hơn công thức; ở đây chênh 0,2, không đáng kể."
+      "notes": "Đọc là: sai số chuẩn bằng độ lệch chuẩn chia cho căn của cỡ mẫu. Bài 5.1b viết độ lệch chuẩn là xích-ma; sách dùng chữ s khi nó được tính từ một mẫu. Đừng lẫn hai con số: s = 547 nói từng đơn lệch nhau bao nhiêu, SE = 99,9 nói trung bình của 30 đơn nhảy bao nhiêu. Có hai cách làm trung bình chắc hơn: dữ liệu ít trải (s nhỏ) hoặc mẫu lớn (n lớn)."
     },
     {
       "type": "quiz",
@@ -135,501 +205,51 @@
       ],
       "answer": 1,
       "explanation": "SE = s / căn n. Muốn SE còn một nửa thì căn n phải gấp đôi, nên n gấp **4**. Chắc gấp đôi tốn gấp bốn dữ liệu.",
-      "source": "Mở rộng · suy ra từ công thức sai số chuẩn"
-    },
-    {
-      "type": "section",
-      "title": "Khoảng tin cậy",
-      "subtitle": "Con số này chắc đến đâu",
-      "icon": "ph:target-duotone"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Ba dòng",
-      "title": "Khoảng tin cậy 95%",
-      "file": "../code/m5_examples.py",
-      "lines": "70-74",
-      "filename": "m5_examples.py",
-      "steps": [
-        {
-          "lines": "72",
-          "text": "Tâm của khoảng: trung bình mẫu."
-        },
-        {
-          "lines": "73",
-          "text": "Sai số chuẩn s / căn n. Với pandas Series, .std() chia n - 1."
-        },
-        {
-          "lines": "74",
-          "text": "Đi ra hai phía **1,96** sai số chuẩn: 95% giá trị của phân phối chuẩn nằm trong khoảng này."
-        }
-      ],
-      "source": "Khóa học · code/m5_examples.py",
-      "notes": "Docstring ghi 'khi n đủ lớn': với mẫu nhỏ (vài chục trở xuống), người ta thay 1,96 bằng một số lớn hơn lấy từ phân phối t. Với 656 đơn, hai cách gần như trùng nhau: [539,1; 622,8] so với [539,0; 622,9]."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Khoảng cho doanh thu trung bình",
-      "question": "656 đơn: trung bình 580,9, độ lệch chuẩn 547,0 nghìn đồng. Căn 656 xấp xỉ 25,6. Đoán hai đầu khoảng, làm tròn 1 chữ số.",
-      "lang": "python",
-      "code": "from m5_examples import df, khoang_tin_cay\nthap, cao = khoang_tin_cay(df[\"doanh_thu\"])\nprint(f\"{thap:.1f} {cao:.1f}\")",
-      "output": "539.1 622.8",
-      "explain": "Sai số chuẩn 547,0 / 25,6 ≈ **21,4**. Nhân 1,96 được **41,9**. Khoảng: 580,9 ± 41,9 = **[539,1; 622,8]** nghìn đồng.",
-      "hints": [
-        "Tính sai số chuẩn trước, rồi nhân 1,96."
-      ],
-      "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
-      "scene": "none"
-    },
-    {
-      "type": "diagram",
-      "eyebrow": "Mô phỏng các bước",
-      "title": "95% nghĩa là gì: lặp lại thử xem",
-      "code": "flowchart LR\n  A[\"Coi 656 đơn là tổng thể<br/>trung bình thật 581\"] --> B[\"Rút một mẫu<br/>30 đơn\"]\n  B --> C[\"Tính khoảng<br/>tb ± 1,96 · SE\"]\n  C --> D{\"Khoảng có<br/>chứa 581?\"}\n  D -->|có| E[\"Vạch xanh\"]\n  D -->|không| F[\"Vạch đỏ\"]\n  E --> G([\"Lặp 40 lần<br/>đếm vạch xanh\"])\n  F --> G",
-      "caption": "Ở đây ta biết trước trung bình thật, nên kiểm được từng khoảng trúng hay trượt. Ngoài đời thì không.",
-      "steps": true,
-      "source": "Mở rộng · mô phỏng trong m5_examples.py, hàm ve_khoang_lap",
-      "scene": "none"
+      "source": "Mở rộng · suy ra từ công thức sai số chuẩn",
+      "notes": "Đọc kỹ lời giải thích của cả những phương án bạn không chọn."
     },
     {
       "type": "split",
-      "eyebrow": "Kết quả chạy thật",
-      "title": "37 trên 40 khoảng trúng",
-      "text": "Mỗi vạch là một mẫu 30 đơn và khoảng 95% của nó. **37/40** vạch xanh chứa trung bình thật 581; 3 vạch đỏ trượt. Lặp càng nhiều lần, tỉ lệ trúng càng sát **95%**.",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi: rút nhiều hơn số đang có",
+      "text": "Rút 5 số không trùng từ 3 số, Python dừng và báo:\n\n`ValueError: Cannot take a larger sample than population when replace is False`",
       "items": [
-        "Tâm mỗi khoảng nhảy theo mẫu",
-        "Độ rộng cũng đổi theo độ lệch chuẩn của mẫu"
+        "Nghĩa là: mẫu lớn hơn tổng thể mà không cho rút trùng",
+        "Nhìn trước tiên: n có lớn hơn số dòng không",
+        "Sau khi lọc theo nhóm, số dòng có thể còn rất ít"
       ],
-      "image": {
-        "src": "images/khoang-lap-9a50ca.png",
-        "alt": "40 khoảng tin cậy nằm ngang chồng lên nhau, đường đứt nét đen ở 581; 37 khoảng xanh cắt qua đường đó, 3 khoảng đỏ nằm lệch hẳn một bên",
-        "fit": "contain",
-        "frame": "rounded"
-      },
-      "side": "left",
-      "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_khoang_lap (dữ liệu mô phỏng)",
-      "notes": "37/40 = 92,5%, thấp hơn 95% một chút: 40 lần là ít, nên chính tỉ lệ này cũng dao động. Bài 4 lặp 1000 lần trên một tổng thể biết trước để thấy tỉ lệ sát 95% hơn.",
-      "scene": "none"
-    },
-    {
-      "type": "analogy",
-      "title": "Khoảng tin cậy giống trò ném vòng",
-      "known": {
-        "label": "Ném vòng vào cọc",
-        "icon": "ph:target-duotone"
-      },
-      "concept": {
-        "label": "Khoảng tin cậy 95%",
-        "icon": "ph:brackets-square-duotone"
-      },
-      "pairs": [
-        {
-          "known": "Cái cọc cắm cố định",
-          "concept": "Trung bình thật: một số cố định, chưa biết"
-        },
-        {
-          "known": "Mỗi lần ném một vòng",
-          "concept": "Mỗi lần lấy mẫu, tính ra một khoảng"
-        },
-        {
-          "known": "Người ném trúng 95% số lần",
-          "concept": "95% là tỉ lệ trúng của cách làm"
-        },
-        {
-          "known": "Vòng đã rơi: trúng hoặc trượt",
-          "concept": "Một khoảng cụ thể: chứa hoặc không chứa"
-        }
-      ],
-      "limit": "Khi ném vòng bạn nhìn thấy cọc. Với dữ liệu thật, cọc bị che: bạn không bao giờ biết khoảng của mình trúng hay trượt, chỉ biết cách làm trúng 95% số lần.",
-      "source": "Mở rộng · Wikipedia: Confidence interval, đoạn mở đầu"
-    },
-    {
-      "type": "quiz",
-      "question": "Khoảng tin cậy 95% của doanh thu trung bình là [539,1; 622,8]. Câu nào đúng?",
-      "options": [
-        "Có 95% xác suất trung bình thật nằm trong [539,1; 622,8]",
-        "95% số đơn có doanh thu từ 539,1 đến 622,8",
-        "Lặp lại việc lấy mẫu nhiều lần, khoảng 95% số khoảng chứa trung bình thật",
-        "Trung bình thật chắc chắn bằng 580,9"
-      ],
-      "answer": 2,
-      "explanation": "Trung bình thật là một số cố định; khoảng cụ thể này hoặc chứa nó hoặc không. 95% là tỉ lệ trúng của **cách làm** khi lặp lại, như hình 37/40. Phương án 2 nhầm khoảng cho trung bình với khoảng cho từng đơn: đơn lẻ trải từ vài nghìn tới 2,9 triệu.",
-      "source": "Mở rộng · Wikipedia: Confidence interval, đoạn mở đầu · ROADMAP.md M5, Tự kiểm tra 2"
-    },
-    {
-      "type": "section",
-      "title": "p-value",
-      "subtitle": "Chênh lệch này thật hay may rủi",
-      "icon": "ph:shuffle-duotone"
-    },
-    {
-      "type": "split",
-      "eyebrow": "Câu hỏi",
-      "title": "Mùa sale: đơn đắt hơn thật không?",
-      "text": "158 đơn tháng 11-12 trung bình **640** nghìn; 498 đơn các tháng khác **562**. Chênh **78** nghìn. Có thể là thật, cũng có thể chỉ là may rủi của mẫu.",
-      "items": [
-        "**H0** (giả thuyết không): hai nhóm cùng trung bình, nhãn tháng không quan trọng",
-        "Cách làm: dựng thế giới mà H0 đúng, xem ở đó chênh lệch cỡ 78 dễ hay hiếm"
-      ],
-      "icon": "ph:shopping-cart-duotone",
-      "source": "Khóa học · số liệu chạy thật (dữ liệu mô phỏng) · Mở rộng · Wikipedia: p-value",
-      "notes": "Ở bài 8, biểu đồ đường cho thấy tháng 11-12 có NHIỀU đơn hơn. Câu hỏi ở đây khác: mỗi đơn có ĐẮT hơn không. Nhiều đơn hơn không kéo theo đơn đắt hơn."
-    },
-    {
-      "type": "diagram",
-      "eyebrow": "Mô phỏng các bước",
-      "title": "Kiểm định hoán vị: xáo nhãn",
-      "code": "flowchart LR\n  A[\"Hai nhóm thật<br/>sale 158 · khác 498\"] --> B[\"Gộp 656 đơn<br/>bỏ nhãn\"]\n  B --> C[\"Xáo, chia lại<br/>158 và 498\"]\n  C --> D[\"Chênh lệch<br/>của lần xáo\"]\n  D -->|lặp 2000 lần| C\n  D --> E([\"p = tỉ lệ lần xáo có<br/>chênh lệch ≥ 78, bỏ dấu\"])",
-      "caption": "Nếu H0 đúng, nhãn sale chỉ là tờ giấy dán bừa: xáo lại cũng chẳng thay đổi bản chất.",
-      "steps": true,
-      "source": "Mở rộng · Wikipedia: p-value · code m5_examples.py",
-      "scene": "none"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Thế giới H0",
-      "title": "Xáo nhãn, ghi chênh lệch",
-      "file": "../code/m5_examples.py",
-      "lines": "77-86",
-      "filename": "m5_examples.py",
-      "steps": [
-        {
-          "lines": "80",
-          "text": "Gộp hai nhóm: bỏ nhãn đi."
-        },
-        {
-          "lines": "83",
-          "text": "Xáo ngẫu nhiên thứ tự cả mảng."
-        },
-        {
-          "lines": "84",
-          "text": "len(a) phần tử đầu thành nhóm A giả, phần còn lại thành nhóm B giả; tính chênh lệch."
-        },
-        {
-          "lines": "85",
-          "text": "Ghi lại chênh lệch mà may rủi tạo ra."
-        }
-      ],
-      "source": "Khóa học · code/m5_examples.py"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Đếm",
-      "title": "p = tỉ lệ lần xáo cực đoan như thật",
-      "file": "../code/m5_examples.py",
-      "lines": "89-94",
-      "filename": "m5_examples.py",
-      "steps": [
-        {
-          "lines": "92",
-          "text": "Chênh lệch quan sát được ở hai nhóm thật."
-        },
-        {
-          "lines": "93",
-          "text": "Lấy chênh lệch của mọi lần xáo."
-        },
-        {
-          "lines": "94",
-          "text": "So từng lần với chênh lệch thật, bỏ dấu (**hai phía**). np.mean trên mảng True/False cho tỉ lệ True."
-        }
-      ],
-      "source": "Khóa học · code/m5_examples.py"
-    },
-    {
-      "type": "trace",
-      "id": "trace-p-hoan-vi",
-      "eyebrow": "Dò code",
-      "title": "p-value chạy từng dòng",
-      "player": "../code/mira/m5-examples-p-hoan-vi-np-array-9-7-8-np-array-5-6-4-so-lan-2/index.html",
-      "caption": "Chạy thật p_hoan_vi trên hai nhóm nhỏ [9, 7, 8] và [5, 6, 4], 20 lần xáo. 4 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
-      "source": "Khóa học · vết chạy thật bằng Mira",
-      "notes": "Nhóm nhỏ để bạn tính nhẩm được. Chia 6 số thành hai nhóm 3 số có đúng 20 cách, chỉ 2 cách cho chênh lệch cực đoan bằng 3 (bỏ dấu), nên p chính xác là 0,1. 20 lần xáo ngẫu nhiên chỉ ước lượng được nó (ra 0,15); trên dữ liệu thật, hàm mặc định xáo 2000 lần."
-    },
-    {
-      "type": "split",
-      "eyebrow": "Kết quả chạy thật",
-      "title": "Chênh 78 trong thế giới H0: p = 0,12",
-      "text": "Xám: 2000 chênh lệch khi xáo nhãn. Vạch đỏ: chênh lệch thật 78 và đối xứng của nó. Khoảng **12%** số lần xáo cực đoan bằng hoặc hơn: may rủi làm được chuyện này **khá thường**.",
-      "items": [
-        "Chưa đủ bằng chứng là đơn mùa sale đắt hơn",
-        "Không có nghĩa đã chứng minh hai nhóm bằng nhau"
-      ],
-      "image": {
-        "src": "images/h0-sale-489638.png",
-        "alt": "Histogram xám hình chuông của chênh lệch khi xáo nhãn, tâm ở 0; hai vạch đỏ ở 78 và -78 nằm trong phần đuôi còn khá dày",
-        "fit": "contain",
-        "frame": "rounded"
-      },
-      "side": "right",
-      "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_h0 (dữ liệu mô phỏng)",
-      "notes": "Kiểm lại với dữ liệu: file tao_ban_hang.py chỉ cho tháng 11-12 NHIỀU đơn hơn, giá và danh mục của từng đơn không phụ thuộc tháng. Nên chênh 78 nghìn ở đây đúng là do may rủi của mẫu. Ngoài đời bạn không có file sinh dữ liệu để kiểm; p-value là thứ bạn có.",
-      "scene": "none"
-    },
-    {
-      "type": "formula",
-      "eyebrow": "Định nghĩa",
-      "title": "p-value",
-      "formula": "p = P\\left(|d^*| \\ge |d| \\;\\middle|\\; H_0\\right)",
-      "legend": [
-        {
-          "symbol": "d",
-          "meaning": "chênh lệch thật (78)"
-        },
-        {
-          "symbol": "d^*",
-          "meaning": "chênh lệch ở một lần xáo"
-        },
-        {
-          "symbol": "H_0",
-          "meaning": "giả sử không có khác biệt"
-        }
-      ],
-      "text": "Xác suất được kết quả **ít nhất cũng cực đoan** như đã thấy, **nếu H0 đúng**.",
-      "source": "Mở rộng · Wikipedia: p-value, đoạn mở đầu",
-      "notes": "Đọc kỹ chữ 'nếu H0 đúng': p-value tính trong thế giới H0, nên nó không phải xác suất H0 đúng. p nhỏ nghĩa là kết quả thật rất hiếm trong thế giới H0, nên ta nghi ngờ H0. Mốc 0,05 hay dùng chỉ là quy ước."
-    },
-    {
-      "type": "code",
-      "eyebrow": "Cách nhanh hơn",
-      "title": "Kiểm định t: không cần xáo",
-      "file": "../code/m5_examples.py",
-      "lines": "97-104",
-      "filename": "m5_examples.py",
-      "steps": [
-        {
-          "lines": "100-101",
-          "text": "Sai số chuẩn của chênh lệch: gộp độ dao động của cả hai nhóm."
-        },
-        {
-          "lines": "102",
-          "text": "t = chênh lệch chia sai số chuẩn: chênh lệch lớn gấp mấy lần dao động thường thấy."
-        },
-        {
-          "lines": "103",
-          "text": "p hai phía, lấy từ phân phối chuẩn thay cho 2000 lần xáo."
-        }
-      ],
-      "source": "Khóa học · code/m5_examples.py · Mở rộng · kiểm định t Welch",
-      "notes": "Đây là kiểm định t Welch (không cần hai nhóm cùng độ lệch chuẩn), dùng phân phối chuẩn để xấp xỉ: đủ tốt khi mỗi nhóm có vài chục quan sát. scipy.stats.ttest_ind(a, b, equal_var=False) cho p = 0,132 trên dữ liệu sale, gần với 0,130 ở đây."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Hai cách, cùng một câu hỏi",
-      "question": "Cùng câu hỏi mùa sale: xáo nhãn 2000 lần và kiểm định t. Hai p gần nhau hay khác xa? t khoảng bao nhiêu?",
-      "lang": "python",
-      "code": "from m5_examples import *\nthang = df[\"ngay\"].str[5:7].astype(int)\nsale = df[thang >= 11][\"doanh_thu\"]\nkhac = df[thang < 11][\"doanh_thu\"]\nt, p = kiem_dinh_t(sale, khac)\nprint(f\"{p_hoan_vi(sale, khac):.3f} {t:.2f} {p:.3f}\")",
-      "output": "0.119 1.51 0.130",
-      "explain": "Hai cách cho p **0,119** và **0,130**: gần nhau, cùng kết luận. t = 1,51 nghĩa là chênh lệch chỉ lớn cỡ 1,5 lần dao động thường thấy, chưa đủ xa 0.",
-      "hints": [
-        "Ảnh slide trước cho p hoán vị khoảng 0,12."
-      ],
-      "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
-      "notes": "Cùng cách làm với Điện tử và Thời trang (chênh 331 nghìn, khoảng 130 đơn mỗi nhóm): t = 7,46, p xấp xỉ 8,6 × 10^-14, và không lần xáo nào trong 2000 lần đạt tới chênh lệch thật. Đó là khác biệt thật, do giá sản phẩm hai danh mục khác hẳn nhau.",
-      "scene": "none"
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Mô phỏng: một cái bẫy",
-      "title": "p rất nhỏ, chênh lệch rất nhỏ",
-      "question": "Hai nhóm mô phỏng, mỗi nhóm 200 000 số, trung bình thật 503 và 500, độ lệch chuẩn 300. Đoán chênh lệch đo được và p.",
-      "file": "../code/m5_examples.py",
-      "lines": "107-112",
-      "filename": "m5_examples.py",
-      "command": "python -c \"from m5_examples import hieu_ung_nho; c, p = hieu_ung_nho(); print(f'{c:.1f} {p:.3f}')\"",
-      "output": "2.4 0.010",
-      "explain": "Chênh chỉ **2,4** trên nền 500, chưa tới 0,5%: chẳng có ý nghĩa gì cho kinh doanh. Nhưng mẫu khổng lồ làm sai số chuẩn rất nhỏ, nên p = **0,010**. p nhỏ nói 'khác 0', **không nói 'lớn'**.",
-      "hints": [
-        "Sai số chuẩn s / căn n với n = 200 000 nhỏ cỡ nào?"
-      ],
-      "source": "Mở rộng · Wikipedia: p-value · mô phỏng, kết quả chạy thật",
-      "scene": "none"
-    },
-    {
-      "type": "quiz",
-      "question": "Một kiểm định cho p = 0,01. Câu nào đúng?",
-      "options": [
-        "Hiệu ứng lớn và quan trọng",
-        "Có 1% xác suất H0 đúng",
-        "Nếu H0 đúng, kết quả cực đoan cỡ này chỉ xuất hiện khoảng 1% số lần",
-        "Làm lại thí nghiệm thì 99% sẽ ra kết quả giống vậy"
-      ],
-      "answer": 2,
-      "explanation": "p tính **trong thế giới H0**, nên không phải xác suất H0 đúng. Nó cũng không đo độ lớn: slide trước có p = 0,010 với chênh lệch chỉ 2,4. Luôn báo cáo kèm chênh lệch thật.",
-      "source": "Mở rộng · Wikipedia: p-value, đoạn mở đầu · ROADMAP.md M5, Hiểu lầm 1"
-    },
-    {
-      "type": "table",
-      "title": "Ba phép so sánh, đọc cho đúng",
-      "headers": [
-        "So sánh",
-        "Chênh lệch",
-        "p",
-        "Đọc thế nào"
-      ],
-      "rows": [
-        [
-          "Sale và tháng khác",
-          "78 nghìn",
-          "0,12",
-          "Chưa đủ bằng chứng"
-        ],
-        [
-          "Điện tử và Thời trang",
-          "331 nghìn",
-          "dưới 0,001",
-          "Khác thật, và lớn"
-        ],
-        [
-          "Hai nhóm 200 000 số",
-          "2,4",
-          "0,010",
-          "Khác thật, nhưng rất nhỏ"
-        ]
-      ],
-      "source": "Khóa học · số liệu chạy thật m5_examples.py (dữ liệu mô phỏng)",
-      "notes": "Báo cáo đủ ba thứ: chênh lệch (có đơn vị), khoảng tin cậy hoặc sai số, và p. Chỉ báo p là mất nửa câu chuyện: dòng 2 và dòng 3 đều có p nhỏ nhưng ý nghĩa thực tế khác xa nhau."
-    },
-    {
-      "type": "palace",
-      "id": "kd",
-      "title": "Khoảng tin cậy và p-value:\nmột vòng quanh nhà",
-      "subtitle": "Năm chỗ dừng, năm ý chính",
-      "stations": [
-        {
-          "place": "Cửa chính, khách ra vào",
-          "item": "Trung bình mẫu dao động",
-          "hook": "Mỗi nhóm khách bước vào cho một chiều cao trung bình khác; nhóm đông thì con số ít nhảy hơn: SE = s / căn n.",
-          "icon": "ph:door-open-duotone"
-        },
-        {
-          "place": "Phòng khách, trò ném vòng",
-          "item": "Khoảng tin cậy 95%",
-          "hook": "Cọc đứng yên, vòng bay: 95% số lần ném trúng; vòng đã rơi thì trúng hoặc trượt.",
-          "icon": "ph:target-duotone"
-        },
-        {
-          "place": "Bàn làm việc, bộ bài đang xáo",
-          "item": "H0 và xáo nhãn",
-          "hook": "Nếu nhãn sale vô nghĩa, xáo bài chia lại cũng chẳng khác ván thật.",
-          "icon": "ph:shuffle-duotone"
-        },
-        {
-          "place": "Giá sách, 2000 cuốn sổ",
-          "item": "p-value đếm lần xáo cực đoan",
-          "hook": "Cứ 100 cuốn sổ ghi chênh lệch khi xáo, 12 cuốn lớn bằng 78: không hiếm.",
-          "icon": "ph:books-duotone"
-        },
-        {
-          "place": "Ban công, chiếc kính lúp",
-          "item": "p nhỏ, hiệu ứng vẫn có thể nhỏ",
-          "hook": "Kính lúp 200 000 số soi rõ hạt bụi 2,4: thấy rõ, nhưng vẫn chỉ là hạt bụi.",
-          "icon": "ph:magnifying-glass-duotone"
-        }
-      ],
-      "source": "Khóa học · ROADMAP.md M5"
-    },
-    {
-      "type": "notebook",
-      "title": "Chép vào vở",
-      "lines": [
-        "# Khoảng tin cậy và p-value",
-        {
-          "term": "Sai số chuẩn",
-          "def": "s / căn n: trung bình mẫu thường lệch bao xa"
-        },
-        "= \\bar{x} \\pm 1{,}96 \\cdot \\frac{s}{\\sqrt{n}}",
-        "95%: tỉ lệ khoảng trúng khi lặp lại lấy mẫu, không phải xác suất của một khoảng",
-        {
-          "term": "p-value",
-          "def": "nếu H0 đúng, xác suất được kết quả ít nhất cực đoan như đã thấy"
-        },
-        "! p không đo độ lớn hiệu ứng: báo cáo kèm chênh lệch và khoảng tin cậy",
-        "! p lớn: chưa đủ bằng chứng, không phải đã chứng minh không khác"
-      ],
-      "source": "Khóa học · ROADMAP.md M5"
-    },
-    {
-      "type": "section",
-      "title": "Thực hành",
-      "subtitle": "Bài 3, 4, 5 của Module 5 và một thử thách viết",
-      "icon": "ph:flask-duotone",
-      "notes": "Làm tiếp trong code/m5_exercises.py. Chạy test: python -m pytest test_m5_exercises.py. Chạy thử trên dữ liệu: python m5_exercises.py."
+      "icon": "ph:warning-duotone",
+      "source": "Khóa học · thông báo lỗi chạy thật (NumPy 2.2)",
+      "scene": "none",
+      "notes": "population trong thông báo chính là tổng thể. Hãy kiểm tra len(cot) trước khi chọn n."
     },
     {
       "type": "exercise",
-      "title": "Bài 3: khoảng tin cậy theo danh mục",
+      "title": "Thử ngay",
       "level": "easy",
-      "problem": "Viết `ktc_danh_muc(bang, ten)`: khoảng tin cậy 95% cho doanh thu trung bình của các đơn thuộc danh mục `ten`. Trả về (thap, cao).",
+      "problem": "Mở [bai-5-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-3.ipynb?hl=vi), **Phần a**, làm tới **Bước 3**: muốn trung bình nhảy ít đi một nửa.",
+      "hints": [
+        "Cỡ mẫu nằm dưới dấu căn."
+      ],
+      "answer": "Đạt khi ô chấm in **Đúng rồi!**",
       "time": 420,
-      "hints": [
-        "Lọc hàng như Module 3: bang[bang[\"danh_muc\"] == ten].",
-        "Lấy cột doanh_thu rồi đưa vào khoang_tin_cay đã import sẵn."
-      ],
-      "answer": "Xong khi `test_bai3_ktc_danh_muc` báo **PASSED**. Điện tử: khoảng **[786,8; 929,6]** nghìn đồng.",
-      "source": "Khóa học · code/m5_exercises.py · số liệu chạy thật (mô phỏng)"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 4: đếm khoảng trúng",
-      "level": "medium",
-      "problem": "Viết `ti_le_chua(so_lan, n, seed)`: tổng thể là phân phối chuẩn, trung bình thật **50**, độ lệch chuẩn 10. Lặp so_lan lần: rút mẫu n số, tính khoảng 95%, xem có chứa 50 không. Trả về tỉ lệ khoảng chứa 50.",
-      "time": 900,
-      "hints": [
-        "Một mẫu: rng.normal(50, 10, n). khoang_tin_cay nhận pandas Series: bọc mẫu bằng pd.Series(...).",
-        "Đếm số lần thap <= 50 <= cao, chia cho so_lan.",
-        "Làm giống ve_khoang_lap ở m5_examples.py, chỉ đổi tổng thể và không cần vẽ."
-      ],
-      "answer": "Xong khi `test_bai4_ti_le_chua` báo **PASSED**. Với 1000 lần, n = 50: tỉ lệ khoảng **0,93 đến 0,96** tùy seed, sát 0,95. Ghi một câu nối con số này với nghĩa của mức tin cậy.",
-      "source": "Khóa học · code/m5_exercises.py · ROADMAP.md M5, Thử thách",
-      "notes": "Tỉ lệ thường hơi dưới 0,95 vì 1,96 là con số cho trường hợp biết độ lệch chuẩn thật; ở đây ta ước lượng nó từ mẫu 50 số. Dùng số lấy từ phân phối t (khoảng 2,01 với n = 50) thì sát 0,95 hơn."
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 5: kiểm định mùa sale",
-      "level": "medium",
-      "problem": "Viết `kiem_dinh_sale(bang)`: tách đơn tháng 11-12 và các tháng còn lại, trả về (chenh, p) với chenh = trung bình sale trừ trung bình còn lại, p tính bằng `p_hoan_vi`.",
-      "time": 900,
-      "hints": [
-        "Lấy tháng từ cột ngay như ve_xu_huong ở Module 4: .str[5:7].astype(int).",
-        "Hai nhóm là hai Series doanh_thu; gọi p_hoan_vi(sale, khac), để mặc định so_lan và seed."
-      ],
-      "answer": "Xong khi `test_bai5_kiem_dinh_sale` báo **PASSED**. chenh **78,3** nghìn, p khoảng **0,12**.",
-      "source": "Khóa học · code/m5_exercises.py · số liệu chạy thật (mô phỏng)"
-    },
-    {
-      "type": "exercise",
-      "title": "Thử thách: viết kết luận cho sếp",
-      "level": "hard",
-      "problem": "Từ kết quả bài 5, viết 3 đến 4 câu báo cáo vào notebook của bạn: có đơn vị, có chênh lệch, có p, có kết luận. Không mắc hai hiểu lầm của bài này.",
-      "time": 600,
-      "hints": [
-        "Câu kết luận nói về bằng chứng, không nói về sự thật chắc chắn.",
-        "Tự kiểm: câu nào của bạn có thể bị hiểu là 'p là xác suất H0 đúng'?"
-      ],
-      "answer": "Đạt khi đoạn viết: nêu chênh **78 nghìn đồng** mỗi đơn; nêu **p khoảng 0,12**; kết luận **chưa đủ bằng chứng** đơn mùa sale đắt hơn (không viết 'đã chứng minh bằng nhau'); không gọi p là xác suất H0 đúng; có thể đề xuất thu thêm dữ liệu.",
-      "source": "Khóa học · ROADMAP.md M5, Cốt lõi DoD"
-    },
-    {
-      "type": "palace",
-      "from": "kd",
-      "mode": "recall",
-      "title": "Đi lại một vòng quanh nhà",
-      "subtitle": "Mỗi chỗ dừng: nói ra ý chính trước khi lật"
+      "source": "Khóa học · [bai-5-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-3.ipynb?hl=vi), Phần a",
+      "notes": "Làm nhẩm trước, rồi kiểm bằng code. Tự làm trước ít nhất vài phút rồi mới mở gợi ý.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-5-3a.png",
+        "alt": "Có mẫu đang dùng; cần cỡ mẫu làm sai số chuẩn còn một nửa"
+      }
     },
     {
       "type": "summary",
       "title": "Bạn vừa học",
       "items": [
-        "Trung bình mẫu dao động; sai số chuẩn s / căn n đo độ dao động đó",
-        "Khoảng tin cậy 95%: trung bình ± 1,96 sai số chuẩn; 95% là tỉ lệ trúng khi lặp lại",
-        "p-value: dựng thế giới H0 bằng cách xáo nhãn, xem kết quả thật hiếm cỡ nào",
-        "Sale chênh 78 nghìn, p 0,12: chưa đủ bằng chứng",
-        "p nhỏ không có nghĩa hiệu ứng lớn: luôn báo cáo kèm chênh lệch",
-        "Checkpoint Module 5: bài 1 đến 5 PASSED và đoạn kết luận đạt"
+        "Trung bình mẫu nhảy quanh trung bình thật",
+        "Sai số chuẩn = s chia căn n",
+        "Muốn nhảy ít đi một nửa, cần mẫu gấp bốn"
       ],
-      "notes": "Bài 11 chuyển sang SQL: hỏi dữ liệu nằm trong cơ sở dữ liệu thay vì file CSV. Những câu hỏi như 'doanh thu trung bình mỗi danh mục' sẽ viết bằng SELECT, WHERE, GROUP BY."
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 5.3b: từ sai số chuẩn làm ra một khoảng, để nói một con số chắc đến đâu."
     }
   ]
 }

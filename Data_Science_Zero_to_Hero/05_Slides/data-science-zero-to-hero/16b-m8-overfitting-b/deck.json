@@ -1,0 +1,269 @@
+{
+  "title": "Thêm đặc trưng, đọc hai con số lỗi",
+  "subtitle": "Bài 8.3b · Module 8",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Thêm thông tin,\n++đọc hai con số++",
+      "subtitle": "Làm mô hình giỏi hơn mà không học vẹt.",
+      "icon": "ph:plus-circle-duotone",
+      "notes": "Phần cuối của Module 8: thêm cột vào mô hình giá nhà, học cách đọc cặp lỗi train và test, rồi làm 5 bài tập."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 8.3a",
+      "cards": [
+        {
+          "front": "Dấu hiệu của học vẹt là gì?",
+          "back": "Lỗi train rất nhỏ, lỗi test to hơn hẳn"
+        },
+        {
+          "front": "Dấu hiệu của học quá ít?",
+          "back": "Lỗi train và test đều to"
+        }
+      ],
+      "source": "Khóa học · Bài 8.3a"
+    },
+    {
+      "type": "statement",
+      "kicker": "Bài toán",
+      "text": "Hai căn cùng ==75 m2==, một căn sát trung tâm, một căn cách 20 km. Mô hình chỉ biết diện tích đoán ++hai giá y hệt nhau++.",
+      "source": "Mở rộng · tình huống tự soạn",
+      "notes": "Đường thẳng theo diện tích không có cách nào phân biệt hai căn này. Nó học quá ít không phải vì đường thẳng kém, mà vì thiếu thông tin. Cách chữa: cho nó thêm cột."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Thêm đặc trưng",
+          "Cho mô hình thêm cột thông tin để đoán",
+          "thêm số km tới trung tâm"
+        ],
+        [
+          "Lỗi train",
+          "MAE đo trên phần đã học",
+          "346"
+        ],
+        [
+          "Lỗi test",
+          "MAE đo trên phần cất kín",
+          "415"
+        ]
+      ],
+      "source": "Mở rộng · Wikipedia: Feature (machine learning)",
+      "notes": "Mỗi đặc trưng có một hệ số riêng trong coef_. Giá đoán bằng b cộng từng đặc trưng nhân hệ số của nó. Công thức dài hơn nhưng ý vẫn y như y = a × X + b."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Thêm từng cột một",
+      "title": "Bốn mô hình, mỗi lần thêm một cột",
+      "text": "diện tích, rồi phòng ngủ, km tới trung tâm, tuổi nhà.",
+      "items": [
+        "Lỗi test: 415, 416, **378**, **372**",
+        "Phòng ngủ gần như không giúp thêm",
+        "Khoảng cách tới trung tâm giúp rõ"
+      ],
+      "image": {
+        "src": "../code/hinh/m8_them_dac_trung.png",
+        "alt": "Hai đường lỗi train và test theo số cột từ 1 đến 4, cùng giảm nhẹ",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+      "scene": "none",
+      "notes": "Phòng ngủ thường đi cùng diện tích nên mang ít thông tin mới. Khoảng cách tới trung tâm là thông tin mô hình chưa có, nên lỗi giảm rõ. Cột quận là chữ, chưa đưa vào được: Bài 10.2 sẽ dạy cách đổi chữ thành số."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Code thật",
+      "title": "Vòng lặp thêm cột",
+      "file": "../code/m8_examples.py",
+      "lines": "140-156",
+      "filename": "m8_examples.py",
+      "steps": [
+        {
+          "lines": "142-145",
+          "text": "**cac_cot[:so_cot]**: cắt lát lấy 1, 2, 3 rồi 4 tên đầu."
+        },
+        {
+          "lines": "146-148",
+          "text": "Chia train/test, cùng random_state nên lần nào cũng cùng đề thi."
+        },
+        {
+          "lines": "149-150",
+          "text": "fit trên train."
+        },
+        {
+          "lines": "151-156",
+          "text": "Đo và in **cả hai** lỗi."
+        }
+      ],
+      "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+      "notes": "bang[dung] với dung là một list tên cột cho ra một bảng, đúng thứ scikit-learn cần cho X. Giữ cùng cách chia giữa bốn mô hình thì mới so công bằng. Một điều cần biết: nếu bạn chọn cột nhiều lần theo điểm test thì điểm đó dần lạc quan hơn thực tế; Bài 9.3 có cách chấm tốt hơn."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Bảng bốn trường hợp",
+      "title": "Đọc cặp (lỗi train, lỗi test)",
+      "headers": [
+        "Train",
+        "Test",
+        "Chẩn đoán",
+        "Thử gì"
+      ],
+      "rows": [
+        [
+          "to",
+          "to",
+          "học quá ít",
+          "thêm đặc trưng hữu ích"
+        ],
+        [
+          "nhỏ",
+          "to",
+          "học vẹt",
+          "đường đơn giản hơn, thêm dữ liệu"
+        ],
+        [
+          "nhỏ",
+          "nhỏ",
+          "ổn",
+          "giữ lại, báo cáo kèm giới hạn"
+        ],
+        [
+          "to",
+          "nhỏ",
+          "lạ, có thể do may",
+          "đổi random_state, kiểm cách chia"
+        ]
+      ],
+      "source": "Mở rộng · Wikipedia: Overfitting · tổng hợp của khóa học",
+      "notes": "To hay nhỏ phải có mốc: so với baseline (854 ở bài giá nhà) và với mức sai mà công việc chấp nhận được. Mô hình giá nhà 4 cột: train 314, test 372, đều nhỏ hơn baseline nhiều và gần nhau, nên tạm ổn."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động: khám mô hình",
+      "title": "Hai câu hỏi theo thứ tự",
+      "steps": true,
+      "scene": "none",
+      "code": "flowchart LR\n  A[\"Đo train và test\"] --> B{\"Train to?\"}\n  B -- có --> C[\"Học quá ít:<br/>thêm đặc trưng\"]\n  B -- không --> D{\"Test to<br/>hơn hẳn?\"}\n  D -- có --> E[\"Học vẹt:<br/>đơn giản bớt\"]\n  D -- không --> F([\"Tạm ổn\"])",
+      "caption": "Trường hợp lạ (train to, test nhỏ): kiểm lại cách chia trước.",
+      "source": "Mở rộng · tổng hợp của khóa học",
+      "notes": "Hỏi train trước: nếu ngay đề đã học mà còn sai nhiều thì mô hình chưa học được gì đáng kể. Sau đó mới hỏi test có tệ hơn train nhiều không."
+    },
+    {
+      "type": "quiz",
+      "question": "Mô hình: lỗi train 688, lỗi test 727, baseline khoảng 729 (triệu đồng). Chẩn đoán nào hợp lý?",
+      "options": [
+        "Học vẹt",
+        "Học quá ít: hầu như không hơn đoán bừa",
+        "Ổn, vì train và test gần nhau",
+        "Cần đoán cả trên train để lỗi giảm"
+      ],
+      "answer": 1,
+      "explanation": "Hai số **gần nhau** nên không phải học vẹt, nhưng cả hai đều **sát baseline**: mô hình chưa nắm được gì. Đây là mô hình chỉ dùng tuổi nhà. Gần nhau chưa đủ để gọi là ổn.",
+      "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+      "notes": "Số thật khi chỉ dùng cột tuoi_nha với random_state=0. Tuổi nhà một mình nói rất ít về giá trong dữ liệu mô phỏng này."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "medium",
+      "problem": "Mở [bai-8-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-3.ipynb?hl=vi), **Phần b**, làm tới **Bước 3**: thêm cột tuổi nhà.",
+      "time": 600,
+      "hints": [
+        "Một list có thể chứa nhiều tên cột."
+      ],
+      "answer": "Xong khi các ô chấm của Phần b in **Đúng rồi!**",
+      "source": "Khóa học · [bai-8-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-3.ipynb?hl=vi)",
+      "notes": "Sau đó mới sang 5 bài tập Module 8 ở slide tiếp theo. Có thể để hôm khác.",
+      "image": {
+        "src": "../code/hinh/tn-8-3b.png",
+        "alt": "Có bảng ba cột; cần lỗi của mô hình dùng cả ba"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "5 bài tập Module 8",
+      "level": "hard",
+      "problem": "Mở [bai-tap-m8 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m8.ipynb?hl=vi), làm từ **Bài tập 1** tới **Bài tập 5**, mỗi lần một bài.",
+      "time": 2400,
+      "hints": [
+        "Mỗi bài có hình và các bước nhỏ; làm bước nhỏ trước.",
+        "Bài tập 4: fit chỉ trên train.",
+        "Bài tập 5: trung bình lấy từ train."
+      ],
+      "answer": "Xong khi ô chấm của cả 5 bài in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m8.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m8.ipynb?hl=vi)",
+      "notes": "Bài tập 2 cùng ý với hàm tim_do_doc. Đọc hình, trả lời câu Nghĩ trước, làm các bước nhỏ rồi mới viết hàm. Bí quá thì mở lại slide code của Bài 8.1b và 8.2b. Không cần tải file hay cài gì khi dùng Colab. Ai muốn chấm thêm: chép hàm vào code/m8_exercises.py rồi chạy python -m pytest test_m8_exercises.py.",
+      "image": {
+        "src": "../code/hinh/bt-8-tong.png",
+        "alt": "Năm bài tập: đo sai số, chọn đường, đoán căn mới, lỗi train và test, so với đoán trung bình"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Khám mô hình",
+        {
+          "term": "Học vẹt",
+          "def": "train nhỏ, test to"
+        },
+        {
+          "term": "Học quá ít",
+          "def": "train to, test to"
+        },
+        "Luôn đo cả hai lỗi, so với baseline",
+        "Thêm đặc trưng có thông tin mới có thể giảm lỗi",
+        "! Đường uốn hơn, train đẹp hơn: chưa phải giỏi hơn"
+      ],
+      "source": "Khóa học · Bài 8.3",
+      "notes": "Chép xong, tự nghĩ một ví dụ đời thường cho học vẹt và một ví dụ cho học quá ít."
+    },
+    {
+      "type": "match",
+      "title": "Nhớ lại: bệnh nào, dấu hiệu nào",
+      "pairs": [
+        {
+          "left": "Train 0, test rất to",
+          "right": "Học vẹt"
+        },
+        {
+          "left": "Train to, test to",
+          "right": "Học quá ít"
+        },
+        {
+          "left": "Train nhỏ, test nhỏ",
+          "right": "Tạm ổn"
+        },
+        {
+          "left": "Luôn đoán trung bình",
+          "right": "Mốc so sánh"
+        }
+      ],
+      "explanation": "Luôn đọc hai con số cùng nhau, cạnh baseline.",
+      "source": "Khóa học · Bài 8.3",
+      "notes": "Tự nói cách chữa cho từng bệnh trước khi kiểm tra: thêm đặc trưng, hay làm đường đơn giản bớt?"
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Thêm cột có thông tin mới: lỗi test từ 415 còn 372",
+        "Đọc cặp lỗi train, test theo bảng bốn trường hợp",
+        "Luôn so với baseline"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây, rồi làm 5 bài tập Module 8. Module 9 chuyển sang đoán loại thay vì đoán số: khách có rời đi hay không, và đúng bao nhiêu thì đủ."
+    }
+  ]
+}

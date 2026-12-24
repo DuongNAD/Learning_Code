@@ -1,0 +1,278 @@
+{
+  "title": "Dict: ngăn kéo có nhãn",
+  "subtitle": "Bài 1.3c · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Ngăn kéo\n++có nhãn++",
+      "subtitle": "Dict: lấy giá trị theo tên, không theo số.",
+      "icon": "ph:address-book-duotone",
+      "notes": "Với hồ sơ một sinh viên, nhớ ô số 2 là gì thì rất mệt. Phần này cho mỗi giá trị một cái nhãn."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.3b",
+      "cards": [
+        {
+          "front": "Thêm vào cuối list gia?",
+          "back": "gia.append(40)"
+        },
+        {
+          "front": "diem[1:3] lấy những ô nào?",
+          "back": "Ô 1 và ô 2"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Ô số 2 là gì nhỉ?",
+      "headers": [
+        "sv",
+        "Phải tự nhớ"
+      ],
+      "rows": [
+        [
+          "sv[0] = \"An\"",
+          "tên?"
+        ],
+        [
+          "sv[1] = \"DS01\"",
+          "lớp?"
+        ],
+        [
+          "sv[2] = 7.0",
+          "điểm? tuổi?"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "List chỉ có số thứ tự, nên bạn phải nhớ quy ước. Dict ghi quy ước ngay vào dữ liệu: nhãn ten, lop, diem.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "dict",
+          "tủ ngăn kéo có dán nhãn",
+          "{\"ten\": \"An\"}"
+        ],
+        [
+          "khóa (key)",
+          "cái nhãn trên ngăn kéo",
+          "\"ten\""
+        ],
+        [
+          "giá trị (value)",
+          "thứ nằm trong ngăn",
+          "\"An\""
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 5.5",
+      "notes": "Một cặp khóa và giá trị giống một ngăn kéo: nhãn bên ngoài, đồ bên trong.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Dict",
+      "title": "Lấy, sửa, thêm, hỏi có không",
+      "file": "../code/m1c_examples.py",
+      "lines": "34-40",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "34",
+          "text": "Ngoặc nhọn, mỗi cặp viết **khóa: giá trị**."
+        },
+        {
+          "lines": "35",
+          "text": "Lấy bằng ngoặc vuông chứa nhãn: An."
+        },
+        {
+          "lines": "36",
+          "text": "Khóa đã có thì giá trị bị thay."
+        },
+        {
+          "lines": "37",
+          "text": "Khóa chưa có thì thêm cặp mới."
+        },
+        {
+          "lines": "38-39",
+          "text": "**in** hỏi: có nhãn này không? Trả về True hoặc False."
+        },
+        {
+          "lines": "40",
+          "text": "In cả dict để xem kết quả."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 5.5 · kết quả chạy thật m1c_examples.py",
+      "notes": "Sửa và thêm viết giống hệt nhau, Python tự biết nhờ khóa đã tồn tại hay chưa. in kiểm tra nhãn, không kiểm tra giá trị: \"An\" in sinh_vien sẽ là False vì An là giá trị, không phải khóa.",
+      "scene": "none",
+      "output": "An\nTrue\nFalse\n{'ten': 'An', 'lop': 'DS01', 'diem': 8.0, 'tuoi': 20}"
+    },
+    {
+      "type": "trace",
+      "id": "trace-list-dict",
+      "eyebrow": "Dò code",
+      "title": "List và dict thay đổi ra sao",
+      "player": "../code/mira/m1c-list-va-dict/index.html",
+      "caption": "Chạy thật m1c_vet_list.py từng dòng, 3 điểm dừng để bạn đoán trước. Bấm Esc để quay lại slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Dùng phím mũi tên phải để đi từng dòng, N để nhảy tới điểm dừng. Nửa đầu là list gia, nửa sau là dict mon. Ghi dự đoán ra giấy trước khi bấm, rồi Esc để trả phím về cho slide."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Bảng nhỏ",
+      "title": "Một bảng là list các dict",
+      "file": "../code/m1c_examples.py",
+      "lines": "43-50",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "43-47",
+          "text": "Ba dict đặt trong một list: ba hàng."
+        },
+        {
+          "lines": "48",
+          "text": "bang[1] lấy hàng thứ hai, là cả một dict."
+        },
+        {
+          "lines": "49",
+          "text": "Thêm [\"diem\"] để lấy ô cột diem của hàng đó."
+        },
+        {
+          "lines": "50",
+          "text": "len cho biết bảng có mấy hàng."
+        }
+      ],
+      "source": "Khóa học · kết quả chạy thật m1c_examples.py",
+      "notes": "Ở Bài 0.1a bạn đã gặp bảng có hàng và cột. Trong Python, mỗi hàng có thể là một dict, khóa là tên cột; cả bảng là một list chứa các hàng. Đọc bang[1][\"diem\"] từ trái sang: lấy hàng số 1, rồi lấy ô có nhãn diem.",
+      "scene": "none",
+      "output": "{'ten': 'Bình', 'diem': 9.0}\n9.0\n3"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: KeyError",
+      "file": "../code/m1c_loi/khoa.py",
+      "lines": "1-2",
+      "filename": "khoa.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "Khóa được viết là **lop**, chữ thường."
+        },
+        {
+          "lines": "2",
+          "text": "**Lop** viết hoa là một nhãn khác, không có trong dict: **KeyError**."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 8 · lỗi chạy thật khoa.py",
+      "notes": "KeyError cho bạn biết đúng cái nhãn nó không tìm thấy, ở đây là 'Lop'. Hãy so từng ký tự với dict: chữ hoa, chữ thường, khoảng trắng đều tính. Nếu không chắc nhãn có tồn tại, hỏi trước bằng in.",
+      "scene": "none",
+      "output": "KeyError: 'Lop'"
+    },
+    {
+      "type": "quiz",
+      "question": "`sv = {\"ten\": \"An\"}`. Sau dòng `sv[\"tuoi\"] = 20`, chuyện gì xảy ra?",
+      "options": [
+        "Báo KeyError vì chưa có khóa tuoi",
+        "Thêm cặp mới: khóa tuoi, giá trị 20",
+        "Đổi tên An thành 20",
+        "Thêm số 20 vào cuối như append"
+      ],
+      "answer": 1,
+      "explanation": "Gán vào khóa chưa có là thêm cặp mới. KeyError chỉ xảy ra khi bạn **đọc** một khóa không có. Khóa ten không bị đụng tới. append là việc của list, dict không dùng.",
+      "source": "Khóa học · Python Tutorial 5.5",
+      "notes": "Phân biệt đọc và ghi: đọc khóa thiếu thì lỗi, ghi vào khóa thiếu thì tạo mới.",
+      "scene": "none"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-3.ipynb?hl=vi), Phần c. Lấy **giá quyển sách** trước (Bước 2). Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Ngoặc vuông, bên trong là nhãn.",
+        "Nhãn là chuỗi nên cần dấu nháy."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-3.ipynb?hl=vi)",
+      "notes": "Sau phần này bạn làm xong cả ba mục của sổ tay Bài 1.3. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-3c.png",
+        "alt": "Bảng ba đơn hàng, cần số tiền của đơn thứ hai"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# List",
+        {
+          "term": "list",
+          "def": "[a, b, c]: dãy có thứ tự, chỉ số từ 0"
+        },
+        "diem[-1] là phần tử cuối",
+        "diem[1:3] lấy ô 1 và 2",
+        "diem.append(x) thêm x vào cuối",
+        "len, sum, min, max hỏi cả list",
+        "# Dict",
+        {
+          "term": "dict",
+          "def": "{khóa: giá trị}: lấy theo nhãn, hỏi bằng in"
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.3, 5.5",
+      "notes": "Chép bằng tay, mỗi dòng nói lại thành một câu của bạn. Chép xong, che vở và viết lại hai dòng đầu."
+    },
+    {
+      "type": "match",
+      "title": "Ghép lại cho đúng",
+      "pairs": [
+        {
+          "left": "diem[-1]",
+          "right": "phần tử cuối cùng"
+        },
+        {
+          "left": "diem.append(10)",
+          "right": "thêm 10 vào cuối list"
+        },
+        {
+          "left": "\"lop\" in sv",
+          "right": "hỏi có khóa lop không"
+        },
+        {
+          "left": "bang[1]",
+          "right": "hàng thứ hai của bảng"
+        },
+        {
+          "left": "diem[0:2]",
+          "right": "hai phần tử đầu"
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.3, 5.5",
+      "explanation": "Ngoặc vuông là lấy, append là thêm, in là hỏi có không.",
+      "notes": "Nhìn cột trái, nói thành lời nghĩa của nó trước khi kéo sang phải."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Dict lấy theo khóa, hỏi có khóa bằng in",
+        "Đọc khóa không có: KeyError",
+        "Bảng nhỏ là list các dict"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Bài 1.4a dạy máy tự quyết định bằng if, rồi 1.4b cho máy đi qua từng phần tử bằng for."
+    }
+  ]
+}

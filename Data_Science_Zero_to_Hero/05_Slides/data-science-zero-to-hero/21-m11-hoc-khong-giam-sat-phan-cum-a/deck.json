@@ -1,0 +1,183 @@
+{
+ "title": "k-means từng bước",
+ "subtitle": "Bài 11.1a · Module 11",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Không có đáp án,\n++máy vẫn chia nhóm++",
+   "subtitle": "k-means: gán vào tâm gần nhất, rồi dời tâm",
+   "icon": "ph:circles-three-plus-duotone",
+   "notes": "Từ Module 8 tới Module 10, dữ liệu luôn có cột đáp án để máy học theo. Module này khác: không có cột đáp án. Phần đầu dùng sáu điểm tự đặt, đủ nhỏ để làm trên giấy."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 10.2b",
+   "cards": [
+    {
+     "front": "ColumnTransformer làm gì?",
+     "back": "Cho mỗi nhóm cột đi một làn riêng"
+    },
+    {
+     "front": "Cột roi_bo đóng vai gì?",
+     "back": "Đáp án mà mô hình học để đoán"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Ai giống ai?",
+   "text": "Quán trà sữa có vài trăm khách quen. Chủ quán muốn chia nhóm để chăm sóc khác nhau.",
+   "items": [
+    "Không ai ghi sẵn khách thuộc nhóm nào",
+    "Không có cột đáp án để học theo",
+    "Chỉ có các con số về từng khách",
+    "Cần máy tìm những người **gần nhau**"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 280'><g fill='#94a3b8'><circle cx='60' cy='210' r='16'/><circle cx='100' cy='230' r='16'/><circle cx='70' cy='170' r='16'/><circle cx='340' cy='60' r='16'/><circle cx='380' cy='90' r='16'/><circle cx='320' cy='100' r='16'/></g></svg>",
+    "alt": "Sáu chấm xám chưa được gán nhóm nào",
+    "fit": "contain"
+   },
+   "source": "Khóa học · ví dụ minh họa",
+   "notes": "Nhìn hình, mắt bạn đã thấy hai đám. Máy không có mắt, nên cần một quy trình bằng số. Quy trình đó tên là k-means."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Học không giám sát (unsupervised)",
+     "Học khi không có cột đáp án",
+     "Chia khách thành nhóm"
+    ],
+    [
+     "Cụm (cluster)",
+     "Một nhóm các điểm gần nhau",
+     "Khách trẻ mua ít"
+    ],
+    [
+     "Khoảng cách",
+     "Hai điểm cách nhau bao xa",
+     "Đo bằng thước trên giấy"
+    ],
+    [
+     "Tâm (centroid)",
+     "Điểm đại diện ở giữa một cụm",
+     "Trung bình x và trung bình y"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Bốn từ này đi cùng nhau: ta đo khoảng cách từ mỗi điểm tới các tâm để biết điểm thuộc cụm nào. k-means là tên quy trình; chữ k là số cụm bạn muốn."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Ví dụ",
+   "title": "Sáu điểm trên giấy",
+   "text": "Mỗi điểm có hai số: **x** (đi ngang) và **y** (đi lên). Ta nhờ máy chia **2 cụm**.",
+   "items": [
+    "A = [1, 1], B = [2, 1], C = [1, 2]",
+    "D = [6, 5], E = [7, 6], F = [6, 7]",
+    "Tâm đầu đặt ở A và ở B",
+    "Đặt tâm đầu dở có sao không? Cứ xem"
+   ],
+   "image": {
+    "src": "../code/hinh/m11_sau_diem.png",
+    "fit": "contain",
+    "alt": "Sáu điểm trên giấy"
+   },
+   "source": "Khóa học · số tự đặt trong m11_examples.py",
+   "notes": "Hãy vẽ sáu điểm này ra giấy ô li, mất hai phút và rất đáng. Hai tâm đầu cố ý nằm sát nhau trong cùng một đám, để bạn thấy quy trình tự sửa sai."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Khoảng cách",
+   "title": "Đo như thước kẻ",
+   "text": "Đi ngang bao nhiêu, đi dọc bao nhiêu. Bình phương cả hai, cộng lại, rồi lấy **căn**.",
+   "items": [
+    "Từ D [6, 5] tới tâm [1, 1]: ngang 5, dọc 4",
+    "25 + 16 = 41, căn là khoảng 6,40",
+    "Tới tâm [2, 1]: ngang 4, dọc 4",
+    "16 + 16 = 32, căn là khoảng 5,66"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 320' font-family='system-ui,sans-serif' font-size='26' fill='white'><path d='M60 260 L380 260 L380 60 Z' fill='none' stroke='#94a3b8' stroke-width='5'/><line x1='60' y1='260' x2='380' y2='60' stroke='#f59e0b' stroke-width='8'/><circle cx='60' cy='260' r='14' fill='#3b82f6'/><circle cx='380' cy='60' r='14' fill='#ef4444'/><g fill='#94a3b8' text-anchor='middle'><text x='220' y='300'>ngang 5</text><text x='420' y='170'>4</text><text x='190' y='140'>khoảng cách</text></g></svg>",
+    "alt": "Tam giác vuông: cạnh ngang 5, cạnh dọc 4, cạnh chéo là khoảng cách",
+    "fit": "contain"
+   },
+   "source": "Mở rộng · Wikipedia: Euclidean distance · số tính thật",
+   "notes": "Căn bậc hai viết trong Python là ** 0.5. Đây là định lý Pytago bạn học ở phổ thông. D gần tâm [2, 1] hơn (5,66 nhỏ hơn 6,40), nên D vào cụm của tâm thứ hai."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Cách hoạt động",
+   "title": "Cách hoạt động: hai việc lặp lại",
+   "code": "flowchart LR\n  A[\"Đặt k tâm\"] --> B[\"Gán mỗi điểm<br/>vào tâm gần nhất\"]\n  B --> C[\"Dời tâm về giữa<br/>cụm của nó\"]\n  C --> D{\"Tâm còn<br/>di chuyển?\"}\n  D -->|có| B\n  D -->|không| E[\"Xong\"]",
+   "steps": true,
+   "caption": "Gán, dời, gán, dời... tới khi tâm đứng yên.",
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Chỉ có hai việc. Việc một: mỗi điểm chọn tâm gần mình nhất. Việc hai: mỗi tâm chuyển tới vị trí trung bình của các điểm đã chọn nó. Lặp tới khi không gì đổi."
+  },
+  {
+   "type": "trace",
+   "id": "m111-kmeans",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Tâm tự tìm về đúng chỗ",
+   "player": "../code/mira/m11-kmeans-tay/index.html",
+   "caption": "Sáu điểm, hai vòng. Đoán trước ở mỗi điểm dừng. Nhấn Esc để về slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Sau vòng 1, chỉ có A và C ở cụm 0, còn B bị xếp chung với đám xa. Tâm dời đi, và ở vòng 2, B quay về đúng đám của mình. Bạn có thể bấm N để nhảy giữa các điểm dừng."
+  },
+  {
+   "type": "quiz",
+   "question": "Trong bước dời tâm, tâm mới của một cụm nằm ở đâu?",
+   "options": [
+    "Tại điểm xa nhất của cụm",
+    "Tại trung bình x và trung bình y của các điểm trong cụm",
+    "Tại điểm đầu tiên được gán vào cụm",
+    "Ở chỗ cũ, tâm không đổi"
+   ],
+   "answer": 1,
+   "explanation": "Tâm mới là trung bình từng chiều của các điểm trong cụm. Điểm xa nhất hay điểm đầu tiên không đại diện cho cả cụm. Tâm chỉ đứng yên khi cụm không còn thay đổi.",
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Ví dụ cụm có B, D, E, F: x trung bình là (2 + 6 + 7 + 6) / 4 = 5,25 và y là (1 + 5 + 6 + 7) / 4 = 4,75. Đó đúng là tâm thứ hai sau vòng 1."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-11-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-1.ipynb?hl=vi), **Phần a**: tính một khoảng cách, rồi tự dời một tâm như hình.",
+   "time": 420,
+   "hints": [
+    "Lấy căn là mũ 0,5.",
+    "Tâm mới: trung bình x và trung bình y."
+   ],
+   "answer": "Đạt khi hai ô chấm của Phần a in Đúng rồi!",
+   "source": "Khóa học · [bai-11-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-1.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-11-1a.png",
+    "alt": "Có ba điểm của một cụm, cần ra tâm mới ở giữa",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Học không giám sát: không có cột đáp án",
+    "Gán mỗi điểm vào tâm gần nhất",
+    "Dời tâm về trung bình của cụm, lặp tới khi đứng yên"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 11.1b trả lời câu hỏi bỏ ngỏ: nên chia mấy cụm, và vì sao phải chuẩn hóa trước."
+  }
+ ]
+}

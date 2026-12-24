@@ -1,0 +1,299 @@
+{
+  "title": "Scatter và box plot",
+  "subtitle": "Bài 4.1c · Module 4",
+  "lang": "vi",
+  "theme": "paper",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Hai cột,\n++và cả một nhóm++",
+      "subtitle": "Đắt thì mua ít hơn không? Nhóm nào mỗi đơn mua nhiều cái?",
+      "icon": "ph:chart-scatter-duotone",
+      "notes": "Phần này thêm hai loại biểu đồ cuối: biểu đồ phân tán cho hai cột số, và biểu đồ hộp để so nhiều nhóm. Dữ liệu vẫn là file bán hàng mô phỏng."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 4.1b",
+      "cards": [
+        {
+          "front": "Histogram đếm cái gì?",
+          "back": "Số giá trị rơi vào mỗi khoảng"
+        },
+        {
+          "front": "Khoảng không có số nào thì cột ra sao?",
+          "back": "Cao 0: chỗ đó trống"
+        }
+      ],
+      "source": "Khóa học · bài 4.1b"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Histogram chưa đủ",
+      "text": "Chủ quán hỏi hai câu: \"Hàng **càng đắt** thì khách mua **càng ít cái**, đúng không?\" và \"Nhóm hàng nào mỗi đơn mua nhiều cái nhất?\"",
+      "items": [
+        "Câu đầu cần nhìn **hai cột** cùng lúc",
+        "Câu sau cần so **6 nhóm** cạnh nhau"
+      ],
+      "icon": "ph:question-duotone",
+      "source": "Khóa học · dữ liệu mô phỏng code/data/ban_hang.csv",
+      "notes": "Histogram chỉ nhìn một cột số. Hai câu này cần hai hình khác.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Biểu đồ phân tán (scatter)",
+          "Mỗi dòng dữ liệu là một chấm",
+          "Đơn giá và số lượng"
+        ],
+        [
+          "Biểu đồ hộp (box plot)",
+          "Cái hộp tóm tắt một dãy số đã xếp",
+          "Số lượng mỗi đơn"
+        ],
+        [
+          "Tứ phân vị (quartile)",
+          "Ba mốc chia hàng đã xếp làm bốn phần",
+          "Đơn thứ 25, 50, 75 trong 100"
+        ],
+        [
+          "Điểm lạ (outlier)",
+          "Giá trị nằm xa hẳn phần còn lại",
+          "Một đơn mua 5 cái khi thường là 1"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Đọc qua một lượt, chưa cần thuộc. Mỗi từ sẽ gặp lại cùng hình ở các slide sau."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Quan hệ hai biến số",
+      "title": "Phân tán: đắt thì mua ít?",
+      "text": "Mỗi chấm là **một đơn**: x là đơn giá, y là số lượng. Hàng dưới 50 nghìn mua 2 đến 24 cái; hàng từ 300 nghìn trở lên chỉ 1 hoặc 2 cái.",
+      "image": {
+        "src": "../code/hinh/quan_he.png",
+        "alt": "Biểu đồ phân tán đơn giá và số lượng: chấm dồn ở góc trái trên và dải thấp bên phải",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm ve_quan_he (dữ liệu mô phỏng)",
+      "notes": "Chấm được vẽ trong suốt nên chỗ nhiều đơn chồng lên nhau trông đậm hơn. Hai thứ đi cùng nhau chưa nói lên cái này gây ra cái kia; ở đây là do cách dữ liệu được soạn. Trong code: ax.scatter(dãy_x, dãy_y), mỗi cặp số là một chấm.",
+      "scene": "none"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Biểu đồ hộp bằng lời",
+      "title": "Xếp hàng 100 đơn từ nhỏ tới lớn",
+      "text": "Cho 100 đơn xếp hàng theo số lượng. Nhìn đơn đứng thứ **25**, **50** và **75**. Cái hộp kéo từ đơn thứ 25 tới đơn thứ 75, vạch giữa là đơn thứ 50.",
+      "items": [
+        "Trong hộp: khoảng một nửa số đơn, phần ở giữa",
+        "Ba mốc này gọi là **tứ phân vị** (quartile)"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 340' font-family='system-ui, sans-serif'><line x1='30' y1='190' x2='610' y2='190' stroke='#94a3b8' stroke-width='3'/><rect x='175' y='140' width='290' height='100' rx='8' fill='#3b82f6' fill-opacity='0.18' stroke='#3b82f6' stroke-width='3'/><line x1='320' y1='140' x2='320' y2='240' stroke='#f59e0b' stroke-width='6'/><text x='30' y='225' font-size='22' fill='currentColor' text-anchor='middle'>1</text><text x='610' y='225' font-size='22' fill='currentColor' text-anchor='middle'>100</text><text x='175' y='120' font-size='24' font-weight='700' fill='#3b82f6' text-anchor='middle'>đơn thứ 25</text><text x='320' y='285' font-size='24' font-weight='700' fill='#f59e0b' text-anchor='middle'>đơn thứ 50</text><text x='465' y='120' font-size='24' font-weight='700' fill='#3b82f6' text-anchor='middle'>đơn thứ 75</text><text x='320' y='60' font-size='24' fill='currentColor' text-anchor='middle'>nhỏ nhất bên trái, lớn nhất bên phải</text></svg>",
+        "alt": "Một hàng 100 đơn xếp từ nhỏ tới lớn, hộp từ đơn thứ 25 tới đơn thứ 75, vạch cam ở đơn thứ 50",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Khóa học · ví dụ tự soạn",
+      "scene": "none",
+      "notes": "Đơn thứ 50 đứng giữa hàng: một nửa nhỏ hơn, một nửa lớn hơn. Máy tính các mốc này hơi khác khi số đơn không chia đẹp, nhưng ý nghĩa giữ nguyên. Bài 5.1 sẽ gọi mốc giữa là trung vị."
+    },
+    {
+      "type": "hotspots",
+      "eyebrow": "So sánh phân phối giữa nhóm",
+      "title": "Đọc một biểu đồ hộp",
+      "image": {
+        "src": "../code/hinh/hop.png",
+        "alt": "Box plot số lượng mỗi đơn theo 6 danh mục, Văn phòng phẩm cao nhất",
+        "fit": "contain"
+      },
+      "points": [
+        {
+          "x": 17,
+          "y": 37,
+          "label": "Hộp",
+          "text": "Từ đơn thứ 25 tới đơn thứ 75. Văn phòng phẩm: 7 đến 17 cái mỗi đơn."
+        },
+        {
+          "x": 21.5,
+          "y": 46,
+          "label": "Vạch giữa",
+          "text": "Vạch cam, đơn đứng giữa: một nửa số đơn dưới 11 cái, một nửa trên."
+        },
+        {
+          "x": 17,
+          "y": 18,
+          "label": "Râu",
+          "text": "Kéo tới đơn xa nhất còn gần hộp (tối đa 1,5 lần chiều cao hộp)."
+        },
+        {
+          "x": 61.5,
+          "y": 62.7,
+          "label": "Điểm xa bất thường",
+          "text": "Điện tử thường 1-2 cái, vài đơn 4-5 cái nằm ngoài râu."
+        }
+      ],
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm ve_hop (dữ liệu mô phỏng) · Matplotlib boxplot, whis=1.5",
+      "notes": "Một hộp tóm tắt cả dãy số bằng vài mốc, nên đặt được 6 nhóm cạnh nhau. Vạch giữa của Văn phòng phẩm là 11, Sách 5, bốn danh mục còn lại 2. Hàng rẻ thì mỗi đơn mua nhiều cái hơn. Trong code: ax.boxplot([dãy_1, dãy_2]) vẽ mỗi dãy thành một hộp.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Câu hỏi nào, biểu đồ nấy",
+      "headers": [
+        "Kiểu câu hỏi",
+        "Ví dụ trong bộ dữ liệu",
+        "Biểu đồ"
+      ],
+      "rows": [
+        [
+          "Phân phối",
+          "Một đơn thường đáng bao nhiêu tiền?",
+          "Histogram, hộp"
+        ],
+        [
+          "So sánh nhóm",
+          "Danh mục nào nhiều đơn nhất?",
+          "Cột, đã sắp xếp"
+        ],
+        [
+          "Xu hướng theo thời gian",
+          "Số đơn đổi thế nào qua các tháng?",
+          "Đường"
+        ],
+        [
+          "Quan hệ hai biến số",
+          "Hàng càng đắt thì mua càng ít?",
+          "Phân tán"
+        ]
+      ],
+      "source": "Khóa học · ROADMAP.md M4, Đầu ra · ví dụ: Mở rộng",
+      "notes": "Tên tiếng Anh để tra tài liệu: histogram, box plot (hộp), bar chart (cột), line chart (đường), scatter plot (phân tán)."
+    },
+    {
+      "type": "quiz",
+      "question": "Bạn cần cho sếp thấy doanh thu của 6 danh mục, danh mục nào lớn nhất. Biểu đồ nào hợp nhất?",
+      "options": [
+        "Tròn: thấy ngay mỗi danh mục chiếm bao nhiêu phần",
+        "Đường nối 6 danh mục",
+        "Cột, sắp xếp từ lớn đến nhỏ",
+        "Phân tán, mỗi danh mục một chấm"
+      ],
+      "answer": 2,
+      "explanation": "Mắt so độ dài tốt hơn góc, nên cột sắp xếp cho thấy ngay thứ tự. Tròn với 6 lát gần nhau rất khó so. Đường dành cho thời gian; 6 danh mục không có thứ tự nên nối chúng là sai. Phân tán cần hai biến số.",
+      "source": "Khóa học · ROADMAP.md M4, Hiểu lầm",
+      "notes": "Nếu bạn chọn hình tròn: hãy thử đoán trên hình tròn 141 hay 140 to hơn. Mắt người so độ dài tốt hơn góc."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-4-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-1.ipynb?hl=vi), **Phần c**. Làm ba bước; Bước 3 có hai việc, hình là việc 2.",
+      "hints": [
+        "Mỗi cửa hàng là một dãy số. Muốn hai hộp thì đưa mấy dãy vào lệnh vẽ?"
+      ],
+      "answer": "Xong khi ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-4-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-1.ipynb?hl=vi), Phần c",
+      "notes": "Ở Bước 1, thử đổi một điểm của lớp B thành 20 rồi chạy lại: hộp gần như không đổi, chỉ có thêm một chấm ở xa. Đó là điểm lạ.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-4-1c2.png",
+        "alt": "Có giá của hai cửa hàng; cần hai hộp trên cùng một hình",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Chọn biểu đồ theo câu hỏi",
+        {
+          "term": "Phân phối",
+          "def": "histogram, hộp"
+        },
+        {
+          "term": "So sánh nhóm",
+          "def": "cột đã sắp xếp"
+        },
+        {
+          "term": "Theo thời gian",
+          "def": "đường"
+        },
+        {
+          "term": "Hai con số cùng nhau",
+          "def": "phân tán"
+        },
+        "fig, ax = plt.subplots(): khung và vùng vẽ",
+        "Hộp: mốc đơn thứ 25, 50, 75 khi xếp 100 đơn",
+        "! Nhiều nhóm gần bằng nhau: cột, không dùng tròn"
+      ],
+      "source": "Khóa học · ROADMAP.md M4 · Matplotlib Quick start guide",
+      "notes": "Chép tay vào vở, đừng chỉ đọc. Viết xong, che đi và tự nói lại từng dòng bằng lời của bạn."
+    },
+    {
+      "type": "sort",
+      "eyebrow": "Ôn lại",
+      "title": "Chọn biểu đồ cho từng câu hỏi",
+      "subtitle": "Nói lý do trước khi kiểm tra",
+      "groups": [
+        {
+          "label": "Histogram hoặc hộp",
+          "icon": "ph:chart-bar-duotone",
+          "items": [
+            "Chiều cao của 1000 người phân bố thế nào?",
+            "Điểm thi của lớp dồn về đâu?"
+          ]
+        },
+        {
+          "label": "Cột",
+          "icon": "ph:chart-bar-horizontal-duotone",
+          "items": [
+            "Chi nhánh nào bán nhiều nhất?",
+            "Lớp nào có điểm trung bình cao nhất?"
+          ]
+        },
+        {
+          "label": "Đường",
+          "icon": "ph:chart-line-duotone",
+          "items": [
+            "Lượt truy cập web thay đổi theo ngày ra sao?",
+            "Giá xăng 12 tháng qua lên xuống thế nào?"
+          ]
+        },
+        {
+          "label": "Phân tán",
+          "icon": "ph:chart-scatter-duotone",
+          "items": [
+            "Học nhiều giờ hơn thì điểm có cao hơn?",
+            "Diện tích nhà và giá nhà liên quan thế nào?"
+          ]
+        }
+      ],
+      "explanation": "Phân bố, dồn về đâu: **phân phối**. Nhiều nhất, cao nhất giữa các nhóm: **so sánh**. Theo ngày, theo tháng: **xu hướng**. Hai con số đi cùng nhau: **quan hệ**.",
+      "source": "Khóa học · ROADMAP.md M4, Khởi động",
+      "notes": "Kéo từng câu hỏi vào đúng nhóm và nói lý do thành tiếng trước khi bấm kiểm tra."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Phân tán: mỗi dòng một chấm, xem hai cột đi cùng nhau",
+        "Hộp: mốc đơn thứ 25, 50, 75 trong hàng đã xếp",
+        "Chọn biểu đồ theo câu hỏi trước khi gõ code"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 4.2a: bạn đã chọn đúng loại hình, giờ học ghi tiêu đề, nhãn và đơn vị để hình tự nói được."
+    }
+  ]
+}

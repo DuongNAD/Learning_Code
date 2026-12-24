@@ -1,0 +1,207 @@
+{
+ "title": "Chọn cột, lọc hàng",
+ "subtitle": "Bài 3.1b · Module 3",
+ "lang": "vi",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Chỉ lấy ++phần bạn cần++",
+   "subtitle": "Chọn cột theo tên, lọc hàng bằng câu hỏi, chỉ đúng một ô.",
+   "notes": "Bảng thật có hàng nghìn hàng và nhiều cột. Phần này dạy cách lấy ra đúng phần mình muốn xem.",
+   "icon": "ph:funnel-duotone"
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 3.1a",
+   "cards": [
+    {
+     "front": "Đọc file CSV bằng lệnh gì?",
+     "back": "pd.read_csv(đường dẫn)"
+    },
+    {
+     "front": "Index là gì?",
+     "back": "Nhãn của mỗi hàng, ở mép trái"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "title": "Chỉ xem đơn thời trang",
+   "items": [
+    "Bảng có 16 đơn, 7 cột",
+    "Bạn chỉ cần các đơn **Thời trang**",
+    "Và chỉ cần mã đơn với tên món"
+   ],
+   "eyebrow": "Vấn đề",
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "notes": "Trong Excel bạn bấm nút lọc. Trong pandas bạn viết câu hỏi thành code, nên lần sau có file mới chỉ cần chạy lại."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Series",
+     "Một cột của bảng, kèm index",
+     "df[\"san_pham\"]"
+    ],
+    [
+     "Mặt nạ",
+     "Cột True/False dùng để chọn hàng",
+     "df[mat_na]"
+    ],
+    [
+     "loc",
+     "Lấy theo nhãn",
+     "df.loc[8, \"san_pham\"]"
+    ],
+    [
+     "iloc",
+     "Lấy theo vị trí, đếm từ 0",
+     "df.iloc[2, 3]"
+    ]
+   ],
+   "source": "Khóa học · 10 minutes to pandas, Selection",
+   "notes": "Mặt nạ bạn đã gặp ở Bài 2.1b với mảng NumPy. Với bảng nó làm y như vậy, chỉ khác là giữ lại cả hàng."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Chọn một cột",
+   "question": "df[\"san_pham\"].head(3) trả về kiểu gì và in ra gì?",
+   "file": "../code/m3_examples.py",
+   "lines": "36",
+   "filename": "m3_examples.py",
+   "command": "python m3_examples.py",
+   "output": "0          Bút bi\n1    Vở 200 trang\n2        Tai nghe\nName: san_pham, dtype: object",
+   "explain": "Ngoặc vuông với **một tên cột** trả về một **Series**: một cột kèm index, tên và dtype in ở cuối. Muốn nhiều cột thì đưa vào một list: df[[\"ma_don\", \"so_luong\"]].",
+   "source": "Khóa học · 10 minutes to pandas, Selection: Getitem · kết quả chạy thật",
+   "notes": "Series là một cột của bảng. Để ý index 0, 1, 2 vẫn đi theo cột. Chú ý hai lớp ngoặc vuông khi lấy nhiều cột: lớp ngoài là lấy từ bảng, lớp trong là list tên cột. Nếu máy bạn dùng pandas 3, dòng cuối ghi dtype: str thay vì object: cùng nghĩa là cột chữ."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Lọc, bước 1 trên 2",
+   "title": "Hỏi câu hỏi cho từng hàng",
+   "question": "df là bảng 16 đơn. Dòng print đầu in ra gì?",
+   "file": "../code/m3b_examples.py",
+   "lines": "22-25",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "0    False\n1    False\n2    False\n3    False\n4     True\n5    False\nName: danh_muc, dtype: bool",
+   "explain": "So sánh cả cột với một chữ cho ra một cột True/False. head(6) in 6 hàng đầu: chỉ hàng 4 là Thời trang.",
+   "source": "Khóa học · 10 minutes to pandas, Boolean indexing · kết quả chạy thật",
+   "notes": "Dấu == hỏi có bằng nhau không. Chữ phải giống từng dấu: \"thời trang\" viết thường sẽ không khớp."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Lọc, bước 2 trên 2",
+   "title": "Dùng câu trả lời để lọc",
+   "question": "thoi_trang = df[mat_na]. Lệnh in hai cột cho ra gì?",
+   "file": "../code/m3b_examples.py",
+   "lines": "22-27",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "   ma_don      san_pham\n4     D05       Áo thun\n7     D08      Áo khoác\n10    D11  Mũ lưỡi trai\n12    D13       Áo thun\n14    D15      Áo khoác",
+   "explain": "Chỉ các hàng True ở lại: 5 đơn. **Index giữ nguyên** 4, 7, 10, 12, 14, không đánh lại từ 0.",
+   "source": "Khóa học · 10 minutes to pandas, Boolean indexing · kết quả chạy thật",
+   "notes": "Index giữ nguyên giúp bạn biết hàng này nằm ở đâu trong bảng gốc. Viết gộp một dòng cũng được: df[df[\"danh_muc\"] == \"Thời trang\"]."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Lọc hàng",
+   "title": "Mô phỏng các bước: lọc một bảng",
+   "code": "flowchart TB\n  A[\"Bảng 16 đơn\"] --> B[\"Hỏi từng hàng: Thời trang?\"]\n  B --> C[\"Mặt nạ 16 câu True/False\"]\n  C --> D[\"Giữ hàng True\"]\n  D --> E[\"Bảng mới: 5 đơn\"]",
+   "steps": true,
+   "source": "Khóa học · 10 minutes to pandas, Boolean indexing · kết quả chạy thật",
+   "notes": "Bảng gốc không bị sửa: df vẫn còn đủ 16 đơn. Kết quả lọc là một bảng mới, bạn đặt tên cho nó để dùng tiếp."
+  },
+  {
+   "type": "compare",
+   "title": "loc và iloc: theo nhãn hay theo vị trí?",
+   "columns": [
+    {
+     "title": "loc",
+     "icon": "ph:tag-duotone",
+     "items": [
+      "Chọn theo **nhãn** index và tên cột",
+      "df.loc[8, \"so_luong\"]",
+      "Hàng có index là 8"
+     ]
+    },
+    {
+     "title": "iloc",
+     "icon": "ph:list-numbers-duotone",
+     "items": [
+      "Chọn theo **vị trí** số, đếm từ 0",
+      "df.iloc[1, 5]",
+      "Hàng thứ hai, cột thứ sáu"
+     ]
+    }
+   ],
+   "vs": true,
+   "source": "Khóa học · 10 minutes to pandas, Selection by label, Selection by position",
+   "notes": "Trên bảng đã lọc còn index 0, 8, 13 thì loc[8] lấy đơn D09, còn iloc[1] cũng lấy D09 vì nó đứng thứ hai. Hai cách chỉ trùng nhau khi index là 0, 1, 2 liền nhau."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "loc và iloc trên bảng đã lọc",
+   "question": "nhieu giữ 3 đơn có index 0, 8, 13. Hai dòng cuối in ra gì?",
+   "file": "../code/m3b_examples.py",
+   "lines": "30-34",
+   "filename": "m3b_examples.py",
+   "command": "python m3b_examples.py",
+   "output": "Vở 200 trang\nBút bi",
+   "explain": "loc[8] tìm hàng có **nhãn** 8 (đơn D09). iloc[2, 3] lấy hàng thứ ba và cột thứ tư, đếm từ 0: tên món của đơn D14.",
+   "source": "Khóa học · 10 minutes to pandas, Selection by label, Selection by position · kết quả chạy thật",
+   "notes": "Viết nhieu.loc[2] sẽ báo KeyError vì không có hàng mang nhãn 2, giống KeyError của dict ở Bài 1.3c. iloc đếm vị trí nên lúc nào cũng bắt đầu từ 0."
+  },
+  {
+   "type": "quiz",
+   "question": "Bảng đã lọc có index 4, 7, 10. `bang.iloc[0]` là gì?",
+   "options": [
+    "Hàng có nhãn 0, nên báo lỗi",
+    "Hàng đầu tiên của bảng đã lọc (nhãn 4)",
+    "Cột đầu tiên",
+    "Hàng có nhãn 4, nhưng chỉ vì 4 là số nhỏ nhất"
+   ],
+   "answer": 1,
+   "explanation": "iloc đếm **vị trí**: 0 là hàng đứng đầu, ở đây mang nhãn 4. Chuyện báo lỗi là của loc[0]. iloc với một số lấy hàng, không lấy cột. Nó lấy hàng đứng đầu, không phải hàng có nhãn nhỏ nhất.",
+   "source": "Khóa học · 10 minutes to pandas, Selection by position",
+   "notes": "Nhớ: loc đi với nhãn, iloc có chữ i là vị trí số. Sau khi lọc, nhãn và vị trí không còn trùng nhau."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "time": 420,
+   "problem": "Mở [bai-3-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-1.ipynb?hl=vi), làm **Phần b**.\n\nHình này là việc tự làm ở cuối phần.",
+   "hints": [
+    "Hỏi từng hàng trước, lọc sau.",
+    "Lấy hai cột thì đưa hai tên vào một list."
+   ],
+   "answer": "Xong khi các ô chấm của phần này in **Đúng rồi!**",
+   "source": "Khóa học · [bai-3-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-3-1.ipynb?hl=vi) · dữ liệu mô phỏng",
+   "notes": "Hàng xám bị bỏ, cột xám không lấy. Đọc lại hai bước lọc nếu bí. Chạy ô kiểm tra để xác nhận kết quả.",
+   "image": {
+    "src": "../code/hinh/tn-3-1b.png",
+    "alt": "Bảng 4 đơn; cần giữ đơn giá từ 300 trở lên và hai cột mã đơn, đơn giá"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "df[\"cột\"] lấy một Series",
+    "df[điều kiện] giữ các hàng True, index giữ nguyên",
+    "loc theo nhãn, iloc theo vị trí"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần 3.1c xử lý một chuyện mọi bảng thật đều có: ô trống."
+  }
+ ]
+}

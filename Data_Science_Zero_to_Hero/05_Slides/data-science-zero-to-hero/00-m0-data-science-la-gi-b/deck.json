@@ -1,0 +1,307 @@
+{
+  "title": "Người làm dữ liệu làm gì?",
+  "subtitle": "Bài 0.1b · Module 0",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "network",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Người làm dữ liệu\n++làm gì?++",
+      "subtitle": "Năm kỹ năng, sáu bước, và cách học khóa này.",
+      "icon": "ph:compass-duotone",
+      "notes": "Phần này vẫn chưa cần code. Đọc chậm, chuẩn bị vở và bút. Cuối phần bạn sẽ mở trang Sổ lỗi đầu tiên."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 0.1a",
+      "cards": [
+        {
+          "front": "Trong bảng, một hàng là gì?",
+          "back": "Một đơn, hay một chuyện, đọc ngang"
+        },
+        {
+          "front": "Một cột là gì?",
+          "back": "Một loại thông tin, đọc dọc, có tên"
+        },
+        {
+          "front": "Khi nào bảng không trả lời được câu hỏi?",
+          "back": "Khi thông tin đó chưa được ghi lại"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Ý chính",
+      "title": "Data science: từ dữ liệu tới việc làm",
+      "code": "flowchart LR\n  A[\"Dữ liệu<br/>sổ ghi đơn\"] --> B[\"Hỏi<br/>món nào bán chạy?\"]\n  B --> C[\"Hiểu biết<br/>cuối tuần trân châu chạy\"]\n  C --> D([\"Quyết định<br/>nhập thêm trân châu\"])",
+      "steps": true,
+      "caption": "Dữ liệu thành hiểu biết, để giải quyết việc thật.",
+      "scene": "none",
+      "source": "Mở rộng · Wikipedia: Data science, Foundations",
+      "notes": "Data science đọc là đây-ta sai-ần, thường dịch là khoa học dữ liệu. Công việc gồm chuẩn bị dữ liệu, đặt câu hỏi cho đúng, phân tích và tóm tắt kết quả. Với chị Lan, hiểu biết là: cuối tuần nên chuẩn bị nhiều trân châu hơn, nếu nhiều tuần dữ liệu cùng nói vậy."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Data science",
+          "Dùng dữ liệu để hiểu và giải quyết việc thật",
+          "Món nào nên nhập thêm"
+        ],
+        [
+          "CRISP-DM",
+          "Sáu bước của một dự án dữ liệu",
+          "Hỏi rồi mới tính"
+        ],
+        [
+          "Sổ lỗi",
+          "Trang vở ghi chỗ mình nghĩ sai",
+          "Ba dòng mỗi lỗi"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "CRISP-DM là tên tiếng Anh của một quy trình, bạn không cần nhớ chữ viết tắt nghĩa là gì, chỉ cần nhớ sáu bước. Sổ lỗi là vài trang cuối cuốn vở giấy. Ba từ này là đủ cho hôm nay."
+    },
+    {
+      "type": "bento",
+      "title": "Người làm dữ liệu cần năm kỹ năng",
+      "cards": [
+        {
+          "title": "Viết lệnh cho máy",
+          "text": "Để máy lấy, dọn và tính dữ liệu.",
+          "icon": "ph:code-duotone"
+        },
+        {
+          "title": "Toán và thống kê",
+          "text": "Biết khi nào một con số đáng tin.",
+          "icon": "ph:function-duotone"
+        },
+        {
+          "title": "Vẽ biểu đồ",
+          "text": "Hình cho thấy điều bảng số che mất.",
+          "icon": "ph:chart-bar-duotone"
+        },
+        {
+          "title": "Giao tiếp",
+          "text": "Kể kết quả cho người không chuyên.",
+          "icon": "ph:chats-duotone"
+        },
+        {
+          "title": "Hiểu công việc",
+          "text": "Hỏi đúng câu người ta cần.",
+          "icon": "ph:briefcase-duotone"
+        }
+      ],
+      "source": "Mở rộng · Wikipedia: Data science, Foundations",
+      "notes": "Không ai giỏi đều cả năm ngay từ đầu. Bạn đã có hai thứ ít nhiều: giao tiếp và hiểu công việc hằng ngày. Khóa này dạy dần ba thứ còn lại, bắt đầu từ viết lệnh cho máy ở bài sau."
+    },
+    {
+      "type": "cycle",
+      "title": "Một dự án dữ liệu đi theo vòng CRISP-DM",
+      "center": "Dự án dữ liệu",
+      "items": [
+        {
+          "title": "Hiểu bài toán",
+          "text": "Người ta cần biết gì?"
+        },
+        {
+          "title": "Hiểu dữ liệu",
+          "text": "Có gì, đúng không?"
+        },
+        {
+          "title": "Chuẩn bị dữ liệu",
+          "text": "Sửa lỗi, xếp thành bảng"
+        },
+        {
+          "title": "Mô hình hóa",
+          "text": "Tính toán, tìm quy luật"
+        },
+        {
+          "title": "Đánh giá",
+          "text": "Đã trả lời câu hỏi chưa?"
+        },
+        {
+          "title": "Triển khai",
+          "text": "Đưa vào dùng thật"
+        }
+      ],
+      "steps": true,
+      "source": "Mở rộng · Wikipedia: CRISP-DM, Major phases",
+      "notes": "CRISP-DM là tên một quy trình sáu bước mà nhiều nhóm làm dữ liệu dùng. Với chị Lan: hỏi món bán chạy, xem sổ có đủ không, chép thành bảng, đếm số ly, kiểm xem đếm đúng chưa, rồi đổi cách nhập hàng. Thứ tự không cứng: thấy sổ thiếu ngày thì quay lại bước trước."
+    },
+    {
+      "type": "palace",
+      "id": "crisp",
+      "title": "CRISP-DM:\nmột vòng quanh nhà",
+      "subtitle": "Sáu bước, sáu chỗ quen thuộc, như nấu một bữa cơm cho khách",
+      "stations": [
+        {
+          "place": "Cửa chính",
+          "item": "Hiểu bài toán",
+          "hook": "Khách gõ cửa và hỏi: tối nay ăn gì? Chưa hiểu câu hỏi thì chưa đi chợ.",
+          "icon": "ph:door-open-duotone"
+        },
+        {
+          "place": "Phòng khách",
+          "item": "Hiểu dữ liệu",
+          "hook": "Mở tủ lạnh đặt giữa phòng khách: có những gì, còn tươi không?",
+          "icon": "ph:magnifying-glass-duotone"
+        },
+        {
+          "place": "Bồn rửa",
+          "item": "Chuẩn bị dữ liệu",
+          "hook": "Rửa rau, nhặt sạn, thái thịt: phần việc lâu nhất của bữa cơm.",
+          "icon": "ph:drop-duotone"
+        },
+        {
+          "place": "Bếp lò",
+          "item": "Mô hình hóa",
+          "hook": "Nấu theo công thức, lửa bập bùng dưới nồi.",
+          "icon": "ph:cooking-pot-duotone"
+        },
+        {
+          "place": "Bàn ăn",
+          "item": "Đánh giá",
+          "hook": "Nếm thử: đúng vị khách muốn chưa? Chưa thì quay lại bếp.",
+          "icon": "ph:fork-knife-duotone"
+        },
+        {
+          "place": "Ban công",
+          "item": "Triển khai",
+          "hook": "Bưng mâm ra ban công mời cả xóm cùng ăn.",
+          "icon": "ph:users-three-duotone"
+        }
+      ],
+      "source": "Mở rộng · Wikipedia: CRISP-DM, Major phases",
+      "notes": "Đi chậm qua từng chỗ trong nhà bạn và hình dung cảnh đó thật rõ. Nhớ: nếm thử thấy chưa đạt thì quay lại bếp, cũng như dự án dữ liệu thường phải quay lại bước trước."
+    },
+    {
+      "type": "quiz",
+      "question": "Đang tính thì chị Lan thấy sổ **quên ghi ngày** nhiều đơn. Theo vòng CRISP-DM nên làm gì?",
+      "options": [
+        "Cứ tính tiếp, không được quay lại",
+        "Quay lại bước hiểu và chuẩn bị dữ liệu",
+        "Triển khai luôn rồi sửa sau",
+        "Bỏ câu hỏi, vì dữ liệu phải hoàn hảo"
+      ],
+      "answer": 1,
+      "explanation": "Thứ tự các bước không cứng: thấy dữ liệu có vấn đề thì quay lại. Tính tiếp trên dữ liệu thiếu cho kết quả sai. Đem dùng kết quả chưa kiểm là rủi ro. Dữ liệu thật hiếm khi hoàn hảo, ta sửa được tới đâu thì nói rõ tới đó.",
+      "source": "Mở rộng · Wikipedia: CRISP-DM, Major phases",
+      "notes": "Hãy hình dung đang nấu mà thiếu muối: bạn quay lại bếp, đi mua thêm, rồi nấu tiếp. Dự án dữ liệu cũng đi vòng như vậy."
+    },
+    {
+      "type": "compare",
+      "eyebrow": "Nói thật trước khi bắt đầu",
+      "title": "Khóa này giúp bạn làm gì?",
+      "columns": [
+        {
+          "title": "Học xong, bạn tập được",
+          "items": [
+            "Đọc và dọn một bảng dữ liệu",
+            "Tính, vẽ biểu đồ, kể kết quả",
+            "Thử dự đoán đơn giản và kiểm lại"
+          ],
+          "tone": "good"
+        },
+        {
+          "title": "Khóa này không hứa",
+          "items": [
+            "Thành chuyên gia sau vài tuần",
+            "Chắc chắn có việc làm",
+            "Dự đoán đúng mọi thứ"
+          ],
+          "tone": "bad"
+        }
+      ],
+      "source": "Khóa học · mục tiêu khóa học",
+      "notes": "Bạn không cần biết lập trình hay thống kê trước. Bạn cần phép cộng trừ nhân chia, phần trăm, trung bình, và sự kiên nhẫn. Nói thật như vậy để bạn không nản khi gặp chỗ khó: chỗ khó là bình thường, không phải dấu hiệu bạn kém. Với chị Lan: khóa này giúp bạn tự đọc bảng và trả lời, không hứa đoán đúng ngày mai bán bao nhiêu ly."
+    },
+    {
+      "type": "steps",
+      "eyebrow": "Cách học",
+      "title": "Mỗi ngày một, hai phần",
+      "items": [
+        {
+          "title": "Đọc",
+          "text": "Mỗi phần chừng 10 phút"
+        },
+        {
+          "title": "Đoán",
+          "text": "Đoán trước rồi mới xem"
+        },
+        {
+          "title": "Chép vở",
+          "text": "Trang Chép vào vở"
+        },
+        {
+          "title": "Làm bài",
+          "text": "Tự làm, rồi mới xem gợi ý"
+        },
+        {
+          "title": "Sổ lỗi",
+          "text": "Nghĩ gì, thật ra gì, quy tắc"
+        }
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Mỗi bài chia thành vài phần nhỏ (a, b, c). Một, hai phần mỗi ngày tốt hơn dồn mười phần vào một ngày, vì não cần thời gian để giữ. Dùng một cuốn vở giấy cho cả khóa. Đầu mỗi bài sau có vài thẻ nhắc lại bài trước: hãy trả lời thành tiếng rồi mới lật. Sổ lỗi là vài trang cuối vở: mỗi lần đoán sai, ghi mình nghĩ gì, thật ra là gì, quy tắc rút ra."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Trang cuối vở: ghi **Sổ lỗi**, kẻ ba dòng như hình, điền một lỗi của bạn ở phần Dữ liệu.",
+      "time": 300,
+      "hints": [
+        "Ví dụ: nghĩ hàng là một loại thông tin."
+      ],
+      "answer": "Đạt khi dòng quy tắc nói được bằng một câu ngắn, ví dụ phân biệt hàng và cột.",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Đoán sai rồi sửa giúp bạn nhớ lâu, nên đừng xấu hổ và đừng xóa. Mỗi tuần đọc lại sổ lỗi một lần. Nếu chưa sai gì, hãy ghi điều bạn thấy dễ lẫn nhất.",
+      "image": {
+        "src": "../code/hinh/tn-0-1b.png",
+        "alt": "Một lần nghĩ sai được viết lại thành ba dòng Sổ lỗi"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Người làm dữ liệu",
+        {
+          "term": "Data science",
+          "def": "biến dữ liệu thành hiểu biết để giải quyết việc thật"
+        },
+        "CRISP-DM: bài toán, dữ liệu, chuẩn bị, mô hình, đánh giá, triển khai",
+        "! Thấy dữ liệu có vấn đề thì quay lại bước trước",
+        "Sổ lỗi: mình nghĩ gì, thật ra là gì, quy tắc rút ra"
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Chép bằng tay, không chụp màn hình. Vừa chép vừa nói lại bằng lời của bạn. Nếu dòng nào bạn không giải thích được cho người khác, hãy quay lại slide đó."
+    },
+    {
+      "type": "palace",
+      "from": "crisp",
+      "mode": "recall",
+      "title": "Đi lại vòng quanh nhà",
+      "subtitle": "Mỗi chỗ dừng: nói ra bước của CRISP-DM trước khi lật"
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Data science biến dữ liệu thành hiểu biết để giải quyết việc thật",
+        "Dự án đi theo vòng CRISP-DM và thường quay lại",
+        "Mỗi ngày một, hai phần; đoán trước, ghi Sổ lỗi"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 0.2a: bạn mở một trang trên mạng và bảo máy in dòng chữ đầu tiên, vì dữ liệu nhiều thì không đếm tay được."
+    }
+  ]
+}

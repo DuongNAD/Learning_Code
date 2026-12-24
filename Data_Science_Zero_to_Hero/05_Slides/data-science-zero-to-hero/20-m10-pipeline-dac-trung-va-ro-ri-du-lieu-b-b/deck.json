@@ -1,0 +1,265 @@
+{
+ "title": "ColumnTransformer: hai làn xe",
+ "subtitle": "Bài 10.2b · Module 10",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Cột số một làn,\n++cột chữ một làn++",
+   "subtitle": "ColumnTransformer ghép hai việc vào một dây chuyền",
+   "icon": "ph:road-horizon-duotone",
+   "notes": "Bạn đã biết chuẩn bị cột số (Bài 10.1b) và đổi cột chữ (Bài 10.2a). Phần này ghép chúng lại và xem điểm có khá lên không. Dữ liệu là khach_roi.csv mô phỏng."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 10.2a",
+   "cards": [
+    {
+     "front": "One-hot tạo ra gì?",
+     "back": "Mỗi giá trị chữ một cột 0/1"
+    },
+    {
+     "front": "Vì sao không đánh số 1, 2, 3?",
+     "back": "Số bịa ra thứ tự và khoảng cách"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Hai loại cột, hai cách chuẩn bị",
+   "text": "Mô hình ở Bài 9.3b chỉ dùng bốn cột số. Cột hợp đồng bị bỏ ngoài.",
+   "items": [
+    "Cột số cần điền và chuẩn hóa",
+    "Cột chữ cần one-hot",
+    "Chuẩn hóa một cột chữ thì vô nghĩa",
+    "Vẫn phải fit chỉ trên train"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 280' font-family='system-ui,sans-serif' font-size='26' fill='white'><rect x='30' y='40' width='380' height='80' rx='14' fill='#1e3a8a'/><text x='220' y='90' text-anchor='middle'>tuoi, so_thang, phi_thang...</text><rect x='30' y='160' width='380' height='80' rx='14' fill='#b45309'/><text x='220' y='210' text-anchor='middle'>hop_dong</text></svg>",
+    "alt": "Hai nhóm cột: nhóm số và nhóm chữ",
+    "fit": "contain"
+   },
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv",
+   "notes": "Cột số là tuoi, so_thang, phi_thang, so_goi_ho_tro. Cột chữ là hop_dong. Theo bảng này, khách hợp đồng theo tháng rất có thể cư xử khác khách hợp đồng hai năm, nên bỏ cột đó là phí."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "ColumnTransformer",
+     "Cho mỗi nhóm cột đi một làn riêng",
+     "Số đi làn chuẩn hóa, chữ đi làn one-hot"
+    ],
+    [
+     "cross_val_score",
+     "Chấm mô hình nhiều lượt k-fold",
+     "Năm lượt cho năm điểm"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 8.1.4 ColumnTransformer",
+   "notes": "k-fold bạn đã học ở Bài 9.3b. cross_val_score là hàm làm việc đó. Điểm mới là ta đưa cả dây chuyền vào hàm, nên mỗi lượt tự fit lại trên phần luyện của lượt ấy."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Cách hoạt động",
+   "title": "Cách hoạt động: hai làn rồi nhập lại",
+   "code": "flowchart LR\n  A[\"Bảng khách\"] --> B[\"Làn số:<br/>điền, chuẩn hóa\"]\n  A --> C[\"Làn chữ:<br/>one-hot\"]\n  B --> D[\"Ghép ngang<br/>7 cột số\"]\n  C --> D\n  D --> E[\"Logistic<br/>regression\"]",
+   "steps": true,
+   "caption": "Bốn cột số cộng ba cột 0/1 thành bảy cột.",
+   "source": "Khóa học · scikit-learn User Guide, 8.1.4 ColumnTransformer",
+   "notes": "Giống hai làn xe ở trạm thu phí: mỗi loại xe đi một làn, qua trạm xong lại nhập vào một đường. ColumnTransformer cắt bảng theo cột, xử lý từng phần rồi ghép ngang lại trước khi đưa cho mô hình."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Code",
+   "title": "Dựng từng làn một",
+   "file": "../code/m10_examples.py",
+   "lines": "122-136",
+   "filename": "m10_examples.py",
+   "steps": [
+    {
+     "lines": "124-127",
+     "text": "**Dựng làn số** (làn trên trong hình): điền trung vị rồi chuẩn hóa."
+    },
+    {
+     "lines": "128-129",
+     "text": "**Gắn làn số** vào bộ hai làn: bộ ba gồm tên so, công cụ, list cột số."
+    },
+    {
+     "lines": "130-132",
+     "text": "**Dựng làn chữ** (làn dưới): one-hot cho cột chữ. handle_unknown ignore: nhãn lạ thành cả hàng 0."
+    },
+    {
+     "lines": "133-136",
+     "text": "**Chỗ hai làn nhập lại**: ghép cột xong thì tới mô hình."
+    }
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 8.1.4 ColumnTransformer",
+   "notes": "Đừng đọc cả đoạn một lúc. Mỗi lần bấm, chỉ nhìn vài dòng được tô sáng và chỉ tay vào làn tương ứng trên hình ở slide trước. COT_SO là list bốn cột số, COT_CHU là list có một cột hop_dong. Nếu không có handle_unknown, một khách mới với loại hợp đồng chưa từng gặp sẽ làm chương trình dừng với lỗi Found unknown categories."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Năm lượt chấm, một trung bình",
+   "question": "Chỉ dùng cột số thì trung bình accuracy là 0,778. Thêm hợp đồng, số in ra là bao nhiêu?",
+   "lang": "python",
+   "code": "cot = COT_SO + COT_CHU\ndiem = cham_cv(day_chuyen_day_du(), cot)\nprint(round(diem.mean(), 3))",
+   "output": "0.839",
+   "explain": "Cột hợp đồng mang thông tin mà bốn cột số không có, nên accuracy tăng từ 0,778 lên **0,839**. cham_cv đưa cả dây chuyền vào cross_val_score.",
+   "hints": [
+    "Thông tin mới thường làm điểm tăng."
+   ],
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv, kết quả chạy thật m10_examples.py",
+   "notes": "cham_cv là hàm trong code/m10_examples.py, gọi cross_val_score với cv=5 trên 1000 khách. Vì dây chuyền được đưa vào nguyên khối, mỗi lượt đều học lại trạm điền, chuẩn hóa và one-hot trên phần luyện. Ở đây k-fold dùng để so hai cách chuẩn bị cột. Khi cần báo cáo điểm cuối cùng, vẫn để riêng một phần test và chấm một lần như Bài 9.3b."
+  },
+  {
+   "type": "table",
+   "title": "So với mô hình Bài 9.3b",
+   "headers": [
+    "Trung bình 5 lượt",
+    "Bài 9.3b: cột số",
+    "Pipeline cột số",
+    "Thêm hop_dong"
+   ],
+   "rows": [
+    [
+     "Accuracy",
+     "0,78",
+     "0,78",
+     "0,84"
+    ],
+    [
+     "Recall",
+     "0,34",
+     "0,32",
+     "0,58"
+    ],
+    [
+     "Precision",
+     "0,65",
+     "0,63",
+     "0,74"
+    ]
+   ],
+   "highlight": 3,
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv, kết quả chạy thật m9_examples.py và m10_examples.py",
+   "notes": "Cột đầu là logistic regression ở Bài 9.3b, chấm trên phần train sau khi bỏ hàng trống. Hai cột sau chấm trên cả 1000 khách, ô trống được điền nên không mất hàng. Hai cột giữa gần nhau, còn thêm hợp đồng thì recall tăng rõ: tìm ra hơn một nửa khách sắp hủy."
+  },
+  {
+   "type": "quiz",
+   "question": "Vì sao nên đưa cả Pipeline vào cross_val_score, thay vì chuẩn hóa cả bảng trước?",
+   "options": [
+    "Để code ngắn hơn, ngoài ra không khác",
+    "Để mỗi lượt chỉ fit trên phần luyện của lượt đó",
+    "Vì cross_val_score không nhận bảng số",
+    "Để điểm chắc chắn cao hơn"
+   ],
+   "answer": 1,
+   "explanation": "Mỗi lượt có một phần làm đề thi khác nhau, nên trạm chuẩn bị phải học lại mà không nhìn phần đó. Code ngắn chỉ là lợi ích phụ. cross_val_score vẫn nhận bảng số. Làm đúng không bảo đảm điểm cao hơn, mà bảo đảm điểm đáng tin hơn.",
+   "source": "Khóa học · scikit-learn User Guide, 8.1.4 và 12.2",
+   "notes": "Đây là chỗ Pipeline phát huy tác dụng: bạn không phải tự chia năm lần và tự nhớ fit đúng phần."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-10-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-2.ipynb?hl=vi), **Phần b**: thêm làn chữ, rồi so recall của hai dây chuyền.",
+   "time": 420,
+   "hints": [
+    "Làn chữ nhận một list tên cột.",
+    "Muốn chấm bằng recall, thêm scoring vào hàm chấm."
+   ],
+   "answer": "Đạt khi ô chấm của Phần b in Đúng rồi!",
+   "source": "Khóa học · [bai-10-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-2.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-10-2b.png",
+    "alt": "Có hai làn số và chữ, cần so recall của hai dây chuyền",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "5 bài tập Module 10",
+   "level": "hard",
+   "problem": "Mở [bai-tap-m10 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m10.ipynb?hl=vi), làm **Bài tập 1** đến **Bài tập 5**, mỗi ngày một, hai bài.",
+   "time": 900,
+   "hints": [
+    "Bài tập 1, 2: con số tính từ train trước, rồi mới đổi test.",
+    "Bài tập 3, 5: đọc kỹ tên từng bước.",
+    "Bài tập 4: duyệt test, hỏi bằng not in."
+   ],
+   "answer": "Xong khi cả năm bài in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m10.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m10.ipynb?hl=vi)",
+   "notes": "Sổ bài tập đã có hình, câu hỏi nghĩ trước và các bước nhỏ cho từng bài. Bạn không cần tải file nào. Không cần làm cả năm trong một lần ngồi. Ai muốn chấm thêm bằng pytest (không bắt buộc): chép hàm vào code/m10_exercises.py rồi chạy python -m pytest test_m10_exercises.py.",
+   "image": {
+    "src": "../code/hinh/bt-10-tong.png",
+    "alt": "Bản đồ năm bài tập của Module 10",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "match",
+   "eyebrow": "Ôn lại",
+   "title": "Nối công cụ với việc",
+   "pairs": [
+    {
+     "left": "SimpleImputer",
+     "right": "Điền ô trống"
+    },
+    {
+     "left": "StandardScaler",
+     "right": "Đưa các cột về cùng cỡ"
+    },
+    {
+     "left": "OneHotEncoder",
+     "right": "Đổi chữ thành cột 0/1"
+    },
+    {
+     "left": "ColumnTransformer",
+     "right": "Chia cột thành các làn"
+    },
+    {
+     "left": "Pipeline",
+     "right": "Nối các bước theo thứ tự"
+    }
+   ],
+   "explanation": "Ba công cụ đầu làm việc, hai công cụ sau tổ chức công việc.",
+   "source": "Khóa học · scikit-learn User Guide, 8.1.4 ColumnTransformer",
+   "notes": "Nếu nối nhầm hai công cụ cuối, hãy nhớ: ColumnTransformer chia theo chiều ngang của bảng, Pipeline xếp bước trước bước sau."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Cột chữ",
+    "One-hot: mỗi giá trị một cột 0/1",
+    "! Không đánh số 1, 2, 3 cho loại không có thứ tự",
+    "ColumnTransformer: làn số và làn chữ",
+    "handle_unknown=\"ignore\": nhãn lạ thành hàng 0",
+    "! Đưa cả Pipeline vào cross_val_score"
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 8.1.4 ColumnTransformer",
+   "notes": "Hai dòng có dấu chấm than là hai lỗi hay mắc nhất. Đọc lại chúng trước khi làm dự án cuối khóa."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "ColumnTransformer cho mỗi nhóm cột một làn",
+    "Chấm cả Pipeline bằng cross_val_score",
+    "Thêm hợp đồng: recall tăng từ 0,32 lên 0,58"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 11.1a đổi hẳn kiểu bài toán: không còn cột đáp án, máy phải tự tìm các nhóm khách giống nhau."
+  }
+ ]
+}

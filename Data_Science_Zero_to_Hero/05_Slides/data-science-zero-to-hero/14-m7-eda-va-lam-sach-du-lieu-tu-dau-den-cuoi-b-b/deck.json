@@ -1,0 +1,241 @@
+{
+  "title": "Trùng, nhãn lệch, số lạ, ô trống",
+  "subtitle": "Bài 7.2b · Module 7",
+  "lang": "vi",
+  "theme": "forest",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Bốn bệnh còn lại:\n++quyết định, sửa, ghi++",
+      "subtitle": "Hàng trùng, tên quận, diện tích gấp mười, ô trống.",
+      "icon": "ph:first-aid-kit-duotone",
+      "notes": "Mỗi bệnh đi qua bốn việc: quyết định cách chữa, sửa, kiểm lại, ghi vào nhật ký. Dữ liệu vẫn là bảng nhà đất mô phỏng."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.2a",
+      "cards": [
+        {
+          "front": "Ba bước trước khi astype(int)?",
+          "back": "strip, bỏ chữ đơn vị, bỏ dấu chấm"
+        },
+        {
+          "front": "Vì sao astype(float) nguy hiểm ở đây?",
+          "back": "Dấu chấm nghìn bị hiểu là dấu thập phân"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Mỗi lỗi cần một quyết định",
+      "text": "Máy không biết hai dòng giống nhau là **một căn nhập hai lần**, hay 720 m2 là **gõ nhầm**. Bạn quyết định, rồi ghi lại để người khác kiểm được.",
+      "items": [
+        "Quyết định gì",
+        "Sửa bằng lệnh nào",
+        "Kiểm ra sao"
+      ],
+      "notes": "Sửa dữ liệu là thay đổi sự thật trong bảng. Vì vậy sửa trên bản sao và ghi nhật ký, còn file gốc giữ nguyên. Nếu quyết định sai, bạn chạy lại từ file gốc.",
+      "source": "Khóa học · ROADMAP.md M7",
+      "icon": "ph:scales-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "drop_duplicates",
+          "Bỏ các hàng thừa, giữ lần đầu",
+          "412 còn 400 hàng"
+        ],
+        [
+          ".str.lower",
+          "Đổi chữ thành chữ thường",
+          "\"QUẬN C\" thành \"quận c\""
+        ],
+        [
+          "Điền trung vị",
+          "Đặt số đứng giữa vào ô trống",
+          "Tuổi trống thành 14"
+        ],
+        [
+          "Nhật ký làm sạch",
+          "Danh sách đã sửa gì, vì sao, bao nhiêu hàng",
+          "Bỏ 12 bản sao"
+        ]
+      ],
+      "notes": "fillna bạn đã học ở Bài 3.1, trung vị ở Bài 5.1. drop_duplicates là anh em của duplicated(): một bên đánh dấu, một bên bỏ.",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Nhãn lệch: bước một",
+      "title": "Gọt khoảng trắng đã đủ chưa?",
+      "question": "Sau .str.strip(), còn mấy cách viết tên quận?",
+      "lang": "python",
+      "code": "gon = df[\"quan\"].str.strip()\nprint(list(gon.value_counts().index))",
+      "output": "['Quận B', 'Quận C', 'Quận D',\n 'Quận A', 'QUẬN C', 'quận a']",
+      "explain": "Còn **6**. strip chỉ lo khoảng trắng. Thêm **.str.lower()** để mọi chữ thành chữ thường, khi đó còn đúng 4 quận.",
+      "hints": [
+        "strip không đụng tới chữ hoa."
+      ],
+      "notes": "Ta chọn tên chuẩn là chữ thường, ví dụ quận a. Chọn dạng nào cũng được, miễn cả cột thống nhất. Sau khi sửa, chạy lại value_counts để kiểm: phải còn 4 dòng.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3) · output đã xuống dòng cho vừa màn hình"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Hàng trùng",
+      "title": "Bỏ bản sao",
+      "question": "Trước có 412 hàng, 12 hàng trùng. Sau khi bỏ còn bao nhiêu?",
+      "lang": "python",
+      "code": "sach = df.drop_duplicates()\nprint(len(df), len(sach))\nprint(sach.duplicated().sum())",
+      "output": "412 400\n0",
+      "explain": "Còn **400** hàng, không còn hàng trùng. drop_duplicates trả về **bảng mới**; bảng df vẫn là 412 hàng.",
+      "hints": [
+        "412 trừ số hàng thừa."
+      ],
+      "notes": "Chỉ bỏ hàng giống hệt ở mọi cột. Hai căn khác nhau tình cờ cùng diện tích và giá không bị bỏ vì mã nhà khác. Nên làm sạch chữ trước, để hai bản sao viết lệch nhau cũng được nhận ra.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Diện tích gấp mười",
+      "title": "Chia 10 cho đúng những ô sai",
+      "file": "../code/m7_examples.py",
+      "lines": "81-83",
+      "filename": "m7_examples.py",
+      "steps": [
+        {
+          "lines": "82",
+          "text": "**sai** là cột True/False: True ở căn trên 300 m2."
+        },
+        {
+          "lines": "83",
+          "text": "**loc[sai, cột]** chọn đúng các ô đó; vế phải chia 10 rồi ghi đè vào chính chúng."
+        }
+      ],
+      "notes": "Bạn đã dùng loc để chọn hàng và cột ở Bài 3.1. Ở đây loc đứng bên trái dấu gán, nghĩa là ghi giá trị mới vào đúng những ô được chọn. Các ô khác không đổi.",
+      "source": "Khóa học · code/m7_examples.py"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Khi nào chia là sai?",
+      "title": "Chia 10 là một giả thuyết",
+      "text": "Ở đây hợp lý vì 720 m2 mà giá như nhà 70 m2. Nếu 720 m2 có giá gấp nhiều lần, đó có thể là **biệt thự thật**: chia sẽ phá dữ liệu đúng.",
+      "items": [
+        "Có bằng chứng thì mới sửa",
+        "Không chắc: hỏi người nhập",
+        "Hỏi không được: đánh dấu hoặc bỏ, và ghi rõ"
+      ],
+      "notes": "Cùng một con số lạ, cách xử lý tùy bằng chứng. Đừng sửa chỉ vì số trông xấu. Nhật ký phải ghi đây là suy đoán: gõ thừa một số 0.",
+      "source": "Mở rộng · cách làm thực hành, dữ liệu mô phỏng",
+      "icon": "ph:warning-duotone"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Ô trống",
+      "title": "Điền trung vị, và cái giá",
+      "text": "Trung vị diện tích là **76** m2, tuổi nhà là **14** năm. Điền xong không còn ô trống, nhưng cột 76 cao vọt: từ 6 căn lên **34** căn.",
+      "items": [
+        "Giữ được mọi hàng",
+        "Phân phối bị hẹp lại, có cột nhô",
+        "Số điền vào không phải số đo thật"
+      ],
+      "notes": "Độ lệch chuẩn diện tích giảm từ 22,2 xuống 21,4 sau khi điền. Cách khác là bỏ hàng thiếu bằng dropna, nhưng sẽ mất cả giá của những căn đó. Chọn trung vị thay vì trung bình vì trung vị ít bị số lạ kéo đi.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "image": {
+        "src": "../code/hinh/m7_dien_trung_vi.png",
+        "alt": "Hai histogram: trước khi điền phân phối đều, sau khi điền cột ở 76 m2 cao vọt",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right"
+    },
+    {
+      "type": "quiz",
+      "question": "Vì sao phải sửa diện tích gấp mười trước khi tính trung bình để điền?",
+      "options": [
+        "Vì fillna không chạy khi còn số lạ",
+        "Vì số sai kéo trung bình lên, rồi số sai đó lan sang các ô trống",
+        "Vì trung vị thay đổi rất mạnh khi có 4 số lạ",
+        "Thứ tự không bao giờ quan trọng"
+      ],
+      "answer": 1,
+      "explanation": "4 căn gấp mười đẩy trung bình diện tích từ khoảng 75 lên 81. Trung vị gần như không đổi (vẫn 76), nên ở đây điền trung vị không bị ảnh hưởng, nhưng làm đúng thứ tự là thói quen an toàn.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "notes": "Đọc cả bốn đáp án trước khi chọn. Sau khi chọn, đọc lời giải thích của cả những đáp án sai, vì đó là các hiểu lầm hay gặp."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Ghi lại",
+      "title": "Nhật ký làm sạch",
+      "headers": [
+        "Sửa gì",
+        "Vì sao",
+        "Số hàng"
+      ],
+      "rows": [
+        [
+          "gia: chữ thành số",
+          "Để tính được",
+          "400 hàng"
+        ],
+        [
+          "quan: strip, lower",
+          "7 cách viết cho 4 quận",
+          "34"
+        ],
+        [
+          "Bỏ bản sao",
+          "Giống hệt hàng khác",
+          "12"
+        ],
+        [
+          "dien_tich chia 10",
+          "Đoán gõ thừa số 0",
+          "4"
+        ],
+        [
+          "Điền trung vị",
+          "Giữ lại hàng",
+          "28 diện tích, 45 tuổi"
+        ]
+      ],
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "notes": "45 tuổi nhà được điền, không phải 47: hai ô trống nằm trong các bản sao đã bỏ. Nhật ký đi cùng báo cáo, để người đọc biết số nào là đo thật, số nào là bạn điền."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-2, Phần b",
+      "problem": "Mở [bai-7-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-2.ipynb?hl=vi), Phần b: chuẩn hóa tên món, bỏ hàng trùng, điền ô trống.",
+      "hints": [
+        "Sửa chữ trước, bỏ trùng sau.",
+        "Trung vị tính sau khi đã bỏ trùng."
+      ],
+      "answer": "Các ô chấm in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-2.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-2b.png",
+        "alt": "Cho cột số ly có ô trống, cần ra cột đã điền số đứng giữa"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "Sửa chữ trước, bỏ trùng sau",
+        "Số lạ chỉ sửa khi có bằng chứng",
+        "Điền trung vị có cái giá, phải ghi lại"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 7.2c gói mọi bước thành một hàm chạy lại được từ file gốc, kiểm bằng assert, rồi giao các bài tập."
+    }
+  ]
+}

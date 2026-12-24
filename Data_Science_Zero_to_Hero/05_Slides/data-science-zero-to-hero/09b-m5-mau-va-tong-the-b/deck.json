@@ -1,0 +1,279 @@
+{
+  "title": "Chia n hay n - 1?",
+  "subtitle": "Bài 5.2b · Module 5",
+  "lang": "vi",
+  "theme": "sunset",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Hai máy tính,\n++hai đáp số++",
+      "subtitle": "Vì sao có cách chia cho n - 1.",
+      "icon": "ph:divide-duotone",
+      "notes": "Phần này giải một câu đố hay làm người mới hoang mang: cùng dữ liệu mà hai thư viện cho hai độ lệch chuẩn khác nhau."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 5.2a",
+      "cards": [
+        {
+          "front": "Mẫu là gì?",
+          "back": "Phần dữ liệu ta có trong tay"
+        },
+        {
+          "front": "Seed giống nhau cho gì?",
+          "back": "Kết quả giống nhau"
+        }
+      ],
+      "source": "Khóa học · bài 5.2a"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Đồng nghiệp ra số khác",
+      "text": "Bạn và đồng nghiệp tính độ lệch chuẩn của cùng một dãy. Bạn ra **1,67**, bạn kia ra **1,87**. Ai gõ sai?",
+      "items": [
+        "Cả hai đều chạy đúng",
+        "Khác nhau ở mẫu số của một phép chia"
+      ],
+      "icon": "ph:users-duotone",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Bí mật nằm ở bước 4 của Bài 5.1b: lúc lấy trung bình các bình phương, chia cho bao nhiêu.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "n",
+          "Số lượng con số trong mẫu",
+          "5"
+        ],
+        [
+          "n - 1",
+          "Chia ít đi một để bù phần hụt",
+          "4"
+        ],
+        [
+          "ddof",
+          "Số bị trừ ở mẫu số",
+          "ddof=1 nghĩa là chia n - 1"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Chỉ ba ký hiệu nhỏ. Đọc qua một lượt, chưa cần thuộc. Mỗi dòng sẽ gặp lại ở các slide sau."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vì sao mẫu trông hẹp",
+      "title": "Trung bình của mẫu tự chạy vào giữa mẫu",
+      "text": "Tổng thể 2, 4, 6, 8 có trung bình **5**. Múc ra mẫu 6 và 8: trung bình **mẫu** là 7, nằm ngay giữa hai số đó. Đo từ 7 thì gần, đo từ 5 thì xa hơn.",
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 340' font-family='system-ui, sans-serif'><line x1='40' y1='170' x2='600' y2='170' stroke='#94a3b8' stroke-width='3'/><circle cx='40' cy='170' r='18' fill='#cbd5e1'/><text x='40' y='215' font-size='24' fill='currentColor' text-anchor='middle'>2</text><circle cx='226' cy='170' r='18' fill='#cbd5e1'/><text x='226' y='215' font-size='24' fill='currentColor' text-anchor='middle'>4</text><circle cx='412' cy='170' r='18' fill='#3b82f6'/><text x='412' y='215' font-size='24' fill='currentColor' text-anchor='middle'>6</text><circle cx='598' cy='170' r='18' fill='#3b82f6'/><text x='598' y='215' font-size='24' fill='currentColor' text-anchor='middle'>8</text><line x1='319' y1='100' x2='319' y2='170' stroke='#f59e0b' stroke-width='4'/><text x='319' y='85' font-size='22' fill='#f59e0b' text-anchor='middle'>trung bình thật 5</text><line x1='505' y1='130' x2='505' y2='260' stroke='#3b82f6' stroke-width='4'/><text x='505' y='290' font-size='22' fill='#3b82f6' text-anchor='middle'>trung bình mẫu 7</text></svg>",
+        "alt": "Bốn số trên một thước; mẫu gồm 6 và 8 có trung bình 7, lệch khỏi trung bình thật 5",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "source": "Mở rộng · ví dụ tự soạn",
+      "notes": "Độ lệch đo từ trung bình của chính mẫu nên lúc nào cũng nhỏ nhất có thể. Vì vậy cộng các bình phương lại rồi chia n sẽ ra con số hơi thấp. Chia cho số nhỏ hơn một chút, n - 1, để bù.",
+      "scene": "none",
+      "items": [
+        "Đo từ 7: hai độ lệch đều là 1",
+        "Đo từ 5 thật: độ lệch là 1 và 3"
+      ]
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đếm hết, không may rủi",
+      "title": "Đếm hết mọi mẫu 2 số",
+      "file": "../code/m5b_examples.py",
+      "lines": "8-20",
+      "filename": "m5b_examples.py",
+      "steps": [
+        {
+          "lines": "11-12",
+          "text": "Hai list rỗng cho hai cách chia."
+        },
+        {
+          "lines": "13-14",
+          "text": "Hai vòng lặp lồng nhau: lần lượt mọi cặp số, a rồi b."
+        },
+        {
+          "lines": "15-16",
+          "text": "Trung bình của cặp, rồi tổng bình phương độ lệch."
+        },
+        {
+          "lines": "17-18",
+          "text": "Chia cho 2 (tức n) và cho 1 (tức n - 1)."
+        },
+        {
+          "lines": "19-20",
+          "text": "Trung bình của tất cả các mẫu, theo mỗi cách."
+        }
+      ],
+      "source": "Khóa học · code/m5b_examples.py",
+      "notes": "Tổng thể chỉ có 4 số nên đếm được hết 16 cặp, không cần may rủi. Vòng for nằm trong vòng for nghĩa là: với mỗi a, chạy hết mọi b.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Cách nào ra đúng phương sai thật?",
+      "question": "Tổng thể 2, 4, 6, 8 có phương sai thật là 5. Đoán hai số: chia n, chia n - 1.",
+      "lang": "python",
+      "code": "from m5b_examples import hai_cach_chia\nprint(hai_cach_chia([2, 4, 6, 8]))",
+      "output": "(2.5, 5.0)",
+      "explain": "Chia n cho trung bình **2,5**: hụt một nửa. Chia n - 1 cho đúng **5**. Đó là lý do có con số n - 1.",
+      "hints": [
+        "Chia n với mẫu 2 số sẽ thấp hơn 5."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Mẫu càng nhỏ thì phần hụt càng lớn. Mẫu 2 số hụt một nửa, mẫu hàng trăm số hụt không đáng kể.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Mô phỏng: vì sao n - 1?",
+      "title": "Thử với mẫu 5 số, 10000 lần",
+      "question": "Tổng thể có phương sai 100. Rút 10000 mẫu, mỗi mẫu 5 số. Đoán hai trung bình: chia n, chia n - 1.",
+      "file": "../code/m5_examples.py",
+      "lines": "48-55",
+      "filename": "m5_examples.py",
+      "command": "python -c \"from m5_examples import *; n, n_1 = vi_sao_chia_n_tru_1(); print(f'{n:.1f} {n_1:.1f}')\"",
+      "output": "80.0 100.0",
+      "explain": "Chia n được **80**, hụt so với 100. Chia n - 1 = 4 được **100**. ddof là con số bị trừ ở mẫu số: ddof=0 chia n, ddof=1 chia n - 1.",
+      "hints": [],
+      "source": "Mở rộng · mô phỏng, kết quả chạy thật",
+      "notes": "mau.var là lệnh tính phương sai của mẫu. Dấu _ trong for _ in range(so_lan) là tên biến đặt cho có, vì ta chỉ cần lặp chứ không dùng tới nó. from m5_examples import * nghĩa là lấy mọi hàm trong file đó ra dùng. rng.normal(50, 10, n) cho n số quanh 50, độ lệch chuẩn 10, hay gọi là hình chuông: nhiều số gần giữa, ít số ở xa. Với 5 số, chia n cho 80, đúng 4 phần 5 của 100.",
+      "scene": "none"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Hai thư viện, hai đáp số",
+      "text": "Cùng dãy 3, 5, 4, 8, 5: `np.std(x)` ra **1.6733**, còn `pd.Series(x).std()` ra **1.8708**. Không lệnh nào sai.",
+      "items": [
+        "NumPy mặc định chia n (ddof=0)",
+        "pandas mặc định chia n - 1 (ddof=1)",
+        "Nhìn trước tiên: bạn đang dùng thư viện nào"
+      ],
+      "icon": "ph:warning-duotone",
+      "source": "Mở rộng · tài liệu NumPy và pandas · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Muốn hai bên giống nhau, viết rõ np.std(x, ddof=1). Khi báo cáo, ghi mình chia cho n hay n - 1. Đây là chỗ làm nhiều người tưởng code hỏng."
+    },
+    {
+      "type": "table",
+      "title": "Ba cách viết, hai cách chia",
+      "headers": [
+        "Cách viết",
+        "Chia cho",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "np.std(x)",
+          "n",
+          "ddof=0, mặc định của NumPy"
+        ],
+        [
+          "np.std(x, ddof=1)",
+          "n - 1",
+          "ước lượng từ một mẫu"
+        ],
+        [
+          "pd.Series(x).std()",
+          "n - 1",
+          "ddof=1, mặc định của pandas"
+        ],
+        [
+          "656 đơn doanh thu",
+          "n hay n - 1",
+          "546,6 và 547,0: gần như nhau"
+        ]
+      ],
+      "source": "Mở rộng · NumPy và pandas documentation · số liệu chạy thật",
+      "notes": "Với 656 đơn, 546,6 và 547,0 gần như bằng nhau. Chuyện n hay n - 1 quan trọng khi mẫu nhỏ."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-5-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-2.ipynb?hl=vi), **Phần b**, làm tới **Bước 3**: độ lệch chuẩn của mẫu.",
+      "hints": [
+        "Nhìn Bước 1: cách nói cho NumPy chia n - 1."
+      ],
+      "answer": "Đạt khi ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-5-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-2.ipynb?hl=vi), Phần b",
+      "notes": "Tính nhẩm được: hai độ lệch là -1 và 1. Tự làm trước ít nhất vài phút rồi mới mở gợi ý.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-5-2b.png",
+        "alt": "Có ba chiều cao; cần ra độ lệch chuẩn mẫu"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Mẫu và tổng thể",
+        {
+          "term": "Tổng thể",
+          "def": "tất cả điều muốn biết"
+        },
+        {
+          "term": "Mẫu",
+          "def": "phần có trong tay"
+        },
+        "Seed giống nhau thì kết quả giống nhau",
+        "Mẫu nhỏ, chia n thì độ trải trông hẹp hơn thật",
+        "! np.std chia n; pandas .std() chia n - 1"
+      ],
+      "source": "Khóa học · ROADMAP.md M5",
+      "notes": "Chép tay vào vở, đừng chỉ đọc. Viết xong, che đi và tự nói lại từng dòng bằng lời của bạn."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Ôn lại",
+      "title": "Nối cách viết với cách chia",
+      "pairs": [
+        {
+          "left": "np.std(x)",
+          "right": "chia n"
+        },
+        {
+          "left": "pandas .std()",
+          "right": "chia n - 1, gọi tắt ddof=1"
+        },
+        {
+          "left": "Phương sai chia n của mẫu nhỏ",
+          "right": "thường thấp hơn thật"
+        },
+        {
+          "left": "Cùng seed",
+          "right": "cùng kết quả"
+        }
+      ],
+      "explanation": "Ba ý đầu là chuyện n hay n - 1; ý cuối là của Bài 5.2a.",
+      "source": "Khóa học · bài 5.2a, bài 5.2b",
+      "notes": "Che cột bên phải, đọc từng ý bên trái và tự nói ra ý ghép với nó trước khi kéo."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Mẫu nhỏ trông hẹp hơn tổng thể khi chia n",
+        "Chia n - 1 bù phần hụt",
+        "np.std chia n, pandas .std() chia n - 1"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 5.3a: trung bình của mẫu cũng nhảy, và ta đo nó nhảy bao xa."
+    }
+  ]
+}

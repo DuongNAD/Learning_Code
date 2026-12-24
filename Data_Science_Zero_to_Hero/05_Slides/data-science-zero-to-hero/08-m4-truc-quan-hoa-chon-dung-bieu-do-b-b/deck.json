@@ -1,0 +1,259 @@
+{
+  "title": "Trục bị cắt và 5 bài tập",
+  "subtitle": "Bài 4.2b · Module 4",
+  "lang": "vi",
+  "theme": "sunset",
+  "scene": "waves",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Hình đúng số,\n++người xem vẫn sai++",
+      "subtitle": "Trục bị cắt làm chênh lệch nhỏ trông thành lớn. Rồi năm bài tập vẽ có chấm.",
+      "icon": "ph:scissors-duotone",
+      "notes": "Phần này có một cái bẫy quan trọng và toàn bộ bài tập của Module 4. Bạn có thể làm bài tập rải ra nhiều ngày."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 4.2a",
+      "cards": [
+        {
+          "front": "Tiêu đề tốt nói gì?",
+          "back": "Câu trả lời, không phải tên biểu đồ"
+        },
+        {
+          "front": "Đơn vị ghi ở đâu?",
+          "back": "Trong nhãn trục"
+        }
+      ],
+      "source": "Khóa học · bài 4.2a"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "\"Gấp bốn lần!\"",
+      "text": "Bạn gửi sếp một biểu đồ cột. Sếp kết luận ngay: \"Điện tử bán gấp **bốn lần** Thời trang!\" Thật ra là 141 đơn so với 129 đơn.",
+      "items": [
+        "Số liệu đúng, hình khiến người xem đoán sai",
+        "Thủ phạm nằm ở chân trục đứng"
+      ],
+      "icon": "ph:smiley-nervous-duotone",
+      "source": "Khóa học · số liệu chạy thật (dữ liệu mô phỏng)",
+      "notes": "Một biểu đồ không chỉ cần đúng số. Nó cần khiến người xem rút ra đúng kết luận.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Trục cắt (truncated axis)",
+          "Trục đứng không bắt đầu từ 0",
+          "Bắt đầu từ 125"
+        ],
+        [
+          "Đáy trục",
+          "Con số ở chân trục đứng",
+          "0 hoặc 125"
+        ],
+        [
+          "Điểm ảnh (pixel)",
+          "Chấm nhỏ tạo nên hình trên màn hình",
+          "Cột cao 320 điểm"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Ba từ cho phần này. Đáy trục là con số quyết định cột trông cao hay thấp."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Bẫy 1: trục cắt",
+      "title": "Cùng ba con số, hai cảm giác",
+      "text": "Điện tử 141, Văn phòng phẩm 140, Thời trang 129 đơn. Trục y bắt đầu từ 125 thì cột Thời trang trông chỉ bằng **một phần tư** cột Điện tử. Thật ra nó bằng khoảng **91%**.",
+      "items": [
+        "Cột đo bằng độ dài: trục đứng phải bắt đầu từ 0",
+        "Thư viện tự để trục cột từ 0; lệch khi ai đó gọi ax.set_ylim(đáy, đỉnh) để tự đặt chân và đỉnh trục"
+      ],
+      "image": {
+        "src": "../code/hinh/truc_cat.png",
+        "alt": "Hai biểu đồ cột cùng số liệu: bên trái trục từ 125 nên chênh lệch trông rất lớn, bên phải trục từ 0 nên ba cột gần bằng nhau",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right",
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm truc_cat_ngon (dữ liệu mô phỏng)",
+      "notes": "Bên trái: phần cột nhìn thấy là 141 - 125 = 16 và 129 - 125 = 4, nên 4/16 = 1/4. Bên phải: 129/141 là khoảng 0,91. Biểu đồ đường thì khác: nó cho thấy xu hướng bằng vị trí điểm, không bằng độ dài, nên trục y không nhất thiết từ 0.",
+      "scene": "none"
+    },
+    {
+      "type": "trace",
+      "id": "trace-chieu-cao",
+      "eyebrow": "Mô phỏng bằng Python",
+      "title": "Cột cao bao nhiêu khi trục bị cắt",
+      "player": "../code/mira/m4b-chieu-cao-cot/index.html",
+      "caption": "Chạy thật chieu_cao_cot với trục từ 125. 3 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Hàm này làm một phép đơn giản: lấy con số trừ đáy trục, chia cho đoạn trục đang vẽ, rồi nhân chiều cao hình. So hai độ cao đầu và cuối: 320 và 80. Con số 141 và 129 gần nhau, nhưng cột thì chênh bốn lần."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Cùng hai số, hai đáy trục",
+      "question": "Hình cao 200. Trục từ 0, rồi từ 30. In ra gì?",
+      "lang": "python",
+      "code": "from m4b_examples import chieu_cao_cot as c\nprint(c([50, 40], 0, 50, 200))\nprint(c([50, 40], 30, 50, 200))",
+      "output": "[200, 160]\n[200, 100]",
+      "explain": "Từ 0: cột thứ hai bằng **8 phần 10** cột đầu, đúng như 40 so với 50. Từ 30: chỉ còn **một nửa**, vì phần nhìn thấy là 10 so với 20.",
+      "hints": [
+        "Ở dòng thứ hai, trừ 30 trước."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Cùng số liệu, đáy trục khác, cảm giác chênh lệch khác. Đó là toàn bộ bí mật của biểu đồ bị cắt trục."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-4-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-2.ipynb?hl=vi), **Phần b**. Sửa đáy trục ở Bước 2, rồi làm việc trong hình.",
+      "hints": [
+        "Đáy trục đúng cho biểu đồ cột là số nào?",
+        "Ở hình này, mỗi cột chỉ còn thấy phần nằm trên đáy trục."
+      ],
+      "answer": "Đạt khi ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-4-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-2.ipynb?hl=vi), Phần b",
+      "notes": "Sau khi sửa, nhìn lại: hai cột giờ trông gần nhau như hai con số.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-4-2b.png",
+        "alt": "Có biểu đồ cột bị cắt trục; cần tính cột B cao bằng mấy phần cột A",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 1 và 5: hai hình một cột",
+      "level": "medium",
+      "problem": "Mở [bai-tap-m4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m4.ipynb?hl=vi), mục **Bài tập 1** và **Bài tập 5**. Vẽ như hình, đủ tiêu đề và nhãn.",
+      "hints": [
+        "Bài tập 1: cột nào, mấy ngăn? Bài tập 5: mỗi hộp gom những đơn nào?",
+        "Nhãn Bài tập 1 cần chữ \"cái\"; Bài tập 5 cần \"nghìn đồng\"."
+      ],
+      "answer": "Xong khi ô chấm của cả hai bài in **Đúng rồi!**",
+      "time": 900,
+      "source": "Khóa học · [bai-tap-m4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m4.ipynb?hl=vi)",
+      "notes": "Trong sổ, mỗi bài có hình, câu hỏi nghĩ trước và vài bước nhỏ rồi mới tới hàm. Bạn không cần tải file nào. Muốn chấm thêm bằng pytest (không bắt buộc): chép hàm vào code/m4_exercises.py rồi chạy python -m pytest test_m4_exercises.py trong thư mục code.",
+      "image": {
+        "src": "../code/hinh/bt-4-1-5.png",
+        "alt": "Hai hình cần vẽ: histogram số lượng mỗi đơn và hai hộp doanh thu theo danh mục",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 2 và 3: theo nhóm, theo tháng",
+      "level": "medium",
+      "problem": "Mở [bai-tap-m4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m4.ipynb?hl=vi), mục **Bài tập 2** và **Bài tập 3**. Vẽ hai hình như mẫu.",
+      "hints": [
+        "Bài tập 2 gần giống ve_so_don: doanh thu cần cộng (sum), không phải đếm.",
+        "Bài tập 3 gần giống ve_xu_huong, đổi giống Bài tập 2.",
+        "Danh mục nhiều đơn thứ hai sao doanh thu lại thấp nhất?"
+      ],
+      "answer": "Xong khi ô chấm của cả hai bài in **Đúng rồi!**",
+      "time": 900,
+      "source": "Khóa học · [bai-tap-m4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m4.ipynb?hl=vi)",
+      "notes": "ve_xu_huong lấy tháng bằng .str[5:7]: cắt hai ký tự tháng ra khỏi chữ ngày, giống cắt lát list ở Bài 1.3. Bạn cũng có thể dùng to_datetime và .dt.month của Bài 3.3. Trong hình thật của Bài tập 2, Điện tử đứng đầu; Văn phòng phẩm nhiều đơn thứ hai nhưng doanh thu thấp nhất, vì hàng rẻ.",
+      "image": {
+        "src": "../code/hinh/bt-4-2-3.png",
+        "alt": "Hai hình cần vẽ: cột doanh thu theo danh mục và đường doanh thu theo tháng",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 4: mỗi khách một chấm",
+      "level": "hard",
+      "problem": "Mở [bai-tap-m4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m4.ipynb?hl=vi), mục **Bài tập 4**. Gom mỗi khách một hàng, rồi vẽ mỗi khách một chấm.",
+      "time": 900,
+      "hints": [
+        "Bước nhỏ: mỗi khách có mấy đơn? Rồi mỗi khách chi tổng bao nhiêu?",
+        "Đặt hai dãy đó cạnh nhau là được bảng ở giữa. Mỗi hàng của bảng thành một chấm.",
+        "Ô chấm kiểm: 120 chấm, tổng số đơn là 656."
+      ],
+      "answer": "Xong khi ô chấm in **Đúng rồi!**",
+      "source": "Khóa học · [bai-tap-m4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m4.ipynb?hl=vi)",
+      "notes": "Làm bài này sau cùng vì nó cần gom theo khách hai lần: một lần đếm, một lần cộng. Sổ bài tập có hình bảng ở giữa và ba bước nhỏ. Thử thách thêm khi đã xong năm bài: tìm một biểu đồ gây hiểu lầm trên báo, vẽ lại cho đúng và ghi 3 điểm đã sửa. Khi đặt tiêu đề, hãy viết điều bạn thấy trong hình: khách đặt nhiều đơn có chi nhiều tiền hơn không?",
+      "image": {
+        "src": "../code/hinh/bt-4-4-slide.png",
+        "alt": "Bảng mỗi khách một hàng gồm số đơn và tổng chi, cần vẽ thành mỗi khách một chấm",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Biểu đồ đạt chuẩn",
+        "Tiêu đề = câu trả lời",
+        "ax.set_xlabel, ax.set_ylabel: có đơn vị trong ngoặc",
+        {
+          "term": "Cột",
+          "def": "sắp giảm dần, trục từ 0"
+        },
+        {
+          "term": "Nhiều nhóm",
+          "def": "cột đã sắp xếp, không dùng tròn"
+        },
+        "fig.savefig(\"ten.png\"): lưu ảnh",
+        "! Trục cắt: chênh lệch nhỏ trông thành lớn"
+      ],
+      "source": "Khóa học · ROADMAP.md M4",
+      "notes": "Chép tay vào vở, đừng chỉ đọc. Viết xong, che đi và tự nói lại từng dòng bằng lời của bạn."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Ôn lại",
+      "title": "Nối lỗi với cách sửa",
+      "pairs": [
+        {
+          "left": "Tiêu đề chỉ ghi \"Số đơn theo tháng\"",
+          "right": "Viết câu trả lời làm tiêu đề"
+        },
+        {
+          "left": "Trục ghi 450, không ghi gì thêm",
+          "right": "Thêm đơn vị vào nhãn trục"
+        },
+        {
+          "left": "Cột 141 trông gấp bốn cột 129",
+          "right": "Cho trục đứng bắt đầu từ 0"
+        },
+        {
+          "left": "Sáu lát tròn gần bằng nhau",
+          "right": "Đổi sang cột đã sắp xếp"
+        }
+      ],
+      "source": "Khóa học · bài 4.2a, bài 4.2b",
+      "explanation": "Mỗi lỗi có một cách sửa trực tiếp: thiếu câu trả lời thì viết tiêu đề, thiếu đơn vị thì ghi vào nhãn, trục cắt thì cho về 0, lát tròn gần bằng nhau thì đổi sang cột.",
+      "notes": "Che cột bên phải, đọc từng lỗi và tự nói cách sửa trước. Che cột bên phải, đọc từng ý bên trái và tự nói ra ý ghép với nó trước."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Cột đo bằng độ dài: trục đứng từ 0",
+        "Đáy trục khác 0 phóng to chênh lệch nhỏ",
+        "Bài tập 1 đến 5 của Module 4 đạt ô chấm"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 5.1a: con số đứng giữa mà bạn thấy trên tiêu đề histogram có tên là trung vị, cùng học với trung bình."
+    }
+  ]
+}

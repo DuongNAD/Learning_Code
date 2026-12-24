@@ -1,0 +1,185 @@
+{
+ "title": "Biến chữ thành cột 0/1",
+ "subtitle": "Bài 10.2a · Module 10",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Máy không đọc được\n++chữ Theo tháng++",
+   "subtitle": "Đổi một cột chữ thành vài cột 0 và 1",
+   "icon": "ph:translate-duotone",
+   "notes": "Trong khach_roi.csv (dữ liệu mô phỏng) có cột hop_dong ghi Theo tháng, Một năm hoặc Hai năm. Phần này dạy cách đổi chữ thành số mà không bịa ra thứ tự hay khoảng cách."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 10.1b",
+   "cards": [
+    {
+     "front": "Pipeline là gì?",
+     "back": "Dây chuyền chạy các bước đúng thứ tự"
+    },
+    {
+     "front": "Test được làm gì trong trạm điền?",
+     "back": "Chỉ transform, không fit"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Lỗi hay gặp",
+   "text": "Đưa cột chữ thẳng vào mô hình:\n**ValueError: could not convert string to float: 'Theo tháng'**",
+   "items": [
+    "Nghĩa: máy cần số, lại gặp chữ Theo tháng",
+    "Xem đầu tiên: X.dtypes, cột nào là chữ",
+    "Sửa: đổi chữ thành cột 0/1"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 260' font-family='system-ui,sans-serif'><rect x='20' y='60' width='420' height='140' rx='18' fill='#b91c1c'/><text x='230' y='120' text-anchor='middle' font-size='32' fill='white'>ValueError</text><text x='230' y='170' text-anchor='middle' font-size='24' fill='white'>string to float: 'Theo tháng'</text></svg>",
+    "alt": "Khung đỏ ghi ValueError không đổi được chữ Theo tháng thành số",
+    "fit": "contain"
+   },
+   "source": "Khóa học · thông báo lỗi chạy thật (scikit-learn 1.8)",
+   "notes": "float là số có phần thập phân, bạn gặp ở Bài 1.1b. Câu lỗi nói: tôi không đổi được chữ này thành số. Nó chỉ nêu giá trị chữ đầu tiên gặp phải, nên đổi bảng thì chữ trong câu lỗi có thể khác."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "One-hot (one-hot encoding)",
+     "Mỗi giá trị chữ thành một cột 0/1",
+     "Cột Theo tháng ghi 1 hoặc 0"
+    ],
+    [
+     "OneHotEncoder",
+     "Công cụ của scikit-learn làm việc đó",
+     "Học tên các loại rồi đổi"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 8.3.4 Encoding categorical features",
+   "notes": "One-hot nghĩa là trong một hàng chỉ có một ô bật lên 1. Hãy nhớ hình ảnh một dãy công tắc, mỗi lần chỉ một công tắc sáng."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Mô phỏng các bước",
+   "title": "Mô phỏng các bước: một ô chữ thành ba ô",
+   "code": "flowchart LR\n  A[\"Theo tháng\"] --> B[\"Hỏi: Hai năm?<br/>0\"]\n  B --> C[\"Hỏi: Một năm?<br/>0\"]\n  C --> D[\"Hỏi: Theo tháng?<br/>1\"]\n  D --> E[\"Hàng mới<br/>0, 0, 1\"]",
+   "steps": true,
+   "caption": "Mỗi cột mới là một câu hỏi có/không.",
+   "source": "Khóa học · scikit-learn User Guide, 8.3.4 Encoding categorical features",
+   "notes": "Đi từng ô. Với mỗi loại hợp đồng ta hỏi: khách này có phải loại đó không? Đúng thì ghi 1, sai thì ghi 0. Ba câu trả lời ghép lại là ba cột mới."
+  },
+  {
+   "type": "table",
+   "title": "Trước và sau: ba khách",
+   "headers": [
+    "Trước: hop_dong",
+    "Hai năm",
+    "Một năm",
+    "Theo tháng"
+   ],
+   "rows": [
+    [
+     "Theo tháng",
+     0,
+     0,
+     1
+    ],
+    [
+     "Một năm",
+     0,
+     1,
+     0
+    ],
+    [
+     "Hai năm",
+     1,
+     0,
+     0
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 8.3.4 Encoding categorical features · ví dụ tự soạn",
+   "notes": "Cột chữ bên trái biến mất, ba cột số bên phải thế chỗ. Đọc theo hàng: mỗi khách có đúng một số 1. Các cột được xếp theo thứ tự chữ cái, giống công cụ của scikit-learn."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Đừng đánh số 1, 2, 3",
+   "title": "Số bịa ra khoảng cách",
+   "text": "Nếu ghi Theo tháng = 1, Một năm = 2, Hai năm = 3, máy sẽ **tính toán** trên các số đó.",
+   "items": [
+    "Máy hiểu Hai năm gấp ba Theo tháng",
+    "Máy hiểu Một năm nằm chính giữa hai loại kia",
+    "Hợp đồng có dài ngắn, nhưng hai bước này chưa chắc bằng nhau",
+    "One-hot cho mỗi loại một trọng số riêng"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 260' font-family='system-ui,sans-serif'><line x1='50' y1='150' x2='390' y2='150' stroke='#94a3b8' stroke-width='6'/><g fill='#b91c1c'><circle cx='70' cy='150' r='28'/><circle cx='220' cy='150' r='28'/><circle cx='370' cy='150' r='28'/></g><g fill='white' font-size='30' text-anchor='middle'><text x='70' y='161'>1</text><text x='220' y='161'>2</text><text x='370' y='161'>3</text></g><g fill='#64748b' font-size='22' text-anchor='middle'><text x='70' y='215'>Tháng</text><text x='220' y='215'>Một năm</text><text x='370' y='215'>Hai năm</text></g></svg>",
+    "alt": "Ba loại hợp đồng bị ép lên một thước số 1 2 3",
+    "fit": "contain"
+   },
+   "source": "Khóa học · scikit-learn User Guide, 8.3.4 Encoding categorical features",
+   "notes": "Logistic regression nhân mỗi cột với một trọng số, như bạn thấy ở Bài 9.2a. Một cột đánh số 1, 2, 3 chỉ có một trọng số, nên tác động buộc phải tăng đều. One-hot cho ba cột, ba trọng số, máy tự tìm mức của từng loại."
+  },
+  {
+   "type": "trace",
+   "id": "m102-one-hot",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Tự tay dựng bảng 0 và 1",
+   "player": "../code/mira/m10-bang-one-hot/index.html",
+   "caption": "Hai khách, ba loại hợp đồng. Đoán trước ở mỗi điểm dừng. Nhấn Esc để về slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Đây là phiên bản viết tay bằng hai vòng for lồng nhau: vòng ngoài đi qua từng khách, vòng trong đi qua từng loại. Công cụ OneHotEncoder làm đúng việc này cho cả nghìn hàng."
+  },
+  {
+   "type": "quiz",
+   "question": "Cột thanh_pho có ba giá trị: Huế, Đà Nẵng, Hà Nội. Cách đổi nào hợp lý?",
+   "options": [
+    "Ghi Huế = 1, Đà Nẵng = 2, Hà Nội = 3",
+    "Tạo ba cột 0/1, mỗi thành phố một cột",
+    "Xóa cột vì máy không đọc được chữ",
+    "Giữ nguyên chữ, máy sẽ tự hiểu"
+   ],
+   "answer": 1,
+   "explanation": "Ba thành phố không có thứ tự, nên mỗi thành phố một cột 0/1. Đánh số 1, 2, 3 bịa ra rằng Hà Nội lớn gấp ba Huế. Xóa cột làm mất thông tin có thể có ích. Giữ chữ thì máy báo ValueError.",
+   "source": "Khóa học · scikit-learn User Guide, 8.3.4 Encoding categorical features",
+   "notes": "Câu hỏi để tự kiểm: các giá trị có xếp được thành nhỏ, vừa, lớn một cách tự nhiên không? Thành phố thì không."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-10-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-2.ipynb?hl=vi), **Phần a**: cho bộ đổi chữ chịu nhãn lạ, rồi viết hai hàng 0/1.",
+   "time": 420,
+   "hints": [
+    "Gặp nhãn chưa học thì bỏ qua: tiếng Anh là ignore.",
+    "Mỗi hàng chỉ có một số 1."
+   ],
+   "answer": "Đạt khi hai ô chấm của Phần a in Đúng rồi!",
+   "source": "Khóa học · [bai-10-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-2.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-10-2a.png",
+    "alt": "Có cột màu của hai khách, cần ra hai hàng số 0 và 1",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Máy cần số, gặp chữ thì báo ValueError",
+    "One-hot: mỗi loại một cột 0/1",
+    "Không đánh số 1, 2, 3 cho thứ không có thứ tự"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 10.2b ghép cột chữ và cột số vào cùng một dây chuyền bằng ColumnTransformer."
+  }
+ ]
+}

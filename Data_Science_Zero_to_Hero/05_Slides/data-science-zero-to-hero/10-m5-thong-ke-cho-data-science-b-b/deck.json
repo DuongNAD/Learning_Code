@@ -1,0 +1,275 @@
+{
+  "title": "Khoảng tin cậy 95%",
+  "subtitle": "Bài 5.3b · Module 5",
+  "lang": "vi",
+  "theme": "forest",
+  "scene": "waves",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Không nói một số,\n++nói một khoảng++",
+      "subtitle": "Con số trung bình chắc đến đâu.",
+      "icon": "ph:target-duotone",
+      "notes": "Bạn đã có sai số chuẩn. Phần này biến nó thành một khoảng và học đọc khoảng đó cho đúng."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 5.3a",
+      "cards": [
+        {
+          "front": "Sai số chuẩn tính thế nào?",
+          "back": "s chia căn n"
+        },
+        {
+          "front": "Muốn sai số còn một nửa, mẫu gấp mấy?",
+          "back": "4 lần"
+        }
+      ],
+      "source": "Khóa học · bài 5.3a"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "\"Chắc 581 chứ?\"",
+      "text": "Sếp hỏi trung bình doanh thu một đơn. Bạn đáp **581 nghìn**. Sếp hỏi tiếp: \"Chắc không? Lệch 5 nghìn hay lệch 200 nghìn?\"",
+      "items": [
+        "656 đơn ta có: là **mẫu**",
+        "Một con số trơn không cho biết độ chắc",
+        "Cần nói kèm một khoảng"
+      ],
+      "icon": "ph:question-duotone",
+      "source": "Khóa học · số liệu chạy thật (dữ liệu mô phỏng)",
+      "notes": "Trả lời tốt: khoảng 539 tới 623 nghìn. Phần này dạy cách ra được câu đó. Nhìn hình: ở phần này 656 đơn là vòng nhỏ, tức mẫu. Số thật ta muốn biết là của vòng lớn. Riêng slide 37 trên 40 sẽ giả vờ đổi vai để kiểm tra cách làm.",
+      "scene": "none",
+      "image": {
+        "src": "../code/hinh/m5_vai_53.png",
+        "alt": "Vòng lớn là mọi đơn (tổng thể), vòng nhỏ là 656 đơn đã thấy (mẫu)",
+        "fit": "contain"
+      },
+      "side": "right"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khoảng tin cậy (confidence interval)",
+          "Một đoạn từ thấp tới cao quanh trung bình mẫu",
+          "539 tới 623"
+        ],
+        [
+          "Mức tin cậy 95%",
+          "Tỉ lệ khoảng trúng khi lặp cách làm",
+          "Khoảng 95 trên 100 lần"
+        ],
+        [
+          "Chứa",
+          "Số thật nằm trong đoạn đó",
+          "Nếu số thật là 600: 539 tới 623 chứa nó"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Chữ tin cậy không có nghĩa là tin chắc; nó là tên gọi của cách làm. Số thật là trung bình của tổng thể, ta không biết nó. 581 là trung bình của mẫu, nên nó luôn nằm chính giữa khoảng: điều đó không chứng tỏ khoảng đã trúng."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Ba dòng",
+      "title": "Khoảng tin cậy 95%",
+      "file": "../code/m5_examples.py",
+      "lines": "70-74",
+      "filename": "m5_examples.py",
+      "steps": [
+        {
+          "lines": "72",
+          "text": "Tâm của khoảng: trung bình mẫu."
+        },
+        {
+          "lines": "73",
+          "text": "Sai số chuẩn s / căn n. Với pandas Series, .std() chia n - 1."
+        },
+        {
+          "lines": "74",
+          "text": "Đi ra hai phía **1,96** sai số chuẩn. Số 1,96 đến từ hình chuông: khoảng 95 trên 100 lần, trung bình mẫu cách trung bình thật không quá chừng đó."
+        }
+      ],
+      "source": "Khóa học · code/m5_examples.py",
+      "notes": "Trả về hai số: đầu thấp và đầu cao. Công thức này dùng khi mẫu đủ lớn. Bạn không cần thuộc 1,96 đến từ đâu, chỉ cần biết nó ứng với mức 95%.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Khoảng cho doanh thu trung bình",
+      "question": "656 đơn: trung bình 580,9, độ lệch chuẩn 547,0 nghìn đồng. Căn 656 xấp xỉ 25,6. Đoán hai đầu khoảng, làm tròn 1 chữ số.",
+      "lang": "python",
+      "code": "from m5_examples import df, khoang_tin_cay\nthap, cao = khoang_tin_cay(df[\"doanh_thu\"])\nprint(f\"{thap:.1f} {cao:.1f}\")",
+      "output": "539.1 622.8",
+      "explain": "Sai số chuẩn 547,0 chia 25,6 khoảng **21,4**. Nhân 1,96 được **41,9**. Khoảng: 580,9 trừ và cộng 41,9, tức **[539,1; 622,8]** nghìn đồng.",
+      "hints": [
+        "Tính sai số chuẩn trước, rồi nhân 1,96."
+      ],
+      "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
+      "scene": "none",
+      "notes": "Nói bằng lời: lấy trung bình, lùi xuống gần hai lần sai số chuẩn, tiến lên gần hai lần sai số chuẩn."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Kết quả chạy thật",
+      "title": "37 trên 40 khoảng trúng",
+      "text": "Giả vờ 656 đơn là **tổng thể**, nên biết số thật là 581. Mỗi vạch là một mẫu 30 đơn và khoảng 95% của nó. **37/40** vạch xanh chứa 581; 3 vạch đỏ trượt.",
+      "items": [
+        "Tâm mỗi khoảng nhảy theo mẫu",
+        "Độ rộng cũng đổi theo độ lệch chuẩn của mẫu",
+        "Mẫu nhỏ, đuôi dài: trúng dưới 95%"
+      ],
+      "image": {
+        "src": "../code/hinh/khoang_lap.png",
+        "alt": "40 khoảng tin cậy nằm ngang chồng lên nhau, đường đứt nét đen ở 581; 37 khoảng xanh cắt qua đường đó, 3 khoảng đỏ nằm lệch hẳn một bên",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "left",
+      "source": "Khóa học · ảnh chạy thật m5_examples.py, hàm ve_khoang_lap (dữ liệu mô phỏng) · 91% và 95%: rút lại 20 000 lần từ 656 đơn",
+      "notes": "Đổi vai một chút: ở slide trước 656 đơn là mẫu, ở đây ta giả vờ nó là tổng thể như Bài 5.3a. 37 trên 40 là 92,5 phần trăm: 40 lần là ít, nên chính tỉ lệ này cũng nhảy. Còn một lý do nữa: công thức cần mẫu đủ lớn. Lặp 20 000 lần trên 656 đơn này thì mẫu 30 đơn trúng khoảng 91 phần trăm, mẫu 100 đơn trúng khoảng 95 phần trăm, vì doanh thu có đuôi dài về phía số lớn. Bài tập 4 lặp 1000 lần trên một tổng thể biết trước.",
+      "scene": "none"
+    },
+    {
+      "type": "analogy",
+      "title": "Khoảng tin cậy giống trò ném vòng",
+      "known": {
+        "label": "Ném vòng vào cọc",
+        "icon": "ph:target-duotone"
+      },
+      "concept": {
+        "label": "Khoảng tin cậy 95%",
+        "icon": "ph:brackets-square-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Cái cọc cắm cố định",
+          "concept": "Trung bình thật: một số cố định, chưa biết"
+        },
+        {
+          "known": "Mỗi lần ném một vòng",
+          "concept": "Mỗi lần lấy mẫu, tính ra một khoảng"
+        },
+        {
+          "known": "Người ném trúng 95% số lần",
+          "concept": "95% là tỉ lệ trúng của cách làm"
+        },
+        {
+          "known": "Vòng đã rơi: trúng hoặc trượt",
+          "concept": "Một khoảng cụ thể: chứa hoặc không chứa"
+        }
+      ],
+      "limit": "Khi ném vòng bạn nhìn thấy cọc. Với dữ liệu thật, cọc bị che: bạn không bao giờ biết khoảng của mình trúng hay trượt, chỉ biết cách làm trúng 95% số lần.",
+      "source": "Mở rộng · Wikipedia: Confidence interval, đoạn mở đầu",
+      "notes": "Điểm cần nhớ: 95% nói về cách làm, không nói về một khoảng cụ thể vừa tính xong."
+    },
+    {
+      "type": "quiz",
+      "question": "Khoảng tin cậy 95% của doanh thu trung bình là [539,1; 622,8]. Câu nào đúng?",
+      "options": [
+        "Có 95% xác suất trung bình thật nằm trong [539,1; 622,8]",
+        "95% số đơn có doanh thu từ 539,1 đến 622,8",
+        "Lặp lại việc lấy mẫu nhiều lần, khoảng 95% số khoảng chứa trung bình thật",
+        "Trung bình thật chắc chắn bằng 580,9"
+      ],
+      "answer": 2,
+      "explanation": "Trung bình thật là một số cố định; khoảng cụ thể này hoặc chứa nó hoặc không. 95% là tỉ lệ trúng của **cách làm** khi lặp lại, như hình 37/40. Câu \"95% số đơn\" nhầm khoảng cho trung bình với khoảng cho từng đơn: đơn lẻ trải từ vài nghìn tới 2,9 triệu.",
+      "source": "Mở rộng · Wikipedia: Confidence interval, đoạn mở đầu · ROADMAP.md M5, Tự kiểm tra 2",
+      "notes": "Đọc kỹ lời giải thích của cả những phương án bạn không chọn."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-5-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-3.ipynb?hl=vi), **Phần b**, làm tới **Bước 3**: chọn câu đọc đúng khoảng tin cậy.",
+      "hints": [
+        "95% nói về cách làm, hay về một đơn?"
+      ],
+      "answer": "Đạt khi ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-5-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-5-3.ipynb?hl=vi), Phần b",
+      "notes": "Hai số phải nằm đối xứng quanh 100. Tự làm trước ít nhất vài phút rồi mới mở gợi ý.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-5-3b.png",
+        "alt": "Có một khoảng tin cậy; cần chọn câu đọc đúng"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 3 và 4: khoảng tin cậy",
+      "level": "medium",
+      "problem": "Mở [bai-tap-m5 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m5.ipynb?hl=vi), làm **Bài tập 3** (khoảng cho một danh mục) và **Bài tập 4** (tỉ lệ khoảng trúng).",
+      "hints": [
+        "Bài tập 3: lọc hàng trước, tính khoảng sau.",
+        "Bài tập 4: mỗi lần lặp là một mẫu và một khoảng."
+      ],
+      "answer": "Xong khi ô chấm của Bài tập 3 và Bài tập 4 in **Đúng rồi!**",
+      "time": 900,
+      "source": "Khóa học · [bai-tap-m5.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m5.ipynb?hl=vi), Bài tập 3 và 4",
+      "notes": "Trong sổ, mỗi bài có các bước nhỏ trên bảng tí hon trước khi viết hàm. Trả về hai số cùng lúc viết là return thap, cao. Viết a <= x <= b là hỏi x nằm giữa a và b. Ở Bài tập 4, kết quả hơi dưới 0,95 là bình thường vì độ lệch chuẩn cũng được đoán từ mẫu.",
+      "image": {
+        "src": "../code/hinh/bt-5-3-4.png",
+        "alt": "Bài 3: từ các đơn một danh mục ra một khoảng. Bài 4: từ nhiều khoảng ra tỉ lệ trúng"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Trung bình chắc đến đâu",
+        "Sai số chuẩn = s chia căn n",
+        "= \\bar{x} \\pm 1{,}96 \\cdot \\frac{s}{\\sqrt{n}}",
+        "95%: tỉ lệ khoảng trúng khi lặp lại cách làm",
+        "! Không phải xác suất của một khoảng cụ thể",
+        "! Không phải khoảng chứa 95% số đơn"
+      ],
+      "source": "Khóa học · ROADMAP.md M5",
+      "notes": "Chép tay vào vở, đừng chỉ đọc. Viết xong, che đi và tự nói lại từng dòng bằng lời của bạn."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Ôn lại",
+      "title": "Đúng hay sai: nối câu với nhận xét",
+      "pairs": [
+        {
+          "left": "95% số khoảng chứa trung bình thật",
+          "right": "Đúng, khi lặp cách làm"
+        },
+        {
+          "left": "95% số đơn nằm trong khoảng",
+          "right": "Sai: đây là khoảng cho trung bình"
+        },
+        {
+          "left": "Mẫu lớn hơn",
+          "right": "Khoảng hẹp hơn"
+        },
+        {
+          "left": "Khoảng này chắc chắn chứa số thật",
+          "right": "Sai: nó có thể trượt"
+        }
+      ],
+      "explanation": "Hai câu sai là hai hiểu lầm hay gặp nhất về khoảng tin cậy.",
+      "source": "Mở rộng · Wikipedia: Confidence interval",
+      "notes": "Che cột bên phải, đọc từng ý bên trái và tự nói ra ý ghép với nó trước khi kéo."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Khoảng 95%: trung bình trừ và cộng 1,96 sai số chuẩn",
+        "95% là tỉ lệ trúng của cách làm khi lặp lại",
+        "Mẫu lớn thì khoảng hẹp"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 5.4a: hai nhóm có trung bình khác nhau, làm sao biết có phải chỉ do may rủi."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+ "title": "Học vẹt và học hiểu",
+ "subtitle": "Bài 8.3a · Module 8",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "geometry",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Học vẹt\n++hay học hiểu?++",
+   "subtitle": "Điểm đề luyện rất đẹp, điểm thi lại tệ. Vì sao?",
+   "icon": "ph:brain-duotone",
+   "notes": "Phần này nói về bệnh hay gặp nhất của mô hình: nhớ đề luyện thay vì hiểu quy luật. Dữ liệu vẫn là nhà đất mô phỏng."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 8.2b",
+   "cards": [
+    {
+     "front": "Chấm mô hình trên phần nào?",
+     "back": "Trên test, là phần mô hình chưa học"
+    },
+    {
+     "front": "Baseline của bài giá nhà là gì?",
+     "back": "Luôn đoán giá trung bình của train"
+    }
+   ],
+   "source": "Khóa học · Bài 8.2b"
+  },
+  {
+   "type": "statement",
+   "kicker": "Bài toán",
+   "text": "Bạn Vẹt thuộc lòng đáp án đề cũ. ==Đề cũ: 10 điểm.== Đề mới: ++bó tay++. Mô hình cũng có thể giống vậy.",
+   "source": "Mở rộng · tình huống tự soạn",
+   "notes": "Học thuộc đáp án khác với hiểu cách làm. Người hiểu gặp câu mới vẫn làm được. Ta muốn mô hình hiểu quy luật, tức là đoán tốt căn nhà nó chưa thấy."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Học vẹt (overfitting)",
+     "Nhớ quá sát đề luyện, đoán kém ca mới",
+     "train lệch 0, test lệch rất to"
+    ],
+    [
+     "Học quá ít (underfitting)",
+     "Chưa nắm được quy luật, sai cả hai bên",
+     "luôn đoán trung bình"
+    ],
+    [
+     "Bậc của đường cong",
+     "Số càng lớn, đường càng uốn được nhiều khúc",
+     "bậc 1 là đường thẳng"
+    ]
+   ],
+   "source": "Mở rộng · Wikipedia: Overfitting",
+   "notes": "Overfitting đọc là \"ô-vơ-phít-ting\": khớp quá mức. Underfitting là khớp chưa tới. Bậc 3 hay bậc 9 bạn chỉ cần hiểu là đường cong được phép uốn nhiều hay ít."
+  },
+  {
+   "type": "trace",
+   "id": "trace-hoc-vet",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Mô hình học vẹt đi thi",
+   "player": "../code/mira/m8-examples-thi-hoc-vet/index.html",
+   "caption": "Đoán trước ở mỗi điểm dừng. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "so_nho là một dict: diện tích đã gặp và giá của nó. Gặp diện tích đã nhớ thì đọc lại, gặp diện tích lạ thì đoán bừa 2200. Đây là bản học vẹt cực đoan nhất."
+  },
+  {
+   "type": "image",
+   "image": {
+    "src": "../code/hinh/m8_ba_bac.png",
+    "alt": "Ba biểu đồ: đường thẳng bậc 1, đường cong bậc 3, và đường bậc 9 ngoằn ngoèo vọt ra ngoài khung dù đi qua đủ 10 chấm đen",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "kenburns": false,
+   "overlay": "none",
+   "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+   "notes": "Chấm đen là 10 căn để học, chấm xám nhạt là các căn để thi. Bậc 1: đường thẳng, không đi qua hết chấm đen nhưng theo đúng xu hướng. Bậc 9: đường luồn qua đủ 10 chấm đen, rồi ở giữa các chấm thì vọt lên trời hoặc lao xuống đáy. Nó nhớ 10 chấm chứ không hiểu quy luật."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Code thật",
+   "title": "Ba bậc, hai con số lỗi",
+   "file": "../code/m8_examples.py",
+   "lines": "123-136",
+   "filename": "m8_examples.py",
+   "steps": [
+    {
+     "lines": "124-128",
+     "text": "Lấy 10 căn để **học**, các căn khác để **thi**."
+    },
+    {
+     "lines": "129-130",
+     "text": "**np.polyfit** tìm đường cong bậc đã cho, sát điểm học nhất."
+    },
+    {
+     "lines": "131-134",
+     "text": "**np.polyval** đọc giá đoán trên đường; đo MAE trên train và trên test."
+    },
+    {
+     "lines": "135-136",
+     "text": "In cặp số cho từng bậc."
+    }
+   ],
+   "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+   "notes": "Diện tích được chia cho 100 chỉ để máy tính bớt sai số khi nâng lên lũy thừa 9, ý nghĩa không đổi. Hàm lay_it_nha chọn 10 căn bằng random_state=6 và chỉ cho thi các căn trong cùng khoảng diện tích."
+  },
+  {
+   "type": "table",
+   "eyebrow": "Lỗi hay gặp: tưởng train bằng 0 là giỏi",
+   "title": "Đọc cả hai cột",
+   "headers": [
+    "Đường",
+    "MAE train",
+    "MAE test",
+    "Kết luận"
+   ],
+   "rows": [
+    [
+     "Bậc 1",
+     "359",
+     "379",
+     "hai số gần nhau"
+    ],
+    [
+     "Bậc 3",
+     "289",
+     "446",
+     "train đẹp hơn, test tệ hơn"
+    ],
+    [
+     "Bậc 9",
+     "==0==",
+     "23251",
+     "học vẹt nặng"
+    ]
+   ],
+   "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật (đơn vị: triệu đồng)",
+   "notes": "Lỗi train càng ngày càng nhỏ khi đường được uốn nhiều hơn, nên nhìn mỗi cột train thì bạn sẽ chọn nhầm bậc 9. Cột test nói ngược lại. 10 căn là rất ít: chọn 10 căn khác thì các số đổi, có lần bậc 9 thua ít, nhưng phần lớn các lần nó thua rất xa."
+  },
+  {
+   "type": "quiz",
+   "question": "Mô hình P: train 50, test 600. Mô hình Q: train 200, test 230. Chọn mô hình nào để đoán căn mới?",
+   "options": [
+    "P, vì train chỉ 50",
+    "Q, vì test chỉ 230",
+    "P, vì trung bình hai số của P chưa chắc tệ hơn",
+    "Hai mô hình như nhau"
+   ],
+   "answer": 1,
+   "explanation": "Căn mới là thứ mô hình **chưa học**, giống tập test. P đẹp trên train nhưng test 600: học vẹt. Trộn điểm train vào chỉ làm đẹp giả.",
+   "source": "Khóa học · scikit-learn User Guide, Cross-validation",
+   "notes": "Khoảng cách lớn giữa train và test là dấu hiệu học vẹt. Q có hai số gần nhau nên đáng tin hơn."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "problem": "Mở [bai-8-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-3.ipynb?hl=vi), **Phần a**, làm tới **Bước 3**: đo hai lỗi của đường bậc 9.",
+   "time": 600,
+   "hints": [
+    "Train đo trên chấm đã học, test đo trên đề thi."
+   ],
+   "answer": "Xong khi các ô chấm của Phần a in **Đúng rồi!** và bạn chỉ ra được đường nào học vẹt.",
+   "source": "Khóa học · [bai-8-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-3.ipynb?hl=vi)",
+   "notes": "Máy có thể in cảnh báo về bậc cao khớp kém ổn định; đó cũng là một dấu hiệu đường cong đang bị ép quá.",
+   "image": {
+    "src": "../code/hinh/tn-8-3a.png",
+    "alt": "Có đường cong, điểm đã học và điểm thi; cần ra lỗi train và lỗi test"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Học vẹt: train rất đẹp, test tệ",
+    "Học quá ít: sai cả train lẫn test",
+    "Đường càng uốn chưa chắc đoán càng tốt"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần sau, Bài 8.3b: làm mô hình giỏi hơn đúng cách bằng việc thêm đặc trưng, rồi làm 5 bài tập Module 8."
+  }
+ ]
+}

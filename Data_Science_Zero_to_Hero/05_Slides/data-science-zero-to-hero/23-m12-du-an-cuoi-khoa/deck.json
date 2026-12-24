@@ -1,0 +1,235 @@
+{
+  "title": "Dự án 1: chọn câu hỏi và dữ liệu",
+  "subtitle": "Bài 12.1a · Module 12",
+  "lang": "vi",
+  "theme": "titanium",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Dự án của riêng bạn:\n++hỏi gì, lấy dữ liệu đâu?++",
+      "subtitle": "Phần khó nhất của dự án không phải là code. Đó là chọn câu hỏi.",
+      "icon": "ph:compass-duotone",
+      "notes": "Đây là bài cuối của khóa. Bạn sẽ tự làm một dự án nhỏ từ đầu đến cuối. Phần này chỉ lo hai việc: chọn câu hỏi và chọn dữ liệu."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 11.2b",
+      "cards": [
+        {
+          "front": "Đặt tên cho một cụm khách để làm gì?",
+          "back": "Để người khác hiểu và biết nên làm gì với nhóm đó"
+        },
+        {
+          "front": "Vì sao không ghi cứng \"cụm 1 là khách thỉnh thoảng\"?",
+          "back": "Số cụm có thể đổi giữa các lần chạy; phải đọc bảng mô tả"
+        }
+      ],
+      "source": "Khóa học · Bài 11.2b"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Ngồi trước trang trắng",
+      "text": "Trước giờ đề bài có sẵn. Giờ không ai cho đề: bạn mở máy, không biết bắt đầu từ đâu.",
+      "items": [
+        "Chọn đề tài quá rộng thì không xong",
+        "Chọn dữ liệu trước, chưa có câu hỏi, thì dễ lạc"
+      ],
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 260' font-family='system-ui, sans-serif'><rect x='100' y='20' width='280' height='220' rx='12' fill='#0f2a44' stroke='#38bdf8' stroke-width='3'/><text x='240' y='160' font-size='110' text-anchor='middle' fill='#38bdf8'>?</text></svg>",
+        "alt": "Một trang trống có dấu hỏi lớn",
+        "fit": "contain",
+        "frame": "none"
+      },
+      "side": "right",
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "scene": "none",
+      "notes": "Cảm giác này bình thường, người làm nghề cũng gặp. Cách thoát là thu hẹp: chọn một chuyện bạn quan tâm, rồi hỏi một câu thật cụ thể về nó."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Câu hỏi dự án",
+          "Một câu mà dữ liệu trả lời được",
+          "Tháng nào bán ít nhất?"
+        ],
+        [
+          "Dữ liệu mở (open data)",
+          "Dữ liệu người ta công bố cho dùng",
+          "bảng thời tiết công bố"
+        ],
+        [
+          "Giấy phép (license)",
+          "Lời cho phép và điều kiện dùng",
+          "CC BY, CC0"
+        ],
+        [
+          "Ý nghĩa cột",
+          "Mỗi cột đo cái gì, đơn vị gì",
+          "gia: nghìn đồng"
+        ]
+      ],
+      "notes": "Bốn từ này là hành trang trước khi viết dòng code đầu tiên. CC BY: được dùng, nhớ ghi nguồn. CC0: dùng tự do, không bắt ghi nguồn.",
+      "source": "Mở rộng · Creative Commons"
+    },
+    {
+      "type": "compare",
+      "title": "Câu hỏi tốt và câu hỏi khó làm",
+      "vs": true,
+      "columns": [
+        {
+          "title": "Khó làm",
+          "icon": "ph:x-circle-duotone",
+          "items": [
+            "Làm sao để quán giàu hơn?",
+            "Giá nhà thế nào?",
+            "AI có thay người không?"
+          ]
+        },
+        {
+          "title": "Làm được",
+          "icon": "ph:check-circle-duotone",
+          "items": [
+            "Danh mục nào doanh thu thấp nhất năm 2025?",
+            "Nhà rộng hơn thì giá cao hơn bao nhiêu?",
+            "Đơn cuối tuần có lớn hơn ngày thường không?"
+          ]
+        }
+      ],
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "notes": "Câu làm được có ba thứ: đo cái gì, trong nhóm nào, trong thời gian nào. Câu khó làm thì không biết phải tính con số nào. Thử đổi mỗi câu bên trái thành một câu cụ thể hơn."
+    },
+    {
+      "type": "table",
+      "title": "Ba câu hỏi để thử câu hỏi",
+      "headers": [
+        "Tự hỏi",
+        "Nếu trả lời là không"
+      ],
+      "rows": [
+        [
+          "Tôi nói được con số hoặc biểu đồ trả lời nó?",
+          "Viết lại cụ thể hơn"
+        ],
+        [
+          "Tôi có (hoặc lấy được) dữ liệu chứa cột cần thiết?",
+          "Đổi câu hỏi hoặc đổi dữ liệu"
+        ],
+        [
+          "Có ai quan tâm câu trả lời, kể cả chính tôi?",
+          "Chọn chuyện gần mình hơn"
+        ]
+      ],
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "notes": "Hãy chạy câu hỏi của bạn qua ba dòng này trước khi tải bất cứ thứ gì. Một câu hỏi qua được cả ba thường đã đủ tốt, không cần hoàn hảo."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: từ sở thích đến câu hỏi",
+      "code": "flowchart LR\n  A[\"Sở thích<br/>bán trà sữa\"] --> B[\"Chủ đề<br/>doanh thu\"]\n  B --> C[\"Câu hỏi rộng<br/>bán thế nào?\"]\n  C --> D[\"Câu cụ thể<br/>tháng nào thấp nhất?\"]\n  D --> E[\"Cột cần có<br/>ngày, số tiền\"]",
+      "caption": "Mỗi bước hẹp hơn bước trước.",
+      "steps": true,
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "scene": "none",
+      "notes": "Bắt đầu từ điều bạn hiểu rõ, vì bạn sẽ biết con số nào vô lý. Đến ô cuối, bạn biết phải tìm dữ liệu có những cột gì."
+    },
+    {
+      "type": "table",
+      "title": "Tìm dữ liệu mở ở đâu",
+      "headers": [
+        "Nơi",
+        "Hợp với"
+      ],
+      "rows": [
+        [
+          "Kaggle Datasets",
+          "nhiều chủ đề, có mô tả đi kèm"
+        ],
+        [
+          "UCI Machine Learning Repository",
+          "bộ nhỏ để tập mô hình"
+        ],
+        [
+          "data.worldbank.org",
+          "số liệu các nước theo năm"
+        ],
+        [
+          "Sổ sách của bạn",
+          "chi tiêu, bán hàng (nhớ bỏ tên người)"
+        ]
+      ],
+      "source": "Mở rộng · các kho dữ liệu công khai nêu tên trong bảng",
+      "notes": "Trang web và điều kiện dùng có thể thay đổi, hãy đọc trang của đúng bộ dữ liệu bạn chọn. Nếu chưa tìm được gì, dùng tạm ban_hang.csv của khóa học và nói rõ đó là dữ liệu mô phỏng. Đừng đưa dữ liệu có tên, số điện thoại của người khác vào dự án."
+    },
+    {
+      "type": "steps",
+      "title": "Kiểm ba thứ trước khi dùng",
+      "items": [
+        {
+          "title": "Giấy phép",
+          "text": "Có cho dùng không? CC BY cần ghi nguồn; không thấy giấy phép thì đừng đăng lại."
+        },
+        {
+          "title": "Ý nghĩa cột",
+          "text": "Mỗi cột cần dùng: đo gì, đơn vị gì, ô trống nghĩa là gì?"
+        },
+        {
+          "title": "Kích thước",
+          "text": "Xem shape và head(). Vài trăm đến vài trăm nghìn hàng là vừa sức."
+        }
+      ],
+      "source": "Mở rộng · Creative Commons; Khóa học · Bài 3.1a",
+      "notes": "Ba việc này mất khoảng mười lăm phút và cứu bạn khỏi hàng giờ làm lại. Nếu không hiểu một cột, đừng đoán: tìm tài liệu đi kèm hoặc đổi bộ dữ liệu. Con số kích thước ở đây là mức gợi ý, không phải quy định."
+    },
+    {
+      "type": "quiz",
+      "question": "Bạn tìm được bộ dữ liệu rất hay nhưng không biết cột 'val2' là gì. Nên làm gì?",
+      "options": [
+        "Đoán theo tên rồi phân tích tiếp",
+        "Tìm mô tả đi kèm; không có thì bỏ cột đó hoặc đổi bộ dữ liệu",
+        "Xóa mọi hàng có giá trị lạ ở cột đó",
+        "Đưa vào mô hình, máy sẽ tự hiểu"
+      ],
+      "answer": 1,
+      "explanation": "Đoán sai nghĩa làm kết luận sai mà không ai thấy. Xóa hàng không giúp bạn hiểu cột. Mô hình chỉ thấy số, không biết số đó đo cái gì.",
+      "source": "Khóa học · gợi ý của khóa học cho dự án cuối khóa",
+      "notes": "Đây là câu hỏi về sự trung thực hơn là kỹ thuật. Không biết thì nói không biết."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Lấy giấy: viết **ba câu hỏi**, chạy qua ba dòng thử, chọn một. Ghi dữ liệu, giấy phép, 3 cột.",
+      "time": 600,
+      "hints": [
+        "Viết câu hỏi có đủ: đo gì, nhóm nào, thời gian nào."
+      ],
+      "answer": "Xong khi một người bạn đọc câu hỏi và nói được bạn sẽ tính con số gì.",
+      "notes": "Ghi lại vào bản sao của mau_README.md (chép sang thư mục riêng của bạn trước), phần Câu hỏi và Dữ liệu.",
+      "source": "Khóa học · 06_Du_An_Cuoi_Khoa/README.md",
+      "image": {
+        "src": "../code/hinh/tn-12-1a.png",
+        "alt": "Từ một điều quan tâm, viết ba câu hỏi, giữ một câu qua được phép thử, rồi ghi bộ dữ liệu, giấy phép, ba cột"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Câu hỏi tốt nói rõ đo gì, ở đâu, khi nào",
+        "Kiểm giấy phép, ý nghĩa cột, kích thước",
+        "Không hiểu cột thì đừng đoán"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần tiếp theo là Bài 12.1b: làm và trình bày dự án trong 6 bước."
+    }
+  ]
+}

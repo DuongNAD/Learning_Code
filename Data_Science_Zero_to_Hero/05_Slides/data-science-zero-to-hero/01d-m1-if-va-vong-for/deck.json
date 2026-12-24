@@ -1,0 +1,223 @@
+{
+  "title": "if: máy biết chọn",
+  "subtitle": "Bài 1.4a · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Để máy\n++tự chọn++ đường",
+      "subtitle": "if: chạy đoạn này hay đoạn kia.",
+      "icon": "ph:signpost-duotone",
+      "notes": "Đến giờ máy chạy mọi dòng, từ trên xuống. Phần này dạy cách bỏ qua một đoạn khi điều kiện không đúng. Bạn chỉ cần biến và phép so sánh."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.3c",
+      "cards": [
+        {
+          "front": "sv = {\"ten\": \"An\"}: lấy tên ra sao?",
+          "back": "sv[\"ten\"]"
+        },
+        {
+          "front": "7 >= 7 cho ra gì?",
+          "back": "True"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Ly 35 nghìn, ví 20 nghìn",
+      "headers": [
+        "Tình huống",
+        "Người làm gì"
+      ],
+      "rows": [
+        [
+          "Đủ tiền",
+          "mua rồi trừ tiền"
+        ],
+        [
+          "Không đủ",
+          "nói: chưa đủ tiền"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Con người tự chọn việc làm theo tình huống. Máy chỉ làm được điều đó khi bạn viết ra câu hỏi và hai việc tương ứng.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "điều kiện",
+          "câu hỏi có đáp án True hoặc False",
+          "so_du >= gia"
+        ],
+        [
+          "khối (block)",
+          "nhóm dòng đi cùng nhau",
+          "các dòng dưới if"
+        ],
+        [
+          "thụt lề (indent)",
+          "khoảng trắng đầu dòng, thường 4 dấu cách",
+          "    print(x)"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.2, 4.1",
+      "notes": "Hiểu khối và thụt lề thì if chỉ còn là một câu hỏi. Dòng mở đầu của khối kết thúc bằng dấu hai chấm.",
+      "scene": "none"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: thụt lề là thuộc về ai",
+      "code": "flowchart TD\n  A[\"if so_du >= gia:\"] --> B[\"thụt: Mua được\"]\n  A --> C[\"else:\"]\n  C --> D[\"thụt: Chưa đủ tiền\"]\n  A --> E[\"sát lề: in số còn\"]",
+      "caption": "Dòng thụt vào thuộc về dòng mở đầu phía trên nó.",
+      "steps": true,
+      "source": "Khóa học · Python Tutorial 3.2",
+      "notes": "Nghĩ như mục lục: đầu mục nằm sát lề, ý con lùi vào và thuộc đầu mục gần nhất phía trên. Các dòng cùng khối lùi bằng nhau. Dòng sát lề không thuộc nhánh nào. Trong Colab, sau dấu hai chấm bấm Enter là máy tự lùi.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "if và else",
+      "title": "Đủ tiền thì mua",
+      "file": "../code/m1c_examples.py",
+      "lines": "53-60",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "53-54",
+          "text": "Ví 20 nghìn, ly giá 35 nghìn."
+        },
+        {
+          "lines": "55",
+          "text": "**if** kèm điều kiện, kết thúc bằng dấu hai chấm."
+        },
+        {
+          "lines": "56-57",
+          "text": "Khối của if: chạy khi điều kiện True."
+        },
+        {
+          "lines": "58-59",
+          "text": "**else**: chạy khi điều kiện False."
+        },
+        {
+          "lines": "60",
+          "text": "Sát lề: chạy sau khi đã chọn xong."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.1 · kết quả chạy thật m1c_examples.py",
+      "notes": "20 >= 35 là False, nên dòng 56 và 57 bị bỏ qua, dòng 59 chạy. Thử đổi so_du thành 50 và đoán lại hai dòng in ra trước khi chạy.",
+      "scene": "none",
+      "output": "Chưa đủ tiền\nCòn 20"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Nhiều nhánh",
+      "title": "elif: thêm một lựa chọn",
+      "file": "../code/m1c_examples.py",
+      "lines": "62-69",
+      "filename": "m1c_examples.py",
+      "steps": [
+        {
+          "lines": "62-64",
+          "text": "Từ 2 km trở xuống: miễn phí."
+        },
+        {
+          "lines": "65-66",
+          "text": "**elif** nghĩa là: không thì thử điều kiện này. 4 km vào đây."
+        },
+        {
+          "lines": "67-68",
+          "text": "Còn lại: 30 nghìn."
+        },
+        {
+          "lines": "69",
+          "text": "Sát lề: in phí đã chọn."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.1 · kết quả chạy thật",
+      "notes": "Python xét từ trên xuống và chọn đúng một nhánh: nhánh đầu tiên có điều kiện True. Vì vậy dòng 65 không cần viết km > 2: tới đó thì đã biết km lớn hơn 2.",
+      "scene": "none",
+      "output": "Phí giao hàng: 15"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Thứ tự nhánh có quan trọng?",
+      "question": "diem = 9. Dòng nào được in ra?",
+      "file": "../code/m1c_loi/elif_sai_thu_tu.py",
+      "lines": "1-5",
+      "filename": "elif_sai_thu_tu.py",
+      "command": "python elif_sai_thu_tu.py",
+      "output": "Đạt",
+      "explain": "9 >= 5 đúng ngay ở nhánh đầu nên Python dừng ở đó, nhánh **Giỏi** không tới lượt. Điều kiện hẹp (>= 8) phải đứng trước điều kiện rộng (>= 5).",
+      "hints": [
+        "Python xét điều kiện theo thứ tự nào?"
+      ],
+      "source": "Khóa học · Python Tutorial 4.1 · kết quả chạy thật elif_sai_thu_tu.py",
+      "notes": "Đây là lỗi không có thông báo: chương trình chạy bình thường nhưng ra kết quả sai ý. Ghi dự đoán trước khi bấm chạy.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: IndentationError",
+      "file": "../code/m1c_loi/thut_le.py",
+      "lines": "1-3",
+      "filename": "thut_le.py",
+      "steps": [
+        {
+          "lines": "2",
+          "text": "Dòng if có dấu hai chấm: Python chờ một khối thụt vào."
+        },
+        {
+          "lines": "3",
+          "text": "Dòng này sát lề: **IndentationError**."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 3.2, 8.1 · lỗi chạy thật thut_le.py",
+      "notes": "Thông báo cuối: IndentationError: expected an indented block after 'if' statement on line 2, nghĩa là sau if ở dòng 2 phải có khối lùi vào. Việc cần làm: thêm 4 dấu cách trước print.",
+      "scene": "none",
+      "output": "IndentationError: expected an indented block\nafter 'if' statement on line 2"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-4 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-4.ipynb?hl=vi), Phần a. Điền hai chỗ để máy in **Đạt** hay **Chưa đạt**. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Từ 5 trở lên dùng dấu nào?",
+        "Từ khóa cho mọi trường hợp còn lại."
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-4.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-4.ipynb?hl=vi)",
+      "notes": "Nhớ dấu hai chấm cuối dòng if và else. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-4a.png",
+        "alt": "Trục số ly có mốc 5, dưới mốc giảm 0, từ mốc giảm 10"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "if chạy khối thụt vào khi điều kiện True",
+        "elif, else: chỉ nhánh đúng đầu tiên chạy",
+        "Thiếu thụt lề: IndentationError"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần 1.4b cho máy làm lại một khối cho từng phần tử của list bằng for."
+    }
+  ]
+}

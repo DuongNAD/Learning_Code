@@ -1,0 +1,291 @@
+{
+  "title": "import và đếm bằng dict",
+  "subtitle": "Bài 1.5c · Module 1",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "code",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Dùng code\n++đã có sẵn++",
+      "subtitle": "Mở hộp đồ nghề khác và đếm bằng dict.",
+      "icon": "ph:toolbox-duotone",
+      "notes": "Không phải việc gì cũng tự viết. Phần này mở file khác ra dùng, rồi ghép vòng lặp, dict và hàm thành bộ đếm."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.5b",
+      "cards": [
+        {
+          "front": "Hàm không có return trả về gì?",
+          "back": "None"
+        },
+        {
+          "front": "def f(a, b=2): gọi f(1) thì b bằng?",
+          "back": "2"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lớp có mấy bạn mỗi loại?",
+      "headers": [
+        "Loại",
+        "Số bạn"
+      ],
+      "rows": [
+        [
+          "Giỏi",
+          "?"
+        ],
+        [
+          "Khá",
+          "?"
+        ],
+        [
+          "Yếu",
+          "?"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Ta có điểm của cả lớp và muốn đếm theo từng loại. Có nhiều loại nên một biến đếm không đủ, mỗi loại cần một ngăn đếm.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "import",
+          "mở hộp đồ nghề của file khác",
+          "import math"
+        ],
+        [
+          "module",
+          "một file chứa code dùng lại được",
+          "math"
+        ],
+        [
+          ".get(khóa, 0)",
+          "lấy giá trị, chưa có thì lấy 0",
+          "dem.get(\"Khá\", 0)"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 5.5, 6",
+      "notes": "Dấu chấm sau tên module nghĩa là: lấy thứ nằm trong hộp đó. Đọc từng hàng và tự nghĩ thêm một ví dụ của riêng bạn.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "import",
+      "title": "Mở hộp đồ nghề",
+      "file": "../code/m1c_import.py",
+      "lines": "1-5",
+      "filename": "m1c_import.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "**math** là hộp toán có sẵn của Python."
+        },
+        {
+          "lines": "2",
+          "text": "**m1_examples** là file của khóa, nằm cùng thư mục."
+        },
+        {
+          "lines": "4",
+          "text": "Tên hộp, dấu chấm, tên hàm: căn bậc hai."
+        },
+        {
+          "lines": "5",
+          "text": "Dùng hàm xep_loai người khác đã viết."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 6 · kết quả chạy thật m1c_import.py",
+      "notes": "import chạy file kia một lần và cho bạn dùng các hàm trong đó. Trong Colab, muốn import file của khóa thì tải file đó lên trước bằng biểu tượng thư mục bên trái.",
+      "scene": "none",
+      "output": "4.0\nKhá"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Ghép lại",
+      "title": "Mẫu 1.4 nằm trong hàm",
+      "file": "../code/m1_examples.py",
+      "lines": "28-37",
+      "filename": "m1_examples.py",
+      "steps": [
+        {
+          "lines": "28-29",
+          "text": "def đặt tên cho đoạn code; docstring nói nó làm gì."
+        },
+        {
+          "lines": "30-31",
+          "text": "Tổng và bộ đếm bắt đầu từ 0."
+        },
+        {
+          "lines": "32-35",
+          "text": "Vòng for: **cộng dồn** tổng, **đếm** điểm đạt."
+        },
+        {
+          "lines": "36-37",
+          "text": "Hết vòng: chia lấy trung bình, **return** cả hai số."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 4.2, 4.8",
+      "notes": "Đây là mẫu cộng dồn và mẫu đếm của Bài 1.4c, chỉ khác là nằm trong hàm. return so_dat, trung_binh đưa về hai giá trị cùng lúc, gói trong một cặp ngoặc tròn như (4, 7.0).",
+      "scene": "none"
+    },
+    {
+      "type": "trace",
+      "id": "trace-thong-ke",
+      "eyebrow": "Dò code",
+      "title": "Đếm điểm đạt và tính trung bình",
+      "player": "../code/mira/m1-examples-thong-ke-diem-7-5-9-0-4-0-6-5-8-0/index.html",
+      "caption": "Chạy thật thong_ke_diem([7.5, 9.0, 4.0, 6.5, 8.0]) từng dòng, 4 điểm dừng để bạn đoán trước. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Dùng phím mũi tên phải để đi từng bước, N để nhảy tới điểm dừng. Theo dõi hai biến tong và so_dat thay đổi sau mỗi vòng. Esc trả bàn phím về cho slide."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Đếm bằng dict",
+      "title": "Đếm mỗi loại xuất hiện bao nhiêu lần",
+      "file": "../code/m1_examples.py",
+      "lines": "40-46",
+      "filename": "m1_examples.py",
+      "steps": [
+        {
+          "lines": "42",
+          "text": "Bắt đầu với một dict rỗng: chưa đếm loại nào."
+        },
+        {
+          "lines": "43-44",
+          "text": "Với mỗi điểm d, gọi hàm **xep_loai** (đổi điểm thành Giỏi, Khá, Trung bình, Yếu) để biết loại."
+        },
+        {
+          "lines": "45",
+          "text": "**dem.get(loai, 0)** lấy số đếm hiện có, loại chưa gặp thì lấy 0. Cộng 1 rồi ghi lại vào dem[loai]."
+        },
+        {
+          "lines": "46",
+          "text": "Hết vòng lặp, trả về dict: khóa là loại, giá trị là số lần gặp."
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 5.5 · dict.get (Mở rộng)",
+      "notes": "xep_loai dùng if và elif: từ 8 là Giỏi, từ 6,5 là Khá, từ 5 là Trung bình, còn lại Yếu. Vì sao không viết dem[loai] = dem[loai] + 1? Lần đầu gặp một loại, khóa chưa có nên Python báo KeyError. dem.get(loai, 0) trả về 0 khi chưa có khóa.",
+      "scene": "none"
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Kết quả đếm xếp loại",
+      "question": "diem = [7.5, 9.0, 4.0, 6.5, 8.0]. dem_xep_loai(diem) in ra dict nào? Biết xep_loai: từ 8 Giỏi, từ 6.5 Khá, từ 5 Trung bình, còn lại Yếu.",
+      "file": "../code/m1_examples.py",
+      "lines": "40-46",
+      "filename": "m1_examples.py",
+      "command": "python -c \"import m1_examples; print(m1_examples.dem_xep_loai(m1_examples.diem))\"",
+      "output": "{'Khá': 2, 'Giỏi': 2, 'Yếu': 1}",
+      "explain": "7.5 và 6.5 là **Khá** (6.5 ≥ 6.5), 9.0 và 8.0 là **Giỏi**, 4.0 là **Yếu**. Không có điểm Trung bình nên khóa đó không xuất hiện. Khóa xếp theo thứ tự gặp lần đầu: Khá (7.5) đứng trước Giỏi (9.0).",
+      "source": "Khóa học · kết quả chạy thật m1_examples.py",
+      "scene": "none",
+      "notes": "Tự xếp loại từng điểm ra giấy rồi mới đếm. So thứ tự khóa trong kết quả với thứ tự bạn gặp các loại."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-5 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-5.ipynb?hl=vi), Phần c. Điền số còn thiếu trong `.get` trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Bạn chưa có trong dict thì nên bắt đầu từ bao nhiêu?"
+      ],
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-5.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-5.ipynb?hl=vi)",
+      "notes": "Đây là bộ đếm theo nhóm, sau này pandas làm giúp bạn trong một dòng.",
+      "image": {
+        "src": "../code/hinh/tn-1-5c.png",
+        "alt": "Bảng chi tiêu, cần tổng tiền theo từng người"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "def tên(tham số): rồi khối thụt vào",
+        "Gọi: tên(đối số)",
+        "! return đưa kết quả về, print chỉ hiện",
+        "Không return thì được None",
+        "import file, rồi file.hàm(...)",
+        "dem[k] = dem.get(k, 0) + 1"
+      ],
+      "source": "Khóa học · Python Tutorial 4.8, 5.5, 6",
+      "notes": "Chép xong, che vở và nói lại sự khác nhau giữa return và print bằng lời của bạn."
+    },
+    {
+      "type": "palace",
+      "id": "py",
+      "title": "Python căn bản:\nmột vòng quanh nhà",
+      "subtitle": "Sáu viên gạch, sáu chỗ quen thuộc",
+      "stations": [
+        {
+          "place": "Cửa chính",
+          "item": "Biến",
+          "hook": "Tấm biển tên trên cửa: gỡ ra dán tên khác là gán lại.",
+          "icon": "ph:tag-duotone"
+        },
+        {
+          "place": "Kệ giày",
+          "item": "List",
+          "hook": "Dãy giày xếp hàng; đôi đầu tiên mang số 0.",
+          "icon": "ph:list-numbers-duotone"
+        },
+        {
+          "place": "Tủ nhiều ngăn",
+          "item": "Dict",
+          "hook": "Mỗi ngăn dán nhãn: mở ngăn \"tất\" là thấy tất.",
+          "icon": "ph:address-book-duotone"
+        },
+        {
+          "place": "Ngã rẽ hành lang",
+          "item": "if, elif, else",
+          "hook": "Ba lối rẽ: đi lối đầu tiên còn mở.",
+          "icon": "ph:signpost-duotone"
+        },
+        {
+          "place": "Máy giặt",
+          "item": "Vòng for",
+          "hook": "Lồng giặt quay, mỗi vòng lôi ra một chiếc áo.",
+          "icon": "ph:arrows-clockwise-duotone"
+        },
+        {
+          "place": "Bếp",
+          "item": "Hàm def",
+          "hook": "Cuốn sổ công thức: viết một lần, nấu bao nhiêu lần cũng được.",
+          "icon": "ph:cooking-pot-duotone"
+        }
+      ],
+      "source": "Khóa học · Python Tutorial 3.1, 4.1-4.8, 5.5",
+      "notes": "Đi một vòng quanh nhà trong đầu. Ở mỗi chỗ dừng, hãy hình dung cảnh thật kỹ trước khi đi tiếp."
+    },
+    {
+      "type": "palace",
+      "from": "py",
+      "mode": "recall",
+      "title": "Đi lại vòng quanh nhà",
+      "subtitle": "Mỗi chỗ dừng: nói ra khái niệm Python trước khi lật"
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "import cho dùng code của file khác",
+        "Mẫu vòng lặp đặt trong hàm thì dùng lại được",
+        "dict kết hợp .get đếm được nhiều loại"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Bài 1.6a dạy đọc thông báo lỗi nhiều tầng, chuẩn bị để tự làm bài tập và tự chấm."
+    }
+  ]
+}

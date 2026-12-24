@@ -1,5 +1,5 @@
 {
-  "subject": "Data Science từ số 0 đến Data Scientist",
+  "subject": "Data Science từ số 0",
   "slug": "data-science-zero-to-hero",
   "goal": "Người chưa biết lập trình hay thống kê, sau khóa học, tự làm được trọn vẹn một dự án data science: lấy và làm sạch dữ liệu bằng Python, pandas và SQL, mô tả và trực quan hóa, kiểm định giả thuyết đơn giản, xây và đánh giá mô hình machine learning bằng scikit-learn, rồi trình bày kết luận rõ ràng.",
   "outcomes": [

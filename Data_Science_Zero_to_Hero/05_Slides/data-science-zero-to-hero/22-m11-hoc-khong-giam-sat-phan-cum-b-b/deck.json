@@ -1,0 +1,281 @@
+{
+ "title": "Đặt tên cụm và đề xuất",
+ "subtitle": "Bài 11.2b · Module 11",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Cụm số 0\n++là ai?++",
+   "subtitle": "Mô tả, đặt tên, đề xuất hành động",
+   "icon": "ph:tag-duotone",
+   "notes": "Máy chỉ trả về số 0, 1, 2. Người làm dữ liệu biến các số đó thành điều chủ cửa hàng hiểu và làm được. Dữ liệu vẫn là ban_hang.csv mô phỏng."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 11.2a",
+   "cards": [
+    {
+     "front": "RFM gồm những gì?",
+     "back": "Số ngày từ lần mua cuối, số đơn, tổng tiền"
+    },
+    {
+     "front": "Làm gì trước khi chạy k-means?",
+     "back": "Gom một dòng mỗi khách rồi chuẩn hóa"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Chủ cửa hàng không cần số cụm",
+   "text": "Báo cáo ghi: khách K001 thuộc cụm 2. Chủ cửa hàng hỏi: thế thì tôi làm gì?",
+   "items": [
+    "Cần biết mỗi cụm **khác nhau** ở đâu",
+    "Cần một cái tên dễ nhớ",
+    "Cần một việc làm cho từng cụm"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 260' font-family='system-ui,sans-serif' font-size='70' text-anchor='middle' fill='white'><g><circle cx='90' cy='120' r='62' fill='#1d4ed8'/><text x='90' y='145'>0</text><circle cx='220' cy='120' r='62' fill='#b45309'/><text x='220' y='145'>1</text><circle cx='350' cy='120' r='62' fill='#047857'/><text x='350' y='145'>2</text></g><text x='220' y='230' font-size='28' fill='#94a3b8'>là ai?</text></svg>",
+    "alt": "Ba vòng tròn ghi số 0, 1, 2 và câu hỏi là ai",
+    "fit": "contain"
+   },
+   "source": "Khóa học · ví dụ minh họa",
+   "notes": "Đây là bước hay bị bỏ qua nhất. Một kết quả không dẫn tới việc làm nào thì chưa xong."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Bảng mô tả cụm",
+     "Trung bình từng cột của mỗi cụm",
+     "Cụm 0: 160 ngày"
+    ],
+    [
+     "Đặt tên cụm",
+     "Gọi cụm bằng lời kinh doanh",
+     "Khách ngủ quên"
+    ],
+    [
+     "Hành động",
+     "Việc cụ thể làm cho cụm đó",
+     "Gửi mã giảm giá quay lại"
+    ]
+   ],
+   "source": "Khóa học · ROADMAP M11",
+   "notes": "Ba bước này đi theo thứ tự: nhìn số, gọi tên, rồi mới đề xuất. Đặt tên trước khi nhìn số dễ thành đoán mò."
+  },
+  {
+   "type": "table",
+   "title": "Bảng mô tả ba cụm",
+   "headers": [
+    "Cụm",
+    "Số khách",
+    "Số ngày từ lần mua cuối",
+    "Số đơn",
+    "Tổng tiền (nghìn đồng)"
+   ],
+   "rows": [
+    [
+     "0",
+     15,
+     "160,0",
+     "2,8",
+     "1.581"
+    ],
+    [
+     "1",
+     65,
+     "39,2",
+     "4,5",
+     "2.347"
+    ],
+    [
+     "2",
+     40,
+     "24,9",
+     "8,0",
+     "5.120"
+    ]
+   ],
+   "source": "Khóa học · dữ liệu mô phỏng ban_hang.csv, kết quả chạy thật m11_examples.py",
+   "notes": "Đọc theo hàng. Cụm 0 đã lâu không mua, mua ít lần. Cụm 2 vừa mua gần đây, mua nhiều lần và chi nhiều nhất. Cụm 1 ở giữa. Các số là trung bình, từng khách trong cụm vẫn khác nhau."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Nhìn bằng mắt",
+   "title": "Ba cụm trên hai cột",
+   "text": "Mỗi dấu là một khách. Ba hình khác nhau là ba cụm.",
+   "items": [
+    "Bên phải: lâu chưa mua",
+    "Trên cao: chi nhiều",
+    "Ranh giới không có khe hở rõ"
+   ],
+   "image": {
+    "src": "../code/hinh/m11_rfm_cum.png",
+    "fit": "contain",
+    "alt": "Ba cụm trên hai cột"
+   },
+   "source": "Khóa học · dữ liệu mô phỏng ban_hang.csv, kết quả chạy thật m11_examples.py",
+   "notes": "Hình chỉ vẽ hai trong ba cột, nên vài điểm trông như lẫn nhau. Bạn thấy các cụm dính liền: không có đường biên tự nhiên. Máy đã cắt một đám liền thành ba phần để dễ nói chuyện. Trong file mô phỏng này, mỗi đơn được gán cho một khách ngẫu nhiên, không ai cài sẵn nhóm nào. K-means vẫn trả về đủ ba cụm vì bạn yêu cầu ba."
+  },
+  {
+   "type": "table",
+   "title": "Đặt tên và đề xuất",
+   "headers": [
+    "Cụm",
+    "Tên",
+    "Việc nên làm"
+   ],
+   "rows": [
+    [
+     "0",
+     "Khách ngủ quên",
+     "Gửi mã giảm giá để mời quay lại, đo ai mua lại"
+    ],
+    [
+     "1",
+     "Khách thỉnh thoảng",
+     "Gợi ý sản phẩm, khuyến khích mua thêm đơn"
+    ],
+    [
+     "2",
+     "Khách quen giá trị cao",
+     "Ưu tiên chăm sóc, cho xem hàng mới sớm"
+    ]
+   ],
+   "source": "Khóa học · ROADMAP M11 · đề xuất tự soạn",
+   "notes": "Đây là đề xuất, chưa phải bằng chứng là chúng có tác dụng. Muốn biết mã giảm giá có kéo khách về không, hãy chọn ngẫu nhiên một nửa khách ngủ quên để gửi, rồi so với nửa không được gửi."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Lỗi hay gặp",
+   "text": "Ghi cứng rằng **cụm 1 là khách thỉnh thoảng**. Đổi random_state từ 1 sang 3, cụm 1 và cụm 2 đổi số cho nhau.",
+   "items": [
+    "seed 1: số khách cụm 0, 1, 2 là 15, 65, 40",
+    "seed 3: là 15, 40, 65",
+    "Xem đầu tiên: bảng mô tả, đừng tin số cụm",
+    "Cụm là cách nhìn hữu ích, không phải sự thật có sẵn"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 240' font-family='system-ui,sans-serif' font-size='34' fill='white' text-anchor='middle'><rect x='20' y='40' width='400' height='70' rx='14' fill='#1e3a8a'/><text x='220' y='87'>seed 1: 15, 65, 40</text><rect x='20' y='140' width='400' height='70' rx='14' fill='#b91c1c'/><text x='220' y='187'>seed 3: 15, 40, 65</text></svg>",
+    "alt": "Cùng cách chia nhưng số thứ tự cụm đổi chỗ",
+    "fit": "contain"
+   },
+   "source": "Khóa học · kết quả chạy thật (scikit-learn 1.8)",
+   "notes": "Số của cụm chỉ là nhãn tạm. Người ta nhận ra cụm qua bảng trung bình. Với dữ liệu khác hay số cụm khác, cả cách chia cũng có thể đổi. Vì thế khi báo cáo, hãy nói: đây là một cách chia để làm việc."
+  },
+  {
+   "type": "quiz",
+   "question": "Một cụm có trung bình: 25 ngày từ lần mua cuối, 8 đơn, 5.120 nghìn đồng. Câu nào trình bày đúng mức?",
+   "options": [
+    "Đây chắc chắn là một loại khách có thật",
+    "Một nhóm mua gần đây, chi nhiều theo cách chia này, nên giữ chân",
+    "Mọi khách trong cụm đều mua đúng 8 đơn",
+    "Cụm số 2 luôn là khách tốt nhất"
+   ],
+   "answer": 1,
+   "explanation": "Cụm là kết quả của cách chia bạn chọn, không phải loại khách có sẵn trong tự nhiên. 8 đơn là trung bình, không phải ai cũng 8. Số thứ tự cụm có thể đổi giữa các lần chạy.",
+   "source": "Khóa học · dữ liệu mô phỏng ban_hang.csv, kết quả chạy thật m11_examples.py",
+   "notes": "Nói đúng mức giúp người nghe tin bạn lâu dài: nêu cụm, nêu con số, nêu việc làm và giới hạn."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-11-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-2.ipynb?hl=vi), **Phần b**: tìm cụm lâu chưa mua, đếm khách và viết một đề xuất.",
+   "time": 420,
+   "hints": [
+    "Cột cần xem là số ngày. Sắp tăng dần thì phần tử cuối có chỉ số âm.",
+    "Đếm các hàng thuộc cụm đó."
+   ],
+   "answer": "Đạt khi hai ô chấm của Phần b in Đúng rồi!",
+   "source": "Khóa học · [bai-11-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-11-2.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-11-2b.png",
+    "alt": "Có trung bình của ba cụm và nhãn bảy khách, cần ra số khách và một đề xuất",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "exercise",
+   "title": "5 bài tập Module 11",
+   "level": "hard",
+   "problem": "Mở [bai-tap-m11 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m11.ipynb?hl=vi), làm **Bài tập 1** đến **Bài tập 5**, mỗi ngày một, hai bài.",
+   "time": 900,
+   "hints": [
+    "Bài tập 1, 2: khoảng cách như Bài 11.1a.",
+    "Bài tập 3: mẫu đếm bằng .get.",
+    "Bài tập 4: hai điều kiện nối bằng and.",
+    "Bài tập 5: chỉ số trong list cộng 1 là số cụm."
+   ],
+   "answer": "Xong khi cả năm bài in **Đúng rồi!**",
+   "source": "Khóa học · [bai-tap-m11.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m11.ipynb?hl=vi)",
+   "notes": "Sổ bài tập đã có hình, câu hỏi nghĩ trước và các bước nhỏ cho từng bài. Bạn không cần tải file nào. Không cần làm cả năm trong một lần ngồi. Ai muốn chấm thêm bằng pytest (không bắt buộc): chép hàm vào code/m11_exercises.py rồi chạy python -m pytest test_m11_exercises.py.",
+   "image": {
+    "src": "../code/hinh/bt-11-tong.png",
+    "alt": "Bản đồ năm bài tập của Module 11",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "sort",
+   "eyebrow": "Ôn lại",
+   "title": "Máy làm hay bạn làm?",
+   "groups": [
+    {
+     "label": "Máy làm",
+     "items": [
+      "Gán khách vào tâm gần nhất",
+      "Dời tâm",
+      "Tính inertia"
+     ]
+    },
+    {
+     "label": "Bạn quyết định",
+     "items": [
+      "Chọn số cụm",
+      "Đặt tên cụm",
+      "Đề xuất hành động"
+     ]
+    }
+   ],
+   "explanation": "Máy tính toán; ý nghĩa và việc làm do con người chịu trách nhiệm.",
+   "source": "Khóa học · scikit-learn User Guide, 2.3.2 K-means",
+   "notes": "Nếu bạn xếp một việc vào phía máy, hãy hỏi: máy có biết cửa hàng muốn gì không?"
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Phân cụm khách",
+    "RFM: số ngày, số đơn, tổng tiền",
+    "Đọc bảng trung bình rồi mới đặt tên",
+    "Mỗi cụm kèm một việc làm cụ thể",
+    "! Số cụm chỉ là nhãn, có thể đổi",
+    "! Cụm là cách nhìn, không phải sự thật có sẵn"
+   ],
+   "source": "Khóa học · ROADMAP M11",
+   "notes": "Hai dòng cuối là điều bạn nên nói kèm mỗi báo cáo phân cụm. Người nghe cần biết cách chia này có thể khác đi nếu chạy theo cách khác."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Mô tả cụm bằng bảng trung bình",
+    "Đặt tên bằng lời kinh doanh và kèm một việc làm",
+    "Nói rõ giới hạn: cụm là một cách chia"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 12.1a là dự án cuối khóa: bạn tự chọn câu hỏi và dữ liệu, rồi dùng những gì đã học."
+  }
+ ]
+}

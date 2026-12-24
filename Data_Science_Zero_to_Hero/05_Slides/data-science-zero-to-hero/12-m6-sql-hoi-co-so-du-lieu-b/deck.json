@@ -1,532 +1,211 @@
 {
-  "title": "SQL 2: GROUP BY và JOIN",
-  "subtitle": "Bài 12 · Module 6",
-  "lang": "vi",
-  "theme": "ocean",
-  "scene": "network",
-  "slides": [
+ "title": "SQL 2a: GROUP BY và HAVING",
+ "subtitle": "Bài 6.2a · Module 6",
+ "lang": "vi",
+ "theme": "titanium",
+ "scene": "code",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đếm theo\n++từng nhóm++",
+   "subtitle": "Mỗi danh mục bán được bao nhiêu? Khách nào mua nhiều đơn?",
+   "icon": "ph:archive-duotone",
+   "notes": "Phần này gộp nhiều hàng thành từng nhóm rồi tính. Bạn đã làm bằng groupby ở Bài 3.2a, giờ viết bằng SQL."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 6.1c",
+   "cards": [
     {
-      "type": "title",
-      "title": "Nhóm và nối:\n++GROUP BY và JOIN++",
-      "subtitle": "Tổng hợp theo nhóm, lọc nhóm, ghép hai bảng; rồi so từng kết quả với pandas.",
-      "icon": "ph:git-merge-duotone",
-      "notes": "Vẫn là hai bảng don_hang (16 đơn) và khach_hang (7 khách) MÔ PHỎNG của Module 3, đơn giá nghìn đồng; thử thách cuối dùng thêm bảng ban_hang (656 đơn năm 2025). Mọi kết quả là chạy thật code/m6_examples.py; các slide 'Dò code' là vết chạy thật ghi bằng Mira."
+     "front": "Tìm ô trống bằng cách nào?",
+     "back": "WHERE cot IS NULL, không dùng = NULL"
     },
     {
-      "type": "flashcards",
-      "title": "Nhớ lại bài 11",
-      "cards": [
-        {
-          "front": "Câu SELECT chạy theo thứ tự nào?",
-          "back": "FROM, WHERE, SELECT, ORDER BY, LIMIT"
-        },
-        {
-          "front": "WHERE so_luong = NULL trả về gì?",
-          "back": "Bảng rỗng; phải dùng IS NULL"
-        },
-        {
-          "front": "COUNT(*) và COUNT(so_luong) khác gì?",
-          "back": "Đếm hàng (16) và đếm giá trị không NULL (15)"
-        }
-      ],
-      "source": "Khóa học · bài 11"
-    },
-    {
-      "type": "statement",
-      "kicker": "Hai thao tác của bài",
-      "text": "==GROUP BY== gộp mỗi nhóm thành một hàng. ==JOIN== ghép hàng của hai bảng theo ++khóa chung++.",
-      "source": "Khóa học · ROADMAP.md M6",
-      "notes": "Cả hai đều đã gặp ở Module 3 dưới tên groupby và merge. Bài này xem SQL làm chúng thế nào, mô phỏng từng bước bằng Python thuần, rồi so kết quả với pandas."
-    },
-    {
-      "type": "section",
-      "title": "GROUP BY và HAVING",
-      "subtitle": "Mỗi nhóm một ngăn",
-      "icon": "ph:archive-duotone"
-    },
-    {
-      "type": "diagram",
-      "eyebrow": "Mô phỏng các bước",
-      "title": "GROUP BY danh_muc, SUM(so_luong)",
-      "code": "flowchart LR\n  A[\"8 đơn đầu<br/>D01 đến D08\"] --> B[\"VPP<br/>10, 5, NULL\"]\n  A --> C[\"Điện tử<br/>1, 2, 1\"]\n  A --> D[\"Thời trang<br/>3, 1\"]\n  B --> E[\"SUM = 15\"]\n  C --> F[\"SUM = 4\"]\n  D --> G[\"SUM = 4\"]\n  E --> H([\"3 hàng kết quả<br/>mỗi nhóm một hàng\"])\n  F --> H\n  G --> H",
-      "caption": "Tách theo nhóm, tính trong từng nhóm, gộp lại: giống groupby của pandas. SUM bỏ qua NULL của D06.",
-      "steps": true,
-      "source": "Khóa học · SQLite: SELECT, mục 2.4 · số liệu chạy thật",
-      "scene": "none"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Mô phỏng bằng Python",
-      "title": "Mỗi nhóm một ngăn",
-      "file": "../code/m6_examples.py",
-      "lines": "117-126",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "119",
-          "text": "Một dict rỗng: tủ chưa có ngăn nào."
-        },
-        {
-          "lines": "121",
-          "text": "Đọc khóa nhóm của hàng: hàng này vào ngăn nào?"
-        },
-        {
-          "lines": "122-123",
-          "text": "Gặp nhóm mới thì mở ngăn mới, bắt đầu từ 0."
-        },
-        {
-          "lines": "124-125",
-          "text": "Cộng giá trị vào ngăn; NULL thì bỏ qua, đúng như SUM của SQL."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py, phần mô phỏng",
-      "notes": "SQLite ghi rõ: các hàng có cùng giá trị biểu thức GROUP BY vào cùng một nhóm, và mỗi nhóm đóng góp đúng một hàng kết quả. SQLite thật không dùng dict Python, nhưng kết quả giống: {'Văn phòng phẩm': 15, 'Điện tử': 4, 'Thời trang': 4}."
-    },
-    {
-      "type": "trace",
-      "id": "trace-group-by",
-      "eyebrow": "Dò code",
-      "title": "Tám đơn vào ba ngăn",
-      "player": "../code/mira/m6-examples-group-by-sum-doc-bang-don-hang-ma-don-danh-muc-s/index.html",
-      "caption": "Chạy thật group_by_sum trên 8 đơn đầu, nhóm theo danh_muc, cộng so_luong. 4 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
-      "source": "Khóa học · vết chạy thật bằng Mira",
-      "notes": "Theo dõi bảng 'Các ngăn': số ngăn chỉ tăng khi gặp nhóm mới; các hàng cùng nhóm chỉ cộng dồn vào ngăn cũ."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Khách nào mua từ 3 đơn?",
-      "question": "16 đơn của 7 khách K01 đến K07. K01 có 4 đơn; K02, K03 mỗi khách 3 đơn; các khách còn lại ít hơn. SQL_NHOM trả về gì, theo thứ tự nào?",
-      "file": "../code/m6_examples.py",
-      "lines": "54-60",
-      "filename": "m6_examples.py",
-      "command": "python -c \"from m6_examples import *; conn = tao_csdl(); print(hoi(conn, SQL_NHOM))\"",
-      "output": "  ma_kh  so_don\n0   K01       4\n1   K02       3\n2   K03       3",
-      "explain": "GROUP BY ma_kh tạo **7 nhóm**, HAVING chỉ giữ nhóm có từ 3 đơn: còn **3**. ORDER BY so_don DESC đưa K01 lên đầu; K02 và K03 bằng nhau nên xếp tiếp theo ma_kh.",
-      "hints": [
-        "HAVING lọc trên cả nhóm, sau khi đã đếm."
-      ],
-      "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
-      "notes": "Vì sao cần ', ma_kh' trong ORDER BY? SQLite nói rõ: hai hàng bằng nhau ở mọi biểu thức ORDER BY thì thứ tự của chúng không xác định. Thêm tiêu chí phụ để kết quả luôn giống nhau.",
-      "scene": "none"
-    },
-    {
-      "type": "code",
-      "eyebrow": "So với pandas",
-      "title": "Cùng câu hỏi bằng pandas",
-      "file": "../code/m6_examples.py",
-      "lines": "149-152",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "151",
-          "text": "groupby(\"ma_kh\") là GROUP BY ma_kh; [\"ma_don\"].count() là COUNT."
-        },
-        {
-          "lines": "152",
-          "text": "dem[dem >= 3] là HAVING; sort_values là ORDER BY. Kết quả: K01 4, K02 3, K03 3, giống hệt SQL."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py · kết quả chạy thật"
-    },
-    {
-      "type": "diagram",
-      "eyebrow": "Cách các thứ hoạt động",
-      "title": "WHERE lọc hàng, HAVING lọc nhóm",
-      "code": "flowchart LR\n  A[\"16 đơn\"] --> B[\"WHERE<br/>lọc từng hàng<br/>trước khi nhóm\"]\n  B --> C[\"GROUP BY ma_kh<br/>7 nhóm\"]\n  C --> D[\"HAVING COUNT(*) >= 3<br/>lọc từng nhóm\"]\n  D --> E([\"3 nhóm<br/>K01, K02, K03\"])",
-      "caption": "Câu SQL_NHOM không có WHERE nên cả 16 đơn đi thẳng vào GROUP BY.",
-      "steps": true,
-      "source": "Khóa học · SQLite: SELECT, mục 2, 2.4",
-      "notes": "SQLite: HAVING được tính một lần cho mỗi nhóm; nếu sai, cả nhóm bị bỏ. WHERE thì tính cho từng hàng, trước khi có nhóm nào.",
-      "scene": "none"
-    },
-    {
-      "type": "quiz",
-      "question": "Muốn giữ các khách có từ 3 đơn trở lên, đặt điều kiện COUNT(*) >= 3 ở đâu?",
-      "options": [
-        "WHERE COUNT(*) >= 3",
-        "HAVING COUNT(*) >= 3",
-        "ORDER BY COUNT(*) >= 3",
-        "Ở đâu cũng được, kết quả như nhau"
-      ],
-      "answer": 1,
-      "explanation": "WHERE chạy trước khi có nhóm, lúc đó chưa có gì để đếm. SQLite báo lỗi thật: **misuse of aggregate: COUNT()**. Điều kiện trên cả nhóm thuộc về **HAVING**.",
-      "source": "Khóa học · ROADMAP.md M6, Tự kiểm tra 2 · lỗi chạy thật trên SQLite 3.53.1"
-    },
-    {
-      "type": "section",
-      "title": "JOIN: nối hai bảng",
-      "subtitle": "Ghép hàng theo khóa chung",
-      "icon": "ph:git-merge-duotone"
-    },
-    {
-      "type": "split",
-      "eyebrow": "Phần nền",
-      "title": "Hai bảng, một khóa chung",
-      "text": "Đơn chỉ ghi **ma_kh**; tên và thành phố nằm ở bảng khách. JOIN ghép hai hàng có **cùng ma_kh** thành một hàng.",
-      "items": [
-        "D13 của K07: bảng khách không có K07",
-        "K08 (Khánh, Huế): chưa có đơn nào"
-      ],
-      "image": {
-        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 320' font-family='system-ui, sans-serif'><text x='150' y='30' font-size='22' font-weight='700' text-anchor='middle' fill='#e2e8f0'>don_hang</text><text x='490' y='30' font-size='22' font-weight='700' text-anchor='middle' fill='#e2e8f0'>khach_hang</text><text x='90' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ma_don</text><text x='210' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ma_kh</text><text x='430' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ma_kh</text><text x='550' y='66' font-size='18' text-anchor='middle' fill='#94a3b8'>ten</text><rect x='30' y='82' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='90' y='109' font-size='20' text-anchor='middle' fill='#e2e8f0'>D11</text><text x='210' y='109' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K04</text><rect x='30' y='134' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='90' y='161' font-size='20' text-anchor='middle' fill='#e2e8f0'>D12</text><text x='210' y='161' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K02</text><rect x='30' y='186' width='240' height='40' rx='8' fill='#0f2a44' stroke='#f87171' stroke-width='2'/><text x='90' y='213' font-size='20' text-anchor='middle' fill='#e2e8f0'>D13</text><text x='210' y='213' font-size='20' font-weight='700' text-anchor='middle' fill='#f87171'>K07</text><rect x='370' y='82' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='430' y='109' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K02</text><text x='550' y='109' font-size='20' text-anchor='middle' fill='#e2e8f0'>Bình</text><rect x='370' y='134' width='240' height='40' rx='8' fill='#0f2a44' stroke='#38bdf8' stroke-width='2'/><text x='430' y='161' font-size='20' font-weight='700' text-anchor='middle' fill='#38bdf8'>K04</text><text x='550' y='161' font-size='20' text-anchor='middle' fill='#e2e8f0'>Dũng</text><rect x='370' y='186' width='240' height='40' rx='8' fill='#0f2a44' stroke='#64748b' stroke-width='2' stroke-dasharray='6 4'/><text x='430' y='213' font-size='20' font-weight='700' text-anchor='middle' fill='#94a3b8'>K08</text><text x='550' y='213' font-size='20' text-anchor='middle' fill='#94a3b8'>Khánh</text><line x1='270' y1='102' x2='370' y2='154' stroke='#38bdf8' stroke-width='3'/><line x1='270' y1='154' x2='370' y2='102' stroke='#38bdf8' stroke-width='3'/><text x='320' y='266' font-size='20' text-anchor='middle' fill='#e2e8f0'>ON d.ma_kh = k.ma_kh: nối hai hàng cùng ma_kh</text><text x='320' y='302' font-size='20' text-anchor='middle' fill='#f87171'>D13 và K08 không tìm được cặp</text></svg>",
-        "alt": "Hai bảng nhỏ: don_hang có D11 K04, D12 K02, D13 K07; khach_hang có K02 Bình, K04 Dũng, K08 Khánh. Đường nối D11 với K04 và D12 với K02; D13 và K08 không có đường nối",
-        "fit": "contain",
-        "frame": "none"
-      },
-      "side": "right",
-      "source": "Khóa học · code/data/don_hang.csv, khach_hang.csv (mô phỏng)",
-      "notes": "ma_kh là khóa chính của bảng khách (mỗi khách một dòng) và là khóa ngoại trong bảng đơn (trỏ sang bảng khách). Một khách có thể có nhiều đơn. Dữ liệu mô phỏng cố ý có hai chỗ 'bẩn' để bạn thấy INNER và LEFT JOIN khác nhau ở đâu.",
-      "scene": "none"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Đọc câu JOIN",
-      "title": "Ghép đơn với khách",
-      "file": "../code/m6_examples.py",
-      "lines": "62-66",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "64",
-          "text": "FROM bảng đơn, đặt tên tắt là **d**."
-        },
-        {
-          "lines": "65",
-          "text": "JOIN bảng khách (tên tắt **k**); ON là điều kiện ghép: hai ma_kh bằng nhau."
-        },
-        {
-          "lines": "63",
-          "text": "Lấy cột từ cả hai bảng; ghi rõ bảng nào vì ma_kh có ở cả hai."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py",
-      "notes": "JOIN không ghi gì thêm chính là INNER JOIN."
-    },
-    {
-      "type": "code",
-      "eyebrow": "Mô phỏng bằng Python",
-      "title": "INNER JOIN: thử mọi cặp",
-      "file": "../code/m6_examples.py",
-      "lines": "129-136",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "132",
-          "text": "Lấy từng đơn ở bảng trái."
-        },
-        {
-          "lines": "133",
-          "text": "Đem đơn đó so với từng khách ở bảng phải."
-        },
-        {
-          "lines": "134-135",
-          "text": "Điều kiện ON đúng thì ghép hai hàng thành một hàng kết quả."
-        }
-      ],
-      "source": "Khóa học · code/m6_examples.py, phần mô phỏng"
-    },
-    {
-      "type": "trace",
-      "id": "trace-inner-join",
-      "eyebrow": "Dò code",
-      "title": "Sáu đơn gặp bảy khách",
-      "player": "../code/mira/m6-examples-inner-join-doc-bang-don-hang-ma-don-ma-kh-10-16/index.html",
-      "caption": "Chạy thật inner_join trên đơn D11 đến D16 và cả bảng khách. 4 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
-      "source": "Khóa học · vết chạy thật bằng Mira",
-      "notes": "Bộ đếm 'Cặp đã so' tăng tới 42 = 6 × 7, nhưng chỉ 5 cặp khớp. Đây là cách nghĩ đơn giản nhất về JOIN; cơ sở dữ liệu thật dùng chỉ mục (index) và nhiều mẹo khác để khỏi phải thử hết, nhưng kết quả như nhau."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "JOIN xong còn mấy hàng?",
-      "question": "Bảng đơn có 16 hàng, mỗi đơn một ma_kh. Chỉ D13 (K07) không tìm thấy khách. SQL_JOIN trả về mấy hàng?",
-      "lang": "python",
-      "code": "from m6_examples import *\nconn = tao_csdl()\ntat_ca = hoi(conn, \"SELECT * FROM don_hang\")\nprint(len(tat_ca), len(hoi(conn, SQL_JOIN)))",
-      "output": "16 15",
-      "explain": "INNER JOIN chỉ giữ cặp khớp: D13 **biến mất** mà không báo gì. Thói quen tốt từ Module 3: **đếm số hàng trước và sau** khi nối.",
-      "hints": [
-        "Mỗi đơn khớp với nhiều nhất một khách."
-      ],
-      "source": "Khóa học · kết quả chạy thật",
-      "scene": "none"
-    },
-    {
-      "type": "compare",
-      "title": "INNER JOIN và LEFT JOIN",
-      "vs": true,
-      "columns": [
-        {
-          "title": "INNER JOIN",
-          "icon": "ph:intersect-duotone",
-          "items": [
-            "Chỉ giữ cặp khớp khóa",
-            "D13 (K07) bị bỏ",
-            "15 hàng"
-          ]
-        },
-        {
-          "title": "LEFT JOIN",
-          "icon": "ph:align-left-duotone",
-          "items": [
-            "Giữ mọi hàng của bảng trái",
-            "D13 vẫn còn, cột ten là NULL",
-            "16 hàng"
-          ]
-        }
-      ],
-      "source": "Khóa học · SQLite: SELECT, mục 2.3 · kết quả chạy thật",
-      "notes": "Giống merge của pandas với how=\"inner\" và how=\"left\". Cả hai cách đều không có khách K08, vì bảng trái là bảng đơn và K08 chưa có đơn."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Tìm đơn không có khách",
-      "question": "LEFT JOIN giữ mọi đơn; đơn không khớp có ten là NULL. SQL_LEFT lọc thêm WHERE k.ten IS NULL. Kết quả là gì?",
-      "file": "../code/m6_examples.py",
-      "lines": "68-73",
-      "filename": "m6_examples.py",
-      "command": "python -c \"from m6_examples import *; conn = tao_csdl(); print(hoi(conn, SQL_LEFT))\"",
-      "output": "  ma_don ma_kh   ten\n0    D13   K07  None",
-      "explain": "Chỉ **D13**: khách K07 không có trong bảng khách. Đây là cách chuẩn để tìm dữ liệu 'mồ côi' trước khi phân tích.",
-      "hints": [
-        "NULL của ten ở đây nghĩa là 'không tìm thấy khách'."
-      ],
-      "source": "Khóa học · SQLite: SELECT, mục 2.3 · kết quả chạy thật",
-      "notes": "Vì sao WHERE k.ten IS NULL hoạt động? SQLite giải thích: với LEFT JOIN, các hàng NULL cho phần không khớp được thêm vào SAU bước ON nhưng TRƯỚC bước WHERE. Nên WHERE nhìn thấy được các ô NULL đó và lọc ra.",
-      "scene": "none"
-    },
-    {
-      "type": "quiz",
-      "question": "INNER JOIN giữ lại những hàng nào?",
-      "options": [
-        "Mọi hàng của bảng trái",
-        "Những hàng có khóa khớp ở cả hai bảng",
-        "Mọi hàng của cả hai bảng",
-        "Chỉ hàng đầu tiên của mỗi khóa"
-      ],
-      "answer": 1,
-      "explanation": "INNER JOIN chỉ giữ cặp hàng thỏa điều kiện ON. Giữ mọi hàng bảng trái là việc của **LEFT JOIN**. Một khách nhiều đơn thì xuất hiện nhiều lần, không chỉ lần đầu.",
-      "source": "Khóa học · ROADMAP.md M6, Tự kiểm tra 4"
-    },
-    {
-      "type": "section",
-      "title": "Hàm cửa sổ",
-      "subtitle": "Tính theo nhóm mà không gộp hàng",
-      "icon": "ph:app-window-duotone"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Mở rộng",
-      "title": "SUM ... OVER (PARTITION BY ...)",
-      "file": "../code/m6_examples.py",
-      "lines": "75-80",
-      "filename": "m6_examples.py",
-      "steps": [
-        {
-          "lines": "77",
-          "text": "Tổng so_luong **của cả danh mục**, gắn vào **từng hàng** của danh mục đó."
-        },
-        {
-          "lines": "79",
-          "text": "Không có GROUP BY: kết quả vẫn đủ 16 hàng."
-        }
-      ],
-      "source": "Mở rộng · code/m6_examples.py",
-      "notes": "SQLite hỗ trợ hàm cửa sổ từ bản 3.25. Ngoài SUM còn có ROW_NUMBER, RANK, ... dùng cho bài thử thách."
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Mỗi hàng mang tổng của nhóm",
-      "question": "Văn phòng phẩm: so_luong 10, 5, NULL, 8, 20. Điện tử: 1, 2, 1, 1, 1, 2. Bốn hàng đầu có tong_dm là bao nhiêu?",
-      "file": "../code/m6_examples.py",
-      "lines": "75-80",
-      "filename": "m6_examples.py",
-      "command": "python -c \"from m6_examples import *; conn = tao_csdl(); print(hoi(conn, SQL_CUA_SO).head(4))\"",
-      "output": "  ma_don        danh_muc  so_luong  tong_dm\n0    D01  Văn phòng phẩm      10.0       43\n1    D02  Văn phòng phẩm       5.0       43\n2    D03         Điện tử       1.0        8\n3    D04         Điện tử       2.0        8",
-      "explain": "Văn phòng phẩm: 10 + 5 + 8 + 20 = **43** (bỏ NULL). Điện tử: **8**. GROUP BY sẽ gộp còn 3 hàng; hàm cửa sổ giữ **đủ 16 hàng**, mỗi hàng mang tổng của nhóm mình.",
-      "hints": [
-        "SUM vẫn bỏ qua NULL."
-      ],
-      "source": "Mở rộng · kết quả chạy thật",
-      "notes": "so_luong hiện 10.0 vì cột có một ô NULL nên pandas đọc thành số thực. Có cột tổng nhóm ngay cạnh từng hàng thì tính được tỉ trọng: so_luong / tong_dm.",
-      "scene": "none"
-    },
-    {
-      "type": "anchors",
-      "title": "Năm hình ảnh để nhớ",
-      "items": [
-        {
-          "term": "GROUP BY",
-          "hook": "Tủ nhiều ngăn: mỗi nhóm một ngăn, cộng dồn vào ngăn của mình",
-          "meaning": "Mỗi nhóm ra đúng một hàng kết quả",
-          "icon": "ph:archive-duotone"
-        },
-        {
-          "term": "HAVING",
-          "hook": "Soát vé lần hai, ở cửa phòng của cả nhóm",
-          "meaning": "Lọc nhóm sau GROUP BY; WHERE lọc hàng trước đó",
-          "icon": "ph:ticket-duotone"
-        },
-        {
-          "term": "INNER JOIN",
-          "hook": "Hai danh sách lớp, chỉ giữ bạn có tên ở cả hai",
-          "meaning": "Chỉ giữ hàng khớp khóa ở cả hai bảng",
-          "icon": "ph:users-three-duotone"
-        },
-        {
-          "term": "LEFT JOIN",
-          "hook": "Danh sách bên trái giữ đủ; ai không có cặp thì để ô trống",
-          "meaning": "Giữ mọi hàng bảng trái, phần thiếu là NULL",
-          "icon": "ph:align-left-duotone"
-        },
-        {
-          "term": "Hàm cửa sổ",
-          "hook": "Mỗi hàng nhìn qua cửa sổ thấy cả nhóm của mình",
-          "meaning": "Tính theo nhóm mà không gộp hàng",
-          "icon": "ph:app-window-duotone"
-        }
-      ],
-      "source": "Khóa học · ROADMAP.md M6 · hình ảnh nối tiếp bài 6 và bài 11"
-    },
-    {
-      "type": "notebook",
-      "title": "Chép vào vở",
-      "lines": [
-        "# GROUP BY, HAVING, JOIN",
-        {
-          "term": "GROUP BY",
-          "def": "mỗi nhóm một ngăn, mỗi ngăn ra một hàng"
-        },
-        "! WHERE lọc hàng trước khi nhóm; HAVING lọc nhóm sau GROUP BY",
-        {
-          "term": "INNER JOIN",
-          "def": "chỉ giữ cặp hàng khớp khóa ở cả hai bảng"
-        },
-        {
-          "term": "LEFT JOIN",
-          "def": "giữ mọi hàng bảng trái; không khớp thì NULL"
-        },
-        "! Đếm số hàng trước và sau khi JOIN",
-        {
-          "term": "Hàm cửa sổ",
-          "def": "SUM(...) OVER (PARTITION BY ...): tính theo nhóm, giữ đủ hàng"
-        }
-      ],
-      "source": "Khóa học · ROADMAP.md M6 · SQLite: SELECT"
-    },
-    {
-      "type": "section",
-      "title": "Thực hành",
-      "subtitle": "Bài 3, 4, 5 và thử thách hàm cửa sổ",
-      "icon": "ph:flask-duotone",
-      "notes": "Làm tiếp trong code/m6_exercises.py. Chạy test: python -m pytest test_m6_exercises.py. Test so kết quả câu SQL của bạn với cách làm pandas."
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 3: doanh thu mỗi danh mục",
-      "level": "medium",
-      "problem": "`bai3_sql()`: tổng doanh thu mỗi danh mục, lớn nhất trước. Cột **danh_muc, doanh_thu** (= tổng so_luong * don_gia).",
-      "time": 600,
-      "hints": [
-        "SUM nhận được cả một biểu thức bên trong ngoặc.",
-        "Đặt tên cột bằng AS; xếp bằng ORDER BY ... DESC.",
-        "Hàng có NULL: phép nhân ra NULL, SUM bỏ qua, giống pandas."
-      ],
-      "answer": "Xong khi `test_bai3_dt_danh_muc` báo **PASSED**. Điện tử **2800**, Thời trang **2090**, Văn phòng phẩm **384** nghìn đồng.",
-      "source": "Khóa học · code/m6_exercises.py · số liệu chạy thật (mô phỏng)"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 4: khách mua nhiều",
-      "level": "medium",
-      "problem": "`bai4_sql()`: khách nào có tổng doanh thu từ **500 nghìn** trở lên? Cột ma_kh, doanh_thu, lớn nhất trước.",
-      "time": 600,
-      "hints": [
-        "Điều kiện đặt trên tổng của cả nhóm, không trên từng hàng.",
-        "Xem lại slide 'WHERE lọc hàng, HAVING lọc nhóm'."
-      ],
-      "answer": "Xong khi `test_bai4_khach_lon` báo **PASSED**. 4 khách: K01 **1800**, K05 **1000**, K03 **970**, K07 **600**.",
-      "source": "Khóa học · code/m6_exercises.py · số liệu chạy thật (mô phỏng)"
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 5: doanh thu mỗi thành phố",
-      "level": "medium",
-      "problem": "`bai5_sql()`: tổng doanh thu mỗi thành phố, lớn nhất trước; chỉ tính đơn có khách trong bảng khach_hang. Cột thanh_pho, doanh_thu.",
-      "time": 900,
-      "hints": [
-        "JOIN hai bảng trước, rồi mới GROUP BY thành phố.",
-        "INNER JOIN tự bỏ đơn D13 của K07: đúng điều đề bài cần."
-      ],
-      "answer": "Xong khi `test_bai5_thanh_pho` báo **PASSED**. Hà Nội **2770**, TP HCM **1450**, Đà Nẵng **310**, Cần Thơ **144**.",
-      "source": "Khóa học · code/m6_exercises.py · số liệu chạy thật (mô phỏng)"
-    },
-    {
-      "type": "exercise",
-      "title": "Thử thách: top 3 sản phẩm mỗi tháng",
-      "level": "hard",
-      "problem": "Trên bảng **ban_hang** (656 đơn năm 2025, đã nạp sẵn trong tao_csdl): tìm 3 sản phẩm có doanh thu cao nhất của mỗi tháng bằng hàm cửa sổ. Rồi làm lại bằng pandas và so.",
-      "time": 1800,
-      "hints": [
-        "Bước 1: tổng doanh thu theo (tháng, sản phẩm); tháng lấy bằng substr(ngay, 6, 2).",
-        "Bước 2: ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ... DESC) đánh số trong từng tháng.",
-        "WHERE chạy trước SELECT nên không lọc được cột vừa đánh số: bọc bước 1 và 2 trong WITH tên AS (...), rồi lọc ở câu SELECT bên ngoài."
-      ],
-      "answer": "Đạt khi kết quả có **36 hàng** (12 tháng × 3) và tập sản phẩm của mỗi tháng khớp cách làm pandas.",
-      "source": "Khóa học · ROADMAP.md M6, Thử thách · SQLite: SELECT, mục 7 (WITH)",
-      "notes": "Dữ liệu này không có hai sản phẩm bằng doanh thu ở ranh giới hạng 3 và 4, nên ROW_NUMBER và cách làm pandas (groupby rồi lấy 3 số lớn nhất mỗi tháng) cho cùng một tập."
-    },
-    {
-      "type": "anchors",
-      "recall": true,
-      "title": "Năm hình ảnh, nhớ lại ý nghĩa",
-      "items": [
-        {
-          "term": "GROUP BY",
-          "hook": "Tủ nhiều ngăn: mỗi nhóm một ngăn, cộng dồn vào ngăn của mình",
-          "meaning": "Mỗi nhóm ra một hàng",
-          "icon": "ph:archive-duotone"
-        },
-        {
-          "term": "HAVING",
-          "hook": "Soát vé lần hai, ở cửa phòng của cả nhóm",
-          "meaning": "Lọc nhóm, sau GROUP BY",
-          "icon": "ph:ticket-duotone"
-        },
-        {
-          "term": "INNER JOIN",
-          "hook": "Hai danh sách lớp, chỉ giữ bạn có tên ở cả hai",
-          "meaning": "Chỉ giữ cặp khớp khóa",
-          "icon": "ph:users-three-duotone"
-        },
-        {
-          "term": "LEFT JOIN",
-          "hook": "Danh sách bên trái giữ đủ; ai không có cặp thì để ô trống",
-          "meaning": "Giữ đủ bảng trái, thiếu là NULL",
-          "icon": "ph:align-left-duotone"
-        },
-        {
-          "term": "Hàm cửa sổ",
-          "hook": "Mỗi hàng nhìn qua cửa sổ thấy cả nhóm của mình",
-          "meaning": "Tính theo nhóm, không gộp hàng",
-          "icon": "ph:app-window-duotone"
-        }
-      ]
-    },
-    {
-      "type": "summary",
-      "title": "Bạn vừa học",
-      "items": [
-        "GROUP BY: mỗi nhóm một ngăn, mỗi ngăn ra một hàng",
-        "WHERE lọc hàng trước khi nhóm; HAVING lọc nhóm",
-        "INNER JOIN bỏ hàng không khớp; LEFT JOIN giữ đủ bảng trái",
-        "Đếm số hàng trước và sau khi nối: 16 thành 15",
-        "Hàm cửa sổ tính theo nhóm mà giữ đủ hàng",
-        "Checkpoint Module 6: 5 câu SQL khớp pandas"
-      ],
-      "notes": "Điểm kiểm Module 6: cả 5 test trong test_m6_exercises.py báo PASSED. Bài 13 sang Module 7: EDA, hiểu một bộ dữ liệu từ đầu."
+     "front": "COUNT(*) và COUNT(so_luong) khác gì?",
+     "back": "Đếm hàng; đếm ô có giá trị"
     }
-  ]
+   ],
+   "source": "Khóa học · Bài 6.1c"
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Chủ quán hỏi về cả nhóm",
+   "text": "Với WHERE, bạn chỉ xét **từng hàng**. Câu hỏi của chủ quán cần **nhìn nhiều hàng cùng lúc**.",
+   "items": [
+    "Mỗi danh mục bán được bao nhiêu cái?",
+    "Khách nào mua từ 3 đơn trở lên?"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 260' font-family='system-ui, sans-serif'><g font-size='22' text-anchor='middle' fill='#e2e8f0'><text x='110' y='50'>D03: 1 cái</text><text x='110' y='100'>D04: 2 cái</text><text x='110' y='150'>D07: 1 cái</text><text x='250' y='110' fill='#38bdf8' font-size='30'>→</text><rect x='300' y='50' width='160' height='100' rx='10' fill='#0f2a44' stroke='#38bdf8' stroke-width='3'/><text x='380' y='90'>Điện tử</text><text x='380' y='126' font-weight='700'>4 cái</text><text x='240' y='220' fill='#94a3b8'>ba hàng thành một con số</text></g></svg>",
+    "alt": "Ba đơn điện tử gộp lại thành một con số",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "side": "right",
+   "source": "Khóa học · dữ liệu mô phỏng",
+   "scene": "none",
+   "notes": "Đây là việc của bảng tổng hợp trong Excel: gom các dòng cùng loại rồi cộng hoặc đếm. SQL làm việc đó bằng GROUP BY."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Gộp nhóm (GROUP BY)",
+     "Xếp hàng cùng loại vào một ngăn",
+     "theo danh_muc"
+    ],
+    [
+     "SUM",
+     "Cộng các số trong ngăn",
+     "SUM(so_luong)"
+    ],
+    [
+     "HAVING",
+     "Lọc cả ngăn sau khi gộp",
+     "từ 3 đơn"
+    ]
+   ],
+   "notes": "Chỉ cần nhớ hình ảnh một cái tủ có nhiều ngăn. Mỗi ngăn đựng các hàng cùng loại.",
+   "source": "Khóa học · SQLite: SELECT"
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Mô phỏng các bước",
+   "title": "Mô phỏng các bước: cộng theo danh mục",
+   "code": "flowchart LR\n  A[\"8 đơn đầu\"] --> B[\"VPP<br/>10, 5, NULL\"]\n  A --> C[\"Điện tử<br/>1, 2, 1\"]\n  A --> D[\"Thời trang<br/>3, 1\"]\n  B --> E[\"tổng 15\"]\n  C --> F[\"tổng 4\"]\n  D --> G[\"tổng 4\"]",
+   "caption": "Tách vào ngăn, rồi cộng trong từng ngăn. Ô trống (NULL) được bỏ qua.",
+   "steps": true,
+   "source": "Khóa học · số liệu chạy thật (mô phỏng)",
+   "scene": "none",
+   "notes": "VPP là viết tắt của Văn phòng phẩm. Ngăn này có 10, 5 và một ô trống; tổng là 15 vì SUM bỏ qua ô trống. Mỗi ngăn cuối cùng cho đúng một hàng kết quả."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Đọc thành lời",
+   "title": "GROUP BY: mỗi ngăn một hàng",
+   "file": "../code/m6b_examples.py",
+   "lines": "17-21",
+   "filename": "m6b_examples.py",
+   "steps": [
+    {
+     "lines": "20",
+     "text": "**GROUP BY danh_muc**: 'xếp đơn cùng danh mục vào một ngăn'."
+    },
+    {
+     "lines": "18",
+     "text": "**SUM(so_luong) AS tong**: 'cộng số lượng trong mỗi ngăn, đặt tên cột là tong'."
+    }
+   ],
+   "output": "          danh_muc  tong\n0      Thời trang    11\n1  Văn phòng phẩm    43\n2         Điện tử     8",
+   "source": "Khóa học · SQLite: SELECT, mục 2.4 · kết quả chạy thật",
+   "notes": "Bảng có 16 đơn, kết quả chỉ còn 3 hàng vì có 3 danh mục. Số khác với slide trước vì giờ tính cả 16 đơn. Bằng pandas, câu này là df.groupby('danh_muc')['so_luong'].sum(), đã học ở Bài 3.2a."
+  },
+  {
+   "type": "trace",
+   "id": "trace-group-by",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Tám đơn vào ba ngăn",
+   "player": "../code/mira/m6-examples-group-by-sum-doc-bang-don-hang-ma-don-danh-muc-s/index.html",
+   "caption": "Chạy thật hàm group_by_sum trên 8 đơn đầu. Đoán ở mỗi điểm dừng. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Mỗi ngăn là một khóa trong dict, giống mẫu đếm ở Bài 1.5c nhưng cộng số lượng thay vì cộng 1. Đến đơn thiếu số lượng, tổng của ngăn đó giữ nguyên."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Cách hoạt động",
+   "title": "Cách hoạt động: WHERE và HAVING",
+   "code": "flowchart LR\n  A[\"16 đơn\"] --> B[\"WHERE<br/>lọc từng hàng\"]\n  B --> C[\"GROUP BY<br/>xếp vào ngăn\"]\n  C --> D[\"HAVING<br/>lọc từng ngăn\"]\n  D --> E[\"SELECT<br/>tính kết quả\"]",
+   "caption": "WHERE đứng trước khi có ngăn; HAVING đứng sau.",
+   "steps": true,
+   "source": "Khóa học · SQLite: SELECT, mục 2",
+   "scene": "none",
+   "notes": "WHERE soát từng phiếu trước khi phiếu vào ngăn. HAVING nhìn cả ngăn đã đầy rồi quyết định giữ hay bỏ ngăn đó. Câu không có WHERE thì cả 16 đơn đi thẳng vào bước xếp ngăn."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Khách nào mua từ 3 đơn?",
+   "question": "K01 có 4 đơn; K02 và K03 mỗi khách 3 đơn; các khách còn lại ít hơn. SQL_NHOM trả về gì?",
+   "file": "../code/m6_examples.py",
+   "lines": "54-60",
+   "filename": "m6_examples.py",
+   "command": "python -c \"from m6_examples import *; print(hoi(tao_csdl(), SQL_NHOM))\"",
+   "output": "  ma_kh  so_don\n0   K01       4\n1   K02       3\n2   K03       3",
+   "explain": "GROUP BY tạo mỗi khách một ngăn, HAVING giữ ngăn có từ 3 đơn. ORDER BY xếp nhiều đơn trước, bằng nhau thì theo ma_kh.",
+   "hints": [
+    "HAVING đếm trên cả ngăn."
+   ],
+   "source": "Khóa học · kết quả chạy thật (dữ liệu mô phỏng)",
+   "scene": "none",
+   "notes": "Đọc thành lời: với mỗi mã khách, đếm số đơn, chỉ giữ khách có từ 3 đơn, xếp từ nhiều xuống ít. ORDER BY có hai cột nghĩa là xếp theo cột đầu, hòa thì xét cột sau."
+  },
+  {
+   "type": "code",
+   "eyebrow": "So với pandas",
+   "title": "Cùng câu hỏi bằng pandas",
+   "file": "../code/m6_examples.py",
+   "lines": "149-152",
+   "filename": "m6_examples.py",
+   "steps": [
+    {
+     "lines": "151",
+     "text": "groupby(\"ma_kh\") là GROUP BY ma_kh; [\"ma_don\"].count() là COUNT."
+    },
+    {
+     "lines": "152",
+     "text": "dem[dem >= 3] làm việc của HAVING; sort_values làm việc của ORDER BY."
+    }
+   ],
+   "source": "Khóa học · code/m6_examples.py · kết quả chạy thật",
+   "notes": "Cùng một suy nghĩ, hai cách viết. Khi không chắc câu SQL đúng, hãy làm lại bằng pandas rồi so số hàng và con số. Kết quả ở đây là K01 4, K02 3, K03 3, giống bên SQL."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Lỗi hay gặp: đếm trong WHERE",
+   "lang": "sql",
+   "code": "SELECT ma_kh, COUNT(*)\nFROM don_hang\nWHERE COUNT(*) >= 3\nGROUP BY ma_kh",
+   "output": "DatabaseError: ... misuse of aggregate: COUNT()",
+   "text": "'Misuse' là **dùng sai chỗ**. WHERE chạy khi chưa có ngăn nào nên chưa đếm được. Chuyển điều kiện sang `HAVING`.",
+   "source": "Khóa học · lỗi chạy thật trên SQLite",
+   "notes": "Đọc phần cuối thông báo: nó nhắc đúng tên hàm COUNT. Mẹo tự hỏi: điều kiện này nhìn một đơn hay nhìn cả nhóm? Nhìn một đơn thì WHERE, nhìn cả nhóm thì HAVING."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-6-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-2.ipynb?hl=vi), **Phần a**. Làm ba bước; hình là việc của Bước 3.",
+   "time": 420,
+   "hints": [
+    "Hai từ đứng sau tên bảng, nghĩa là 'gộp theo'.",
+    "Bước 3: gộp theo cột nào, cộng cột nào?"
+   ],
+   "answer": "Xong khi ô chấm của Phần a in **Đúng rồi!**",
+   "notes": "Trước khi chạy, đoán xem kết quả có mấy hàng. Đoán rồi so là cách bắt lỗi tốt với GROUP BY.",
+   "source": "Khóa học · [bai-6-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-6-2.ipynb?hl=vi)",
+   "image": {
+    "src": "../code/hinh/tn-6-2a.png",
+    "alt": "Có bảng đơn; cần tổng số lượng của mỗi khách",
+    "fit": "contain",
+    "frame": "rounded"
+   }
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "GROUP BY: mỗi nhóm ra một hàng",
+    "SUM cộng trong từng nhóm",
+    "WHERE lọc hàng; HAVING lọc nhóm"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Phần tiếp theo là Bài 6.2b: ghép bảng đơn với bảng khách bằng JOIN."
+  }
+ ]
 }

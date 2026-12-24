@@ -1,0 +1,264 @@
+{
+  "title": "Kể ba phát hiện",
+  "subtitle": "Bài 7.3c · Module 7",
+  "lang": "vi",
+  "theme": "ocean",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Kể ba phát hiện\n++cho người bận++",
+      "subtitle": "Mỗi phát hiện: một số, một đơn vị, một hình, một giới hạn.",
+      "icon": "ph:presentation-chart-duotone",
+      "notes": "Phân tích xong mà người nghe không hiểu thì chưa xong. Dữ liệu vẫn là 400 căn mô phỏng trong nha_dat.csv."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.3b",
+      "cards": [
+        {
+          "front": "Biến thứ ba là gì?",
+          "back": "Thứ ngầm làm cả hai cột cùng đổi"
+        },
+        {
+          "front": "Muốn nói nhân quả cần gì?",
+          "back": "Thí nghiệm hoặc thiết kế phù hợp"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Chủ sàn có 2 phút",
+      "text": "Bạn có bảng số, biểu đồ, r = 0,87. Chủ sàn không biết r là gì. Họ cần biết: **điều gì**, **bao nhiêu**, và **tin được tới đâu**.",
+      "items": [
+        "Không nói thuật ngữ",
+        "Không giấu chỗ yếu"
+      ],
+      "notes": "Hãy nghĩ tới người nghe trước. Một câu đúng mà họ không hiểu thì không giúp được quyết định nào.",
+      "source": "Khóa học · ROADMAP.md M7",
+      "icon": "ph:timer-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Phát hiện",
+          "Một điều dữ liệu cho thấy, kèm con số",
+          "Nhà rộng có giá cao hơn"
+        ],
+        [
+          "Giới hạn",
+          "Chỗ con số không trả lời được",
+          "Chỉ 400 căn mô phỏng"
+        ],
+        [
+          "Đơn vị",
+          "Con số đo bằng gì",
+          "triệu đồng, m2, km"
+        ]
+      ],
+      "notes": "Giới hạn không làm báo cáo yếu đi. Nó cho người nghe biết nên dựa vào con số tới đâu.",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "compare",
+      "eyebrow": "Cùng một phát hiện",
+      "title": "Câu yếu và câu rõ",
+      "columns": [
+        {
+          "title": "Khó dùng",
+          "items": [
+            "Diện tích tương quan mạnh với giá",
+            "r = 0,87, ý nghĩa lớn",
+            "Cứ tăng diện tích là giá tăng"
+          ],
+          "tone": "bad"
+        },
+        {
+          "title": "Dùng được",
+          "items": [
+            "Nhà trên 90 m2: giá giữa 3612,5 triệu (100 căn)",
+            "Nhà từ 60 m2 trở xuống: 1779 triệu (103 căn)",
+            "Đi cùng nhau, chưa chứng minh nguyên nhân"
+          ],
+          "tone": "good"
+        }
+      ],
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "notes": "Giá giữa là trung vị: một nửa số căn rẻ hơn, một nửa đắt hơn. So hai nhóm dễ hiểu hơn nhiều so với một hệ số. Nhớ nói cả số căn trong mỗi nhóm."
+    },
+    {
+      "type": "quiz",
+      "question": "Câu nào là một phát hiện dùng được cho người không chuyên?",
+      "options": [
+        "r giữa dien_tich và gia là 0,87",
+        "Nhà trên 90 m2 có giá giữa 3612,5 triệu, nhà nhỏ 1779 triệu; đây là 400 căn mô phỏng",
+        "Diện tích làm giá tăng, chắc chắn",
+        "Giá nhà rất phụ thuộc nhiều yếu tố"
+      ],
+      "answer": 1,
+      "explanation": "Câu B có số, đơn vị và giới hạn. Câu r = 0,87 dùng thuật ngữ người nghe không biết. Câu 'làm giá tăng' nói nhân quả quá tay. Câu cuối không sai nhưng không giúp quyết định gì.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "notes": "Đọc cả bốn đáp án trước khi chọn. Sau khi chọn, đọc lời giải thích của cả những đáp án sai, vì đó là các hiểu lầm hay gặp."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Phát hiện 2",
+      "title": "Quận A cao nhất",
+      "text": "Trung vị giá: Quận A **3389**, B 2809,5, C 2603, D **2364** triệu. **Giới hạn:** chưa so nhà cùng diện tích, nên chưa nói được quận tự nó đắt hơn bao nhiêu.",
+      "items": [
+        "69 căn ở A, 74 căn ở D"
+      ],
+      "notes": "Đơn vị là triệu đồng. Biểu đồ cột bắt đầu từ 0 như ở Bài 4.2. Nếu Quận A tình cờ có nhiều nhà rộng, một phần chênh lệch là do diện tích.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "image": {
+        "src": "../code/hinh/m7_gia_theo_quan.png",
+        "alt": "Biểu đồ cột trung vị giá bốn quận, Quận A cao nhất",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Phát hiện 3",
+      "title": "Xa trung tâm, giá thấp hơn một chút",
+      "text": "Dưới 5 km: **2949,5** triệu (102 căn). Trên 10 km: **2458,5** triệu (94 căn). **Giới hạn:** liên hệ yếu (r = -0,20), nhiều nhà xa vẫn đắt.",
+      "items": [
+        "Đám điểm rất tản"
+      ],
+      "notes": "Đây là ví dụ trung thực: có chênh lệch giữa hai nhóm, nhưng từng căn thì khoảng cách không đoán được giá. Nói cả hai điều.",
+      "source": "dữ liệu mô phỏng · kết quả chạy thật (pandas 2.3)",
+      "image": {
+        "src": "../code/hinh/m7_cach_gia.png",
+        "alt": "Scatter khoảng cách và giá: rất tản, hơi đi xuống",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "side": "right"
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-3, Phần c",
+      "problem": "Mở [bai-7-3 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-3.ipynb?hl=vi), Phần c: tính số cho ba phát hiện, viết mỗi cái thành câu có giới hạn.",
+      "hints": [
+        "Câu tốt đọc to lên nghe như nói với người nhà."
+      ],
+      "answer": "Các ô chấm in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-3.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-3.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-3c.png",
+        "alt": "Cho bảng khoảng cách và giá, cần tính giá giữa của nhà gần rồi viết thành câu có giới hạn"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Báo cáo một trang",
+      "eyebrow": "Bài nộp của Module 7",
+      "problem": "Từ bảng **nha_dat_tho.csv**, viết **một trang** báo cáo đủ bốn phần như trong hình.",
+      "hints": [
+        "Dùng hàm lam_sach bạn đã hiểu để có bảng sạch.",
+        "Mỗi biểu đồ: tiêu đề là câu trả lời, có nhãn và đơn vị."
+      ],
+      "answer": "Đạt khi người không học thống kê đọc xong kể lại được 3 ý và 1 điều chưa chắc.",
+      "notes": "Số trong bài của bạn có thể khác nhẹ so với slide, vì bảng bạn làm sạch có ô được điền trung vị. Ghi rõ điều đó trong phần giới hạn.",
+      "source": "Khóa học · ROADMAP.md M7",
+      "image": {
+        "src": "../code/hinh/bt-7-bao-cao.png",
+        "alt": "Cho bảng nhà đất thô, cần ra một trang gồm bệnh án, nhật ký, bốn biểu đồ và ba phát hiện"
+      }
+    },
+    {
+      "type": "table",
+      "eyebrow": "Tự chấm",
+      "title": "Danh sách kiểm trước khi nộp",
+      "headers": [
+        "Câu hỏi",
+        "Đạt khi"
+      ],
+      "rows": [
+        [
+          "Mỗi phát hiện có số?",
+          "Có số và đơn vị"
+        ],
+        [
+          "Có hình?",
+          "4 biểu đồ trở lên, có chú thích"
+        ],
+        [
+          "Có giới hạn?",
+          "Mỗi phát hiện một câu"
+        ],
+        [
+          "Có nói quá?",
+          "Không có chữ gây ra nếu chỉ thấy đi cùng"
+        ],
+        [
+          "Người khác kiểm được?",
+          "Có bệnh án và nhật ký"
+        ]
+      ],
+      "source": "Khóa học · ROADMAP.md M7",
+      "notes": "Đánh dấu từng dòng. Dòng nào chưa đạt thì sửa rồi mới coi là xong. Đọc to cho một người nhà nghe là phép thử tốt."
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Tương quan và kể chuyện",
+        "r từ -1 đến 1, đo kiểu đường thẳng.",
+        "Vẽ scatter trước, đọc r sau.",
+        "! Đi cùng nhau chưa phải là gây ra.",
+        "Tìm biến thứ ba và chiều ngược.",
+        "Phát hiện: số, đơn vị, hình, giới hạn.",
+        "! Nói rõ dữ liệu là mô phỏng hay thật."
+      ],
+      "source": "Khóa học · Bài 7.3",
+      "notes": "Chép bằng tay. Bạn sẽ dùng lại mẫu số, đơn vị, hình, giới hạn ở dự án cuối khóa."
+    },
+    {
+      "type": "match",
+      "title": "Ghép cho đúng",
+      "pairs": [
+        {
+          "left": "r gần 1",
+          "right": "Cùng tăng khá thẳng"
+        },
+        {
+          "left": "r gần 0",
+          "right": "Chưa chắc vô can, hãy nhìn hình"
+        },
+        {
+          "left": "Biến thứ ba",
+          "right": "Trời nóng đẩy cả kem lẫn bơi"
+        },
+        {
+          "left": "Giới hạn",
+          "right": "Chỗ con số không trả lời được"
+        }
+      ],
+      "explanation": "Mỗi ý trả lời một câu: đi cùng nhau tới đâu, còn ai đứng sau, và tin được tới đâu.",
+      "source": "Khóa học · Bài 7.3",
+      "notes": "Ghép mà không xem lại. Sai ở đâu thì mở lại đúng phần đó của Bài 7.3."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "Một phát hiện: số, đơn vị, hình, giới hạn",
+        "So hai nhóm dễ hiểu hơn một hệ số",
+        "Không nói gây ra khi chỉ thấy đi cùng"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Bài 8.1a bước sang đoán giá: vẽ một đường thẳng qua đám điểm diện tích và giá để trả lời câu hỏi nhà 80 m2 giá khoảng bao nhiêu."
+    }
+  ]
+}

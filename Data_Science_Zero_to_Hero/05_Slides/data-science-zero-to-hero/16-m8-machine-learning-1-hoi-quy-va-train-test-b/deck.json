@@ -1,0 +1,202 @@
+{
+  "title": "fit và predict: để máy tìm đường",
+  "subtitle": "Bài 8.2a · Module 8",
+  "lang": "vi",
+  "theme": "aurora",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Để máy\n++tự tìm đường++",
+      "subtitle": "Hai lệnh fit và predict làm thay bạn việc thử từng con số.",
+      "icon": "ph:robot-duotone",
+      "notes": "Phần trước bạn tự thử từng độ dốc trên 5 căn nhà. Phần này giao việc đó cho một công cụ có sẵn, chạy trên cả 400 căn nhà MÔ PHỎNG."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 8.1b",
+      "cards": [
+        {
+          "front": "MAE cho biết điều gì?",
+          "back": "Trung bình mỗi dự đoán lệch bao nhiêu"
+        },
+        {
+          "front": "Vì sao phải dùng abs khi tính MAE?",
+          "back": "Để lệch cao và lệch thấp không triệt tiêu nhau"
+        },
+        {
+          "front": "Trong các đường đã thử, ta giữ đường nào?",
+          "back": "Đường có MAE nhỏ nhất"
+        }
+      ],
+      "source": "Khóa học · Bài 8.1b"
+    },
+    {
+      "type": "statement",
+      "kicker": "Bài toán",
+      "text": "400 căn nhà, hai con số a và b chưa biết. ++Thử tay từng cặp++ thì bao giờ mới xong?",
+      "source": "Mở rộng · tình huống tự soạn",
+      "notes": "Trên 5 căn, bạn thử 5 độ dốc và giữ nguyên b. Thực tế phải tìm cả a lẫn b, trên hàng trăm hàng, đôi khi nhiều cột. Đó là việc nên giao cho thư viện đã được viết và kiểm kỹ."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "scikit-learn (thư viện)",
+          "Bộ công cụ học máy có sẵn cho Python",
+          "from sklearn... import"
+        ],
+        [
+          "Đối tượng mô hình (estimator)",
+          "Cái hộp nhớ được quy luật đã học",
+          "mo_hinh = LinearRegression()"
+        ],
+        [
+          "fit và predict",
+          "fit: học từ ví dụ. predict: đoán ca mới",
+          "mo_hinh.fit(X, y)"
+        ],
+        [
+          "coef_ và intercept_",
+          "a và b mà hộp đã học được",
+          "mo_hinh.coef_"
+        ]
+      ],
+      "source": "Khóa học · scikit-learn Getting Started, Fitting and predicting",
+      "notes": "estimator là tên scikit-learn gọi các mô hình. LinearRegression nghĩa là hồi quy tuyến tính: đoán một con số bằng đường thẳng. from ... import là cách lấy đúng một món trong thư viện, thay vì import cả thư viện."
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động: đối tượng mô hình",
+      "title": "Tạo, fit, rồi predict",
+      "steps": true,
+      "scene": "none",
+      "code": "flowchart LR\n  A[\"Tạo hộp rỗng\"] --> B[\"fit(X, y)<br/>học từ ví dụ\"]\n  B --> C[\"Hộp nhớ<br/>coef_, intercept_\"]\n  C --> D[\"predict(ca mới)\"]\n  D --> E([\"Giá đoán\"])",
+      "caption": "Dấu chấm gọi việc của đối tượng, như ds.append ở list.",
+      "source": "Khóa học · scikit-learn Getting Started",
+      "notes": "Ở Bài 1.3 bạn gọi ds.append(x): dấu chấm nghĩa là bảo chính list đó làm một việc. mo_hinh.fit(...) cũng vậy. Khác với list, mô hình còn nhớ kết quả học trong chính nó, nên sau fit bạn mới predict được. Dấu gạch dưới cuối tên coef_ là quy ước: giá trị chỉ có sau khi fit."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Code thật",
+      "title": "Học 400 căn, đoán căn 80 m2",
+      "file": "../code/m8_examples.py",
+      "lines": "160-171",
+      "filename": "m8_examples.py",
+      "steps": [
+        {
+          "lines": "161-163",
+          "text": "Đọc bảng. **X** là bảng 1 cột, **y** là cột giá."
+        },
+        {
+          "lines": "164-165",
+          "text": "Tạo hộp rỗng, rồi **fit**: hộp tìm a và b."
+        },
+        {
+          "lines": "166-167",
+          "text": "Căn mới cũng phải là một bảng, cùng tên cột. **predict** đoán."
+        },
+        {
+          "lines": "168-169",
+          "text": "**coef_** là list các hệ số (số nhân với đặc trưng), [0] lấy số đầu. **intercept_** là b."
+        },
+        {
+          "lines": "170-171",
+          "text": "Chạy ra: a = 34,8; b = 153,7; đoán **2936** triệu."
+        }
+      ],
+      "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+      "notes": "DUONG_DAN là đường dẫn tới data/nha_dat.csv, khai báo ở đầu file. Đọc kết quả: mỗi m2 thêm thì giá đoán thêm khoảng 34,8 triệu đồng, cộng giá nền khoảng 154 triệu. scikit-learn chọn đường theo tổng BÌNH PHƯƠNG sai số (như khi tính độ lệch chuẩn), không phải MAE, nên số của nó có thể hơi khác đường bạn tìm bằng MAE."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Một chi tiết hay vấp",
+      "title": "Một lớp ngoặc hay hai lớp?",
+      "headers": [
+        "Viết",
+        "Bạn nhận được",
+        "Dùng cho"
+      ],
+      "rows": [
+        [
+          "bang[\"gia\"]",
+          "Một cột (Series)",
+          "y"
+        ],
+        [
+          "bang[[\"dien_tich\"]]",
+          "Một bảng có 1 cột (DataFrame)",
+          "X"
+        ],
+        [
+          "bang[[\"dien_tich\", \"phong_ngu\"]]",
+          "Một bảng có 2 cột",
+          "X nhiều đặc trưng"
+        ]
+      ],
+      "source": "Khóa học · scikit-learn Getting Started · pandas",
+      "notes": "Lớp ngoặc ngoài là lệnh chọn của pandas; lớp ngoặc trong là một list tên cột. scikit-learn muốn X luôn là bảng (hàng là căn nhà, cột là đặc trưng), kể cả khi chỉ có một cột. y là một cột đơn."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Quên một lớp ngoặc",
+      "question": "X viết một lớp ngoặc. Chuyện gì xảy ra ở dòng cuối?",
+      "lang": "python",
+      "code": "mo_hinh = LinearRegression()\nX = bang[\"dien_tich\"]   # 1 lớp ngoặc\ny = bang[\"gia\"]\nmo_hinh.fit(X, y)",
+      "output": "ValueError: Expected a 2-dimensional container\nbut got <class 'pandas.core.series.Series'>\ninstead. ...",
+      "explain": "**2-dimensional** là 2 chiều: hàng và cột. Một cột đơn chỉ có 1 chiều. Sửa: `bang[[\"dien_tich\"]]`. Gõ `mo_hinh.predict([80])` cũng gặp lỗi cùng loại: **Expected 2D array, got 1D array instead**.",
+      "source": "Mở rộng · kết quả chạy thật (scikit-learn 1.8)",
+      "scene": "none",
+      "notes": "Đọc traceback từ dòng cuối. Thấy chữ 2D hay 2-dimensional trong lỗi của scikit-learn thì kiểm tra ngay X và dữ liệu đưa vào predict: phải là bảng. Bản scikit-learn khác có thể viết câu lỗi hơi khác."
+    },
+    {
+      "type": "quiz",
+      "question": "Sau khi fit trên cột dien_tich, mo_hinh.coef_[0] bằng 34,8. Nghĩa là gì?",
+      "options": [
+        "Căn nào cũng có giá 34,8 triệu",
+        "Thêm 1 m2 thì giá đoán thêm khoảng 34,8 triệu",
+        "Mô hình đoán sai trung bình 34,8 triệu",
+        "Mô hình đúng 34,8%"
+      ],
+      "answer": 1,
+      "explanation": "coef_ là **độ dốc a**. Nó không phải giá một căn, không phải MAE (MAE phải đo riêng) và không phải tỉ lệ đúng.",
+      "source": "Khóa học · scikit-learn User Guide, Ordinary Least Squares",
+      "notes": "Đơn vị của a là triệu đồng trên mỗi m2. Đây là quy luật trong dữ liệu mô phỏng, không phải bảng giá thật và cũng không chứng minh diện tích là nguyên nhân duy nhất."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-8-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-2.ipynb?hl=vi), **Phần a**, làm tới **Bước 3**: học theo cột khác, đoán một căn.",
+      "time": 480,
+      "hints": [
+        "Nhìn lại ô mẫu ở Bước 1.",
+        "X cần mấy lớp ngoặc?"
+      ],
+      "answer": "Xong khi các ô chấm của Phần a in **Đúng rồi!**",
+      "source": "Khóa học · [bai-8-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-2.ipynb?hl=vi)",
+      "notes": "Mỗi lần mở lại sổ, chạy ô chuẩn bị dữ liệu ở đầu trước; bạn không cần tải file nào. Trong sổ, Bước 2 điền tên lệnh học và lệnh đoán, Bước 3 bạn tự viết.",
+      "image": {
+        "src": "../code/hinh/tn-8-2a.png",
+        "alt": "Có bảng nhỏ; cần ra hệ số a và một giá đoán"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Mô hình là đối tượng: fit để học, predict để đoán",
+        "coef_ là a, intercept_ là b",
+        "X phải là bảng: hai lớp ngoặc"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau, Bài 8.2b: mô hình đoán tốt trên những căn đã học thì đã đáng tin chưa?"
+    }
+  ]
+}

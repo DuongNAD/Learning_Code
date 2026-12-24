@@ -1,0 +1,240 @@
+{
+ "title": "Đề luyện và đề thi",
+ "subtitle": "Bài 8.2b · Module 8",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "geometry",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Đề luyện\n++và đề thi++",
+   "subtitle": "Chấm mô hình trên những căn nó chưa từng thấy.",
+   "icon": "ph:exam-duotone",
+   "notes": "Phần này trả lời câu hỏi: làm sao biết mô hình đoán được CA MỚI, chứ không chỉ nhớ ca cũ? Dữ liệu vẫn là 400 căn nhà mô phỏng."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 8.2a",
+   "cards": [
+    {
+     "front": "fit và predict làm gì?",
+     "back": "fit: học từ ví dụ. predict: đoán ca mới"
+    },
+    {
+     "front": "X phải viết mấy lớp ngoặc?",
+     "back": "Hai lớp: bang[[\"dien_tich\"]]"
+    }
+   ],
+   "source": "Khóa học · Bài 8.2a"
+  },
+  {
+   "type": "statement",
+   "kicker": "Bài toán",
+   "text": "Học sinh được xem trước ==đúng đề thi và đáp án==. Điểm 10 đó nói lên điều gì?",
+   "source": "Khóa học · scikit-learn User Guide, Cross-validation, đoạn mở đầu",
+   "notes": "Chấm mô hình trên chính những căn nó đã fit giống cho thi đúng đề đã giải. Tài liệu scikit-learn gọi đây là sai phương pháp: mô hình chỉ nhớ đáp án có thể đạt điểm rất cao mà vô dụng trên dữ liệu mới. Vì vậy phải cất riêng một phần dữ liệu từ đầu."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Tập huấn luyện (train)",
+     "Phần cho máy học: đề luyện",
+     "320 căn"
+    ],
+    [
+     "Tập kiểm tra (test)",
+     "Phần cất kín để chấm: đề thi",
+     "80 căn"
+    ],
+    [
+     "Mốc so sánh (baseline)",
+     "Cách đoán lười nhất, mô hình phải hơn nó",
+     "luôn đoán giá trung bình"
+    ],
+    [
+     "random_state",
+     "Số cố định cách xáo, chạy lại ra y hệt",
+     "random_state=42"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, Cross-validation",
+   "notes": "random_state là cùng ý với seed ở Bài 5.2: máy chia ngẫu nhiên, nhưng cho cùng con số thì chia cùng một kiểu. 42 chỉ là một con số quen dùng, không có gì đặc biệt."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Mô phỏng các bước: đề luyện và đề thi",
+   "title": "Chia trước, học sau, chấm cuối",
+   "steps": true,
+   "scene": "none",
+   "code": "flowchart LR\n  A[\"400 căn\"] --> B[\"train: 320\"]\n  A --> C[\"test: 80, cất kín\"]\n  B --> D[\"fit\"]\n  D --> E[\"predict trên test\"]\n  C --> E\n  E --> F([\"MAE: điểm thi\"])",
+   "caption": "test_size=0.2 nghĩa là cất 20 phần trăm làm đề thi.",
+   "source": "Khóa học · scikit-learn User Guide, Cross-validation",
+   "notes": "Thứ tự quan trọng: chia TRƯỚC, rồi mới học trên train. 80 căn test không được đụng tới khi học. 20 phần trăm của 400 là 80, còn lại 320 để học."
+  },
+  {
+   "type": "trace",
+   "id": "trace-chia-de",
+   "eyebrow": "Mô phỏng bằng Python",
+   "title": "Chia bài học và đề thi",
+   "player": "../code/mira/m8-examples-chia-de-1700-2200-2800-3200-3900-1-3/index.html",
+   "caption": "Đoán trước ở mỗi điểm dừng. Bấm Esc để quay lại slide.",
+   "source": "Khóa học · vết chạy thật bằng Mira",
+   "notes": "Đây là bản tự viết để bạn thấy ý chia: vị trí nào nằm trong danh sách cất riêng thì vào test, còn lại vào train. Thư viện làm thêm một việc: xáo ngẫu nhiên để chọn vị trí."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Kết quả chia thật",
+   "title": "320 căn để học, 80 căn để thi",
+   "text": "Chấm tròn: train. Dấu x: test. Đường đen chỉ học từ train.",
+   "items": [
+    "Đường đi giữa đám chấm",
+    "Các dấu x cũng nằm quanh đường, dù đường chưa thấy chúng"
+   ],
+   "image": {
+    "src": "../code/hinh/m8_train_test.png",
+    "alt": "400 căn nhà chia thành chấm train và dấu x test, một đường thẳng đi qua giữa",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+   "scene": "none",
+   "notes": "Nếu đường chỉ đẹp với chấm tròn mà xa hẳn dấu x thì mô hình không dùng được cho ca mới. Ở đây hai nhóm nằm lẫn nhau quanh đường."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Code thật",
+   "title": "Chia, học, chấm, so sánh",
+   "file": "../code/m8_examples.py",
+   "lines": "64-82",
+   "filename": "m8_examples.py",
+   "steps": [
+    {
+     "lines": "68-69",
+     "text": "Hàm trả về **4 món**, hứng bằng 4 tên cách nhau dấu phẩy."
+    },
+    {
+     "lines": "70-72",
+     "text": "fit **chỉ trên train**, predict trên test."
+    },
+    {
+     "lines": "73-76",
+     "text": "Đọc a, b và số hàng mỗi phần."
+    },
+    {
+     "lines": "77",
+     "text": "mean_absolute_error tính **MAE** giúp bạn."
+    },
+    {
+     "lines": "78-80",
+     "text": "Baseline: đoán **trung bình của train** cho mọi căn test. [5] * 3 ra [5, 5, 5]."
+    }
+   ],
+   "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+   "notes": "len(y_test) là số căn thi, nên doan_bua là list 80 số giống nhau. Vì sao lấy trung bình của train chứ không của test? Vì lúc đoán, bạn chưa được biết giá của test."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Đọc bảng điểm",
+   "title": "Mô hình có hơn đoán bừa không?",
+   "text": "MAE trên 80 căn test, triệu đồng:",
+   "items": [
+    "Luôn đoán trung bình: **854**",
+    "Đường theo diện tích: **415**",
+    "random_state=0: ra 729 và 423. Số đổi, kết luận không đổi"
+   ],
+   "image": {
+    "src": "../code/hinh/m8_baseline.png",
+    "alt": "Hai cột MAE: baseline 854, mô hình 415",
+    "fit": "contain",
+    "frame": "none"
+   },
+   "source": "Khóa học · code/m8_examples.py · dữ liệu mô phỏng, kết quả chạy thật",
+   "scene": "none",
+   "notes": "MAE 415 một mình thì khó nói tốt hay tệ. Đặt cạnh 854 mới thấy: dùng diện tích đã giảm độ lệch trung bình còn khoảng một nửa. 415 triệu vẫn là lệch nhiều so với một căn vài tỷ, vì mới dùng một đặc trưng. Đổi random_state thì đề thi khác, điểm xê dịch: đó là bình thường."
+  },
+  {
+   "type": "quiz",
+   "question": "Một bạn báo: \"MAE trên train của em rất nhỏ, mô hình tốt rồi\". Bạn trả lời gì?",
+   "options": [
+    "Đúng, MAE nhỏ là tốt",
+    "Cần xem MAE trên test, là những căn mô hình chưa học",
+    "Phải tăng random_state cho tốt hơn",
+    "Cần fit lại trên cả train lẫn test rồi chấm trên test"
+   ],
+   "answer": 1,
+   "explanation": "Điểm trên train là điểm **đề đã giải**. random_state chỉ đổi cách chia, không làm mô hình giỏi hơn. Fit cả test rồi chấm trên test là lại cho xem đề trước.",
+   "source": "Khóa học · scikit-learn User Guide, Cross-validation",
+   "notes": "Đây là hiểu lầm phổ biến nhất của module: nhìn con số đẹp đầu tiên rồi dừng. Câu hỏi luôn cần đặt: con số này đo trên dữ liệu nào?"
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "medium",
+   "problem": "Mở [bai-8-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-2.ipynb?hl=vi), **Phần b**, làm tới **Bước 3**: so mô hình với baseline.",
+   "time": 720,
+   "hints": [
+    "Cả hai lỗi đo trên đề thi.",
+    "Baseline lấy trung bình của phần nào?"
+   ],
+   "answer": "Xong khi các ô chấm của Phần b in **Đúng rồi!** và bạn nói được mô hình có hơn baseline không.",
+   "source": "Khóa học · [bai-8-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-8-2.ipynb?hl=vi)",
+   "notes": "Phần b tự đọc dữ liệu riêng: chạy ô chuẩn bị dữ liệu ở đầu sổ rồi làm từ Phần b được, không cần chạy Phần a.",
+   "image": {
+    "src": "../code/hinh/tn-8-2b.png",
+    "alt": "Có phần học và phần thi; cần ra lỗi của baseline và của mô hình"
+   }
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# scikit-learn",
+    {
+     "term": "fit",
+     "def": "học a, b từ X và y"
+    },
+    {
+     "term": "predict",
+     "def": "đoán cho bảng X mới"
+    },
+    "X: bảng, hai lớp ngoặc; y: một cột",
+    "Chia train/test TRƯỚC khi học",
+    "! Chấm mô hình trên test, không trên train",
+    "Mô hình phải có MAE nhỏ hơn baseline"
+   ],
+   "source": "Khóa học · Bài 8.2",
+   "notes": "Chép bằng tay rồi đọc lại. Dòng quan trọng nhất là dòng có dấu chấm than: chấm mô hình trên phần nó chưa học."
+  },
+  {
+   "type": "order",
+   "title": "Nhớ lại: xếp đúng thứ tự",
+   "items": [
+    "Đọc bảng, chọn X và y",
+    "Chia train và test",
+    "fit trên train",
+    "predict trên test",
+    "Đo MAE, so với baseline"
+   ],
+   "explanation": "Đề thi được cất trước khi học, và chỉ mở ra khi chấm.",
+   "source": "Khóa học · Bài 8.2",
+   "notes": "Nói thành lời lý do của từng bước trước khi kiểm tra đáp án."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "Chấm trên test, là dữ liệu mô hình chưa thấy",
+    "Baseline: MAE 854, mô hình: 415 (triệu đồng)",
+    "random_state giữ cách chia giống nhau giữa các lần chạy"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 8.3a: chuyện gì xảy ra khi mô hình quá giỏi nhớ đề luyện?"
+  }
+ ]
+}

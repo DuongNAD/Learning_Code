@@ -1,0 +1,226 @@
+{
+ "title": "Pipeline: dây chuyền đúng thứ tự",
+ "subtitle": "Bài 10.1b · Module 10",
+ "lang": "vi",
+ "theme": "aurora",
+ "scene": "none",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Làm đúng thứ tự,\n++khỏi phải nhớ++",
+   "subtitle": "Một dây chuyền lo việc điền, chuẩn hóa và đoán",
+   "icon": "ph:factory-duotone",
+   "notes": "Phần a cho thấy thứ tự các bước quyết định điểm số có đáng tin không. Phần này đưa cho bạn công cụ giữ đúng thứ tự: Pipeline. Dữ liệu vẫn là khach_roi.csv mô phỏng."
+  },
+  {
+   "type": "flashcards",
+   "title": "Nhớ lại Bài 10.1a",
+   "cards": [
+    {
+     "front": "Rò rỉ dữ liệu là gì?",
+     "back": "Máy dùng thông tin mà lúc đoán thật không có"
+    },
+    {
+     "front": "Trung vị để điền ô trống tính từ đâu?",
+     "back": "Chỉ từ phần train"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "eyebrow": "Vấn đề",
+   "title": "Bảng còn ô trống, cột lệch cỡ",
+   "text": "Trong khach_roi.csv, cột tuoi và phi_thang có ô trống. Mô hình không tính được với ô trống.",
+   "items": [
+    "Phải **điền** ô trống",
+    "Nên **chuẩn hóa** để các cột cùng cỡ",
+    "Cả hai việc chỉ được học từ train",
+    "Làm tay dễ nhầm một dòng là rò rỉ"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 280' font-family='system-ui,sans-serif' font-size='28'><g fill='#1e3a8a'><rect x='60' y='40' width='140' height='60'/><rect x='210' y='40' width='140' height='60'/><rect x='60' y='110' width='140' height='60'/></g><rect x='210' y='110' width='140' height='60' fill='#b91c1c'/><g fill='white' text-anchor='middle'><text x='130' y='80'>tuoi</text><text x='280' y='80'>phi_thang</text><text x='130' y='150'>46</text><text x='280' y='150'>NaN</text></g><text x='205' y='230' text-anchor='middle' fill='#64748b'>NaN: ô trống</text></svg>",
+    "alt": "Bảng nhỏ có một ô NaN được tô đỏ",
+    "fit": "contain"
+   },
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv",
+   "notes": "Điền ô trống bạn đã gặp ở Bài 3.1c, chuẩn hóa ở Bài 2.2a. Cái mới là làm chúng sao cho test không lọt vào. Nhớ rằng NaN là cách pandas ghi một ô trống."
+  },
+  {
+   "type": "table",
+   "title": "Từ mới hôm nay",
+   "headers": [
+    "Từ",
+    "Nghĩa bằng lời thường",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "SimpleImputer",
+     "Công cụ điền ô trống",
+     "Điền tuổi trống bằng trung vị"
+    ],
+    [
+     "StandardScaler",
+     "Công cụ chuẩn hóa mỗi cột",
+     "Trừ trung bình, chia độ lệch chuẩn"
+    ],
+    [
+     "Pipeline",
+     "Dây chuyền làm các bước đúng thứ tự",
+     "Điền, chuẩn hóa, rồi đoán"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, Preprocessing data",
+   "notes": "Ba tên này là ba công cụ của thư viện scikit-learn. Chữ viết hoa trong tên là cách đặt tên của thư viện, bạn chép đúng là được."
+  },
+  {
+   "type": "table",
+   "title": "Hai công cụ, hai động tác",
+   "headers": [
+    "Công cụ",
+    "fit học gì",
+    "transform làm gì"
+   ],
+   "rows": [
+    [
+     "SimpleImputer",
+     "Trung vị mỗi cột",
+     "Điền ô trống bằng trung vị đó"
+    ],
+    [
+     "StandardScaler",
+     "Trung bình và độ lệch chuẩn",
+     "Trừ trung bình, chia độ lệch chuẩn"
+    ]
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 8.3.1 Standardization",
+   "notes": "fit là nhìn dữ liệu và ghi nhớ vài con số. transform là dùng các con số đã nhớ để đổi dữ liệu. fit_transform làm cả hai liền nhau. Quy tắc: train thì fit_transform, test thì chỉ transform."
+  },
+  {
+   "type": "diagram",
+   "eyebrow": "Mô phỏng các bước",
+   "title": "Mô phỏng các bước: dây chuyền Pipeline",
+   "code": "flowchart LR\n  A[\"train\"] --> B[\"Điền:<br/>học và đổi\"]\n  B --> C[\"Chuẩn hóa:<br/>học và đổi\"]\n  C --> D[\"Mô hình:<br/>học\"]\n  E[\"test\"] --> F[\"Điền:<br/>chỉ đổi\"]\n  F --> G[\"Chuẩn hóa:<br/>chỉ đổi\"]\n  G --> H[\"Mô hình:<br/>đoán\"]",
+   "steps": true,
+   "caption": "Một lệnh fit cho train, một lệnh predict cho test.",
+   "source": "Khóa học · scikit-learn Getting Started, Pipelines",
+   "notes": "Hãy nghĩ tới dây chuyền trong xưởng: nguyên liệu đi qua từng trạm theo thứ tự cố định. Khi gọi fit, các trạm vừa học vừa xử lý train. Khi gọi predict, các trạm chỉ xử lý test bằng những gì đã học."
+  },
+  {
+   "type": "code",
+   "eyebrow": "Pipeline",
+   "title": "Ba trạm, một khối",
+   "file": "../code/m10_examples.py",
+   "lines": "84-90",
+   "filename": "m10_examples.py",
+   "steps": [
+    {
+     "lines": "86",
+     "text": "**Pipeline** nhận một list các bước."
+    },
+    {
+     "lines": "87-88",
+     "text": "Mỗi bước là một cặp trong ngoặc tròn: (tên, công cụ)."
+    },
+    {
+     "lines": "89",
+     "text": "Bước cuối là mô hình dự đoán."
+    }
+   ],
+   "source": "Khóa học · scikit-learn Getting Started, Pipelines",
+   "notes": "Tên bước do bạn đặt, dùng để gọi lại công cụ sau này. Cả khối dùng như một mô hình: fit trên X_train rồi predict trên X_test. Chạy thật, accuracy trên test là 0,796."
+  },
+  {
+   "type": "predict",
+   "eyebrow": "Đoán trước khi chạy",
+   "title": "Trạm điền đã học số nào?",
+   "question": "Dòng cuối in trung vị của cột so_thang mà trạm điền đã học. Số nào?",
+   "lang": "python",
+   "code": "X_tr, X_te, y_tr, y_te = chia_cot_so()\np = day_chuyen_so()\np.fit(X_tr, y_tr)\nprint(p.named_steps[\"dien\"].statistics_[1])",
+   "output": "18.0",
+   "explain": "fit chỉ nhận train, nên trạm điền học **18**. Số 19 là trung vị của cả bảng, máy không được thấy. Cột so_thang đứng thứ hai nên có chỉ số 1.",
+   "hints": [
+    "p.fit chỉ nhận X_tr."
+   ],
+   "source": "Khóa học · dữ liệu mô phỏng khach_roi.csv, kết quả chạy thật m10_examples.py",
+   "notes": "chia_cot_so và day_chuyen_so là hai hàm trong code/m10_examples.py: một hàm chia bốn cột số thành train và test, một hàm tạo dây chuyền vừa xem. named_steps giúp mở một trạm ra xem nó đã nhớ gì."
+  },
+  {
+   "type": "split",
+   "eyebrow": "Lỗi hay gặp",
+   "title": "Lỗi hay gặp",
+   "text": "Đưa bảng còn ô trống thẳng vào mô hình:\n**ValueError: Input X contains NaN.**",
+   "items": [
+    "Nghĩa: bảng còn ô trống, mô hình không tính được",
+    "Xem đầu tiên: X.isna().sum()",
+    "Sửa: thêm trạm điền vào Pipeline",
+    "Đừng điền cả bảng trước khi chia"
+   ],
+   "image": {
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' font-family='system-ui,sans-serif'><rect x='40' y='60' width='340' height='140' rx='18' fill='#b91c1c'/><text x='210' y='120' text-anchor='middle' font-size='34' fill='white'>ValueError</text><text x='210' y='170' text-anchor='middle' font-size='28' fill='white'>X contains NaN</text></svg>",
+    "alt": "Khung đỏ ghi ValueError X contains NaN",
+    "fit": "contain"
+   },
+   "source": "Khóa học · thông báo lỗi chạy thật (scikit-learn 1.8)",
+   "notes": "Thông báo thật còn dài hơn và gợi ý một mô hình khác; bạn chỉ cần đọc câu đầu. Còn một lỗi im lặng nguy hiểm hơn: gọi fit_transform trên test thì không báo gì, nhưng test bị đổi bằng con số của chính nó, khác con số mô hình đã học từ train, nên điểm không còn đáng tin."
+  },
+  {
+   "type": "exercise",
+   "title": "Thử ngay",
+   "level": "easy",
+   "problem": "Mở [bai-10-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-1.ipynb?hl=vi), **Phần b**: hoàn thành Pipeline, rồi tự lắp ba trạm như hình.",
+   "time": 420,
+   "hints": [
+    "Công cụ chuẩn hóa có trong bảng Từ mới.",
+    "Học là fit."
+   ],
+   "answer": "Đạt khi ô chấm của Phần b in Đúng rồi!",
+   "source": "Khóa học · [bai-10-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-10-1.ipynb?hl=vi)",
+   "notes": "Chạy các ô của mục này từ trên xuống. Ô chấm in Đúng rồi! là đạt. Nếu báo lỗi, đọc dòng cuối cùng trước: nó nói phải xem lại chỗ nào.",
+   "image": {
+    "src": "../code/hinh/tn-10-1b.png",
+    "alt": "Có train và test có ô trống, đi qua dây chuyền ba trạm",
+    "fit": "contain"
+   }
+  },
+  {
+   "type": "order",
+   "eyebrow": "Ôn lại",
+   "title": "Xếp đúng thứ tự làm việc",
+   "items": [
+    "Bỏ cột chỉ có sau sự việc",
+    "Chia train và test",
+    "Fit trạm điền trên train",
+    "Fit chuẩn hóa và mô hình",
+    "Chỉ transform test rồi chấm"
+   ],
+   "explanation": "Chọn cột trước, chia sớm, mọi fit nằm trên train, test chỉ được đổi và chấm.",
+   "source": "Khóa học · scikit-learn User Guide, 12.2 Data leakage",
+   "notes": "Thử xếp mà không lật lại vở. Nếu sai, tìm bước mà test được phép xuất hiện: chỉ bước cuối."
+  },
+  {
+   "type": "notebook",
+   "title": "Chép vào vở",
+   "lines": [
+    "# Chống rò rỉ",
+    "! Mỗi cột: lúc đoán thật đã có nó chưa?",
+    "Chia train/test trước, mọi fit chỉ trên train",
+    "SimpleImputer điền trống; StandardScaler chuẩn hóa",
+    "Pipeline: các trạm chạy đúng thứ tự",
+    "! Điểm đẹp bất thường: đi tìm rò rỉ"
+   ],
+   "source": "Khóa học · scikit-learn User Guide, 12.2 Data leakage",
+   "notes": "Chép bằng tay giúp nhớ lâu hơn đọc. Khi làm dự án, đọc lại dòng đầu trước khi chọn cột."
+  },
+  {
+   "type": "summary",
+   "title": "Bạn vừa học",
+   "items": [
+    "SimpleImputer điền ô trống, StandardScaler chuẩn hóa",
+    "fit học con số, transform dùng con số đó",
+    "Pipeline giữ đúng thứ tự cho bạn"
+   ],
+   "notes": "Bạn có thể nghỉ ở đây. Bài 10.2a xử lý phần còn thiếu: cột hop_dong là chữ, mô hình không đọc được, ta sẽ đổi chữ thành các cột 0 và 1."
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Chuỗi: làm việc với chữ",
+  "subtitle": "Bài 1.2a · Module 1",
+  "lang": "vi",
+  "theme": "ocean",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Chuỗi:\n++làm việc với chữ++",
+      "subtitle": "Ghép, đếm, lấy từng ký tự.",
+      "icon": "ph:text-aa-duotone",
+      "notes": "Tên món, tên khách, mã đơn đều là chữ. Phần này dạy máy xử lý chữ."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.1b",
+      "cards": [
+        {
+          "front": "7 % 2 bằng mấy?",
+          "back": "1, là phần dư"
+        },
+        {
+          "front": "30.000 trong Python là gì?",
+          "back": "Số 30.0, không phải ba mươi nghìn"
+        },
+        {
+          "front": "type() cho biết gì?",
+          "back": "Kiểu của một giá trị"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Số thì tính được, còn chữ?",
+      "text": "Chị Lan muốn máy tự viết **Món: Trà đào** trên phiếu và đếm xem tên món dài bao nhiêu ký tự để in cho vừa.",
+      "icon": "ph:receipt-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Máy in phiếu nhỏ chỉ chứa được một số ký tự mỗi dòng. Vì thế đếm độ dài chữ là việc thật. Ta cũng cần lấy ký tự đầu của mã đơn để phân loại."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Chuỗi (str)",
+          "Một dãy ký tự đặt trong dấu nháy",
+          "\"Trà đào\""
+        ],
+        [
+          "Nối chuỗi",
+          "Dán hai chuỗi liền nhau bằng +",
+          "\"Trà\" + \"đào\""
+        ],
+        [
+          "Chỉ số (index)",
+          "Số thứ tự của ký tự, đếm từ 0",
+          "ten_mon[0]"
+        ],
+        [
+          "len()",
+          "Đếm số ký tự",
+          "len(ten_mon)"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.2",
+      "notes": "Ký tự là một chữ cái, chữ số, dấu cách hay dấu câu. str đọc là strinh, tiếng Anh là string, nghĩa là sợi dây xâu các ký tự lại."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Nối và đếm",
+      "title": "Ghép một dòng phiếu",
+      "file": "../code/m1b_examples.py",
+      "lines": "24-27",
+      "filename": "m1b_examples.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "**ten_mon** giữ một chuỗi."
+        },
+        {
+          "lines": "2",
+          "text": "Dấu **+** dán hai chuỗi thành một chuỗi mới. Dấu cách sau Món: nằm trong nháy."
+        },
+        {
+          "lines": "3",
+          "text": "In chuỗi đã ghép."
+        },
+        {
+          "lines": "4",
+          "text": "**len** đếm ký tự. Ngoặc vuông lấy một ký tự theo chỉ số."
+        }
+      ],
+      "output": "Món: Trà đào\n7 T đ",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Để ý dấu + không tự thêm dấu cách: muốn có khoảng trống thì viết nó vào trong nháy. Dấu cách cũng được đếm, nên Trà đào dài 7.",
+      "scene": "none"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Mô phỏng bằng hình",
+      "title": "Vị trí đếm từ 0",
+      "text": "Ô đầu tiên mang số **0**. Dấu cách ở ô số 3 cũng là một ký tự.",
+      "image": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 220' font-family='system-ui, sans-serif'><rect x='12' y='40' width='80' height='90' rx='12' fill='#1d4ed8'/><text x='52' y='103' font-size='44' fill='#ffffff' text-anchor='middle'>T</text><text x='52' y='180' font-size='30' fill='#94a3b8' text-anchor='middle'>0</text><rect x='100' y='40' width='80' height='90' rx='12' fill='#1d4ed8'/><text x='140' y='103' font-size='44' fill='#ffffff' text-anchor='middle'>r</text><text x='140' y='180' font-size='30' fill='#94a3b8' text-anchor='middle'>1</text><rect x='188' y='40' width='80' height='90' rx='12' fill='#1d4ed8'/><text x='228' y='103' font-size='44' fill='#ffffff' text-anchor='middle'>à</text><text x='228' y='180' font-size='30' fill='#94a3b8' text-anchor='middle'>2</text><rect x='276' y='40' width='80' height='90' rx='12' fill='#1d4ed8'/><text x='316' y='103' font-size='44' fill='#ffffff' text-anchor='middle'></text><text x='316' y='180' font-size='30' fill='#94a3b8' text-anchor='middle'>3</text><rect x='364' y='40' width='80' height='90' rx='12' fill='#1d4ed8'/><text x='404' y='103' font-size='44' fill='#ffffff' text-anchor='middle'>đ</text><text x='404' y='180' font-size='30' fill='#94a3b8' text-anchor='middle'>4</text><rect x='452' y='40' width='80' height='90' rx='12' fill='#1d4ed8'/><text x='492' y='103' font-size='44' fill='#ffffff' text-anchor='middle'>à</text><text x='492' y='180' font-size='30' fill='#94a3b8' text-anchor='middle'>5</text><rect x='540' y='40' width='80' height='90' rx='12' fill='#1d4ed8'/><text x='580' y='103' font-size='44' fill='#ffffff' text-anchor='middle'>o</text><text x='580' y='180' font-size='30' fill='#94a3b8' text-anchor='middle'>6</text></svg>",
+        "alt": "Bảy ô chứa bảy ký tự của Trà đào, đánh số từ 0 đến 6, ô số 3 là dấu cách",
+        "fit": "contain"
+      },
+      "items": [
+        "ten_mon[0] là T",
+        "ten_mon[4] là đ",
+        "len(ten_mon) là 7"
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.2 · kết quả chạy thật",
+      "notes": "Chỉ số là khoảng cách tính từ đầu: ký tự đầu cách đầu 0 bước. Ký tự cuối có chỉ số bằng len trừ 1, ở đây là 6. Lấy quá số đó thì máy báo lỗi."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ba câu trong một dòng",
+      "question": "Dòng này in ra gì?",
+      "lang": "python",
+      "code": "print(len(\"Trà sữa\"), \"Trà sữa\"[0], \"10\" + \"5\")",
+      "output": "7 T 105",
+      "explain": "len đếm cả dấu cách: 7. Chỉ số 0 là chữ T. \"10\" và \"5\" là **chuỗi**, nên + dán lại thành 105, không cộng ra 15.",
+      "hints": [
+        "Nhìn kỹ: số nằm trong nháy hay không?"
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.2 · kết quả chạy thật",
+      "notes": "Ghi dự đoán ra vở trước. Nhầm ở số 105 là rất phổ biến, hãy nhớ: nháy biến số thành chữ.",
+      "scene": "none"
+    },
+    {
+      "type": "quiz",
+      "question": "Với `mon = \"Sữa\"`, `mon[1]` cho ra gì?",
+      "options": [
+        "S",
+        "ữ",
+        "a",
+        "Báo lỗi vì không có vị trí 1"
+      ],
+      "answer": 1,
+      "explanation": "Chỉ số 0 là S, nên chỉ số 1 là ữ. Chọn S là quên đếm từ 0. Chữ có dấu vẫn là một ký tự. Vị trí 1 có tồn tại vì chuỗi dài 3.",
+      "source": "Khóa học · Python Tutorial 3.1.2 · kết quả chạy thật",
+      "notes": "Che đáp án, viết ba chỉ số 0, 1, 2 dưới ba chữ S, ữ, a rồi trả lời. Đếm chỉ số bắt đầu từ 0, nên ký tự thứ hai mang số 1."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-2.ipynb?hl=vi), Phần a. Điền `chu_dau = mon[____]` trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Đếm chỉ số bắt đầu từ mấy?"
+      ],
+      "answer": "Đạt khi ô chấm in Đúng rồi!, rồi làm tiếp việc nối chuỗi.",
+      "source": "Khóa học · sổ tay [bai-1-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-2.ipynb?hl=vi)",
+      "notes": "Ở việc tự làm, nhớ tự thêm dấu cách khi nối. Ô chấm sẽ nhắc nếu quên.",
+      "image": {
+        "src": "../code/hinh/tn-1-2a.png",
+        "alt": "Hai chữ ghép lại có dấu cách, cần thêm số ký tự"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Chuỗi là dãy ký tự đặt trong nháy",
+        "+ nối chuỗi, không tự thêm dấu cách",
+        "Chỉ số đếm từ 0, len đếm cả dấu cách"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 1.2b: chèn số vào giữa câu chữ cho gọn."
+    }
+  ]
+}

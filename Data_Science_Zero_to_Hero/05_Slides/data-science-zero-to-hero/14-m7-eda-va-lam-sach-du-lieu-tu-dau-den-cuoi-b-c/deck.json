@@ -1,0 +1,234 @@
+{
+  "title": "Một hàm làm sạch chạy lại được",
+  "subtitle": "Bài 7.2c · Module 7",
+  "lang": "vi",
+  "theme": "forest",
+  "scene": "none",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Tháng sau có file mới.\n++Làm lại hết?++",
+      "subtitle": "Gói các bước làm sạch vào một hàm, rồi để máy kiểm.",
+      "icon": "ph:recycle-duotone",
+      "notes": "Sửa bằng tay từng ô thì tháng sau phải làm lại và dễ quên bước. Viết thành hàm thì chạy một dòng là xong."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 7.2b",
+      "cards": [
+        {
+          "front": "Vì sao sửa chữ trước khi bỏ trùng?",
+          "back": "Để hai bản sao viết lệch được nhận ra"
+        },
+        {
+          "front": "Điền trung vị có cái giá gì?",
+          "back": "Phân phối hẹp lại, số điền không phải số đo thật"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "Chủ sàn gửi file mới",
+      "text": "Cùng các cột, cùng các kiểu lỗi, nhiều hàng hơn. Bạn muốn chạy lại **đúng các bước, đúng thứ tự**, và được báo ngay nếu còn lỗi.",
+      "items": [
+        "Không sửa file gốc",
+        "Chạy lại ra cùng kết quả",
+        "Sai thì dừng và nói sai ở đâu"
+      ],
+      "notes": "Đây là lý do người làm dữ liệu viết code thay vì sửa trong bảng tính: code chính là nhật ký chạy lại được.",
+      "source": "Khóa học · ROADMAP.md M7",
+      "icon": "ph:envelope-duotone"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Hàm làm sạch dùng lại",
+          "Một def nhận bảng thô, trả bảng sạch",
+          "lam_sach(df_tho)"
+        ],
+        [
+          "Thứ tự bước",
+          "Bước trước ảnh hưởng bước sau",
+          "Sửa chữ rồi mới bỏ trùng"
+        ],
+        [
+          "Kiểm dữ liệu bằng assert",
+          "Câu khẳng định: sai thì dừng",
+          "Còn ô trống thì báo"
+        ]
+      ],
+      "notes": "def bạn học ở Bài 1.5, assert ở Bài 1.6. Ở đây ta dùng assert để kiểm chính dữ liệu, không chỉ kiểm bài tập.",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: làm sạch theo thứ tự",
+      "code": "flowchart LR\n  A[\"File gốc\"] --> B[\"Sửa chữ\"]\n  B --> C[\"Bỏ trùng\"]\n  C --> D[\"Sửa số lạ\"]\n  D --> E[\"Điền ô trống\"]\n  E --> F([\"assert kiểm\"])",
+      "caption": "Đổi thứ tự có thể đổi kết quả.",
+      "steps": true,
+      "notes": "Sửa chữ trước để bản sao viết lệch được nhận ra. Bỏ trùng trước khi tính trung vị để một căn không được tính hai lần. Sửa số lạ trước khi điền để số sai không lan sang ô trống.",
+      "source": "Khóa học · ROADMAP.md M7"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Một hàm",
+      "title": "lam_sach: bảng thô vào, bảng sạch ra",
+      "file": "../code/m7_examples.py",
+      "lines": "73-88",
+      "filename": "m7_examples.py",
+      "steps": [
+        {
+          "lines": "75",
+          "text": "**copy**: làm trên bản sao."
+        },
+        {
+          "lines": "76-78",
+          "text": "Bước 1: tên quận và giá."
+        },
+        {
+          "lines": "79-80",
+          "text": "Bước 2: bỏ trùng."
+        },
+        {
+          "lines": "81-83",
+          "text": "Bước 3: diện tích gõ nhầm."
+        },
+        {
+          "lines": "85-87",
+          "text": "Bước 4: với từng cột, điền trung vị của chính cột đó."
+        },
+        {
+          "lines": "88",
+          "text": "Trả bảng sạch."
+        }
+      ],
+      "notes": "Hàm gọi lại doi_cot_gia bạn đã xem ở Bài 7.2a. Vòng for đi qua hai tên cột nên không phải viết hai lần. Gọi: sach = lam_sach(pd.read_csv(duong_dan)).",
+      "source": "Khóa học · code/m7_examples.py"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Để máy kiểm",
+      "title": "Năm câu khẳng định",
+      "file": "../code/m7_examples.py",
+      "lines": "91-98",
+      "filename": "m7_examples.py",
+      "steps": [
+        {
+          "lines": "93-94",
+          "text": "Không còn hàng trùng, không còn ô trống."
+        },
+        {
+          "lines": "95",
+          "text": "Đúng 4 tên quận."
+        },
+        {
+          "lines": "96-97",
+          "text": "Diện tích không quá lạ, giá là số dương."
+        },
+        {
+          "lines": "98",
+          "text": "Đến được dòng này nghĩa là qua cả năm."
+        }
+      ],
+      "notes": "Chữ sau dấu phẩy là lời báo khi điều kiện sai. isna().sum().sum() cộng theo cột rồi cộng các cột. Phép kiểm chỉ bắt được lỗi bạn đã nghĩ tới, nên khi gặp lỗi mới hãy thêm một assert.",
+      "source": "Khóa học · code/m7_examples.py"
+    },
+    {
+      "type": "quiz",
+      "question": "Cả 5 assert đều qua. Điều đó nghĩa là gì?",
+      "options": [
+        "Dữ liệu chắc chắn đúng với đời thật",
+        "Bảng không còn những lỗi mà 5 phép kiểm đó nhìn tới",
+        "Không cần ghi nhật ký nữa",
+        "Các ô đã điền là số đo thật"
+      ],
+      "answer": 1,
+      "explanation": "assert chỉ kiểm điều bạn viết ra. Một giá sai nhưng là số dương vẫn lọt. Số điền bằng trung vị vẫn là số điền, và nhật ký vẫn cần.",
+      "source": "Mở rộng · cách làm thực hành",
+      "notes": "Đọc cả bốn đáp án trước khi chọn. Sau khi chọn, đọc lời giải thích của cả những đáp án sai, vì đó là các hiểu lầm hay gặp."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "eyebrow": "Notebook bai-7-2, Phần c",
+      "problem": "Mở [bai-7-2 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-2.ipynb?hl=vi), Phần c: dọn tên món bằng hàm, đếm số món, thêm câu assert của bạn.",
+      "hints": [
+        "Trong hàm, làm trên bản copy rồi return."
+      ],
+      "answer": "Các ô chấm in Đúng rồi!",
+      "notes": "Mở notebook, chỉ làm đúng phần này rồi dừng. Mỗi phần tự chạy được, nên mai quay lại bạn bắt đầu thẳng từ đây. Ô chấm in Đúng rồi! là đạt.",
+      "source": "Khóa học · [bai-7-2.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-7-2.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/tn-7-2c.png",
+        "alt": "Cho tên món viết lệch, cần dọn rồi đếm số món khác nhau"
+      }
+    },
+    {
+      "type": "exercise",
+      "title": "Bài tập 1 đến 4",
+      "eyebrow": "notebooks/bai-tap-m7.ipynb",
+      "problem": "Mở [bai-tap-m7 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m7.ipynb?hl=vi), làm mục **Bài tập 1** đến **Bài tập 4**, mỗi ngày một, hai bài.",
+      "hints": [
+        "Trong mỗi mục, xem hình rồi làm các bước nhỏ trước khi viết hàm.",
+        "Bài 3 và 4 có luật khác bảng nhà đất: đọc kỹ docstring.",
+        "Bài 4: \"25k\" là 25000. Ô số ly trống không điền trung vị."
+      ],
+      "answer": "Ô chấm của bài in Đúng rồi! Bài 5 cần tương quan, bạn làm sau Bài 7.3a.",
+      "notes": "Không chép nguyên lam_sach được: bài 3 và 4 đổi luật, bạn phải đọc docstring rồi tự quyết định từng bước. Mỗi ngày làm một, hai bài là đủ. Sổ tự chạy được, bạn không cần tải file nào. Không bắt buộc: ai muốn chấm bằng pytest thì chép hàm vào code/m7_exercises.py rồi chạy python -m pytest test_m7_exercises.py -k bai1; trên Colab, cách này cần tải hai file đó lên.",
+      "source": "Khóa học · [bai-tap-m7.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-tap-m7.ipynb?hl=vi)",
+      "image": {
+        "src": "../code/hinh/bt-7-tong.png",
+        "alt": "Bốn bài tập: khám bảng, đổi chữ thành số, xử lý số quá lớn, dọn sổ quán; mỗi bài có dữ liệu vào và kết quả cần ra"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Làm sạch dữ liệu",
+        "Thử một giá trị, rồi áp cho cả cột.",
+        "str.strip, str.replace, rồi astype.",
+        "! Sửa chữ, bỏ trùng, sửa số, điền trống.",
+        "Điền trung vị: ghi lại số ô đã điền.",
+        "Gói vào hàm, chạy lại từ file gốc.",
+        "! assert chỉ bắt lỗi bạn đã nghĩ tới."
+      ],
+      "source": "Khóa học · Bài 7.2",
+      "notes": "Chép bằng tay vào vở của bạn. Dòng về thứ tự là dòng hay quên nhất, nên hãy đọc to nó một lần sau khi chép."
+    },
+    {
+      "type": "order",
+      "title": "Sắp lại thứ tự làm sạch",
+      "items": [
+        "Đọc file gốc",
+        "Sửa chữ: tên và giá",
+        "Bỏ hàng trùng",
+        "Sửa số gõ nhầm",
+        "Điền ô trống",
+        "Kiểm bằng assert"
+      ],
+      "explanation": "Chữ, trùng, số lạ, ô trống, rồi kiểm.",
+      "source": "Khóa học · Bài 7.2",
+      "notes": "Kéo cho đúng thứ tự mà không xem lại sơ đồ. Tự nói thành lời lý do của từng bước."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa có",
+      "items": [
+        "Một hàm, chạy lại được từ file gốc",
+        "Thứ tự các bước là một quyết định",
+        "assert báo ngay khi còn lỗi đã biết"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Bài 7.3a dùng bảng sạch để hỏi câu đầu tiên có ích: diện tích và giá có đi cùng nhau không."
+    }
+  ]
+}

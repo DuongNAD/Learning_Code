@@ -271,5 +271,174 @@
     },
     "accessed": "2026-11-30",
     "capture": "captures/S21.md"
+  },
+  {
+    "id": "S22",
+    "kind": "web",
+    "title": "The Python Tutorial - Input and Output",
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: f-string và định dạng kết quả in ra."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S22.md"
+  },
+  {
+    "id": "S23",
+    "kind": "web",
+    "title": "The Python Tutorial - Modules",
+    "url": "https://docs.python.org/3/tutorial/modules.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: module và import."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S23.md"
+  },
+  {
+    "id": "S24",
+    "kind": "web",
+    "title": "The Python Tutorial - Errors and Exceptions",
+    "url": "https://docs.python.org/3/tutorial/errors.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: lỗi cú pháp, ngoại lệ, đọc traceback."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S24.md"
+  },
+  {
+    "id": "S25",
+    "kind": "web",
+    "title": "pytest - Get Started",
+    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: chạy test và đọc kết quả PASSED/FAILED."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S25.md"
+  },
+  {
+    "id": "S26",
+    "kind": "web",
+    "title": "pandas User Guide - Time series / date functionality",
+    "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: to_datetime và thuộc tính ngày tháng."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S26.md"
+  },
+  {
+    "id": "S27",
+    "kind": "web",
+    "title": "pandas - DataFrame.corr",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: hệ số tương quan giữa các cột."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S27.md"
+  },
+  {
+    "id": "S28",
+    "kind": "web",
+    "title": "Wikipedia: Correlation",
+    "url": "https://en.wikipedia.org/wiki/Correlation",
+    "label": "extension",
+    "quality": {
+      "score": 4,
+      "why": "Định nghĩa tương quan và phần tương quan không phải nhân quả."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S28.md"
+  },
+  {
+    "id": "S29",
+    "kind": "web",
+    "title": "scikit-learn - Linear Models",
+    "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: hồi quy tuyến tính và logistic regression."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S29.md"
+  },
+  {
+    "id": "S30",
+    "kind": "web",
+    "title": "scikit-learn - Decision Trees",
+    "url": "https://scikit-learn.org/stable/modules/tree.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: cây quyết định, ưu nhược điểm, overfit."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S30.md"
+  },
+  {
+    "id": "S31",
+    "kind": "web",
+    "title": "scikit-learn - Pipelines and composite estimators",
+    "url": "https://scikit-learn.org/stable/modules/compose.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: Pipeline và ColumnTransformer."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S31.md"
+  },
+  {
+    "id": "S32",
+    "kind": "web",
+    "title": "scikit-learn - Preprocessing data",
+    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: chuẩn hóa và one-hot encoding."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S32.md"
+  },
+  {
+    "id": "S33",
+    "kind": "web",
+    "title": "SQLite - Window Functions",
+    "url": "https://www.sqlite.org/windowfunctions.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: hàm cửa sổ, OVER và PARTITION BY."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S33.md"
+  },
+  {
+    "id": "S34",
+    "kind": "web",
+    "title": "Google Colab - Frequently Asked Questions",
+    "url": "https://research.google.com/colaboratory/faq.html",
+    "label": "course",
+    "quality": {
+      "score": 5,
+      "why": "Tài liệu chính thức: Colab là gì, giới hạn, nơi lưu notebook."
+    },
+    "accessed": "2026-12-22",
+    "capture": "captures/S34.md"
   }
 ]

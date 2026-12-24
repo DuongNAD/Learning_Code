@@ -1,0 +1,300 @@
+{
+  "title": "Phép tính và kiểu số",
+  "subtitle": "Bài 1.1b · Module 1",
+  "lang": "vi",
+  "theme": "titanium",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Python làm\n++máy tính++",
+      "subtitle": "Chia khay, giảm giá, và hai kiểu số.",
+      "icon": "ph:calculator-duotone",
+      "notes": "Phần này làm quen các phép tính. Bạn đã biết cộng trừ nhân chia ở trường, chỉ thêm vài ký hiệu."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 1.1a",
+      "cards": [
+        {
+          "front": "Dấu = làm gì?",
+          "back": "Tính vế phải rồi gắn tên bên trái"
+        },
+        {
+          "front": "x = 10, rồi x = x + 5. x là?",
+          "back": "15"
+        },
+        {
+          "front": "Đổi so_ly thì thanh_tien có tự đổi?",
+          "back": "Không, phải tính lại"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Vấn đề",
+      "title": "Chia 7 ly vào 2 khay",
+      "text": "Chị Lan muốn biết mỗi khay đầy mấy ly và **còn lẻ mấy ly**. Phép chia thường chỉ cho 3,5.",
+      "items": [
+        "Cần phần nguyên: 3",
+        "Cần phần dư: 1",
+        "Cần tính tiền giảm giá"
+      ],
+      "icon": "ph:divide-duotone",
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Chữ viết tiếng Việt dùng dấu phẩy: 3,5. Còn trong code Python dùng dấu chấm: 3.5. Từ đây bạn sẽ gặp cả hai, lời văn viết phẩy, code viết chấm."
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Số nguyên (int)",
+          "Số không có phần thập phân",
+          "30000"
+        ],
+        [
+          "Số thập phân (float)",
+          "Số viết có dấu chấm",
+          "0.1"
+        ],
+        [
+          "Kiểu (type())",
+          "Loại của một giá trị",
+          "type(30000)"
+        ],
+        [
+          "Thứ tự ưu tiên",
+          "Phép nào làm trước",
+          "Nhân trước, cộng sau"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1",
+      "notes": "int viết tắt của integer, float gợi ý dấu chấm thập phân di chuyển được. Ta chỉ cần nhớ: có dấu chấm là float."
+    },
+    {
+      "type": "table",
+      "title": "Các phép tính",
+      "headers": [
+        "Ký hiệu",
+        "Nghĩa",
+        "Ví dụ",
+        "Kết quả"
+      ],
+      "rows": [
+        [
+          "+  -  *",
+          "Cộng, trừ, nhân",
+          "50 - 5 * 6",
+          "20"
+        ],
+        [
+          "/",
+          "Chia",
+          "7 / 2",
+          "3.5"
+        ],
+        [
+          "//",
+          "Lấy phần nguyên",
+          "7 // 2",
+          "3"
+        ],
+        [
+          "%",
+          "Lấy phần dư",
+          "7 % 2",
+          "1"
+        ],
+        [
+          "**",
+          "Lũy thừa",
+          "2 ** 3",
+          "8"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1",
+      "notes": "2 ** 3 nghĩa là 2 nhân 2 nhân 2. Phép % ở đây không phải phần trăm, mà là phần còn lại sau khi chia: 7 ly xếp khay 2 thì còn lẻ 1. Phép / cho ra số có dấu chấm kể cả khi chia hết: 6 / 3 được 2.0."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Nhìn là thấy",
+      "title": "7 viên kẹo, 2 bạn",
+      "text": "**//** là phần mỗi bạn nhận được. **%** là phần còn lẻ không chia được nữa.",
+      "image": {
+        "src": "../code/hinh/y-1-1b.png",
+        "alt": "7 viên kẹo chia cho 2 bạn: mỗi bạn 3, còn dư 1",
+        "fit": "contain"
+      },
+      "source": "Khóa học · ví dụ tự soạn · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Đếm trên hình: hai khay xanh, mỗi khay 3 viên, đó là 7 // 2. Viên màu đỏ đứng riêng là phần dư, đó là 7 % 2. Nếu được phép bẻ viên kẹo thì mỗi bạn có 3 viên rưỡi, đó là 7 / 2. Thử với 9 viên và 4 bạn trên giấy trước khi gõ máy."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Thứ tự ưu tiên",
+      "title": "Nhân chia trước, cộng trừ sau",
+      "text": "Muốn đổi thứ tự thì đặt **ngoặc tròn**.",
+      "code": {
+        "file": "../code/m1b_examples.py",
+        "lines": "15",
+        "filename": "m1b_examples.py"
+      },
+      "items": [
+        "Không ngoặc: 2 * 3 trước, được 16",
+        "Có ngoặc: 10 + 2 trước, được 36"
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1 · kết quả chạy thật",
+      "notes": "Giống hệt toán ở trường. Khi không chắc, cứ đặt ngoặc cho rõ, người đọc code cũng dễ hiểu hơn. Lũy thừa ** được làm trước cả nhân chia."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Ba phép chia",
+      "question": "Dòng này in ra ba số nào?",
+      "lang": "python",
+      "code": "print(7 / 2, 7 // 2, 7 % 2)",
+      "output": "3.5 3 1",
+      "explain": "**/** chia thường, được 3.5. **//** bỏ phần lẻ, được 3. **%** cho phần dư: 7 bằng 2 nhân 3 cộng 1, nên dư 1.",
+      "hints": [
+        "7 ly chia đều vào khay 2 ly."
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1 · kết quả chạy thật",
+      "notes": "Ghi ba số vào vở trước khi bấm chạy. Nếu nhầm % với phần trăm, hãy ghi ngay vào Sổ lỗi.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Hỏi kiểu",
+      "title": "type() cho biết kiểu",
+      "file": "../code/m1b_examples.py",
+      "lines": "18-21",
+      "filename": "m1b_examples.py",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "**giam** là float: có dấu chấm."
+        },
+        {
+          "lines": "2",
+          "text": "thanh_tien đang là 90000 (ở phần trước). Số nguyên nhân float cho ra float."
+        },
+        {
+          "lines": "3",
+          "text": "In tiền giảm: 9000.0, vẫn là float."
+        },
+        {
+          "lines": "4",
+          "text": "**type()** trả lời kiểu của từng giá trị. Chữ class nghĩa là loại."
+        }
+      ],
+      "output": "9000.0\n<class 'int'> <class 'float'> <class 'float'>",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Lúc chạy dòng này, thanh_tien là 90000 ở phần trước, nhân 0,1 được 9000. Số 0.1 nghĩa là mười phần trăm, viết dạng thập phân.",
+      "scene": "none"
+    },
+    {
+      "type": "code",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "30.000 không phải ba mươi nghìn",
+      "lang": "python",
+      "filename": "Kết quả chạy thật",
+      "code": "gia_ly = 30.000\nprint(gia_ly, type(gia_ly))",
+      "steps": [
+        {
+          "lines": "1",
+          "text": "Trong tiếng Việt, dấu chấm ngăn hàng nghìn. Trong Python, **dấu chấm là dấu thập phân**."
+        },
+        {
+          "lines": "2",
+          "text": "Máy in **30.0 <class 'float'>**: ba mươi, không phải ba mươi nghìn. Không có lỗi đỏ nào cả."
+        }
+      ],
+      "output": "30.0 <class 'float'>",
+      "source": "Khóa học · kết quả chạy thật",
+      "notes": "Đây là lỗi nguy hiểm vì máy không báo gì, chỉ cho kết quả sai. Số lớn viết liền: 30000. Nếu thấy kết quả nhỏ hơn mong đợi hàng nghìn lần, hãy nhìn dấu chấm trước."
+    },
+    {
+      "type": "exercise",
+      "eyebrow": "Thực hành",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-1-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-1.ipynb?hl=vi), Phần b. Điền `so_khay = 17 // ____` trước. Rồi làm việc trong hình (Bước 3).",
+      "time": 600,
+      "hints": [
+        "Số trong chỗ trống là số ly mỗi khay.",
+        "// lấy số khay đầy."
+      ],
+      "answer": "Đạt khi các ô chấm của Phần b in Đúng rồi!",
+      "source": "Khóa học · sổ tay [bai-1-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-1.ipynb?hl=vi)",
+      "notes": "Làm lần lượt: chia khay, viết giá, chia tiền, giảm giá. Mỗi việc một ô chấm riêng.",
+      "image": {
+        "src": "../code/hinh/tn-1-1b.png",
+        "alt": "Chia đều đồng xu cho ba người, được phần mỗi người và số dư"
+      }
+    },
+    {
+      "type": "notebook",
+      "title": "Chép vào vở",
+      "lines": [
+        "# Biến và số",
+        {
+          "term": "Biến",
+          "def": "tên gắn cho giá trị, gán bằng ="
+        },
+        "! x = x + 5: tính vế phải trước, rồi gắn lại x",
+        "int: số nguyên; float: có dấu chấm",
+        "/ chia, // phần nguyên, % phần dư, ** lũy thừa",
+        "! Số lớn viết liền: 30000, không viết 30.000"
+      ],
+      "source": "Khóa học · Python Tutorial 3.1.1",
+      "notes": "Chép xong, che vở và tự nói lại năm phép tính kèm ví dụ. Chỗ nào ngắc thì xem lại slide bảng phép tính."
+    },
+    {
+      "type": "match",
+      "eyebrow": "Nhớ lại",
+      "title": "Nối cho đúng",
+      "pairs": [
+        {
+          "left": "7 // 2",
+          "right": "3"
+        },
+        {
+          "left": "7 % 2",
+          "right": "1"
+        },
+        {
+          "left": "7 / 2",
+          "right": "3.5"
+        },
+        {
+          "left": "10 + 2 * 3",
+          "right": "16"
+        },
+        {
+          "left": "type(0.1)",
+          "right": "float"
+        }
+      ],
+      "explanation": "// bỏ phần lẻ, % lấy phần dư, nhân làm trước cộng, có dấu chấm là float.",
+      "source": "Khóa học · Python Tutorial 3.1.1",
+      "notes": "Trả lời mà không nhìn vở. Sai ở ô nào thì gõ thử đúng dòng đó vào Colab để thấy tận mắt."
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "int là số nguyên, float là số có dấu chấm",
+        "/ chia, // phần nguyên, % phần dư, ** lũy thừa",
+        "Nhân chia trước, cộng trừ sau, ngoặc đổi thứ tự",
+        "Trong code, dấu chấm là dấu thập phân"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Phần sau là Bài 1.2a: làm việc với chữ, ghép tên món thành câu."
+    }
+  ]
+}

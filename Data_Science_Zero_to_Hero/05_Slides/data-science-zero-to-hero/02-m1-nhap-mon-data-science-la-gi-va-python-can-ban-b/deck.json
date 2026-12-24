@@ -1,397 +1,220 @@
 {
-  "title": "Python: list, dict, if, for và hàm",
-  "subtitle": "Bài 2 · Module 1",
+  "title": "Hàm: công thức dùng lại",
+  "subtitle": "Bài 1.5a · Module 1",
   "lang": "vi",
+  "theme": "aurora",
   "scene": "code",
   "slides": [
     {
       "type": "title",
-      "title": "Gom, chọn, lặp:\n++Python làm việc thật++",
-      "subtitle": "List, dict, if, for và hàm: đủ để xử lý một danh sách dữ liệu.",
-      "icon": "ph:code-duotone",
-      "notes": "Bài này dùng một ví dụ xuyên suốt: danh sách điểm của một lớp. Tất cả code nằm trong code/m1_examples.py của khóa, chạy được ngay."
+      "title": "Viết một lần,\n++dùng nhiều lần++",
+      "subtitle": "Hàm: công thức có tên, gọi lúc nào cũng được.",
+      "icon": "ph:cooking-pot-duotone",
+      "notes": "Bạn đã dùng print, len, sum: đó là các hàm người khác viết sẵn. Phần này dạy bạn viết hàm của riêng mình."
     },
     {
       "type": "flashcards",
-      "title": "Nhớ lại bài 1",
+      "title": "Nhớ lại Bài 1.4c",
       "cards": [
         {
-          "front": "7 // 2 bằng?",
-          "back": "3 (chia lấy phần nguyên)"
+          "front": "Mẫu đếm bắt đầu bằng gì?",
+          "back": "Biến đếm bằng 0"
         },
         {
-          "front": "'data'[0] bằng?",
-          "back": "'d': vị trí đếm từ 0"
-        },
-        {
-          "front": "Pha đầu tiên của CRISP-DM?",
-          "back": "Hiểu bài toán"
+          "front": "Mẫu lọc bắt đầu bằng gì?",
+          "back": "Một list rỗng"
         }
       ]
     },
     {
-      "type": "section",
-      "title": "Gom dữ liệu",
-      "subtitle": "List và dict",
-      "icon": "ph:stack-duotone"
-    },
-    {
-      "type": "code",
-      "eyebrow": "Gom nhiều giá trị",
-      "title": "List và dict",
-      "file": "../code/m1_examples.py",
-      "lines": "9-13",
-      "filename": "m1_examples.py",
-      "steps": [
-        {
-          "lines": "10",
-          "text": "**List**: các giá trị trong ngoặc vuông, cách nhau bởi dấu phẩy, giữ đúng thứ tự. diem[0] là 7.5."
-        },
-        {
-          "lines": "13",
-          "text": "**Dict**: các cặp **khóa: giá trị** trong ngoặc nhọn. Khóa không được trùng. sinh_vien[\"lop\"] là \"DS01\"."
-        }
+      "type": "table",
+      "title": "Chào từng khách",
+      "headers": [
+        "Cách làm",
+        "Khi muốn đổi câu chào"
       ],
-      "source": "Khóa học · Python Tutorial 3.1.3, 5.5",
-      "notes": "List sửa được: diem.append(10) thêm 10 vào cuối, diem[0] = 8 sửa phần tử đầu. Dict cũng sửa được: sinh_vien[\"tuoi\"] = 20 thêm một cặp mới. {} là một dict rỗng.",
+      "rows": [
+        [
+          "Chép lại print ở 20 chỗ",
+          "sửa 20 chỗ"
+        ],
+        [
+          "Viết một công thức, gọi 20 lần",
+          "sửa 1 chỗ"
+        ]
+      ],
+      "source": "Khóa học · ví dụ tự soạn",
+      "notes": "Chép và dán code thì nhanh lúc đầu, nhưng mỗi lần sửa phải tìm hết các bản chép. Hàm giữ công thức ở một nơi.",
       "scene": "none"
     },
     {
-      "type": "compare",
-      "title": "Khi nào dùng list, khi nào dùng dict?",
-      "columns": [
-        {
-          "title": "List",
-          "icon": "ph:list-numbers-duotone",
-          "items": [
-            "Lấy theo vị trí: diem[0]",
-            "Thứ tự quan trọng",
-            "Ví dụ: điểm của cả lớp"
-          ]
-        },
-        {
-          "title": "Dict",
-          "icon": "ph:address-book-duotone",
-          "items": [
-            "Lấy theo khóa: sv[\"lop\"]",
-            "Tra cứu theo tên có ý nghĩa",
-            "Ví dụ: thông tin một sinh viên"
-          ]
-        }
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
       ],
-      "vs": true,
-      "source": "Khóa học · Python Tutorial 3.1.3, 5.5"
+      "rows": [
+        [
+          "hàm (function)",
+          "một công thức có tên",
+          "chao"
+        ],
+        [
+          "tham số (parameter)",
+          "chỗ trống trong công thức",
+          "def chao(ten):"
+        ],
+        [
+          "đối số (argument)",
+          "giá trị thật đưa vào lúc gọi",
+          "chao(\"An\")"
+        ],
+        [
+          "gọi hàm (call)",
+          "bảo máy làm theo công thức",
+          "chao(\"An\")"
+        ]
+      ],
+      "source": "Khóa học · Python Tutorial 4.8",
+      "notes": "Tham số là chữ trong công thức, đối số là thứ thật bạn bỏ vào. Công thức ghi 'đường', còn đối số là thìa đường cụ thể.",
+      "scene": "none"
     },
     {
-      "type": "section",
-      "title": "Ra quyết định và lặp",
-      "subtitle": "if, for và hàm",
-      "icon": "ph:signpost-duotone"
+      "type": "analogy",
+      "title": "Hàm giống thẻ công thức nấu ăn",
+      "known": {
+        "label": "Thẻ công thức",
+        "icon": "ph:notebook-duotone"
+      },
+      "concept": {
+        "label": "Hàm",
+        "icon": "ph:function-duotone"
+      },
+      "pairs": [
+        {
+          "known": "Tên món",
+          "concept": "Tên hàm"
+        },
+        {
+          "known": "Nguyên liệu cần chuẩn bị",
+          "concept": "Tham số"
+        },
+        {
+          "known": "Các bước nấu",
+          "concept": "Khối thụt vào dưới def"
+        }
+      ],
+      "limit": "Viết thẻ chưa nấu ra món nào: phải gọi hàm thì máy mới làm.",
+      "source": "Khóa học · Python Tutorial 4.8",
+      "notes": "Ví dụ này giúp nhớ: định nghĩa là viết thẻ, gọi là vào bếp làm theo thẻ. Một thẻ dùng được nhiều lần với nguyên liệu khác nhau."
     },
     {
       "type": "code",
-      "eyebrow": "Ra quyết định",
-      "title": "if, elif, else",
-      "file": "../code/m1_examples.py",
-      "lines": "16-25",
-      "filename": "m1_examples.py",
+      "eyebrow": "Định nghĩa và gọi",
+      "title": "def rồi gọi",
+      "file": "../code/m1c_examples.py",
+      "lines": "127-132",
+      "filename": "m1c_examples.py",
       "steps": [
         {
-          "lines": "16-17",
-          "text": "**def** tạo hàm tên xep_loai nhận tham số d. Dòng trong ba dấu nháy là **docstring** mô tả hàm."
+          "lines": "127",
+          "text": "**def**, tên hàm, tham số trong ngoặc, dấu hai chấm."
         },
         {
-          "lines": "18-19",
-          "text": "Điều kiện đầu tiên đúng thì trả về ngay, các nhánh sau bị bỏ qua."
+          "lines": "128",
+          "text": "Thân hàm thụt vào: công thức."
         },
         {
-          "lines": "20-23",
-          "text": "**elif**: kiểm tra tiếp nếu nhánh trước sai. Điểm 7 không đạt ≥ 8 nhưng đạt ≥ 6.5: Khá."
+          "lines": "131",
+          "text": "Gọi hàm: ten nhận \"An\", thân hàm chạy."
         },
         {
-          "lines": "24-25",
-          "text": "**else**: mọi trường hợp còn lại."
+          "lines": "132",
+          "text": "Gọi lần nữa với đối số khác."
         }
       ],
-      "source": "Khóa học · Python Tutorial 4.1, 4.8",
-      "notes": "Chú ý thụt lề: mọi dòng trong thân hàm thụt vào 4 dấu cách, dòng return thụt thêm 4 nữa vì nằm trong nhánh if. Python dùng thụt lề để biết dòng nào thuộc khối nào, và mọi dòng trong cùng một khối phải thụt bằng nhau.",
+      "source": "Khóa học · Python Tutorial 4.8 · kết quả chạy thật m1c_examples.py",
+      "notes": "Dòng 127 và 128 chỉ cất công thức, chưa in gì. Chỉ khi tới dòng 131 máy mới quay lên chạy thân hàm, xong thì đi tiếp dòng 132.",
+      "scene": "none",
+      "output": "Chào An\nChào Bình"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Cách hoạt động",
+      "title": "Cách hoạt động: một lần gọi hàm",
+      "code": "flowchart LR\n  A[\"gọi: chao An\"] --> B[\"ten nhận An\"]\n  B --> C[\"chạy thân hàm\"]\n  C --> D([\"về chỗ đã gọi\"])",
+      "caption": "Gọi xong, máy quay về và đi tiếp.",
+      "steps": true,
+      "source": "Khóa học · Python Tutorial 4.8",
+      "notes": "Đi theo bốn hộp: gọi, đưa đối số vào tham số, chạy thân, rồi trở lại đúng chỗ đã gọi để chạy dòng kế tiếp.",
       "scene": "none"
     },
     {
       "type": "predict",
       "eyebrow": "Đoán trước khi chạy",
-      "title": "range() dừng ở đâu?",
-      "question": "Dòng này in ra hai list nào?",
-      "file": "../code/m1_examples.py",
-      "lines": "53",
-      "filename": "m1_examples.py",
-      "command": "python -c \"print(list(range(3)), list(range(1, 5)))\"",
-      "output": "[0, 1, 2] [1, 2, 3, 4]",
-      "explain": "range(3) đếm từ 0 và dừng **trước** 3. range(1, 5) đếm từ 1 và dừng **trước** 5: điểm kết thúc không nằm trong dãy.",
-      "hints": [
-        "Điểm kết thúc có được tính vào không?"
-      ],
-      "source": "Khóa học · Python Tutorial 4.3 · kết quả chạy thật m1_examples.py",
+      "title": "Hai tham số, thứ tự nào?",
+      "question": "Hai dòng gọi ở cuối in ra gì?",
+      "file": "../code/m1c_examples.py",
+      "lines": "135-140",
+      "filename": "m1c_examples.py",
+      "command": "python m1c_examples.py (hai dòng cuối)",
+      "output": "trà đào: 30 nghìn\ncà phê: 25 nghìn",
+      "explain": "Đối số đi vào tham số **theo thứ tự**: \"trà đào\" vào mon_nuoc, 30 vào gia_tien. Đảo chỗ hai đối số thì câu in ra cũng đảo.",
+      "source": "Khóa học · Python Tutorial 4.8 · kết quả chạy thật",
+      "notes": "Che phần kết quả và tự viết ra hai dòng trước. Chú ý chữ f trước dấu nháy: đó là f-string của Bài 1.2b.",
       "scene": "none"
     },
     {
       "type": "code",
-      "eyebrow": "Lặp qua dữ liệu",
-      "title": "Vòng for và cộng dồn",
-      "file": "../code/m1_examples.py",
-      "lines": "28-37",
-      "filename": "m1_examples.py",
+      "eyebrow": "Lỗi hay gặp",
+      "title": "Lỗi hay gặp: thiếu một đối số",
+      "file": "../code/m1c_loi/thieu_doi_so.py",
+      "lines": "1-6",
+      "filename": "thieu_doi_so.py",
       "steps": [
         {
-          "lines": "30-31",
-          "text": "Chuẩn bị hai biến bắt đầu bằng 0: tổng và bộ đếm."
+          "lines": "1-2",
+          "text": "Hàm cần **hai** đối số."
         },
         {
-          "lines": "32",
-          "text": "**for** lấy lần lượt từng phần tử của list, theo đúng thứ tự, gán vào d."
-        },
-        {
-          "lines": "33-35",
-          "text": "Thân vòng lặp (thụt vào): cộng dồn, và đếm nếu điểm đạt."
-        },
-        {
-          "lines": "36-37",
-          "text": "Hết vòng lặp: chia trung bình, rồi **return** trả hai giá trị."
+          "lines": "6",
+          "text": "Chỉ đưa một: **TypeError**, thiếu gia_tien."
         }
       ],
-      "source": "Khóa học · Python Tutorial 4.2, 4.8",
-      "notes": "Mẫu cộng dồn (tạo biến bằng 0, cộng trong vòng lặp) là mẫu bạn sẽ dùng rất nhiều. Sang Module 3, pandas sẽ làm việc này trong một dòng, nhưng hiểu nó từ bên trong giúp bạn đọc đúng kết quả.",
-      "scene": "none"
-    },
-    {
-      "type": "trace",
-      "id": "trace-thong-ke",
-      "eyebrow": "Dò code",
-      "title": "Đếm điểm đạt và tính trung bình",
-      "player": "../code/mira/m1-examples-thong-ke-diem-7-5-9-0-4-0-6-5-8-0/index.html",
-      "caption": "Chạy thật thong_ke_diem([7.5, 9.0, 4.0, 6.5, 8.0]) từng dòng, 4 điểm dừng để bạn đoán trước. Bấm Esc để quay lại điều khiển slide.",
-      "source": "Khóa học · vết chạy thật bằng Mira",
-      "notes": "Dùng phím → để đi từng bước, N để nhảy tới điểm dừng tiếp theo. Theo dõi hai biến tong và so_dat thay đổi sau mỗi vòng. Esc trả bàn phím về cho slide."
-    },
-    {
-      "type": "code",
-      "eyebrow": "Đếm bằng dict",
-      "title": "Đếm mỗi loại xuất hiện bao nhiêu lần",
-      "file": "../code/m1_examples.py",
-      "lines": "40-46",
-      "filename": "m1_examples.py",
-      "steps": [
-        {
-          "lines": "42",
-          "text": "Bắt đầu với một dict rỗng: chưa đếm loại nào."
-        },
-        {
-          "lines": "43-44",
-          "text": "Với mỗi điểm d, gọi lại hàm **xep_loai** đã viết ở trên để biết d thuộc loại nào."
-        },
-        {
-          "lines": "45",
-          "text": "**dem.get(loai, 0)** lấy số đếm hiện có, loại chưa gặp thì lấy 0. Cộng 1 rồi ghi lại vào dem[loai]."
-        },
-        {
-          "lines": "46",
-          "text": "Hết vòng lặp, trả về dict: khóa là loại, giá trị là số lần gặp."
-        }
-      ],
-      "source": "Khóa học · Python Tutorial 5.5 · dict.get (Mở rộng)",
-      "notes": "Vì sao không viết dem[loai] = dem[loai] + 1? Lần đầu gặp một loại, khóa đó chưa có trong dict nên Python báo KeyError. dem.get(loai, 0) tránh lỗi bằng cách trả về 0 khi chưa có khóa. Đây là mẫu đếm tần suất; Bài tập 4 dùng đúng ý tưởng này cho một list từ.",
-      "scene": "none"
-    },
-    {
-      "type": "predict",
-      "eyebrow": "Đoán trước khi chạy",
-      "title": "Kết quả đếm xếp loại",
-      "question": "Với diem = [7.5, 9.0, 4.0, 6.5, 8.0], dòng này in ra dict nào?",
-      "file": "../code/m1_examples.py",
-      "lines": "56",
-      "filename": "m1_examples.py",
-      "command": "python -c \"import m1_examples as m; print(m.dem_xep_loai(m.diem))\"",
-      "output": "{'Khá': 2, 'Giỏi': 2, 'Yếu': 1}",
-      "explain": "7.5 và 6.5 là **Khá** (6.5 ≥ 6.5), 9.0 và 8.0 là **Giỏi**, 4.0 là **Yếu**. Không có điểm Trung bình nên khóa đó không xuất hiện. Khóa xếp theo thứ tự gặp lần đầu: Khá (7.5) đứng trước Giỏi (9.0).",
-      "hints": [
-        "Xếp loại từng điểm trước (≥ 8 Giỏi, ≥ 6.5 Khá, ≥ 5 Trung bình, còn lại Yếu), rồi mới đếm."
-      ],
-      "source": "Khóa học · kết quả chạy thật m1_examples.py",
-      "scene": "none"
-    },
-    {
-      "type": "palace",
-      "id": "py",
-      "title": "Python căn bản:\nmột vòng quanh nhà",
-      "subtitle": "Sáu viên gạch, sáu chỗ quen thuộc",
-      "stations": [
-        {
-          "place": "Cửa chính",
-          "item": "Biến",
-          "hook": "Tấm biển tên trên cửa: gỡ ra dán tên khác là gán lại.",
-          "icon": "ph:tag-duotone"
-        },
-        {
-          "place": "Kệ giày",
-          "item": "List",
-          "hook": "Dãy giày xếp hàng; đôi đầu tiên mang số 0.",
-          "icon": "ph:list-numbers-duotone"
-        },
-        {
-          "place": "Tủ nhiều ngăn",
-          "item": "Dict",
-          "hook": "Mỗi ngăn dán nhãn: mở ngăn \"tất\" là thấy tất.",
-          "icon": "ph:address-book-duotone"
-        },
-        {
-          "place": "Ngã rẽ hành lang",
-          "item": "if, elif, else",
-          "hook": "Ba lối rẽ: đi lối đầu tiên còn mở.",
-          "icon": "ph:signpost-duotone"
-        },
-        {
-          "place": "Máy giặt",
-          "item": "Vòng for",
-          "hook": "Lồng giặt quay, mỗi vòng lôi ra một chiếc áo.",
-          "icon": "ph:arrows-clockwise-duotone"
-        },
-        {
-          "place": "Bếp",
-          "item": "Hàm def",
-          "hook": "Cuốn sổ công thức: viết một lần, nấu bao nhiêu lần cũng được.",
-          "icon": "ph:cooking-pot-duotone"
-        }
-      ],
-      "source": "Khóa học · Python Tutorial 3.1, 4.1-4.8, 5.5"
-    },
-    {
-      "type": "notebook",
-      "title": "Chép vào vở",
-      "lines": [
-        "# Gom dữ liệu",
-        {
-          "term": "list",
-          "def": "[a, b, c]: theo vị trí, sửa được, append() thêm vào cuối"
-        },
-        {
-          "term": "dict",
-          "def": "{khóa: giá trị}: theo khóa, khóa không trùng"
-        },
-        "# Điều khiển",
-        "if → elif → else: chạy nhánh đúng đầu tiên",
-        "for x in ds: lấy từng phần tử theo thứ tự",
-        "! range(a, b) dừng trước b",
-        "! Thụt lề quyết định dòng thuộc khối nào"
-      ],
-      "source": "Khóa học · Python Tutorial 3.1.3, 4.1-4.3, 5.5"
-    },
-    {
-      "type": "quiz",
-      "question": "`list(range(1, 5))` cho ra gì?",
-      "options": [
-        "[1, 2, 3, 4, 5]",
-        "[1, 2, 3, 4]",
-        "[0, 1, 2, 3, 4]",
-        "[2, 3, 4, 5]"
-      ],
-      "answer": 1,
-      "explanation": "range bắt đầu từ số đầu và dừng trước số cuối. Nhiều người chọn [1, 2, 3, 4, 5] vì nghĩ số 5 được tính vào.",
-      "source": "Khóa học · Python Tutorial 4.3"
-    },
-    {
-      "type": "quiz",
-      "question": "Trong `thong_ke_diem`, nếu dòng `so_dat = so_dat + 1` bị lùi ra ngang hàng với `if`, hàm trả về so_dat bằng bao nhiêu với 5 điểm [7.5, 9.0, 4.0, 6.5, 8.0]?",
-      "options": [
-        "4",
-        "5",
-        "0",
-        "Báo lỗi vì sai thụt lề"
-      ],
-      "answer": 1,
-      "explanation": "Dòng đó không còn nằm trong if nên chạy ở mọi vòng: đếm cả điểm 4.0, ra 5. Code vẫn chạy bình thường nhưng sai ý: thụt lề không chỉ để đẹp.",
-      "source": "Khóa học · Python Tutorial 3.2 · đã chạy thử biến thể",
-      "code": {
-        "file": "../code/m1_examples.py",
-        "lines": "28-37"
-      }
-    },
-    {
-      "type": "section",
-      "title": "Thực hành",
-      "subtitle": "Test là người chấm: viết code cho tới khi PASSED",
-      "icon": "ph:flask-duotone"
+      "source": "Khóa học · Python Tutorial 4.8 · lỗi chạy thật thieu_doi_so.py",
+      "notes": "Dòng cuối nói rõ tên tham số còn thiếu: missing 1 required positional argument: 'gia_tien'. Việc cần làm: đếm số chỗ trống trong def rồi đưa đủ.",
+      "scene": "none",
+      "output": "TypeError: bao_gia() missing 1 required\npositional argument: 'gia_tien'"
     },
     {
       "type": "exercise",
-      "title": "Bài 1: đếm điểm đạt",
+      "title": "Thử ngay",
       "level": "easy",
-      "problem": "Viết thân hàm `dem_dat` trong **code/m1_exercises.py**, rồi chạy test.",
-      "code": {
-        "file": "../code/m1_exercises.py",
-        "lines": "9-16",
-        "filename": "m1_exercises.py"
-      },
+      "problem": "Mở [bai-1-5 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-5.ipynb?hl=vi), Phần a. **Định nghĩa** hàm chào và gọi nó trước. Rồi làm việc trong hình (Bước 3).",
       "time": 600,
       "hints": [
-        "Tạo biến đếm bằng 0 trước vòng for.",
-        "Trong vòng for, chỉ tăng biến đếm khi điểm lớn hơn hoặc bằng nguong.",
-        "So với hàm thong_ke_diem: bạn chỉ cần phần đếm."
+        "Từ khóa mở đầu định nghĩa có ba chữ cái.",
+        "Gọi hàm: tên hàm rồi ngoặc tròn."
       ],
-      "source": "Khóa học · code/m1_exercises.py",
-      "notes": "Không có lời giải trong slide: test là người chấm. Trong Colab: tải lên hai file m1_exercises.py và test_m1_exercises.py, sửa code trong file, rồi chạy ô !python -m pytest test_m1_exercises.py.",
-      "answer": "Xong khi `test_bai1_dem_dat` báo **PASSED**. Test là người chấm, không có lời giải mẫu."
-    },
-    {
-      "type": "exercise",
-      "title": "Bài 4: đếm tần suất từ",
-      "level": "medium",
-      "problem": "Viết thân hàm `dem_tan_suat`: nhận list từ, trả về dict đếm mỗi từ.",
-      "code": {
-        "file": "../code/m1_exercises.py",
-        "lines": "40-47",
-        "filename": "m1_exercises.py"
-      },
-      "time": 600,
-      "hints": [
-        "Bắt đầu bằng một dict rỗng.",
-        "Xem lại slide \"Đếm mỗi loại xuất hiện bao nhiêu lần\": cùng một mẫu.",
-        "List rỗng thì kết quả phải là dict rỗng."
-      ],
-      "source": "Khóa học · code/m1_exercises.py",
-      "answer": "Xong khi `test_bai4_dem_tan_suat` báo **PASSED**, kể cả trường hợp list rỗng."
-    },
-    {
-      "type": "exercise",
-      "title": "Thử thách: tóm tắt một list điểm",
-      "level": "hard",
-      "problem": "Viết hàm `tom_tat(diem)` trả về dict gồm **số lượng, nhỏ nhất, lớn nhất, trung bình, số người đạt**, không dùng min, max, sum có sẵn. Kiểm kết quả bằng chính min, max, sum trên 3 bộ dữ liệu, kể cả list một phần tử.",
-      "time": 1500,
-      "hints": [
-        "Gán nhỏ nhất và lớn nhất bằng phần tử đầu tiên trước vòng lặp.",
-        "Một vòng for là đủ cho cả năm giá trị."
-      ],
-      "source": "Khóa học · ROADMAP.md, M1 Thử thách",
-      "answer": "Xong khi kết quả của bạn trùng với min, max, sum trên cả 3 bộ dữ liệu tự chọn."
-    },
-    {
-      "type": "palace",
-      "from": "py",
-      "mode": "recall",
-      "title": "Đi lại vòng quanh nhà",
-      "subtitle": "Mỗi chỗ dừng: nói ra khái niệm Python trước khi lật"
+      "answer": "Xong khi các ô chấm của phần này in ra Đúng rồi!",
+      "source": "Khóa học · [bai-1-5.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-1-5.ipynb?hl=vi)",
+      "notes": "Nhớ dấu hai chấm và thụt lề. Làm xong thì chạy ô chấm ngay bên dưới và đọc kỹ câu nó trả lời.",
+      "image": {
+        "src": "../code/hinh/tn-1-5a.png",
+        "alt": "Giỏ và một món, cần giỏ có thêm món ở cuối"
+      }
     },
     {
       "type": "summary",
       "title": "Bạn vừa học",
       "items": [
-        "List giữ nhiều giá trị theo thứ tự, dict tra cứu theo khóa",
-        "if, elif, else chạy nhánh đúng đầu tiên",
-        "for lấy từng phần tử; range(a, b) dừng trước b",
-        "def đóng gói code thành hàm dùng lại được",
-        "Thụt lề quyết định dòng thuộc khối nào",
-        "Checkpoint Module 1: 5 bài trong m1_exercises.py qua test"
+        "def viết công thức, chưa chạy",
+        "Gọi hàm thì thân hàm mới chạy",
+        "Đối số đi vào tham số theo thứ tự"
       ],
-      "notes": "Module tiếp theo: NumPy, tính toán trên cả mảng mà không cần vòng for."
+      "notes": "Bạn có thể nghỉ ở đây. Phần 1.5b cho hàm trả kết quả về để dùng tiếp, và giải thích vì sao return khác print."
     }
   ]
 }

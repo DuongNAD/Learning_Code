@@ -1,0 +1,188 @@
+{
+  "title": "Histogram: dữ liệu trải thế nào",
+  "subtitle": "Bài 4.1b · Module 4",
+  "lang": "vi",
+  "theme": "sunset",
+  "scene": "geometry",
+  "slides": [
+    {
+      "type": "title",
+      "title": "Một đơn thường\n++đáng bao nhiêu?++",
+      "subtitle": "Histogram cho thấy con số dồn về đâu và kéo đuôi về đâu.",
+      "icon": "ph:chart-bar-duotone",
+      "notes": "Phần này chỉ học một loại hình: histogram. Bạn sẽ tự đếm bằng code để hiểu cột cao thấp từ đâu ra."
+    },
+    {
+      "type": "flashcards",
+      "title": "Nhớ lại Bài 4.1a",
+      "cards": [
+        {
+          "front": "Figure và Axes khác nhau thế nào?",
+          "back": "Figure là cả khung; Axes là một vùng vẽ"
+        },
+        {
+          "front": "So số đơn giữa các danh mục dùng hình gì?",
+          "back": "Cột, sắp từ lớn tới nhỏ"
+        }
+      ],
+      "source": "Khóa học · bài 4.1a"
+    },
+    {
+      "type": "split",
+      "eyebrow": "Tình huống",
+      "title": "656 con số, nhìn đâu?",
+      "text": "Sếp hỏi: \"Một đơn của mình **thường** đáng bao nhiêu tiền?\" Bảng có 656 đơn, từ vài nghìn tới gần 3 triệu đồng.",
+      "items": [
+        "Vẽ cột mỗi đơn: 656 cột, không đọc được",
+        "Cần gom các đơn lại theo mức tiền"
+      ],
+      "icon": "ph:coins-duotone",
+      "source": "Khóa học · dữ liệu mô phỏng code/data/ban_hang.csv",
+      "notes": "Câu hỏi là về cả dãy số, không phải một đơn nào. Ý tưởng: gom số vào từng mức rồi đếm.",
+      "scene": "none"
+    },
+    {
+      "type": "table",
+      "title": "Từ mới hôm nay",
+      "headers": [
+        "Từ",
+        "Nghĩa bằng lời thường",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Histogram",
+          "Cột đếm số giá trị rơi vào mỗi khoảng",
+          "Số đơn từ 0 tới 150 nghìn"
+        ],
+        [
+          "Khoảng (bin)",
+          "Một đoạn liền nhau trên trục ngang",
+          "Từ 10 tới dưới 20"
+        ],
+        [
+          "Đuôi (tail)",
+          "Phần thưa, kéo dài về một phía",
+          "Vài đơn rất lớn bên phải"
+        ]
+      ],
+      "source": "Khóa học · bài này",
+      "notes": "Ba từ này đủ cho cả phần. Từ tiếng Anh bin còn là tên tham số bins trong code."
+    },
+    {
+      "type": "split",
+      "eyebrow": "Phân phối",
+      "title": "Histogram: một đơn thường đáng bao nhiêu?",
+      "text": "Trục x chia thành **20 khoảng**, mỗi cột đếm số đơn rơi vào khoảng đó. Code: `ax.hist(dãy_số, bins=20)`. **Một nửa** số đơn dưới 450 nghìn đồng: xếp 656 đơn từ nhỏ tới lớn thì đơn đứng giữa khoảng 450.",
+      "image": {
+        "src": "../code/hinh/phan_phoi.png",
+        "alt": "Histogram doanh thu mỗi đơn, dồn về bên trái, đuôi dài sang phải tới gần 3000 nghìn đồng",
+        "fit": "contain",
+        "frame": "rounded"
+      },
+      "source": "Khóa học · ảnh chạy thật m4_examples.py, hàm ve_phan_phoi (dữ liệu mô phỏng)",
+      "notes": "Histogram trông giống biểu đồ cột nhưng khác: trục x là một con số được chia thành các khoảng liền nhau, còn cột thường là các nhóm rời nhau. Cộng chiều cao mọi cột của histogram được đúng số đơn: 656. Đuôi dài bên phải là vài đơn rất lớn.",
+      "scene": "none"
+    },
+    {
+      "type": "diagram",
+      "eyebrow": "Mô phỏng các bước",
+      "title": "Mô phỏng các bước: histogram đếm số",
+      "code": "flowchart LR\n  A[\"Dãy số\"] --> B[\"Chia trục x<br/>thành các khoảng\"]\n  B --> C[\"Lấy một số\"]\n  C --> D[\"Nó thuộc<br/>khoảng nào\"]\n  D --> E[\"Cộng 1 vào<br/>khoảng đó\"]\n  E -->|còn số| C\n  E --> F([\"Vẽ mỗi khoảng<br/>thành một cột\"])",
+      "caption": "ax.hist làm sẵn mọi bước này. Slide sau tự làm bằng tay để thấy rõ.",
+      "steps": true,
+      "source": "Khóa học · mô phỏng bằng Python",
+      "scene": "none",
+      "notes": "Hãy tưởng tượng bạn có ba cái giỏ ghi 0 tới 10, 10 tới 20, 20 tới 30. Cầm từng tờ phiếu có ghi số, bỏ vào đúng giỏ. Đếm số phiếu trong mỗi giỏ, đó là chiều cao cột."
+    },
+    {
+      "type": "code",
+      "eyebrow": "Mô phỏng bằng Python",
+      "title": "Histogram làm bằng tay",
+      "file": "../code/m4b_examples.py",
+      "lines": "8-19",
+      "filename": "m4b_examples.py",
+      "steps": [
+        {
+          "lines": "10",
+          "text": "Độ rộng một khoảng: (30 - 0) / 3 = 10."
+        },
+        {
+          "lines": "11-13",
+          "text": "Tạo list dem gồm toàn số 0, mỗi khoảng một ô."
+        },
+        {
+          "lines": "14-15",
+          "text": "Với mỗi số: tính nó thuộc khoảng số mấy, đếm từ 0. Dấu // là chia lấy phần nguyên."
+        },
+        {
+          "lines": "16-17",
+          "text": "Số nằm đúng mép phải (bằng 30) thì xếp vào khoảng cuối."
+        },
+        {
+          "lines": "18-19",
+          "text": "Cộng 1 cho khoảng đó (mẫu đếm, Bài 1.4), rồi trả về."
+        }
+      ],
+      "source": "Khóa học · code/m4b_examples.py",
+      "notes": "Mô phỏng bằng Python thuần: thư viện làm cùng việc này bên trong ax.hist. Bạn không cần viết hàm này khi vẽ, chỉ cần hiểu cột cao thấp từ đâu ra.",
+      "scene": "none"
+    },
+    {
+      "type": "trace",
+      "id": "trace-dem-khoang",
+      "eyebrow": "Mô phỏng bằng Python",
+      "title": "6 số vào 3 khoảng",
+      "player": "../code/mira/m4b-dem-vao-khoang/index.html",
+      "caption": "Chạy thật dem_vao_khoang trên 6 số, 3 khoảng. 3 điểm dừng. Bấm Esc để quay lại điều khiển slide.",
+      "source": "Khóa học · vết chạy thật bằng Mira",
+      "notes": "Đoán ở mỗi điểm dừng trước khi xem. Nhìn list dem: mỗi vòng chỉ một ô tăng thêm 1. Phím mũi tên phải đi từng bước, N nhảy tới điểm dừng tiếp theo, Esc trả bàn phím về cho slide."
+    },
+    {
+      "type": "predict",
+      "eyebrow": "Đoán trước khi chạy",
+      "title": "Khoảng không có số nào",
+      "question": "Sáu số, 4 khoảng từ 0 tới 40. List đếm in ra là gì?",
+      "lang": "python",
+      "code": "from m4b_examples import dem_vao_khoang\nso = [1, 2, 10, 11, 19, 40]\nprint(dem_vao_khoang(so, 4, 0, 40))",
+      "output": "[2, 3, 0, 1]",
+      "explain": "Mỗi khoảng rộng 10. Có 1, 2 ở khoảng đầu; 10, 11, 19 ở khoảng hai; **không có số nào** từ 20 tới dưới 30 nên ô đó là 0; 40 nằm ở mép phải nên vào khoảng cuối.",
+      "hints": [
+        "Số 10 thuộc khoảng thứ hai, không phải khoảng đầu."
+      ],
+      "source": "Khóa học · kết quả chạy thật",
+      "scene": "none",
+      "notes": "Một khoảng trống trên histogram nghĩa là không có dữ liệu nào rơi vào đó, không phải lỗi vẽ. Dòng from m4b_examples import ... là lấy hàm đã viết sẵn trong file m4b_examples.py (Bài 1.6b)."
+    },
+    {
+      "type": "exercise",
+      "title": "Thử ngay",
+      "level": "easy",
+      "problem": "Mở [bai-4-1 trên Colab](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-1.ipynb?hl=vi), **Phần b**. Làm ba bước; hình là việc của Bước 3.",
+      "hints": [
+        "Số khoảng là tham số thứ hai của hàm.",
+        "Trong ax.hist, số khoảng là bins."
+      ],
+      "answer": "Đạt khi chiều cao các cột khớp list đếm và ô chấm in **Đúng rồi!**",
+      "time": 420,
+      "source": "Khóa học · [bai-4-1.ipynb](https://colab.research.google.com/github/DuongNAD/Learning_Code/blob/data-science-zero-to-hero/Data_Science_Zero_to_Hero/05_Slides/data-science-zero-to-hero/notebooks/bai-4-1.ipynb?hl=vi), Phần b",
+      "notes": "Khớp nhau nghĩa là bạn đã hiểu ax.hist làm gì: đếm vào khoảng rồi vẽ cột.",
+      "eyebrow": "Thử ngay",
+      "image": {
+        "src": "../code/hinh/tn-4-1b.png",
+        "alt": "Có mười điểm thi; cần một histogram năm ngăn",
+        "fit": "contain",
+        "frame": "rounded"
+      }
+    },
+    {
+      "type": "summary",
+      "title": "Bạn vừa học",
+      "items": [
+        "Histogram: chia trục thành khoảng, đếm số mỗi khoảng, vẽ cột",
+        "Đuôi dài cho biết có ít giá trị rất lớn hoặc rất nhỏ"
+      ],
+      "notes": "Bạn có thể nghỉ ở đây. Tiếp theo là Bài 4.1c: nhìn hai cột cùng lúc bằng biểu đồ phân tán, và so nhóm bằng biểu đồ hộp."
+    }
+  ]
+}
